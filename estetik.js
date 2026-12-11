@@ -1,16 +1,16 @@
 'use strict';
-// Almanca FSRS — Gerçek 3D Işıklandırmalı Sahne, 3D Karteikarte, Atmosfer Temaları ve 3D Yolculuk Haritası (0 KB dış bağımlılık)
+// Almanca FSRS — Atmosfer temaları, çalışma kartı efektleri ve 3B Berlin maketi.
 globalThis.estetikMotor = (() => {
   const ATMOSFER_ANAHTAR = 'almanca-atmosfer';
 
   const ATMOSFERLER = [
-    { kod: 'gece', ad: 'Gece Masası', alt: 'Derin lacivert cam & aurora', ornek: ['#080d18', '#68a4ff', '#38d399'] },
-    { kod: 'berlin', ad: 'Berlin Kütüphanesi', alt: 'Sıcak arşiv kâğıdı & pirinç', ornek: ['#f6f2e9', '#1c4f45', '#b47c2b'] },
+    { kod: 'gece', ad: 'Gece Masası', alt: 'Kömür, gül ve sis mavisi', ornek: ['#211d23', '#f6a494', '#88abc5'] },
+    { kod: 'berlin', ad: 'Berlin Kütüphanesi', alt: 'Kâğıt, tuğla ve koyu yeşil', ornek: ['#f6f1e8', '#a43832', '#265754'] },
     { kod: 'alpler', ad: 'Alpler Sabahı', alt: 'Ferah buzul & zümrüt', ornek: ['#eef5f7', '#0e6b74', '#10b981'] },
     { kod: 'varsayilan', ad: 'Klasik', alt: 'Temiz açık & koyu', ornek: ['#f5f6f8', '#1b4fd8', '#ffffff'] },
   ];
   const GECERLI_ATMOSFER = new Set(ATMOSFERLER.map(a => a.kod));
-  const VARSAYILAN_ATMOSFER = 'gece';
+  const VARSAYILAN_ATMOSFER = 'berlin';
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -238,29 +238,20 @@ globalThis.estetikMotor = (() => {
     if (globalThis.requestAnimationFrame) globalThis.requestAnimationFrame(ciz);
   }
 
-  // ------------------------------------------------------------ 6. Gerçek 3D Işıklandırmalı Sahne & Bilgi Küresi / Yolculuk Yolu
+  // Sellüloz maket yüzeyleri. Pozitif z kameradan uzaklaşır.
+  const DURAK_Y = -0.53;
+  const HAT_SEVIYELERI = ['A1', 'A2', 'B1', 'B2', 'kisisel'];
   const SEVIYE_PALET = {
-    A1: { ana: '#10b981', parlak: '#a7f3d0', koyu: '#064e3b' },
-    A2: { ana: '#3b82f6', parlak: '#bfdbfe', koyu: '#1e3a8a' },
-    B1: { ana: '#f59e0b', parlak: '#fde68a', koyu: '#78350f' },
-    B2: { ana: '#6366f1', parlak: '#c7d2fe', koyu: '#312e81' },
-    kisisel: { ana: '#06b6d4', parlak: '#a5f3fc', koyu: '#164e63' },
+    A1: { ana: '#b8493c', parlak: '#f1b096', koyu: '#73302c' },
+    A2: { ana: '#357a72', parlak: '#a9d9c8', koyu: '#215651' },
+    B1: { ana: '#bb7a2d', parlak: '#f2cb7b', koyu: '#7b491d' },
+    B2: { ana: '#4d69a0', parlak: '#b7c8ed', koyu: '#344773' },
+    kisisel: { ana: '#875878', parlak: '#e2b9d5', koyu: '#653953' },
   };
-
-  // Sabit tohumlu 36 adet 3D yıldız/toz parçacığı
-  const PARALAKS_TOZ = Array.from({ length: 36 }, (_, i) => {
-    const phi = i * 2.3999632;
-    const y = 1 - ((i + 0.5) / 36) * 2;
-    const r0 = Math.sqrt(Math.max(0.05, 1 - y * y));
-    const mesafe = 1.28 + (i % 5) * 0.16;
-    return {
-      x: Math.cos(phi) * r0 * mesafe,
-      y: y * mesafe,
-      z: Math.sin(phi) * r0 * mesafe,
-      boyut: 0.9 + (i % 3) * 0.55,
-      alfa: 0.22 + (i % 4) * 0.12,
-    };
-  });
+  const VITRIN_YAW = 0.56;
+  const VITRIN_PITCH = -0.49;
+  const HARITA_YAW = 0.22;
+  const HARITA_PITCH = -0.77;
 
   function uniteSeviyesiBul(u) {
     if (!u?.no) return 'kisisel';
@@ -272,434 +263,547 @@ globalThis.estetikMotor = (() => {
 
   function haritaVerisiHazirla(uniteler, durumMap, pasifList = [], simdi = Date.now(), filtreSeviye = 'tumu') {
     const pasifSet = new Set(Array.isArray(pasifList) ? pasifList : []);
-    const suzulen = (uniteler || []).filter(u => {
-      if (filtreSeviye === 'tumu') return true;
-      return uniteSeviyesiBul(u) === filtreSeviye;
+    const gruplar = HAT_SEVIYELERI.map(seviye => ({
+      seviye,
+      uniteler: (uniteler || []).filter(u => uniteSeviyesiBul(u) === seviye && (filtreSeviye === 'tumu' || filtreSeviye === seviye)),
+    })).filter(g => g.uniteler.length);
+    const hatlar = gruplar.flatMap(g => {
+      const satirlar = [];
+      for (let i = 0; i < g.uniteler.length; i += 12) satirlar.push(g.uniteler.slice(i, i + 12));
+      return satirlar;
     });
-    const n = suzulen.length;
-    const altinAci = Math.PI * (3 - Math.sqrt(5));
-
-    return suzulen.map((u, i) => {
-      const kartlar = u.kartlar || [];
-      const toplam = kartlar.length;
-      let gorulen = 0, olgun = 0, vade = 0;
-      for (const k of kartlar) {
-        const st = durumMap?.get?.(k.id);
-        if (!st) continue;
-        gorulen++;
-        if (st.sonPuan !== 1 && st.S >= 21) olgun++;
-        if (st.vade <= simdi) vade++;
-      }
-      const seviye = uniteSeviyesiBul(u);
-      const oran = toplam ? olgun / toplam : 0;
-      const gorulmeOran = toplam ? gorulen / toplam : 0;
-      const durum = toplam > 0 && olgun >= Math.max(1, Math.round(toplam * 0.65))
-        ? 'olgun'
-        : gorulen > 0 ? 'devam' : 'yeni';
-      const palet = SEVIYE_PALET[seviye] || SEVIYE_PALET.A2;
-
-      const t = n > 1 ? i / (n - 1) : 0.5;
-      const ky = 0.86 - t * 1.72;
-      const kr = Math.sqrt(Math.max(0.02, 1 - ky * ky));
-      const kPhi = i * altinAci;
-      const kure = { x: Math.cos(kPhi) * kr, y: ky, z: Math.sin(kPhi) * kr };
-
-      const yy = -0.88 + t * 1.76;
-      const yAci = t * Math.PI * 6.5;
-      const yR = 0.84 - t * 0.16;
-      const yol = { x: Math.cos(yAci) * yR, y: yy, z: Math.sin(yAci) * yR };
-
-      return {
-        indeks: i,
-        id: u.id,
-        no: u.no || 0,
-        baslik: u.baslik || u.id,
-        kisaAd: u.no ? `Ü${u.no}` : 'Özel',
-        seviye,
-        toplam,
-        gorulen,
-        olgun,
-        vade,
-        oran,
-        gorulmeOran,
-        durum,
-        pasif: pasifSet.has(u.id),
-        renk: palet.ana,
-        palet,
-        kure,
-        yol,
-      };
+    const hatKonumlari = new Map();
+    hatlar.forEach((hat, satir) => {
+      const z = hatlar.length > 1 ? 0.99 - 1.98 * satir / (hatlar.length - 1) : 0;
+      hat.forEach((u, i) => {
+        const x = hat.length > 1 ? -1.44 + 2.88 * i / (hat.length - 1) : 0;
+        hatKonumlari.set(u.id, { x: satir % 2 ? -x : x, y: DURAK_Y, z });
+      });
     });
+
+    const dugumler = gruplar.flatMap(({ seviye, uniteler: grup }, grupNo) => {
+      const palet = SEVIYE_PALET[seviye];
+      const tek = gruplar.length === 1;
+      const katSayisi = Math.ceil(grup.length / 6);
+      const x0 = tek || seviye === 'kisisel' ? 0 : (grupNo % 2 ? 0.81 : -0.81);
+      const z0 = tek ? 0 : seviye === 'kisisel' ? -1.02 : (grupNo < 2 ? 0.61 : -0.5);
+      const yuzey = DURAK_Y + 0.04 + 0.036 * (grupNo % 4);
+      return grup.map((u, i) => {
+        const kartlar = u.kartlar || [];
+        const toplam = kartlar.length;
+        let gorulen = 0, olgun = 0, vade = 0;
+        for (const k of kartlar) {
+          const st = durumMap?.get?.(k.id);
+          if (!st) continue;
+          gorulen++;
+          if (st.sonPuan !== 1 && st.S >= 21) olgun++;
+          if (st.vade <= simdi) vade++;
+        }
+        const satir = Math.floor(i / 6);
+        const kolonSayisi = Math.min(6, grup.length - satir * 6);
+        const kolon = satir % 2 ? kolonSayisi - 1 - i % 6 : i % 6;
+        return {
+          id: u.id,
+          no: u.no || 0,
+          baslik: u.baslik || u.id,
+          kisaAd: u.no ? `Ü${u.no}` : 'Özel',
+          seviye,
+          toplam,
+          gorulen,
+          olgun,
+          vade,
+          oran: toplam ? olgun / toplam : 0,
+          gorulmeOran: toplam ? gorulen / toplam : 0,
+          durum: toplam && olgun >= Math.max(1, Math.round(toplam * 0.65)) ? 'olgun' : gorulen ? 'devam' : 'yeni',
+          pasif: pasifSet.has(u.id),
+          palet,
+          kure: {
+            x: x0 + (kolon - (kolonSayisi - 1) / 2) * (tek ? 0.5 : 0.224),
+            y: yuzey + 0.028,
+            z: z0 + (satir - (katSayisi - 1) / 2) * (tek ? 0.31 : 0.23),
+          },
+          yol: hatKonumlari.get(u.id),
+        };
+      });
+    });
+    const dugumMap = new Map(dugumler.map(d => [d.id, d]));
+    return (uniteler || []).map(u => dugumMap.get(u.id)).filter(Boolean);
   }
 
-  function nokta3dCevir(p, cy, sy, cp, sp, mesafe, odak, cx, cyEkr) {
+  function sahneKamerasi(w, h, yaw, pitch, zoom, mod) {
+    const vitrin = mod === 'vitrin';
+    const kadraj = vitrin ? VITRIN_KADRAJ : null;
+    const tabanOdak = kadraj
+      ? Math.min(w * 0.9 / kadraj.en, h * 0.87 / kadraj.boy)
+      : Math.min(w / 4.45, h / 3.02);
+    return {
+      cy: Math.cos(yaw), sy: Math.sin(yaw), cp: Math.cos(pitch), sp: Math.sin(pitch),
+      mesafe: 7,
+      odak: tabanOdak * zoom,
+      cx: w / 2 - (kadraj?.x || 0) * tabanOdak,
+      cyEkr: h / 2 - (kadraj?.y ?? 0.43) * tabanOdak,
+    };
+  }
+
+  function nokta3dCevir(p, { cy, sy, cp, sp, mesafe, odak, cx, cyEkr }) {
     const x1 = p.x * cy - p.z * sy;
     const z1 = p.x * sy + p.z * cy;
     const y2 = p.y * cp - z1 * sp;
     const z2 = p.y * sp + z1 * cp;
     const olcek = mesafe / Math.max(0.55, mesafe + z2);
-    return {
-      sx: cx + x1 * odak * olcek,
-      sy: cyEkr - y2 * odak * olcek,
-      z2,
-      olcek,
-    };
+    return { sx: cx + x1 * odak * olcek, sy: cyEkr - y2 * odak * olcek, z2, olcek };
   }
 
   function haritaProjeksiyon(noktalar, kamera = {}) {
-    const yaw = kamera.yaw || 0;
-    const pitch = kamera.pitch || 0;
-    const zoom = kamera.zoom || 1;
-    const genislik = kamera.genislik || 720;
-    const yukseklik = kamera.yukseklik || 400;
-    const mod = kamera.mod === 'yol' ? 'yol' : 'kure';
-    const tabanBoyut = kamera.dugumOlcek || 1;
-
-    const cy = Math.cos(yaw), sy = Math.sin(yaw);
-    const cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const mesafe = 3.15;
-    const odak = Math.min(genislik, yukseklik) * 0.37 * zoom;
-    const cx = genislik * 0.5;
-    const cyEkr = yukseklik * 0.5;
-
-    const sonuc = (noktalar || []).map(d => {
-      const p = d[mod] || d.kure || { x: 0, y: 0, z: 0 };
-      const pr = nokta3dCevir(p, cy, sy, cp, sp, mesafe, odak, cx, cyEkr);
-      const tabanR = (d.durum === 'olgun' ? 8.8 : d.vade > 0 ? 8.4 : 7.0) * tabanBoyut;
-      const yaricap = tabanR * pr.olcek * Math.sqrt(Math.max(0.65, zoom));
-      return {
-        ...d,
-        sx: pr.sx,
-        sy: pr.sy,
-        z2: pr.z2,
-        olcek: pr.olcek,
-        yaricap,
-      };
-    });
-
-    sonuc.sort((a, b) => b.z2 - a.z2);
-    return sonuc;
+    const { yaw = 0, pitch = 0, zoom = 1, genislik = 720, yukseklik = 400, mod = 'kure', dugumOlcek = 1 } = kamera;
+    const cam = sahneKamerasi(genislik, yukseklik, yaw, pitch, zoom, mod);
+    const taban = (mod === 'vitrin' ? 8 : Math.max(3.2, Math.min(5.2, cam.odak * 0.045))) * dugumOlcek;
+    return (noktalar || []).map(d => {
+      const pr = nokta3dCevir(d[mod] || d.kure, cam);
+      return { ...d, ...pr, yaricap: taban * pr.olcek };
+    }).sort((a, b) => b.z2 - a.z2);
   }
 
   function haritaDugumBul(projeksiyonlar, x, y) {
-    if (!Array.isArray(projeksiyonlar) || !projeksiyonlar.length) return null;
-    for (let i = projeksiyonlar.length - 1; i >= 0; i--) {
+    let enYakin = null;
+    let mesafe = Infinity;
+    for (let i = (projeksiyonlar?.length || 0) - 1; i >= 0; i--) {
       const p = projeksiyonlar[i];
-      const esik = Math.max(16, (p.yaricap || 8) + 8);
-      if (Math.hypot(p.sx - x, p.sy - y) <= esik) return p;
+      const d = Math.hypot(p.sx - x, p.sy - y);
+      if (d < mesafe && d <= Math.max(12, p.yaricap + 6)) {
+        enYakin = p;
+        mesafe = d;
+      }
     }
-    return null;
+    return enYakin;
   }
 
-  function egri3dCiz(ctx, noktalar, kameraArgs) {
-    const [cy, sy, cp, sp, mesafe, odak, cx, cyEkr] = kameraArgs;
-    for (let i = 0; i < noktalar.length - 1; i++) {
-      const a = nokta3dCevir(noktalar[i], cy, sy, cp, sp, mesafe, odak, cx, cyEkr);
-      const b = nokta3dCevir(noktalar[i + 1], cy, sy, cp, sp, mesafe, odak, cx, cyEkr);
-      const onMu = (a.z2 + b.z2) * 0.5 < 0;
-      ctx.globalAlpha = onMu ? 0.34 : 0.09;
-      ctx.beginPath();
-      ctx.moveTo(a.sx, a.sy);
-      ctx.lineTo(b.sx, b.sy);
+  const nokta = (x, y, z) => ({ x, y, z });
+
+  function yuzEkle(model, kose, renk, isik = 1) {
+    // Sabit, yukarıdan sola vuran ışık maket döndüğünde malzemeye bağlı kalır.
+    const ton = renk.match(/\w\w/g).map(c => Math.round(parseInt(c, 16) * isik));
+    model.push({ kose, renk: `rgb(${ton.join(',')})` });
+  }
+
+  // x/z düzleminde saat yönünde dolaşan bir çevreyi katı hacme dönüştür.
+  function prizmaEkle(model, cevre, alt, ust, renk) {
+    const taban = cevre.map(([x, z]) => nokta(x, alt, z));
+    const tavan = cevre.map(([x, z]) => nokta(x, ust, z));
+    yuzEkle(model, taban, renk, 0.69);
+    yuzEkle(model, [...tavan].reverse(), renk);
+    for (let i = 0; i < cevre.length; i++) {
+      const j = (i + 1) % cevre.length;
+      const dx = taban[j].x - taban[i].x;
+      const dz = taban[j].z - taban[i].z;
+      const isik = 0.78 + 0.17 * Math.max(0, (dx * 0.8 - dz * 0.62) / Math.hypot(dx, dz));
+      yuzEkle(model, [taban[i], tavan[i], tavan[j], taban[j]], renk, isik);
+    }
+  }
+
+  function kutuEkle(model, x, z, en, derinlik, alt, ust, renk, kirp = 0) {
+    const a = x - en / 2, b = x + en / 2, c = z - derinlik / 2, d = z + derinlik / 2;
+    const cevre = kirp
+      ? [[a + kirp, c], [b - kirp, c], [b, c + kirp], [b, d - kirp], [b - kirp, d], [a + kirp, d], [a, d - kirp], [a, c + kirp]]
+      : [[a, c], [b, c], [b, d], [a, d]];
+    prizmaEkle(model, cevre, alt, ust, renk);
+  }
+
+  function halkaNoktalari(x, z, yaricap, y) {
+    return Array.from({ length: 10 }, (_, i) => {
+      const aci = i * Math.PI / 5;
+      return nokta(x + Math.cos(aci) * yaricap, y, z + Math.sin(aci) * yaricap);
+    });
+  }
+
+  function donelHacimEkle(model, x, z, kesitler, renk) {
+    const halkalar = kesitler.map(([y, r]) => halkaNoktalari(x, z, r, y));
+    for (let k = 0; k < halkalar.length - 1; k++) {
+      const alt = halkalar[k];
+      const ust = halkalar[k + 1];
+      for (let i = 0; i < alt.length; i++) {
+        const j = (i + 1) % alt.length;
+        const aci = (i + 0.5) * Math.PI / 5;
+        const isik = 0.75 + 0.24 * (1 - Math.cos(aci - 0.7)) / 2;
+        yuzEkle(model, [alt[i], ust[i], ust[j], alt[j]], renk, isik);
+      }
+    }
+    yuzEkle(model, [...halkalar.at(-1)].reverse(), renk);
+  }
+
+  function catiEkle(model, x, z, en, derinlik, alt, ust, renk) {
+    const a = x - en / 2, b = x + en / 2, c = z - derinlik / 2, d = z + derinlik / 2;
+    const kose = [nokta(a, alt, c), nokta(b, alt, c), nokta(x, ust, c),
+      nokta(a, alt, d), nokta(b, alt, d), nokta(x, ust, d)];
+    for (const [id, isik] of [[[0, 2, 1], 0.85], [[3, 4, 5], 0.75], [[0, 3, 5, 2], 1], [[2, 5, 4, 1], 0.88]]) {
+      yuzEkle(model, id.map(i => kose[i]), renk, isik);
+    }
+  }
+
+  function onYuzEkle(model, x, z, en, alt, ust, renk) {
+    yuzEkle(model, [nokta(x - en / 2, alt, z), nokta(x - en / 2, ust, z), nokta(x + en / 2, ust, z), nokta(x + en / 2, alt, z)], renk);
+  }
+
+  function kaideModeli() {
+    const model = [];
+    kutuEkle(model, 0, 0, 3.37, 2.41, -0.84, -0.75, '#88746a', 0.13);
+    kutuEkle(model, 0, 0, 3.45, 2.47, -0.76, -0.65, '#b59a86', 0.135);
+    kutuEkle(model, 0, 0, 3.48, 2.5, -0.66, -0.58, '#efd7b9', 0.14);
+    return model;
+  }
+
+  function vitrinModeli() {
+    const model = kaideModeli();
+
+    // TV kulesi: ince beton gövde, metal seyir kabini, kırmızı-beyaz anten.
+    const kuleX = -1.02, kuleZ = 0.56;
+    kutuEkle(model, kuleX, kuleZ, 0.43, 0.39, -0.582, -0.5, '#ae9180', 0.07);
+    donelHacimEkle(model, kuleX, kuleZ, [[-0.5, 0.12], [-0.39, 0.1], [0.64, 0.045]], '#ded0bd');
+    donelHacimEkle(model, kuleX, kuleZ, [[0.51, 0.05], [0.56, 0.125], [0.63, 0.158], [0.7, 0.156], [0.77, 0.108], [0.8, 0.048]], '#b4bcb8');
+    donelHacimEkle(model, kuleX, kuleZ, [[0.626, 0.161], [0.66, 0.164]], '#435a60');
+    donelHacimEkle(model, kuleX, kuleZ, [[0.79, 0.029], [0.91, 0.016]], '#bc4d3e');
+    donelHacimEkle(model, kuleX, kuleZ, [[0.91, 0.016], [1.02, 0.011]], '#f2e1cb');
+    donelHacimEkle(model, kuleX, kuleZ, [[1.02, 0.011], [1.15, 0.008]], '#c95342');
+
+    // Brandenburg Kapısı: Dor sütunları, kornişler ve çatı üzerindeki quadriga.
+    const kapiX = -0.13, kapiZ = 0.06;
+    kutuEkle(model, kapiX, kapiZ, 1.33, 0.54, -0.58, -0.535, '#a98d79', 0.025);
+    kutuEkle(model, kapiX, kapiZ, 1.29, 0.49, -0.535, -0.49, '#ccb298', 0.02);
+    for (const z of [kapiZ - 0.135, kapiZ + 0.135]) {
+      for (let i = 0; i < 6; i++) {
+        const x = kapiX + (i - 2.5) * 0.215;
+        kutuEkle(model, x, z, 0.133, 0.135, -0.496, -0.458, '#cfb090', 0.012);
+        donelHacimEkle(model, x, z, [[-0.46, 0.056], [-0.09, 0.045]], '#f0d2ab');
+        kutuEkle(model, x, z, 0.132, 0.138, -0.1, -0.054, '#e2bd95', 0.01);
+      }
+    }
+    kutuEkle(model, kapiX, kapiZ, 1.3, 0.45, -0.06, 0.002, '#d6ae85', 0.02);
+    kutuEkle(model, kapiX, kapiZ, 1.27, 0.42, 0, 0.104, '#e2bc95', 0.02);
+    kutuEkle(model, kapiX, kapiZ, 1.38, 0.47, 0.104, 0.152, '#efd1a8', 0.025);
+    kutuEkle(model, kapiX, kapiZ, 0.65, 0.411, 0.152, 0.22, '#d2a783', 0.024);
+    kutuEkle(model, kapiX, kapiZ, 0.33, 0.23, 0.218, 0.251, '#aa856d', 0.019);
+    for (let i = 0; i < 4; i++) {
+      const x = kapiX + (i - 1.5) * 0.065;
+      kutuEkle(model, x, kapiZ - 0.018, 0.044, 0.11, 0.25, 0.295, '#427165', 0.009);
+      kutuEkle(model, x, kapiZ - 0.064, 0.037, 0.048, 0.275, 0.333, '#4e7e6e', 0.009);
+    }
+    kutuEkle(model, kapiX, kapiZ + 0.05, 0.057, 0.057, 0.256, 0.365, '#4b776c', 0.009);
+
+    // Tuğla istasyon binası ve derin çatı pencereleri.
+    const binaX = 0.96, binaZ = 0.51;
+    kutuEkle(model, binaX, binaZ, 0.66, 0.57, -0.58, -0.49, '#ae8873', 0.035);
+    kutuEkle(model, binaX, binaZ, 0.61, 0.49, -0.49, 0.39, '#ba6858');
+    for (const y of [-0.39, -0.08, 0.21]) {
+      for (const x of [binaX - 0.18, binaX, binaX + 0.18]) {
+        onYuzEkle(model, x, binaZ - 0.247, 0.114, y - 0.013, y + 0.139, '#d99778');
+        onYuzEkle(model, x, binaZ - 0.249, 0.074, y + 0.006, y + 0.121, '#45565c');
+        onYuzEkle(model, x, binaZ - 0.25, 0.009, y + 0.006, y + 0.121, '#c0b29a');
+      }
+    }
+    catiEkle(model, binaX, binaZ, 0.71, 0.59, 0.389, 0.647, '#654e50');
+    kutuEkle(model, binaX + 0.15, binaZ + 0.13, 0.103, 0.113, 0.49, 0.712, '#945548');
+
+    // Rayın döküm traversleri ve sarı U-Bahn vagonu.
+    const rayZ = -0.63;
+    kutuEkle(model, 0.08, rayZ, 2.87, 0.44, -0.581, -0.548, '#a38b77', 0.04);
+    for (let i = 0; i < 14; i++) {
+      kutuEkle(model, i * 0.192 - 1.19, rayZ, 0.048, 0.373, -0.55, -0.528, '#795c52');
+    }
+    for (const z of [rayZ - 0.126, rayZ + 0.126]) {
+      kutuEkle(model, 0.08, z, 2.84, 0.025, -0.534, -0.506, '#6a6f6b');
+    }
+    const trenX = 0.42;
+    kutuEkle(model, trenX, rayZ, 1.26, 0.297, -0.507, -0.405, '#52483f', 0.038);
+    const govdeBas = model.length;
+    kutuEkle(model, trenX, rayZ, 1.39, 0.343, -0.436, -0.115, '#e9b74d', 0.054);
+    const onDuvar = model[govdeBas + 2];
+    const arkaDuvar = model[govdeBas + 6];
+    kutuEkle(model, trenX, rayZ, 1.29, 0.335, -0.117, -0.062, '#ebcb87', 0.052);
+    for (const arka of [false, true]) {
+      const z = rayZ + (arka ? 0.172 : -0.172);
+      const paneller = [];
+      const duvar = arka ? arkaDuvar : onDuvar;
+      duvar.ekler = paneller;
+      const pencere = (x, w, y0, y1, renk) => {
+        if (!arka) onYuzEkle(paneller, x, z, w, y0, y1, renk);
+        else yuzEkle(paneller, [
+          nokta(x + w / 2, y0, z), nokta(x + w / 2, y1, z),
+          nokta(x - w / 2, y1, z), nokta(x - w / 2, y0, z),
+        ], renk);
+      };
+      pencere(trenX, 1.24, -0.375, -0.356, '#be8540');
+      for (let i = 0; i < 5; i++) {
+        const x = trenX + (i - 2) * 0.213;
+        pencere(x, i === 2 ? 0.112 : 0.163, -0.297, -0.158, '#3b535a');
+        pencere(x, i === 2 ? 0.084 : 0.134, -0.2, -0.171, '#668187');
+      }
+      pencere(trenX - 0.075, 0.009, -0.433, -0.123, '#ac7535');
+      pencere(trenX + 0.075, 0.009, -0.433, -0.123, '#ac7535');
+    }
+    const burun = trenX + 0.697;
+    yuzEkle(model, [nokta(burun, -0.312, rayZ + 0.103), nokta(burun, -0.312, rayZ - 0.103),
+      nokta(burun, -0.161, rayZ - 0.103), nokta(burun, -0.161, rayZ + 0.103)], '#3e6067');
+    for (const z of [rayZ + 0.092, rayZ - 0.092]) {
+      kutuEkle(model, burun, z, 0.025, 0.036, -0.394, -0.358, '#fff0ab');
+    }
+
+    // Meydanın küçük ağaçları, binaların ölçeğini verir.
+    for (const [x, z, ust, renk] of [
+      [-1.4, 0.01, -0.17, '#798b64'],
+      [-0.67, 0.87, -0.12, '#597f6b'],
+      [0.36, 0.78, -0.19, '#798b64'],
+      [1.39, 0.02, -0.16, '#597f6b'],
+    ]) {
+      donelHacimEkle(model, x, z, [[-0.578, 0.028], [ust - 0.14, 0.017]], '#98735a');
+      donelHacimEkle(model, x, z, [[ust - 0.22, 0.038], [ust - 0.16, 0.103], [ust - 0.08, 0.098], [ust, 0.029]], renk);
+    }
+
+    // Lacivert U tabelası ve durak platformu.
+    kutuEkle(model, -1.03, -0.41, 0.37, 0.42, -0.58, -0.544, '#c7ad95', 0.035);
+    kutuEkle(model, -1.03, -0.41, 0.027, 0.027, -0.544, 0.096, '#536775');
+    kutuEkle(model, -1.03, -0.41, 0.265, 0.064, 0.071, 0.316, '#345a88', 0.015);
+    return model;
+  }
+
+  const VITRIN_MODEL = vitrinModeli();
+  const HARITA_KAIDE = kaideModeli();
+  const VITRIN_KADRAJ = (() => {
+    const cam = {
+      cy: Math.cos(VITRIN_YAW), sy: Math.sin(VITRIN_YAW),
+      cp: Math.cos(VITRIN_PITCH), sp: Math.sin(VITRIN_PITCH),
+      mesafe: 7, odak: 1, cx: 0, cyEkr: 0,
+    };
+    const noktalar = VITRIN_MODEL.flatMap(yuz => yuz.kose.map(p => nokta3dCevir(p, cam)));
+    const x = noktalar.map(p => p.sx), y = noktalar.map(p => p.sy);
+    const sol = Math.min(...x), sag = Math.max(...x);
+    const ust = Math.min(...y), alt = Math.max(...y);
+    return { en: sag - sol, boy: alt - ust, x: (sol + sag) / 2, y: (ust + alt) / 2 };
+  })();
+
+  function yolCiz(ctx, noktalar, kapali = false) {
+    ctx.beginPath();
+    ctx.moveTo(noktalar[0].sx, noktalar[0].sy);
+    for (let i = 1; i < noktalar.length; i++) ctx.lineTo(noktalar[i].sx, noktalar[i].sy);
+    if (kapali) ctx.closePath();
+  }
+
+  function maketCiz(ctx, model, cam) {
+    const yuzler = [];
+    for (const yuz of model) {
+      const kose = yuz.kose.map(p => nokta3dCevir(p, cam));
+      let alan = 0, z2 = 0;
+      for (let i = 0; i < kose.length; i++) {
+        const a = kose[i], b = kose[(i + 1) % kose.length];
+        alan += a.sx * b.sy - a.sy * b.sx;
+        z2 += a.z2;
+      }
+      if (alan > 0.05) yuzler.push({ kose, renk: yuz.renk, ekler: yuz.ekler, z2: z2 / kose.length });
+    }
+    yuzler.sort((a, b) => b.z2 - a.z2);
+    ctx.lineWidth = 0.6;
+    ctx.lineJoin = 'round';
+    for (const yuz of yuzler) {
+      yolCiz(ctx, yuz.kose, true);
+      ctx.fillStyle = yuz.renk;
+      ctx.strokeStyle = yuz.renk;
+      ctx.fill();
       ctx.stroke();
+      for (const ek of yuz.ekler || []) {
+        yolCiz(ctx, ek.kose.map(p => nokta3dCevir(p, cam)), true);
+        ctx.fillStyle = ek.renk;
+        ctx.fill();
+      }
     }
   }
 
-  function sahne3dCiz(ctx, { w, h, veriler, yaw, pitch, zoom, mod, zaman, seciliId, hoverId, kompakt = false }) {
-    const stil = globalThis.getComputedStyle?.(globalThis.document?.documentElement);
-    const ink = stil?.getPropertyValue('--ink')?.trim() || '#edf4ff';
-    const muted = stil?.getPropertyValue('--muted')?.trim() || '#97accb';
-    const acc = stil?.getPropertyValue('--acc')?.trim() || '#6fa8ff';
-    const line = stil?.getPropertyValue('--line')?.trim() || 'rgba(126,170,255,.22)';
+  function vitrinTabelaCiz(ctx, cam) {
+    const sol = nokta3dCevir(nokta(-1.141, 0.294, -0.443), cam);
+    const sag = nokta3dCevir(nokta(-0.919, 0.294, -0.443), cam);
+    const alt = nokta3dCevir(nokta(-1.141, 0.089, -0.443), cam);
+    if ((sag.sx - sol.sx) * (alt.sy - sol.sy) - (sag.sy - sol.sy) * (alt.sx - sol.sx) < 0) return;
+    ctx.save();
+    ctx.transform((sag.sx - sol.sx) / 24, (sag.sy - sol.sy) / 24, (alt.sx - sol.sx) / 24, (alt.sy - sol.sy) / 24, sol.sx, sol.sy);
+    ctx.fillStyle = '#fff4da';
+    ctx.textAlign = 'center';
+    ctx.font = '800 23px sans-serif';
+    ctx.fillText('U', 12, 20);
+    ctx.restore();
+  }
 
-    const cy = Math.cos(yaw), sy = Math.sin(yaw);
-    const cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const mesafe = 3.15;
-    const odak = Math.min(w, h) * 0.37 * zoom;
-    const cx = w * 0.5;
-    const cyEkr = h * 0.5;
-    const camArgs = [cy, sy, cp, sp, mesafe, odak, cx, cyEkr];
+  function semtModeli(veriler) {
+    const model = [...HARITA_KAIDE];
+    for (const seviye of HAT_SEVIYELERI) {
+      const grup = veriler.filter(v => v.seviye === seviye);
+      if (!grup.length) continue;
+      const min = Math.min(...grup.map(v => v.kure.x));
+      const max = Math.max(...grup.map(v => v.kure.x));
+      const enZ = Math.min(...grup.map(v => v.kure.z));
+      const boyZ = Math.max(...grup.map(v => v.kure.z));
+      const ust = grup[0].kure.y - 0.022;
+      kutuEkle(model, (min + max) / 2, (enZ + boyZ) / 2,
+        max - min + 0.27, boyZ - enZ + 0.285, -0.581, ust, grup[0].palet.parlak, 0.058);
+    }
+    return model;
+  }
 
-    // 1. Arka atmosfer derinlik halesi
-    const kureR = odak * (mesafe / mesafe);
-    const arkaGlow = ctx.createRadialGradient(cx, cyEkr, kureR * 0.1, cx, cyEkr, kureR * 1.45);
-    arkaGlow.addColorStop(0, 'rgba(111, 168, 255, 0.22)');
-    arkaGlow.addColorStop(0.55, 'rgba(56, 189, 248, 0.08)');
-    arkaGlow.addColorStop(1, 'rgba(111, 168, 255, 0)');
-    ctx.fillStyle = arkaGlow;
+  function kagitZeminCiz(ctx, w, h, cam) {
+    const kok = globalThis.document?.documentElement;
+    const stil = kok && globalThis.getComputedStyle?.(kok);
+    const tema = kok?.getAttribute?.('data-theme');
+    const koyu = tema === 'dark' || (!tema && (
+      kok?.getAttribute?.('data-atmosfer') === 'gece' || globalThis.matchMedia?.('(prefers-color-scheme: dark)')?.matches
+    ));
+    const renk = (ad, acik, gece) => stil?.getPropertyValue(ad)?.trim() || (koyu ? gece : acik);
+    const arka = ctx.createRadialGradient(w * 0.45, h * 0.34, 0, w * 0.53, h * 0.5, Math.max(w, h) * 0.72);
+    arka.addColorStop(0, renk('--scene-halo', '#f9efdd', '#4b3e42'));
+    arka.addColorStop(1, renk('--scene-paper', '#e8d9c4', '#28232b'));
+    ctx.fillStyle = arka;
     ctx.fillRect(0, 0, w, h);
 
-    // 2. 3D Paralaks yıldız/toz parçacıkları
-    for (const yld of PARALAKS_TOZ) {
-      const pr = nokta3dCevir(yld, cy, sy, cp, sp, mesafe, odak, cx, cyEkr);
-      if (pr.sx < -10 || pr.sx > w + 10 || pr.sy < -10 || pr.sy > h + 10) continue;
-      ctx.globalAlpha = yld.alfa * Math.max(0.25, Math.min(1, pr.olcek - 0.35));
-      ctx.fillStyle = acc;
-      ctx.beginPath();
-      ctx.arc(pr.sx, pr.sy, yld.boyut * pr.olcek, 0, Math.PI * 2);
-      ctx.fill();
+    // Zemin kâğıdının baskı noktaları sahnenin dışında da ölçeği okunur kılar.
+    ctx.fillStyle = renk('--scene-grid', 'rgba(93,64,49,.17)', 'rgba(240,222,199,.17)');
+    for (let y = 11; y < h; y += 13) {
+      for (let x = 11; x < w; x += 13) ctx.fillRect(x, y, 1, 1);
     }
-    ctx.globalAlpha = 1;
+    const merkez = nokta3dCevir(nokta(0.2, -0.84, -0.15), cam);
+    ctx.save();
+    ctx.translate(merkez.sx, merkez.sy);
+    ctx.scale(1, 0.45);
+    const r = cam.odak * 2.42;
+    const golge = ctx.createRadialGradient(0, 0, r * 0.14, 0, 0, r);
+    golge.addColorStop(0, renk('--scene-shadow', 'rgba(78,50,41,.58)', 'rgba(14,11,14,.83)'));
+    golge.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = golge;
+    ctx.fillRect(-r, -r, r * 2, r * 2);
+    ctx.restore();
+  }
 
-    // 3. Mod özel 3D mimari (Küre kafesi + cam gövde + yörünge veya Yol zemin ızgarası)
-    if (mod === 'kure') {
-      // Yarı saydam 3D cam küre gövdesi (off-center 3D küre ışıklandırması)
-      const gR = kureR * 0.96;
-      const camGrad = ctx.createRadialGradient(cx - gR * 0.34, cyEkr - gR * 0.34, gR * 0.06, cx, cyEkr, gR);
-      camGrad.addColorStop(0, 'rgba(191, 219, 254, 0.20)');
-      camGrad.addColorStop(0.55, 'rgba(59, 130, 246, 0.08)');
-      camGrad.addColorStop(0.88, 'rgba(15, 23, 42, 0.18)');
-      camGrad.addColorStop(1, 'rgba(111, 168, 255, 0.26)');
-      ctx.fillStyle = camGrad;
+  function durakCiz(ctx, p, secili, hover, vitrin) {
+    const { sx, sy, yaricap: r, palet } = p;
+    const vurgu = secili || hover;
+    ctx.save();
+    ctx.globalAlpha = p.pasif ? 0.43 : 1;
+    const halka = (x, y, yaricap, renk) => {
+      ctx.fillStyle = renk;
       ctx.beginPath();
-      ctx.arc(cx, cyEkr, gR, 0, Math.PI * 2);
+      ctx.arc(x, y, yaricap, 0, Math.PI * 2);
       ctx.fill();
-
-      // Fresnel kenar halkası
-      ctx.strokeStyle = acc;
-      ctx.globalAlpha = 0.32;
-      ctx.lineWidth = 1.3;
-      ctx.beginPath();
-      ctx.arc(cx, cyEkr, gR, 0, Math.PI * 2);
+    };
+    if (vitrin || vurgu || p.vade) halka(sx, sy, r + (vurgu ? 4 : 2.6), p.vade ? '#f4c472' : '#fff1d9');
+    halka(sx, sy + 1.35, r + 0.45, palet.koyu);
+    halka(sx, sy - 0.2, r, palet.ana);
+    if (p.durum === 'olgun') {
+      ctx.strokeStyle = '#fff4dd';
+      ctx.lineWidth = 1.4;
+      yolCiz(ctx, [{ sx: sx - r * 0.46, sy }, { sx: sx - r * 0.12, sy: sy + r * 0.33 }, { sx: sx + r * 0.48, sy: sy - r * 0.37 }]);
       ctx.stroke();
-
-      // 3D enlem ve meridyen kafes yayları
-      ctx.strokeStyle = acc;
-      ctx.lineWidth = 0.85;
-      for (const lat of [-0.65, -0.32, 0, 0.32, 0.65]) {
-        const rr = Math.sqrt(Math.max(0.05, 1 - lat * lat)) * 0.96;
-        const pts = [];
-        for (let k = 0; k <= 36; k++) {
-          const a = (k / 36) * Math.PI * 2;
-          pts.push({ x: Math.cos(a) * rr, y: lat * 0.96, z: Math.sin(a) * rr });
-        }
-        egri3dCiz(ctx, pts, camArgs);
-      }
-      for (let m = 0; m < 6; m++) {
-        const lon = (m / 6) * Math.PI;
-        const cl = Math.cos(lon), sl = Math.sin(lon);
-        const pts = [];
-        for (let k = 0; k <= 32; k++) {
-          const a = (k / 32) * Math.PI * 2;
-          const ca = Math.cos(a), sa = Math.sin(a);
-          pts.push({ x: ca * cl * 0.96, y: sa * 0.96, z: ca * sl * 0.96 });
-        }
-        egri3dCiz(ctx, pts, camArgs);
-      }
-
-      // 2 adet eğik 3D jiroskopik yörünge halkası
-      const yorungeHalkalari = [
-        { egimX: 0.42, egimZ: -0.28, yaricap: 1.18, hiz: 0.0012 },
-        { egimX: -0.52, egimZ: 0.35, yaricap: 1.24, hiz: -0.0009 },
-      ];
-      for (const yh of yorungeHalkalari) {
-        const pts = [];
-        const cxr = Math.cos(yh.egimX), sxr = Math.sin(yh.egimX);
-        const czr = Math.cos(yh.egimZ), szr = Math.sin(yh.egimZ);
-        for (let k = 0; k <= 44; k++) {
-          const a = (k / 44) * Math.PI * 2;
-          const x0 = Math.cos(a) * yh.yaricap;
-          const z0 = Math.sin(a) * yh.yaricap;
-          const y1 = -z0 * sxr;
-          const z1 = z0 * cxr;
-          pts.push({ x: x0 * czr - y1 * szr, y: x0 * szr + y1 * czr, z: z1 });
-        }
-        ctx.strokeStyle = acc;
-        ctx.lineWidth = 1.05;
-        egri3dCiz(ctx, pts, camArgs);
-
-        // Yörünge üzerinde gezen küçük parlak uydu noktası
-        const uyduIdx = Math.floor((((zaman || 0) * yh.hiz) % 1 + 1) % 1 * (pts.length - 1));
-        const uydu = nokta3dCevir(pts[uyduIdx], ...camArgs);
-        ctx.globalAlpha = uydu.z2 < 0 ? 0.85 : 0.35;
-        ctx.fillStyle = '#fde68a';
-        ctx.beginPath();
-        ctx.arc(uydu.sx, uydu.sy, 2.3 * uydu.olcek, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
     } else {
-      // Yolculuk Yolu: 3D perspektif zemin ızgarası (y = -1.04)
-      ctx.strokeStyle = acc;
-      ctx.lineWidth = 0.85;
-      for (let g = -4; g <= 4; g++) {
-        const v = g * 0.28;
-        const p1 = nokta3dCevir({ x: v, y: -1.04, z: -1.12 }, ...camArgs);
-        const p2 = nokta3dCevir({ x: v, y: -1.04, z: 1.12 }, ...camArgs);
-        ctx.globalAlpha = 0.22;
-        ctx.beginPath();
-        ctx.moveTo(p1.sx, p1.sy);
-        ctx.lineTo(p2.sx, p2.sy);
-        ctx.stroke();
+      halka(sx, sy - 0.25, r * (p.durum === 'devam' ? 0.35 : 0.19), '#fff4dd');
+    }
+    ctx.restore();
+  }
 
-        const p3 = nokta3dCevir({ x: -1.12, y: -1.04, z: v }, ...camArgs);
-        const p4 = nokta3dCevir({ x: 1.12, y: -1.04, z: v }, ...camArgs);
-        ctx.beginPath();
-        ctx.moveTo(p3.sx, p3.sy);
-        ctx.lineTo(p4.sx, p4.sy);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
+  function durakEtiketCiz(ctx, p, yazi) {
+    ctx.font = '700 11px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const w = ctx.measureText(yazi).width + 12;
+    const y = p.sy - p.yaricap - 14;
+    ctx.fillStyle = '#fff4e2';
+    ctx.beginPath();
+    ctx.roundRect(p.sx - w / 2, y - 8, w, 16, 4);
+    ctx.fill();
+    ctx.fillStyle = '#452e2d';
+    ctx.fillText(yazi, p.sx, y);
+  }
+
+  function sahne3dCiz(ctx, { w, h, veriler, model, yaw, pitch, zoom, mod, seciliId, hoverId }) {
+    const vitrin = mod === 'vitrin';
+    const cam = sahneKamerasi(w, h, yaw, pitch, zoom, mod);
+    kagitZeminCiz(ctx, w, h, cam);
+    maketCiz(ctx, model, cam);
+    if (vitrin) vitrinTabelaCiz(ctx, cam);
+
+    const projeksiyon = haritaProjeksiyon(veriler, { yaw, pitch, zoom, genislik: w, yukseklik: h, mod });
+    const sira = new Map(projeksiyon.map(p => [p.id, p]));
+    ctx.lineCap = 'round';
+    for (let i = 1; i < veriler.length; i++) {
+      const a = sira.get(veriler[i - 1].id), b = sira.get(veriler[i].id);
+      if (mod === 'kure' && a.seviye !== b.seviye) continue;
+      const ayniHat = a.seviye === b.seviye;
+      yolCiz(ctx, [a, b]);
+      ctx.strokeStyle = '#fff0d5';
+      ctx.lineWidth = ayniHat ? 6 : 4;
+      ctx.stroke();
+      ctx.strokeStyle = ayniHat || vitrin ? a.palet.ana : '#9a7566';
+      ctx.lineWidth = ayniHat || vitrin ? 3.3 : 1.7;
+      ctx.stroke();
     }
 
-    const projeksiyon = haritaProjeksiyon(veriler, {
-      yaw, pitch, zoom, genislik: w, yukseklik: h, mod,
-      dugumOlcek: kompakt ? 0.78 : 1,
-    });
-    const siraHarita = new Map(projeksiyon.map(p => [p.id, p]));
-
-    // 4. Ardışık ünite bağlantıları (Yol modunda belirgin ışıklı sarmal şerit + zemin sütunları)
-    if (veriler.length > 1) {
-      if (mod === 'yol') {
-        for (const v of veriler) {
-          if (v.no === 1 || v.no === 13 || v.no === 25 || v.no === 37 || v.id === seciliId) {
-            const tepe = siraHarita.get(v.id);
-            const taban = nokta3dCevir({ x: v.yol.x, y: -1.04, z: v.yol.z }, ...camArgs);
-            if (tepe) {
-              ctx.strokeStyle = v.palet.ana;
-              ctx.globalAlpha = v.id === seciliId ? 0.55 : 0.22;
-              ctx.lineWidth = v.id === seciliId ? 1.8 : 1;
-              ctx.beginPath();
-              ctx.moveTo(taban.sx, taban.sy);
-              ctx.lineTo(tepe.sx, tepe.sy);
-              ctx.stroke();
-            }
-          }
-        }
-      }
-
-      ctx.lineWidth = mod === 'yol' ? 2.1 : 1.05;
-      for (let i = 0; i < veriler.length - 1; i++) {
-        const a = siraHarita.get(veriler[i].id);
-        const b = siraHarita.get(veriler[i + 1].id);
-        if (!a || !b) continue;
-        const alfa = Math.max(0.08, Math.min(mod === 'yol' ? 0.65 : 0.36, ((a.olcek + b.olcek) * 0.5 - 0.55) * 0.85));
-        ctx.strokeStyle = mod === 'yol' ? a.palet.ana : line;
-        ctx.globalAlpha = alfa;
-        ctx.beginPath();
-        ctx.moveTo(a.sx, a.sy);
-        ctx.lineTo(b.sx, b.sy);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    // 5. Gerçek 3D ışıklandırmalı cam/kristal düğümler
-    const nabiz = 0.5 + 0.5 * Math.sin((zaman || 0) * 0.004);
-    for (const p of projeksiyon) {
-      const secili = p.id === seciliId;
-      const hover = p.id === hoverId;
-      const derinlikAlfa = Math.max(0.28, Math.min(1, (p.olcek - 0.5) * 1.45));
-      const palet = p.durum === 'olgun'
-        ? { ana: '#10b981', parlak: '#d1fae5', koyu: '#064e3b' }
-        : (p.palet || SEVIYE_PALET.A2);
-
-      ctx.globalAlpha = p.pasif ? derinlikAlfa * 0.42 : derinlikAlfa;
-
-      // Vadesi gelen ünitelerde canlı çift nabız halesi
-      if (p.vade > 0 && !p.pasif) {
-        ctx.strokeStyle = '#f59e0b';
-        ctx.lineWidth = kompakt ? 1.2 : 1.6;
-        ctx.globalAlpha = derinlikAlfa * (0.32 + nabiz * 0.48);
-        ctx.beginPath();
-        ctx.arc(p.sx, p.sy, p.yaricap + 3.2 + nabiz * 3.5, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.globalAlpha = p.pasif ? derinlikAlfa * 0.42 : derinlikAlfa;
-      }
-
-      if (secili || hover) {
-        ctx.strokeStyle = secili ? '#facc15' : ink;
-        ctx.lineWidth = secili ? 2.4 : 1.5;
-        ctx.beginPath();
-        ctx.arc(p.sx, p.sy, p.yaricap + 4.2, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      // Hacimsel dış ışık halesi (ön plandaki veya aktif düğümlerde)
-      if (p.olcek > 0.9 || secili || hover) {
-        const hale = ctx.createRadialGradient(p.sx, p.sy, p.yaricap * 0.3, p.sx, p.sy, p.yaricap * 2.2);
-        hale.addColorStop(0, palet.ana);
-        hale.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.save();
-        ctx.globalAlpha *= (secili ? 0.48 : 0.22);
-        ctx.fillStyle = hale;
-        ctx.beginPath();
-        ctx.arc(p.sx, p.sy, p.yaricap * 2.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // 3D off-center küre gradyanı (sol-üst ışık, sağ-alt gölge)
-      const g = ctx.createRadialGradient(
-        p.sx - p.yaricap * 0.34,
-        p.sy - p.yaricap * 0.34,
-        p.yaricap * 0.1,
-        p.sx + p.yaricap * 0.12,
-        p.sy + p.yaricap * 0.15,
-        p.yaricap * 1.12,
-      );
-      g.addColorStop(0, palet.parlak);
-      g.addColorStop(0.42, palet.ana);
-      g.addColorStop(1, palet.koyu);
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(p.sx, p.sy, p.yaricap, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Keskin specular cam noktası
-      ctx.fillStyle = 'rgba(255,255,255,0.68)';
-      ctx.beginPath();
-      ctx.arc(p.sx - p.yaricap * 0.3, p.sy - p.yaricap * 0.3, p.yaricap * 0.24, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Olgun veya seçili düğümde 4 köşeli kristal elmas parıltısı
-      if (!kompakt && (p.durum === 'olgun' || secili)) {
-        const d = p.yaricap * 0.65;
-        ctx.save();
-        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(p.sx, p.sy - d * 1.3);
-        ctx.lineTo(p.sx, p.sy - d * 0.55);
-        ctx.moveTo(p.sx - d * 0.45, p.sy - d * 0.92);
-        ctx.lineTo(p.sx + d * 0.45, p.sy - d * 0.92);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // Etiket yalnız seçili, hover ya da en öndeki düğümlerde
-      if (!kompakt && (secili || hover || p.olcek > 1.11 || veriler.length <= 16)) {
-        ctx.fillStyle = secili ? ink : muted;
-        ctx.font = `${secili || hover ? '700' : '600'} ${Math.round(10.5 * Math.max(0.86, p.olcek))}px sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.fillText(p.kisaAd, p.sx, p.sy - p.yaricap - 5.5);
-      } else if (kompakt && (hover || p.olcek > 1.18)) {
-        ctx.fillStyle = ink;
-        ctx.font = '700 10px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(p.kisaAd, p.sx, p.sy - p.yaricap - 4);
+    for (const p of projeksiyon) durakCiz(ctx, p, p.id === seciliId, p.id === hoverId, vitrin);
+    const etiketler = new Set();
+    if (vitrin) {
+      for (const p of projeksiyon) durakEtiketCiz(ctx, p, p.seviye);
+    } else {
+      const etiketYerleri = [];
+      const etiketle = (p, yazi) => {
+        if (!p || etiketler.has(p.id) || etiketYerleri.some(x => Math.hypot(x.sx - p.sx, x.sy - p.sy) < 27)) return;
+        durakEtiketCiz(ctx, p, yazi);
+        etiketler.add(p.id);
+        etiketYerleri.push(p);
+      };
+      const secili = sira.get(hoverId || seciliId);
+      if (secili) etiketle(secili, secili.kisaAd);
+      for (const seviye of HAT_SEVIYELERI) {
+        const bas = veriler.find(v => v.seviye === seviye);
+        if (bas) etiketle(sira.get(bas.id), bas.seviye === 'kisisel' ? 'Kişisel' : bas.seviye);
       }
     }
-    ctx.globalAlpha = 1;
     return projeksiyon;
   }
 
-  // ------------------------------------------------------------ Ana Ekran Canlı 3D Hero Küresi
-  function hero3dHtml({ olgun = 0, gorulen = 0, toplam = 0, vade = 0 } = {}) {
+  function hero3dHtml({ olgun = 0, gorulen = 0, toplam = 0 } = {}) {
     return `<div class="hero-3d-kart" id="hero-3d-kart">
       <div class="hero-3d-ust">
-        <span class="chip">A1 → B2 · 3D Bilgi Küresi</span>
-        ${vade ? `<span class="vade-rozet">${vade} vade</span>` : ''}
+        <h2 class="sahne-baslik">Berlin maketi</h2>
       </div>
       <div class="hero-3d-sahne">
-        <canvas class="hero-3d-tuval" id="hero-3d-tuval" aria-label="Dönen 3D Almanca ilerleme küresi"></canvas>
+        <canvas class="hero-3d-tuval" id="hero-3d-tuval" aria-label="Brandenburg Kapısı, TV kulesi ve metro vagonu ile Berlin maketi"></canvas>
         <div class="harita-etiket" id="hero-3d-etiket" hidden></div>
+        <span class="harita-ipucu">Döndürmek için sürükle</span>
       </div>
       <div class="hero-3d-alt">
         <span class="small muted">${gorulen}/${toplam} ünite · ${olgun} olgun</span>
-        <button type="button" class="btn small primary-soft" id="hero-3d-ac">Tam 3D Harita ↗</button>
+        <button type="button" class="btn small primary-soft" id="hero-3d-ac">Haritayı aç</button>
       </div>
     </div>`;
+  }
+
+  function gorunumIzle(tuval, ciz) {
+    const boyut = globalThis.ResizeObserver ? new ResizeObserver(ciz) : null;
+    const tema = globalThis.MutationObserver ? new MutationObserver(ciz) : null;
+    boyut?.observe(tuval);
+    tema?.observe(document.documentElement, { attributeFilter: ['data-atmosfer', 'data-theme'] });
+    const tercih = globalThis.matchMedia?.('(prefers-color-scheme: dark)');
+    tercih?.addEventListener?.('change', ciz);
+    return () => {
+      boyut?.disconnect();
+      tema?.disconnect();
+      tercih?.removeEventListener?.('change', ciz);
+    };
+  }
+
+  function tuvalOlculeri(tuval, yedekEn, yedekBoy) {
+    const rect = tuval.getBoundingClientRect?.();
+    const w = Math.max(1, Math.round(rect?.width || yedekEn));
+    const h = Math.max(1, Math.round(rect?.height || yedekBoy));
+    const dpr = Math.min(2, globalThis.devicePixelRatio || 1);
+    const px = Math.round(w * dpr), py = Math.round(h * dpr);
+    if (tuval.width !== px || tuval.height !== py) {
+      tuval.width = px;
+      tuval.height = py;
+    }
+    return { w, h, dpr };
   }
 
   let aktifHeroTemizle = null;
@@ -715,62 +819,31 @@ globalThis.estetikMotor = (() => {
     const tuval = kapsayici?.querySelector?.('#hero-3d-tuval');
     if (!tuval) return null;
 
-    const veriler = haritaVerisiHazirla(uniteler, secenek.durumMap, secenek.pasifList, secenek.simdi || Date.now(), 'tumu');
-    const azalt = azaltilmisHareket();
-    let yaw = 0.45;
-    let pitch = 0.24;
-    let velYaw = 0;
-    let velPitch = 0;
-    let surukleniyor = false;
+    const unitelerVerisi = haritaVerisiHazirla(uniteler, secenek.durumMap, secenek.pasifList, secenek.simdi || Date.now(), 'tumu');
+    const veriler = HAT_SEVIYELERI.slice(0, 4).flatMap((seviye, i) => {
+      const bas = unitelerVerisi.find(d => d.seviye === seviye);
+      return bas ? [{ ...bas, vitrin: nokta((i - 1.5) * 0.62, DURAK_Y, -1.03) }] : [];
+    });
+    let yaw = VITRIN_YAW;
+    let pitch = VITRIN_PITCH;
+    let aktifPointer = null;
     let suruklemeMesafe = 0;
     let sonX = 0, sonY = 0;
     let hoverId = null;
     let sonProjeksiyon = [];
-    let rafId = 0;
-    let yokEdildi = false;
     const etiketEl = kapsayici.querySelector?.('#hero-3d-etiket');
 
-    const boyutlandir = () => {
-      const rect = tuval.getBoundingClientRect?.();
-      const w = Math.max(220, Math.round(rect?.width || 320));
-      const h = Math.max(170, Math.round(rect?.height || 220));
-      const dpr = Math.min(2, globalThis.devicePixelRatio || 1);
-      if (tuval.width !== Math.round(w * dpr) || tuval.height !== Math.round(h * dpr)) {
-        tuval.width = Math.round(w * dpr);
-        tuval.height = Math.round(h * dpr);
-      }
-      return { w, h, dpr };
-    };
-
-    const ciz = (zaman = 0) => {
-      if (yokEdildi) return;
+    const ciz = () => {
       const ctx = tuval.getContext?.('2d');
       if (!ctx) return;
-      const { w, h, dpr } = boyutlandir();
+      const { w, h, dpr } = tuvalOlculeri(tuval, 360, 250);
       ctx.save();
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, w, h);
       sonProjeksiyon = sahne3dCiz(ctx, {
-        w, h, veriler, yaw, pitch, zoom: 1.06, mod: 'kure', zaman, seciliId: null, hoverId, kompakt: true,
+        w, h, veriler, model: VITRIN_MODEL, yaw, pitch, zoom: 1, mod: 'vitrin', hoverId,
       });
       ctx.restore();
-    };
-
-    const dongu = (zaman) => {
-      if (yokEdildi) return;
-      if (globalThis.document?.hidden) {
-        rafId = globalThis.requestAnimationFrame?.(dongu) || 0;
-        return;
-      }
-      if (!surukleniyor) {
-        if (!azalt) yaw += 0.0042;
-        yaw += velYaw;
-        pitch = Math.max(-0.95, Math.min(0.95, pitch + velPitch));
-        velYaw *= 0.92;
-        velPitch *= 0.92;
-      }
-      ciz(zaman);
-      if (globalThis.requestAnimationFrame) rafId = globalThis.requestAnimationFrame(dongu);
     };
 
     const noktaAl = (e) => {
@@ -778,30 +851,32 @@ globalThis.estetikMotor = (() => {
       return { x: e.clientX - r.left, y: e.clientY - r.top };
     };
     const onDown = (e) => {
-      surukleniyor = true;
+      if (aktifPointer !== null || e.button !== 0) return;
+      aktifPointer = e.pointerId;
       suruklemeMesafe = 0;
       sonX = e.clientX;
       sonY = e.clientY;
       tuval.setPointerCapture?.(e.pointerId);
     };
     const onMove = (e) => {
-      if (surukleniyor) {
+      if (aktifPointer !== null) {
+        if (aktifPointer !== e.pointerId) return;
         const dx = e.clientX - sonX;
         const dy = e.clientY - sonY;
         suruklemeMesafe += Math.hypot(dx, dy);
         sonX = e.clientX;
         sonY = e.clientY;
         yaw += dx * 0.009;
-        pitch = Math.max(-0.95, Math.min(0.95, pitch + dy * 0.009));
-        velYaw = dx * 0.003;
-        velPitch = dy * 0.003;
+        pitch = Math.max(-1.15, Math.min(-0.22, pitch + dy * 0.009));
         if (etiketEl) etiketEl.hidden = true;
-        ciz(globalThis.performance?.now?.() || 0);
+        ciz();
         return;
       }
       const { x, y } = noktaAl(e);
       const hit = haritaDugumBul(sonProjeksiyon, x, y);
+      const onceki = hoverId;
       hoverId = hit?.id || null;
+      if (onceki !== hoverId) ciz();
       tuval.style.cursor = hit ? 'pointer' : 'grab';
       if (etiketEl) {
         if (hit) {
@@ -813,15 +888,23 @@ globalThis.estetikMotor = (() => {
       }
     };
     const onUp = (e) => {
-      if (!surukleniyor) return;
-      surukleniyor = false;
-      if (suruklemeMesafe < 7) {
+      if (aktifPointer !== e.pointerId) return;
+      aktifPointer = null;
+      if (e.type === 'pointerup' && suruklemeMesafe < 7) {
         const { x, y } = noktaAl(e);
         const hit = haritaDugumBul(sonProjeksiyon, x, y);
         if (hit) secenek.onHaritaAc?.(hit.id);
       }
     };
 
+    const onLeave = () => {
+      if (etiketEl) etiketEl.hidden = true;
+      if (hoverId) {
+        hoverId = null;
+        ciz();
+      }
+    };
+    tuval.addEventListener?.('pointerleave', onLeave);
     tuval.addEventListener?.('pointerdown', onDown);
     tuval.addEventListener?.('pointermove', onMove);
     tuval.addEventListener?.('pointerup', onUp);
@@ -831,13 +914,12 @@ globalThis.estetikMotor = (() => {
     const onAc = () => secenek.onHaritaAc?.(null);
     acBtn?.addEventListener?.('click', onAc);
 
-    ciz(0);
-    if (globalThis.requestAnimationFrame) rafId = globalThis.requestAnimationFrame(dongu);
+    ciz();
+    const izlemeBitir = gorunumIzle(tuval, ciz);
 
     const temizle = () => {
-      yokEdildi = true;
-      if (rafId && globalThis.cancelAnimationFrame) globalThis.cancelAnimationFrame(rafId);
-      rafId = 0;
+      izlemeBitir();
+      tuval.removeEventListener?.('pointerleave', onLeave);
       tuval.removeEventListener?.('pointerdown', onDown);
       tuval.removeEventListener?.('pointermove', onMove);
       tuval.removeEventListener?.('pointerup', onUp);
@@ -854,30 +936,27 @@ globalThis.estetikMotor = (() => {
     return `<div class="harita-kutu" id="harita-3d-kutu">
       <div class="harita-ust">
         <div class="gorunum-secici" role="tablist" aria-label="3D harita düzeni">
-          <button type="button" class="on" data-harita-mod="kure" role="tab" aria-selected="true">Bilgi Küresi</button>
-          <button type="button" class="on-yok" data-harita-mod="yol" role="tab" aria-selected="false">Yolculuk Yolu</button>
+          <button type="button" class="on" data-harita-mod="yol" role="tab" aria-selected="true">Hatlar</button>
+          <button type="button" data-harita-mod="kure" role="tab" aria-selected="false">Semtler</button>
         </div>
         <span class="small muted">${esc(etiket)}</span>
         <div class="row" style="gap:6px">
-          <button type="button" class="btn small" id="harita-oto" aria-pressed="true" title="Otomatik dönüş">Dönüş: Açık</button>
+          <button type="button" class="btn small" id="harita-oto" aria-pressed="false">Dönüş: Kapalı</button>
           <button type="button" class="btn small" id="harita-yakin" title="Yakınlaştır" aria-label="Yakınlaştır">+</button>
           <button type="button" class="btn small" id="harita-uzak" title="Uzaklaştır" aria-label="Uzaklaştır">−</button>
           <button type="button" class="btn small" id="harita-sifirla" title="Kamerayı sıfırla">Sıfırla</button>
         </div>
       </div>
       <div class="harita-tuval-sar">
-        <canvas class="harita-tuval" id="harita-tuval" aria-label="Etkileşimli 3D Almanca ünite haritası"></canvas>
+        <canvas class="harita-tuval" id="harita-tuval" tabindex="0" aria-label="Almanca ünite durakları" aria-describedby="harita-kullanim"></canvas>
         <div class="harita-etiket" id="harita-etiket" hidden></div>
-        <span class="harita-ipucu">Sürükle · Döndür · Yakınlaştır · Üniteye dokun</span>
+        <span class="harita-ipucu" id="harita-kullanim">Döndürmek için sürükle. Ünite seçmek için dokun veya ok tuşlarını kullan.</span>
       </div>
       <div class="harita-lejant">
-        <span><i class="dot" style="background:#10b981"></i>A1</span>
-        <span><i class="dot" style="background:#3b82f6"></i>A2</span>
-        <span><i class="dot" style="background:#f59e0b"></i>B1</span>
-        <span><i class="dot" style="background:#6366f1"></i>B2</span>
-        <span><i class="dot" style="background:#eab308"></i>Olgun / Vade ışığı</span>
+        ${HAT_SEVIYELERI.map(seviye => `<span><i class="dot" style="background:${SEVIYE_PALET[seviye].ana}"></i>${seviye === 'kisisel' ? 'Kişisel' : seviye}</span>`).join('')}
+        <span><i class="dot" style="background:#e3a34a"></i>Tekrar zamanı</span>
       </div>
-      <div class="harita-detay" id="harita-detay" hidden></div>
+      <div class="harita-detay" id="harita-detay" aria-live="polite" hidden></div>
     </div>`;
   }
 
@@ -901,36 +980,24 @@ globalThis.estetikMotor = (() => {
       secenek.pasifList,
       secenek.simdi || Date.now(),
       secenek.filtreSeviye || 'tumu',
-    );
-
-    const azalt = azaltilmisHareket();
-    let mod = 'kure';
-    let yaw = 0.35;
-    let pitch = 0.22;
+    ).sort((a, b) => HAT_SEVIYELERI.indexOf(a.seviye) - HAT_SEVIYELERI.indexOf(b.seviye) || a.no - b.no);
+    const semtler = semtModeli(veriler);
+    let mod = 'yol';
+    let yaw = HARITA_YAW;
+    let pitch = HARITA_PITCH;
     let zoom = 1;
-    let velYaw = 0;
-    let velPitch = 0;
-    let hedefYaw = null;
-    let hedefPitch = null;
-    let otoDonus = !azalt;
-    let surukleniyor = false;
+    let otoDonus = false;
+    let aktifPointer = null;
     let suruklemeMesafe = 0;
     let sonX = 0, sonY = 0;
-    let seciliId = (secenek.seciliId && veriler.some(v => v.id === secenek.seciliId))
-      ? secenek.seciliId
-      : (veriler[0]?.id || null);
+    let seciliId = veriler.find(v => v.id === secenek.seciliId)?.id || veriler[0]?.id || null;
     let hoverId = null;
     let sonProjeksiyon = [];
     let rafId = 0;
-    let yokEdildi = false;
 
     const etiketEl = kapsayici.querySelector?.('#harita-etiket');
     const detayEl = kapsayici.querySelector?.('#harita-detay');
     const otoBtn = kapsayici.querySelector?.('#harita-oto');
-    if (otoBtn) {
-      otoBtn.textContent = otoDonus ? 'Dönüş: Açık' : 'Dönüş: Kapalı';
-      otoBtn.setAttribute?.('aria-pressed', otoDonus ? 'true' : 'false');
-    }
 
     const detayCiz = (dugum) => {
       if (!detayEl) return;
@@ -961,167 +1028,151 @@ globalThis.estetikMotor = (() => {
         </div>`;
     };
 
-    const kamerayiOdakla = (dugum) => {
-      if (!dugum) return;
-      const p = dugum[mod];
-      if (!p) return;
-      hedefYaw = Math.atan2(-p.x, p.z);
-      hedefPitch = Math.max(-0.85, Math.min(0.85, Math.asin(Math.max(-0.9, Math.min(0.9, p.y))) * 0.72));
-    };
-
-    const boyutlandir = () => {
-      const rect = tuval.getBoundingClientRect?.();
-      const w = Math.max(280, Math.round(rect?.width || 680));
-      const h = Math.max(240, Math.round(rect?.height || 400));
-      const dpr = Math.min(2, globalThis.devicePixelRatio || 1);
-      if (tuval.width !== Math.round(w * dpr) || tuval.height !== Math.round(h * dpr)) {
-        tuval.width = Math.round(w * dpr);
-        tuval.height = Math.round(h * dpr);
-      }
-      return { w, h, dpr };
-    };
-
-    const ciz = (zaman = 0) => {
-      if (yokEdildi) return;
+    const ciz = () => {
       const ctx = tuval.getContext?.('2d');
       if (!ctx) return;
-      const { w, h, dpr } = boyutlandir();
+      const { w, h, dpr } = tuvalOlculeri(tuval, 680, 420);
       ctx.save();
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, w, h);
-      sonProjeksiyon = sahne3dCiz(ctx, { w, h, veriler, yaw, pitch, zoom, mod, zaman, seciliId, hoverId, kompakt: false });
+      sonProjeksiyon = sahne3dCiz(ctx, { w, h, veriler, model: mod === 'yol' ? HARITA_KAIDE : semtler, yaw, pitch, zoom, mod, seciliId, hoverId });
       ctx.restore();
     };
 
+    const dinleyici = globalThis.AbortController ? new AbortController() : null;
+    const dinle = (el, olay, fn, secenekler = {}) => {
+      el?.addEventListener?.(olay, fn, { signal: dinleyici?.signal, ...secenekler });
+    };
+    const dugumSec = (dugum) => {
+      seciliId = dugum.id;
+      detayCiz(dugum);
+      ciz();
+    };
+
+    let oncekiKare = 0;
     const dongu = (zaman) => {
-      if (yokEdildi) return;
-      if (globalThis.document?.hidden) {
-        rafId = globalThis.requestAnimationFrame?.(dongu) || 0;
-        return;
+      if (!otoDonus) return;
+      if (aktifPointer === null && !hoverId && !globalThis.document?.hidden && oncekiKare) {
+        yaw += Math.min(50, zaman - oncekiKare) * 0.00018;
+        ciz();
       }
-      if (!surukleniyor) {
-        if (hedefYaw !== null && hedefPitch !== null) {
-          const dy = Math.atan2(Math.sin(hedefYaw - yaw), Math.cos(hedefYaw - yaw));
-          const dp = hedefPitch - pitch;
-          yaw += dy * 0.14;
-          pitch += dp * 0.14;
-          if (Math.abs(dy) < 0.005 && Math.abs(dp) < 0.005) {
-            hedefYaw = null;
-            hedefPitch = null;
-          }
-        } else {
-          if (otoDonus) yaw += 0.0032;
-          yaw += velYaw;
-          pitch = Math.max(-1.1, Math.min(1.1, pitch + velPitch));
-          velYaw *= 0.92;
-          velPitch *= 0.92;
-        }
-      }
-      ciz(zaman);
-      if (globalThis.requestAnimationFrame) rafId = globalThis.requestAnimationFrame(dongu);
+      oncekiKare = zaman;
+      rafId = globalThis.requestAnimationFrame?.(dongu) || 0;
     };
 
     const noktaAl = (e) => {
       const r = tuval.getBoundingClientRect();
       return { x: e.clientX - r.left, y: e.clientY - r.top };
     };
-
-    const onDown = (e) => {
-      surukleniyor = true;
+    const etiketKapat = () => {
+      if (etiketEl) etiketEl.hidden = true;
+      if (hoverId !== null) {
+        hoverId = null;
+        ciz();
+      }
+    };
+    dinle(tuval, 'pointerdown', e => {
+      if (aktifPointer !== null || e.button !== 0) return;
+      aktifPointer = e.pointerId;
       suruklemeMesafe = 0;
-      hedefYaw = null;
-      hedefPitch = null;
       sonX = e.clientX;
       sonY = e.clientY;
       tuval.setPointerCapture?.(e.pointerId);
-    };
-    const onMove = (e) => {
-      if (surukleniyor) {
+    });
+    dinle(tuval, 'pointermove', e => {
+      if (aktifPointer !== null) {
+        if (aktifPointer !== e.pointerId) return;
         const dx = e.clientX - sonX;
         const dy = e.clientY - sonY;
         suruklemeMesafe += Math.hypot(dx, dy);
         sonX = e.clientX;
         sonY = e.clientY;
         yaw += dx * 0.0075;
-        pitch = Math.max(-1.1, Math.min(1.1, pitch + dy * 0.0075));
-        velYaw = dx * 0.0028;
-        velPitch = dy * 0.0028;
+        pitch = Math.max(-1.23, Math.min(-0.31, pitch + dy * 0.0075));
         if (etiketEl) etiketEl.hidden = true;
-        ciz(globalThis.performance?.now?.() || 0);
+        hoverId = null;
+        ciz();
         return;
       }
       const { x, y } = noktaAl(e);
       const hit = haritaDugumBul(sonProjeksiyon, x, y);
+      const onceki = hoverId;
       hoverId = hit?.id || null;
+      if (onceki !== hoverId) ciz();
       tuval.style.cursor = hit ? 'pointer' : 'grab';
       if (etiketEl) {
         if (hit) {
           etiketEl.hidden = false;
           etiketEl.innerHTML = `<b>${esc(hit.baslik)}</b><span>${hit.gorulen}/${hit.toplam} görüldü · ${hit.olgun} olgun${hit.vade ? ` · vade ${hit.vade}` : ''}</span>`;
-          etiketEl.style.left = `${Math.max(12, Math.min(tuval.clientWidth - 180, x + 12))}px`;
-          etiketEl.style.top = `${Math.max(12, y - 42)}px`;
+          etiketEl.style.left = `${Math.max(12, Math.min(tuval.clientWidth - etiketEl.offsetWidth - 8, x + 12))}px`;
+          etiketEl.style.top = `${Math.max(12, y - etiketEl.offsetHeight - 8)}px`;
         } else etiketEl.hidden = true;
       }
-    };
+    });
     const onUp = (e) => {
-      if (!surukleniyor) return;
-      surukleniyor = false;
-      if (suruklemeMesafe < 7) {
+      if (aktifPointer !== e.pointerId) return;
+      aktifPointer = null;
+      if (e.type === 'pointerup' && suruklemeMesafe < 7) {
         const { x, y } = noktaAl(e);
         const hit = haritaDugumBul(sonProjeksiyon, x, y);
-        if (hit) {
-          seciliId = hit.id;
-          kamerayiOdakla(hit);
-          detayCiz(hit);
-          ciz(globalThis.performance?.now?.() || 0);
-        }
+        if (hit) dugumSec(hit);
       }
     };
-    const onWheel = (e) => {
-      e.preventDefault();
-      zoom = Math.max(0.72, Math.min(1.85, zoom + (e.deltaY < 0 ? 0.1 : -0.1)));
-      ciz(globalThis.performance?.now?.() || 0);
+    dinle(tuval, 'pointerup', onUp);
+    dinle(tuval, 'pointercancel', onUp);
+    dinle(tuval, 'pointerleave', etiketKapat);
+
+    const zoomla = (miktar) => {
+      zoom = Math.max(0.72, Math.min(1.68, zoom + miktar));
+      ciz();
     };
-
-    tuval.addEventListener?.('pointerdown', onDown);
-    tuval.addEventListener?.('pointermove', onMove);
-    tuval.addEventListener?.('pointerup', onUp);
-    tuval.addEventListener?.('pointercancel', onUp);
-    tuval.addEventListener?.('wheel', onWheel, { passive: false });
-
-    kutu.querySelectorAll?.('[data-harita-mod]')?.forEach?.(b => {
-      b.addEventListener('click', () => {
-        mod = b.dataset.haritaMod;
-        kutu.querySelectorAll('[data-harita-mod]').forEach(x => {
-          const on = x.dataset.haritaMod === mod;
-          x.classList.toggle('on', on);
-          x.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-        ciz(globalThis.performance?.now?.() || 0);
-      });
+    dinle(tuval, 'wheel', e => {
+      if (globalThis.document?.activeElement !== tuval || e.ctrlKey) return;
+      e.preventDefault();
+      zoomla(e.deltaY < 0 ? 0.1 : -0.1);
+    }, { passive: false });
+    dinle(tuval, 'keydown', e => {
+      const tus = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1, Home: 0, End: veriler.length - 1 };
+      if (!veriler.length || !Object.hasOwn(tus, e.key)) return;
+      e.preventDefault();
+      const i = veriler.findIndex(d => d.id === seciliId);
+      const hedef = e.key === 'Home' || e.key === 'End' ? tus[e.key] : i + tus[e.key];
+      etiketKapat();
+      dugumSec(veriler[Math.max(0, Math.min(veriler.length - 1, hedef))]);
     });
 
-    if (otoBtn) {
-      otoBtn.addEventListener('click', () => {
-        otoDonus = !otoDonus;
-        otoBtn.textContent = otoDonus ? 'Dönüş: Açık' : 'Dönüş: Kapalı';
-        otoBtn.setAttribute('aria-pressed', otoDonus ? 'true' : 'false');
+    const modlar = kutu.querySelectorAll?.('[data-harita-mod]') || [];
+    for (const btn of modlar) {
+      dinle(btn, 'click', () => {
+        mod = btn.dataset.haritaMod;
+        for (const b of modlar) {
+          const on = b === btn;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-selected', String(on));
+        }
+        etiketKapat();
+        ciz();
       });
     }
-    kutu.querySelector?.('#harita-yakin')?.addEventListener?.('click', () => {
-      zoom = Math.min(1.85, +(zoom + 0.18).toFixed(2));
-      ciz(globalThis.performance?.now?.() || 0);
+
+    dinle(otoBtn, 'click', () => {
+      otoDonus = !otoDonus;
+      otoBtn.textContent = otoDonus ? 'Dönüş: Açık' : 'Dönüş: Kapalı';
+      otoBtn.setAttribute('aria-pressed', String(otoDonus));
+      oncekiKare = 0;
+      if (otoDonus) rafId = globalThis.requestAnimationFrame?.(dongu) || 0;
+      else if (rafId) globalThis.cancelAnimationFrame?.(rafId);
     });
-    kutu.querySelector?.('#harita-uzak')?.addEventListener?.('click', () => {
-      zoom = Math.max(0.72, +(zoom - 0.18).toFixed(2));
-      ciz(globalThis.performance?.now?.() || 0);
-    });
-    kutu.querySelector?.('#harita-sifirla')?.addEventListener?.('click', () => {
-      yaw = 0.35; pitch = 0.22; zoom = 1; velYaw = 0; velPitch = 0; hedefYaw = null; hedefPitch = null;
-      ciz(globalThis.performance?.now?.() || 0);
+    dinle(kutu.querySelector?.('#harita-yakin'), 'click', () => zoomla(0.18));
+    dinle(kutu.querySelector?.('#harita-uzak'), 'click', () => zoomla(-0.18));
+    dinle(kutu.querySelector?.('#harita-sifirla'), 'click', () => {
+      yaw = HARITA_YAW;
+      pitch = HARITA_PITCH;
+      zoom = 1;
+      ciz();
     });
 
-    detayEl?.addEventListener?.('click', (e) => {
+    dinle(detayEl, 'click', e => {
       const btn = e.target?.closest?.('button');
       if (!btn) return;
       if (btn.dataset.hCalis) secenek.onCalis?.(btn.dataset.hCalis);
@@ -1130,23 +1181,15 @@ globalThis.estetikMotor = (() => {
       else if (btn.dataset.hEle) secenek.onEle?.(btn.dataset.hEle);
     });
 
-    const secili = veriler.find(x => x.id === seciliId);
-    if (secili) {
-      detayCiz(secili);
-      if (secenek.seciliId) kamerayiOdakla(secili);
-    }
-    ciz(0);
-    if (globalThis.requestAnimationFrame) rafId = globalThis.requestAnimationFrame(dongu);
+    detayCiz(veriler.find(x => x.id === seciliId));
+    ciz();
+    const izlemeBitir = gorunumIzle(tuval, ciz);
 
     const temizle = () => {
-      yokEdildi = true;
-      if (rafId && globalThis.cancelAnimationFrame) globalThis.cancelAnimationFrame(rafId);
-      rafId = 0;
-      tuval.removeEventListener?.('pointerdown', onDown);
-      tuval.removeEventListener?.('pointermove', onMove);
-      tuval.removeEventListener?.('pointerup', onUp);
-      tuval.removeEventListener?.('pointercancel', onUp);
-      tuval.removeEventListener?.('wheel', onWheel);
+      otoDonus = false;
+      if (rafId) globalThis.cancelAnimationFrame?.(rafId);
+      dinleyici?.abort();
+      izlemeBitir();
     };
     aktifHaritaTemizle = temizle;
     return { temizle };
