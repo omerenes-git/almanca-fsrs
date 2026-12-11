@@ -47,6 +47,36 @@ globalThis.calismaYardim = (() => {
   }
 
   let ornekDizini = new Map(); // küçük-harf kelime → [{ cumle, anlam, uniteNo }]
+  let baglamHaritasi = new Map(); // kartId → { cumle, anlam, esdizim }
+
+  function baglamYukle(veri) {
+    const harita = new Map();
+    const kaynak = veri?.kartlar && typeof veri.kartlar === 'object' ? veri.kartlar : veri;
+    if (kaynak && typeof kaynak === 'object') {
+      for (const [id, v] of Object.entries(kaynak)) {
+        if (!v || typeof v !== 'object' || typeof v.c !== 'string' || !v.c.trim()) continue;
+        harita.set(id, {
+          cumle: v.c.trim(),
+          anlam: typeof v.tr === 'string' ? v.tr.trim() : '',
+          esdizim: typeof v.es === 'string' ? v.es.trim() : '',
+        });
+      }
+    }
+    baglamHaritasi = harita;
+    return harita.size;
+  }
+
+  async function baglamHazirla() {
+    if (typeof fetch !== 'function') return 0;
+    try {
+      const r = await fetch('./baglam.json', { cache: 'no-store' });
+      if (!r?.ok) return 0;
+      const veri = await r.json();
+      return baglamYukle(veri);
+    } catch {
+      return 0;
+    }
+  }
 
   function fnvYerel(s) {
     let h = 2166136261;
@@ -384,7 +414,26 @@ globalThis.calismaYardim = (() => {
     return kelimeler.slice(0, al).join(' ') + ' …';
   }
 
-  function ornekCumleIndeksiKur(uniteler) {
+  function ornekDizineEkle(dizin, gorulenCumle, hamCumle, anlam, uniteNo) {
+    if (!hamCumle || hamCumle.includes(' / ') || /…|\.\.\./.test(hamCumle)) return;
+    const cumle = metinTemizle(hamCumle);
+    const tok = tokenlaraBol(cumle);
+    if (tok.length < 3 || tok.length > 14) return;
+    const anahtarCumle = cumle.toLowerCase();
+    if (gorulenCumle.has(anahtarCumle)) return;
+    gorulenCumle.add(anahtarCumle);
+    const kayit = { cumle, anlam: anlam || '', uniteNo: uniteNo || 0, uzunluk: tok.length };
+    const eklenen = new Set();
+    for (const w of tok) {
+      const lw = w.toLowerCase();
+      if (lw.length < 2 || eklenen.has(lw)) continue;
+      eklenen.add(lw);
+      if (!dizin.has(lw)) dizin.set(lw, []);
+      dizin.get(lw).push(kayit);
+    }
+  }
+
+  function ornekCumleIndeksiKur(uniteler, okumaParcalari = null) {
     const dizin = new Map();
     const gorulenCumle = new Set();
     for (const u of uniteler || []) {
@@ -393,24 +442,31 @@ globalThis.calismaYardim = (() => {
         if (k.tur !== 'kalip' && k.tur !== 'kural') continue;
         for (const oge of k.ogeler || []) {
           const ham = oge.cevaplar?.[0] || oge.cevap || '';
-          if (!ham || ham.includes(' / ') || /…|\.\.\./.test(ham)) continue;
-          const cumle = metinTemizle(ham);
-          const tok = tokenlaraBol(cumle);
-          if (tok.length < 3 || tok.length > 13) continue;
-          const anahtarCumle = cumle.toLowerCase();
-          if (gorulenCumle.has(anahtarCumle)) continue;
-          gorulenCumle.add(anahtarCumle);
           const anlam = oge.tip === 'cift' && oge.soru ? oge.soru : '';
-          const kayit = { cumle, anlam, uniteNo, uzunluk: tok.length };
-          const eklenen = new Set();
-          for (const w of tok) {
-            const lw = w.toLowerCase();
-            if (lw.length < 2 || eklenen.has(lw)) continue;
-            eklenen.add(lw);
-            if (!dizin.has(lw)) dizin.set(lw, []);
-            dizin.get(lw).push(kayit);
+          ornekDizineEkle(dizin, gorulenCumle, ham, anlam, uniteNo);
+        }
+      }
+      if (typeof u.konu === 'string' && u.konu) {
+        for (const satir of u.konu.split(/\r?\n/)) {
+          const s = satir.trim();
+          if (!s.startsWith('>') || s.includes('✗')) continue;
+          const trEs = s.match(/\[tr\](.*?)\[\/tr\]/i);
+          if (!trEs) continue;
+          const alm = s.slice(1).replace(/\[tr\].*?\[\/tr\]/gi, '').replace(/[*_`]/g, '').replace(/^[\s✓→—–-]+/, '').trim();
+          const anlam = trEs[1].replace(/[*_`]/g, '').trim();
+          if (alm && /^[A-ZÄÖÜ]/.test(alm)) {
+            ornekDizineEkle(dizin, gorulenCumle, alm, anlam, uniteNo);
           }
         }
+      }
+    }
+    const parcalar = Array.isArray(okumaParcalari)
+      ? okumaParcalari
+      : (globalThis.okumaKutuphanesi?.PARCALAR || []);
+    for (const p of parcalar) {
+      const uNo = p?.uniteAralik?.[1] || p?.uniteAralik?.[0] || 0;
+      for (const c of p?.cumleler || []) {
+        ornekDizineEkle(dizin, gorulenCumle, c, '', uNo);
       }
     }
     ornekDizini = dizin;
@@ -427,11 +483,83 @@ globalThis.calismaYardim = (() => {
     return parca.slice().sort((a, b) => b.length - a.length)[0];
   }
 
+  const AYRILABILIR_ONEKLER = /^(ab|an|auf|aus|bei|ein|fern|her|hin|los|mit|nach|vor|weg|zu|zurück)([a-zäöüß]{3,})$/;
+
+  function cekimAdaylariBul(kelime) {
+    const adaylar = [];
+    const lw = String(kelime || '').toLowerCase();
+    if (!lw || lw.length < 3) return adaylar;
+    if (/^[A-ZÄÖÜ]/.test(kelime)) {
+      for (const ek of ['e', 'en', 'n', 'er', 's', 'es']) {
+        const xs = ornekDizini.get(lw + ek);
+        if (xs?.length) adaylar.push(...xs);
+      }
+      return adaylar;
+    }
+    if (/(?:en|eln|ern)$/.test(lw) && lw.length >= 5) {
+      const kok = lw.endsWith('eln') || lw.endsWith('ern') ? lw.slice(0, -1) : lw.slice(0, -2);
+      if (kok.length >= 3) {
+        for (const ek of ['e', 'st', 't', 'en', 'et', 'est', 'te', 'ten', 'tet']) {
+          const xs = ornekDizini.get(kok + ek);
+          if (xs?.length) adaylar.push(...xs);
+        }
+        for (const p of [`ge${kok}t`, `ge${kok}en`]) {
+          const xs = ornekDizini.get(p);
+          if (xs?.length) adaylar.push(...xs);
+        }
+      }
+      const ayr = lw.match(AYRILABILIR_ONEKLER);
+      if (ayr) {
+        const [, onek, fiil] = ayr;
+        const fiilKok = fiil.endsWith('eln') || fiil.endsWith('ern') ? fiil.slice(0, -1) : fiil.endsWith('en') ? fiil.slice(0, -2) : fiil;
+        if (fiilKok.length >= 3) {
+          const onekAdaylar = ornekDizini.get(onek) || [];
+          for (const kayit of onekAdaylar) {
+            const toks = tokenlaraBol(kayit.cumle).map(t => t.toLowerCase());
+            if (toks.includes(onek) && toks.some(t => t !== onek && t.startsWith(fiilKok) && t.length <= fiilKok.length + 4)) {
+              adaylar.push(kayit);
+            }
+          }
+        }
+      }
+    }
+    return adaylar;
+  }
+
+  function baglamVurgulaHtml(cumle, hedefKelime, escFn = s => String(s ?? '')) {
+    const metin = String(cumle || '');
+    const lw = String(hedefKelime || '').toLowerCase();
+    if (!metin || !lw) return escFn(metin);
+    const ayr = !/^[A-ZÄÖÜ]/.test(hedefKelime) ? lw.match(AYRILABILIR_ONEKLER) : null;
+    const onek = ayr ? ayr[1] : null;
+    const fiilKok = ayr ? (ayr[2].endsWith('en') ? ayr[2].slice(0, -2) : ayr[2]) : null;
+    const govde = !/^[A-ZÄÖÜ]/.test(hedefKelime) && lw.endsWith('en') && lw.length >= 5
+      ? lw.slice(0, -2)
+      : (/^[A-ZÄÖÜ]/.test(hedefKelime) && lw.length >= 4 ? lw : null);
+    const eslesir = parca => {
+      const p = parca.toLowerCase();
+      if (p === lw) return true;
+      if (govde && govde.length >= 4 && (p.startsWith(govde) || p === `ge${govde}t` || p === `ge${govde}en`) && p.length <= govde.length + 5) return true;
+      if (onek && fiilKok && fiilKok.length >= 3 && (p === onek || (p.startsWith(fiilKok) && p.length <= fiilKok.length + 4))) return true;
+      return false;
+    };
+    return metin.split(/([\p{L}'-]+)/u).map((parca, idx) => (
+      idx % 2 === 1 && eslesir(parca)
+        ? `<mark class="baglam-hedef">${escFn(parca)}</mark>`
+        : escFn(parca)
+    )).join('');
+  }
+
   function ornekCumleBul(kart, oge) {
-    if (!kart || kart.tur !== 'kelime' || !oge || !ornekDizini.size) return null;
+    if (!kart || kart.tur !== 'kelime' || !oge) return null;
     const kelime = cekirdekKelimeCikar(oge);
-    if (!kelime || kelime.length < 2) return null;
-    const adaylar = ornekDizini.get(kelime.toLowerCase());
+    const kayitli = baglamHaritasi.get(kart.id);
+    if (kayitli) {
+      return { cumle: kayitli.cumle, anlam: kayitli.anlam, esdizim: kayitli.esdizim || '', kelime, kaynak: 'baglam' };
+    }
+    if (!ornekDizini.size || !kelime || kelime.length < 2) return null;
+    let adaylar = ornekDizini.get(kelime.toLowerCase());
+    if (!adaylar?.length) adaylar = cekimAdaylariBul(kelime);
     if (!adaylar?.length) return null;
     const hedefTemiz = metinTemizle(oge.cevap).toLowerCase();
     const uNo = kart.unite?.no || 0;
@@ -446,7 +574,17 @@ globalThis.calismaYardim = (() => {
       return s;
     };
     const enIyi = suz.slice().sort((a, b) => skor(a) - skor(b))[0];
-    return enIyi ? { cumle: enIyi.cumle, anlam: enIyi.anlam, kelime } : null;
+    return enIyi ? { cumle: enIyi.cumle, anlam: enIyi.anlam, esdizim: '', kelime, kaynak: 'korpus' } : null;
+  }
+
+  function kelimeAsamasi(kart, durumHaritasi, ayar) {
+    if (!ayar?.ciftAsama || kart?.tur !== 'kelime') return null;
+    const st = durumHaritasi?.get?.(kart.id);
+    const S = Number.isFinite(st?.S) ? st.S : 0;
+    if (!st || S < 7) {
+      return { asama: 1, tur: 'anlama', S, etiket: 'Aşama 1/2 · Anlama (DE → TR)', sonrakiGun: 7 };
+    }
+    return { asama: 2, tur: 'uretim', S, etiket: 'Aşama 2/2 · Üretim (TR → DE)', sonrakiGun: null };
   }
 
   function sesleYazmaDestegi() {
@@ -465,8 +603,12 @@ globalThis.calismaYardim = (() => {
     artikelEkleMetin,
     artikelHatasiMi,
     ipucuMetni,
+    baglamYukle,
+    baglamHazirla,
+    baglamVurgulaHtml,
     ornekCumleIndeksiKur,
     ornekCumleBul,
+    kelimeAsamasi,
     sesleYazmaDestegi,
   };
 })();

@@ -704,11 +704,403 @@ globalThis.studyoMotor = (() => {
     else dnaKocModuluCiz(kutu);
   }
 
+  const AKICILIK_SURELER = {
+    kolay: { ad: 'Başlangıç · Çok Kolay (45→35→25 sn)', turlar: [45, 35, 25] },
+    standart: { ad: 'Standart 4/3/2 (90→60→45 sn)', turlar: [90, 60, 45] },
+  };
+
+  const AKICILIK_KONULARI = [
+    {
+      id: 'a1-kendini-tanit',
+      seviye: 'A1',
+      baslik: 'Kendini tanıt',
+      soruTr: 'Adını, nereli olduğunu, nerede yaşadığını, mesleğini ve bir hobini kısaca anlat.',
+      plan: [
+        'Adını ve yaşını / şehrini söyle',
+        'Ne iş yaptığını veya ne okuduğunu ekle',
+        'Hangi dilleri konuştuğunu belirt',
+        'Boş zamanında ne sevdiğini söyle',
+      ],
+      baslaticilar: [
+        { de: 'Hallo, ich heiße … und komme aus …', tr: 'Merhaba, adım … ve …lıyım' },
+        { de: 'Ich wohne jetzt in …', tr: 'Şu an …da yaşıyorum' },
+        { de: 'Ich arbeite als … / Ich studiere …', tr: '… olarak çalışıyorum / … okuyorum' },
+        { de: 'In meiner Freizeit … ich gern.', tr: 'Boş zamanımda … yapmayı severim' },
+      ],
+      kelimeler: [
+        { de: 'wohnen', tr: 'yaşamak' },
+        { de: 'arbeiten', tr: 'çalışmak' },
+        { de: 'lernen', tr: 'öğrenmek' },
+        { de: 'sprechen', tr: 'konuşmak' },
+        { de: 'die Freizeit', tr: 'boş zaman' },
+        { de: 'gern', tr: 'severek' },
+        { de: 'seit einem Jahr', tr: 'bir yıldır' },
+      ],
+      ornek: {
+        de: 'Hallo, ich heiße Deniz und komme aus Ankara. Ich wohne jetzt in Berlin und arbeite als Ingenieur. Ich spreche Türkisch, Englisch und lerne Deutsch. In meiner Freizeit koche ich gern und spiele Fußball.',
+        tr: 'Merhaba, adım Deniz ve Ankaralıyım. Şu an Berlin’de yaşıyorum ve mühendis olarak çalışıyorum. Türkçe, İngilizce konuşuyorum ve Almanca öğreniyorum. Boş zamanımda yemek yapmayı severim ve futbol oynarım.',
+      },
+    },
+    {
+      id: 'a1-sabah-rutini',
+      seviye: 'A1',
+      baslik: 'Sabah rutinin',
+      soruTr: 'Sabah saat kaçta kalktığını, kahvaltıda ne yediğini ve işe/okula nasıl gittiğini anlat.',
+      plan: [
+        'Saat kaçta uyandığını söyle',
+        'Kahvaltıda ne yiyip içtiğini ekle',
+        'Evden ne zaman çıktığını ve nasıl gittiğini anlat',
+      ],
+      baslaticilar: [
+        { de: 'Ich stehe meistens um … Uhr auf.', tr: 'Çoğunlukla saat …da kalkarım' },
+        { de: 'Zuerst … ich und dann frühstücke ich.', tr: 'Önce … yaparım, sonra kahvaltı ederim' },
+        { de: 'Zum Frühstück esse ich … und trinke …', tr: 'Kahvaltıda … yerim ve … içerim' },
+        { de: 'Danach fahre ich mit … zur Arbeit.', tr: 'Ardından … ile işe giderim' },
+      ],
+      kelimeler: [
+        { de: 'aufstehen', tr: 'kalkmak' },
+        { de: 'duschen', tr: 'duş almak' },
+        { de: 'frühstücken', tr: 'kahvaltı yapmak' },
+        { de: 'der Kaffee', tr: 'kahve' },
+        { de: 'das Brot', tr: 'ekmek' },
+        { de: 'die U-Bahn', tr: 'metro' },
+        { de: 'pünktlich', tr: 'dakik' },
+      ],
+      ornek: {
+        de: 'Von Montag bis Freitag stehe ich um sieben Uhr auf. Zuerst dusche ich kurz und trinke eine Tasse Kaffee. Zum Frühstück esse ich oft Brot mit Käse. Um acht Uhr fahre ich mit der U-Bahn ins Büro.',
+        tr: 'Pazartesiden cumaya saat yedide kalkarım. Önce kısa bir duş alır ve bir fincan kahve içerim. Kahvaltıda sıkça peynirli ekmek yerim. Saat sekizde metroyla ofise giderim.',
+      },
+    },
+    {
+      id: 'a1-aile-ev',
+      seviye: 'A1',
+      baslik: 'Ailen ve evin',
+      soruTr: 'Ailenden birkaç kişiyi ve yaşadığın evi/daireyi kısaca tarif et.',
+      plan: [
+        'Ailenin kaç kişilik olduğunu veya kardeşlerini söyle',
+        'Dairenin büyüklüğünü ve odalarını anlat',
+        'Evde en sevdiğin yeri söyle',
+      ],
+      baslaticilar: [
+        { de: 'Meine Familie ist groß / klein.', tr: 'Ailem kalabalık / küçük' },
+        { de: 'Ich habe … Geschwister.', tr: '… kardeşim var' },
+        { de: 'Unsere Wohnung hat … Zimmer und …', tr: 'Dairemizin … odası ve … var' },
+        { de: 'Am liebsten bin ich im …', tr: 'En çok …da olmayı severim' },
+      ],
+      kelimeler: [
+        { de: 'die Eltern', tr: 'anne baba' },
+        { de: 'der Bruder', tr: 'erkek kardeş' },
+        { de: 'die Schwester', tr: 'kız kardeş' },
+        { de: 'die Wohnung', tr: 'daire' },
+        { de: 'das Wohnzimmer', tr: 'oturma odası' },
+        { de: 'hell', tr: 'aydınlık' },
+        { de: 'der Balkon', tr: 'balkon' },
+      ],
+      ornek: {
+        de: 'Ich habe eine kleine Familie und eine Schwester. Meine Eltern wohnen noch in Izmir. Ich wohne jetzt in einer hellen Wohnung mit zwei Zimmern. Sie hat auch einen kleinen Balkon. Am liebsten sitze ich abends im Wohnzimmer.',
+        tr: 'Küçük bir ailem ve bir kız kardeşim var. Annem ve babam hâlâ İzmir’de yaşıyor. Ben şimdi iki odalı aydınlık bir dairede oturuyorum. Küçük bir balkonu da var. Akşamları en çok oturma odasında oturmayı severim.',
+      },
+    },
+    {
+      id: 'a1-yiyecek-icecek',
+      seviye: 'A1',
+      baslik: 'En sevdiğin yiyecek ve içecek',
+      soruTr: 'Neleri severek yiyip içtiğini, evde mi dışarıda mı yemek yediğini anlat.',
+      plan: [
+        'En sevdiğin yemeği ve içeceği söyle',
+        'Neleri hiç sevmediğini ekle',
+        'Hafta sonu nerede yemek yediğini anlat',
+      ],
+      baslaticilar: [
+        { de: 'Mein Lieblingsessen ist …', tr: 'En sevdiğim yemek …' },
+        { de: 'Ich trinke sehr gern …', tr: '… içmeyi çok severim' },
+        { de: 'Ich mag … nicht so gern.', tr: '… pek sevmem' },
+        { de: 'Am Wochenende koche ich … / gehe ich …', tr: 'Hafta sonu … pişiririm / … giderim' },
+      ],
+      kelimeler: [
+        { de: 'schmecken', tr: 'lezzetli gelmek' },
+        { de: 'kochen', tr: 'yemek pişirmek' },
+        { de: 'das Gemüse', tr: 'sebze' },
+        { de: 'das Wasser', tr: 'su' },
+        { de: 'lecker', tr: 'lezzetli' },
+        { de: 'das Restaurant', tr: 'restoran' },
+        { de: 'frisch', tr: 'taze' },
+      ],
+      ornek: {
+        de: 'Mein Lieblingsessen ist frischer Fisch mit Salat. Dazu trinke ich meistens Wasser oder Tee. Süße Kuchen mag ich nicht so gern. Unter der Woche koche ich abends zu Hause, aber am Sonntag gehe ich gern ins Restaurant.',
+        tr: 'En sevdiğim yemek salatalı taze balık. Yanında çoğunlukla su veya çay içerim. Tatlı pastaları pek sevmem. Hafta içi akşamları evde yemek pişiririm ama pazar günü restorana gitmeyi severim.',
+      },
+    },
+    {
+      id: 'a2-dun-ne-yaptin',
+      seviye: 'A2',
+      baslik: 'Dün ne yaptın?',
+      soruTr: 'Dün günün nasıl geçtiğini Perfekt zamanla (haben/sein) sırasıyla anlat.',
+      plan: [
+        'Dün sabah ne yaptığını söyle',
+        'Öğlen veya öğleden sonra nereye gittiğini ekle',
+        'Akşam gününü nasıl bitirdiğini anlat',
+      ],
+      baslaticilar: [
+        { de: 'Gestern bin ich um … Uhr aufgestanden.', tr: 'Dün saat …da kalktım' },
+        { de: 'Am Vormittag habe ich … gemacht.', tr: 'Öğleden önce … yaptım' },
+        { de: 'Danach bin ich zu … gegangen / gefahren.', tr: 'Ardından …a gittim' },
+        { de: 'Am Abend habe ich noch …', tr: 'Akşam biraz daha … yaptım' },
+      ],
+      kelimeler: [
+        { de: 'aufgestanden', tr: 'kalktı' },
+        { de: 'gearbeitet', tr: 'çalıştı' },
+        { de: 'eingekauft', tr: 'alışveriş yaptı' },
+        { de: 'getroffen', tr: 'buluştu' },
+        { de: 'gegessen', tr: 'yedi' },
+        { de: 'müde', tr: 'yorgun' },
+        { de: 'spät', tr: 'geç' },
+      ],
+      ornek: {
+        de: 'Gestern bin ich früh aufgestanden und habe bis Mittag zu Hause gearbeitet. Nach dem Essen bin ich in die Stadt gefahren und habe einen Freund getroffen. Wir haben zusammen Kaffee getrunken. Am Abend habe ich noch ein Buch gelesen und bin früh schlafen gegangen.',
+        tr: 'Dün erken kalktım ve öğlene kadar evde çalıştım. Yemekten sonra şehir merkezine gittim ve bir arkadaşımla buluştum. Birlikte kahve içtik. Akşam biraz kitap okudum ve erken yattım.',
+      },
+    },
+    {
+      id: 'a2-hafta-sonu-plani',
+      seviye: 'A2',
+      baslik: 'Hafta sonu planın',
+      soruTr: 'Bu hafta sonu hava durumuna göre neler yapmak istediğini anlat.',
+      plan: [
+        'Cumartesi günü için planını söyle',
+        'Hava güzel olursa / yağmur yağarsa alternatifini ekle',
+        'Pazar gününü nasıl geçireceğini anlat',
+      ],
+      baslaticilar: [
+        { de: 'Am Wochenende möchte ich …', tr: 'Hafta sonu … istiyorum' },
+        { de: 'Wenn das Wetter schön ist, … ich …', tr: 'Hava güzel olursa … yaparım' },
+        { de: 'Sonst bleibe ich zu Hause und …', tr: 'Yoksa evde kalır ve … yaparım' },
+        { de: 'Am Sonntag will ich mich ausruhen.', tr: 'Pazar günü dinlenmek istiyorum' },
+      ],
+      kelimeler: [
+        { de: 'ausruhen', tr: 'dinlenmek' },
+        { de: 'spazieren gehen', tr: 'yürüyüşe çıkmak' },
+        { de: 'besuchen', tr: 'ziyaret etmek' },
+        { de: 'das Wetter', tr: 'hava durumu' },
+        { de: 'vielleicht', tr: 'belki' },
+        { de: 'planen', tr: 'planlamak' },
+        { de: 'genießen', tr: 'tadını çıkarmak' },
+      ],
+      ornek: {
+        de: 'Dieses Wochenende möchte ich endlich einmal länger schlafen. Wenn das Wetter schön ist, gehe ich am Samstag im Park spazieren und besuche meine Tante. Falls es regnet, bleibe ich zu Hause und sehe einen guten Film. Am Sonntag bereite ich alles für die neue Woche vor.',
+        tr: 'Bu hafta sonu nihayet biraz daha uzun uyumak istiyorum. Hava güzel olursa cumartesi parkta yürüyüşe çıkıp teyzemi ziyaret edeceğim. Yağmur yağarsa evde kalıp güzel bir film izlerim. Pazar günü ise yeni hafta için her şeyi hazırlarım.',
+      },
+    },
+    {
+      id: 'a2-sehirde-ulasim',
+      seviye: 'A2',
+      baslik: 'Şehrinde ulaşım',
+      soruTr: 'Yaşadığın şehirde toplu taşımayı, bisikleti veya arabayı nasıl kullandığını ve nedenini anlat.',
+      plan: [
+        'Genellikle hangi aracı kullandığını söyle',
+        'Neden o aracı tercih ettiğini açıkla (weil / deshalb)',
+        'Trafikle ilgili küçük bir sorun veya öneri ekle',
+      ],
+      baslaticilar: [
+        { de: 'In meiner Stadt fahre ich meistens mit …', tr: 'Şehrimde çoğunlukla … ile giderim' },
+        { de: 'Ich nehme die Bahn, weil …', tr: 'Treni tercih ederim çünkü …' },
+        { de: 'Deshalb brauche ich fast nie …', tr: 'Bu yüzden neredeyse hiç … gerekmez' },
+        { de: 'Nur am Morgen ist es manchmal …', tr: 'Sadece sabahları bazen … olur' },
+      ],
+      kelimeler: [
+        { de: 'die Straßenbahn', tr: 'tramvay' },
+        { de: 'das Fahrrad', tr: 'bisiklet' },
+        { de: 'umsteigen', tr: 'aktarma yapmak' },
+        { de: 'der Stau', tr: 'trafik sıkışıklığı' },
+        { de: 'günstig', tr: 'uygun fiyatlı' },
+        { de: 'bequem', tr: 'rahat' },
+        { de: 'umweltfreundlich', tr: 'çevre dostu' },
+      ],
+      ornek: {
+        de: 'In meiner Stadt fahre ich fast immer mit der U-Bahn oder dem Fahrrad. Das ist viel schneller als das Auto, weil es morgens oft Stau gibt. Außerdem ist die Monatskarte ziemlich günstig. Nur wenn es stark regnet, nehme ich lieber den Bus.',
+        tr: 'Şehrimde neredeyse her zaman metroyla veya bisikletle giderim. Bu arabadan çok daha hızlıdır çünkü sabahları sık sık trafik olur. Ayrıca aylık bilet oldukça uygundur. Sadece şiddetli yağmur yağdığında otobüse binmeyi tercih ederim.',
+      },
+    },
+    {
+      id: 'b1-is-egitim',
+      seviye: 'B1',
+      baslik: 'İş veya eğitim hayatın',
+      soruTr: 'Günlük iş/okul sorumluluklarını, seni en çok neyin motive ettiğini ve gelecek hedefini anlat.',
+      plan: [
+        'Şu anki işini veya eğitim alanını tanıt',
+        'Seni en çok memnun eden ve zorlayan bir yönü söyle',
+        'Önümüzdeki yıl için bir hedefini paylaş',
+      ],
+      baslaticilar: [
+        { de: 'Beruflich beschäftige ich mich vor allem mit …', tr: 'Mesleki olarak özellikle … ile ilgileniyorum' },
+        { de: 'Besonders interessant finde ich, dass …', tr: 'Özellikle … olmasını ilginç buluyorum' },
+        { de: 'Manchmal ist es zwar stressig, aber …', tr: 'Bazen stresli olsa da …' },
+        { de: 'In Zukunft möchte ich … verbessern.', tr: 'Gelecekte … geliştirmek istiyorum' },
+      ],
+      kelimeler: [
+        { de: 'die Aufgabe', tr: 'görev' },
+        { de: 'die Erfahrung', tr: 'deneyim' },
+        { de: 'zusammenarbeiten', tr: 'birlikte çalışmak' },
+        { de: 'verantwortlich', tr: 'sorumlu' },
+        { de: 'sich weiterbilden', tr: 'kendini geliştirmek' },
+        { de: 'das Ziel', tr: 'hedef' },
+        { de: 'erreichen', tr: 'ulaşmak' },
+      ],
+      ornek: {
+        de: 'Beruflich arbeite ich in einem Projektteam und bin für die Organisation von Terminen verantwortlich. Besonders schätze ich die Zusammenarbeit mit meinen Kollegen. Manchmal gibt es zwar viel Druck vor Abgabeterminen, aber genau dadurch lerne ich schnell dazu. Mein Ziel für dieses Jahr ist es, das B2-Zertifikat zu bestehen.',
+        tr: 'Mesleki olarak bir proje ekibinde çalışıyorum ve randevuların organizasyonundan sorumluyum. Özellikle meslektaşlarımla iş birliğine değer veriyorum. Bazen teslim tarihleri öncesi baskı olsa da tam da bu sayede hızlıca yeni şeyler öğreniyorum. Bu yılki hedefim B2 sertifikasını geçmek.',
+      },
+    },
+    {
+      id: 'b1-saglikli-yasam',
+      seviye: 'B1',
+      baslik: 'Sağlıklı yaşam ve spor',
+      soruTr: 'Sağlıklı kalmak için neler yaptığını ve iyi bir denge kurmanın neden zor ya da kolay olduğunu anlat.',
+      plan: [
+        'Haftada ne kadar hareket ettiğini söyle',
+        'Beslenme ve uyku alışkanlıklarından bahset',
+        'İş ile dinlenme arasında nasıl denge kurduğunu ekle',
+      ],
+      baslaticilar: [
+        { de: 'Um gesund zu bleiben, versuche ich …', tr: 'Sağlıklı kalmak için … çalışıyorum' },
+        { de: 'Es ist mir wichtig, regelmäßig …', tr: 'Düzenli olarak … benim için önemli' },
+        { de: 'Obwohl ich wenig Zeit habe, …', tr: 'Az vaktim olmasına rağmen …' },
+        { de: 'Meiner Meinung nach gehört auch … dazu.', tr: 'Bence buna … da dâhildir' },
+      ],
+      kelimeler: [
+        { de: 'die Gesundheit', tr: 'sağlık' },
+        { de: 'sich bewegen', tr: 'hareket etmek' },
+        { de: 'die Ernährung', tr: 'beslenme' },
+        { de: 'ausreichend', tr: 'yeterli' },
+        { de: 'der Stress', tr: 'stres' },
+        { de: 'achten auf', tr: 'dikkat etmek' },
+        { de: 'entspannen', tr: 'rahatlamak' },
+      ],
+      ornek: {
+        de: 'Um gesund zu bleiben, achte ich auf ausreichenden Schlaf und gehe zweimal pro Woche laufen. Obwohl der Alltag manchmal hektisch ist, versuche ich, jeden Tag wenigstens zwanzig Minuten zu Fuß zu gehen. Außerdem koche ich öfter frisch, statt Fertiggerichte zu kaufen. So fühle ich mich deutlich fitter.',
+        tr: 'Sağlıklı kalmak için yeterli uykuya dikkat ediyorum ve haftada iki kez koşuya çıkıyorum. Günlük hayat bazen yoğun olsa da her gün en az yirmi dakika yürümeye çalışıyorum. Ayrıca hazır yemek almak yerine daha sık taze yemek pişiriyorum. Böylece kendimi belirgin şekilde daha zinde hissediyorum.',
+      },
+    },
+    {
+      id: 'b1-tatil-anisi',
+      seviye: 'B1',
+      baslik: 'Güzel bir tatil anın',
+      soruTr: 'Unutamadığın bir geziyi veya tatili (nerede, kimle, ne oldu) hikâye gibi anlat.',
+      plan: [
+        'Nereye ve ne zaman gittiğini söyle',
+        'Orada neler gördüğünü veya yaptığını anlat',
+        'Neden bu tatili unutamadığını açıkla',
+      ],
+      baslaticilar: [
+        { de: 'Vor … Jahren habe ich eine Reise nach … gemacht.', tr: '… yıl önce …a bir seyahat yaptım' },
+        { de: 'Besonders beeindruckt hat mich …', tr: 'Beni özellikle … etkiledi' },
+        { de: 'Jeden Tag haben wir … entdeckt.', tr: 'Her gün … keşfettik' },
+        { de: 'Diese Reise werde ich nie vergessen, weil …', tr: 'Bu seyahati asla unutmayacağım çünkü …' },
+      ],
+      kelimeler: [
+        { de: 'die Reise', tr: 'seyahat' },
+        { de: 'entdecken', tr: 'keşfetmek' },
+        { de: 'beeindruckend', tr: 'etkileyici' },
+        { de: 'die Landschaft', tr: 'manzara, doğa' },
+        { de: 'erleben', tr: 'deneyimlemek' },
+        { de: 'gemütlich', tr: 'samimi, rahat' },
+        { de: 'unvergesslich', tr: 'unutulmaz' },
+      ],
+      ornek: {
+        de: 'Vor zwei Jahren bin ich mit Freunden nach München und in die Alpen gefahren. Am ersten Tag haben wir die Altstadt besichtigt und abends im Biergarten gegessen. Besonders beeindruckt haben mich die klaren Seen in den Bergen. Es war ein ruhiger, aber unvergesslicher Urlaub.',
+        tr: 'İki yıl önce arkadaşlarla Münih’e ve Alplere gittim. İlk gün eski şehri gezdik ve akşam açık hava restoranında yemek yedik. Beni özellikle dağlardaki berrak göller çok etkiledi. Sakin ama unutulmaz bir tatildi.',
+      },
+    },
+    {
+      id: 'b2-homeoffice',
+      seviye: 'B2',
+      baslik: 'Evden çalışma: artılar ve eksiler',
+      soruTr: 'Homeoffice modelinin avantajlarını, risklerini ve kişisel görüşünü dengeli şekilde sun.',
+      plan: [
+        'Temel avantajı belirt (yol süresi, esneklik)',
+        'Önemli bir dezavantajı vurgula (izolasyon, sınır)',
+        'Kendi dengeli sonucunu söyle (hibrit model)',
+      ],
+      baslaticilar: [
+        { de: 'Das Thema Homeoffice wird heute intensiv diskutiert.', tr: 'Evden çalışma konusu bugün yoğun şekilde tartışılıyor' },
+        { de: 'Einerseits spart man viel Zeit, andererseits …', tr: 'Bir yandan çok zaman kazanılırken öte yandan …' },
+        { de: 'Ein Nachteil besteht darin, dass …', tr: 'Bir dezavantajı şudur ki …' },
+        { de: 'Meiner Ansicht nach wäre ein Hybridmodell ideal.', tr: 'Benim görüşüme göre hibrit bir model ideal olurdu' },
+      ],
+      kelimeler: [
+        { de: 'der Vorteil', tr: 'avantaj' },
+        { de: 'der Nachteil', tr: 'dezavantaj' },
+        { de: 'die Flexibilität', tr: 'esneklik' },
+        { de: 'der Austausch', tr: 'fikir alışverişi' },
+        { de: 'trennen', tr: 'ayırmak' },
+        { de: 'ausgewogen', tr: 'dengeli' },
+        { de: 'das Arbeitsmodell', tr: 'çalışma modeli' },
+      ],
+      ornek: {
+        de: 'Das Arbeiten im Homeoffice bietet ohne Zweifel große Flexibilität, da der tägliche Arbeitsweg entfällt. Einerseits lässt sich so Beruf und Familie besser vereinbaren. Andererseits fehlt oft der direkte Austausch mit Kolleginnen und Kollegen, und Arbeit und Freizeit verschwimmen leicht. Deshalb halte ich eine Kombination aus Büro und Homeoffice für die beste Lösung.',
+        tr: 'Evden çalışma şüphesiz büyük esneklik sunar, çünkü günlük işe gidiş geliş ortadan kalkar. Bir yandan iş ve aile daha iyi birleştirilebilir. Öte yandan meslektaşlarla doğrudan iletişim eksik kalır ve iş ile boş zaman kolayca birbirine karışır. Bu nedenle ofis ve evden çalışmanın birleşimini en iyi çözüm olarak görüyorum.',
+      },
+    },
+    {
+      id: 'b2-buyuk-kucuk-sehir',
+      seviye: 'B2',
+      baslik: 'Büyük şehir mi küçük şehir mi?',
+      soruTr: 'Büyük şehirde ve küçük şehirde yaşamanın farklarını karşılaştırıp kendi tercihini gerekçelendir.',
+      plan: [
+        'Büyük şehrin sunduğu imkânları söyle',
+        'Küçük şehrin veya kasabanın güçlü yönlerini karşılaştır',
+        'Şu anki yaşam dönemin için hangisini seçtiğini açıkla',
+      ],
+      baslaticilar: [
+        { de: 'Im Vergleich zu einer Kleinstadt bietet die Großstadt …', tr: 'Küçük bir şehirle kıyaslandığında büyük şehir … sunar' },
+        { de: 'Dafür punktet das Leben auf dem Land mit …', tr: 'Buna karşılık kırsal/küçük şehir yaşamı … ile öne çıkar' },
+        { de: 'Für mich persönlich spielt … eine größere Rolle.', tr: 'Benim için kişisel olarak … daha büyük rol oynar' },
+        { de: 'Zusammenfassend lässt sich sagen, dass …', tr: 'Özetle denebilir ki …' },
+      ],
+      kelimeler: [
+        { de: 'die Infrastruktur', tr: 'altyapı' },
+        { de: 'die Miete', tr: 'kira' },
+        { de: 'das Angebot', tr: 'imkân, seçenek' },
+        { de: 'die Ruhe', tr: 'sakinlik' },
+        { de: 'im Vergleich zu', tr: 'ile kıyaslandığında' },
+        { de: 'entscheidend', tr: 'belirleyici' },
+        { de: 'die Lebensqualität', tr: 'yaşam kalitesi' },
+      ],
+      ornek: {
+        de: 'Eine Großstadt überzeugt vor allem durch ihre vielfältigen Berufschancen, kulturellen Angebote und eine gute Infrastruktur. Allerdings sind die Mieten dort sehr hoch und der Alltag ist oft laut. Eine kleinere Stadt bietet dagegen mehr Ruhe, niedrigere Kosten und kürzere Wege. Für mich hängt die Entscheidung stark von der Lebensphase ab.',
+        tr: 'Büyük şehir özellikle çeşitli iş fırsatları, kültürel imkânları ve iyi altyapısıyla ikna eder. Ancak orada kiralar çok yüksektir ve günlük hayat çoğu zaman gürültülüdür. Küçük bir şehir ise buna karşılık daha fazla sakinlik, daha düşük maliyetler ve kısa mesafeler sunar. Bence karar büyük ölçüde yaşam dönemine bağlıdır.',
+      },
+    },
+  ];
+
+  function akicilikYardimSeviyesi(turNo, manuelTam = false) {
+    const n = Number(turNo) || 0;
+    const etiket = n === 0 ? 'Hazırlık · Tam Destek'
+      : manuelTam ? `${n}. Tur · Tam Yardım Açık`
+      : n === 1 ? '1. Tur · Tam Yardım'
+      : n === 2 ? '2. Tur · Orta Yardım'
+      : '3. Tur · Serbest Akıcılık';
+    return {
+      plan: true,
+      kelimeler: Boolean(manuelTam || n <= 2),
+      baslaticilar: Boolean(manuelTam || n <= 1),
+      ornek: Boolean(manuelTam || n === 0),
+      etiket,
+    };
+  }
+
+  function akicilikHizHesapla(metin, gecenSn) {
+    const kelimeSayisi = String(metin || '').trim().split(/\s+/).filter(Boolean).length;
+    const sn = Number(gecenSn) > 0 ? Number(gecenSn) : 0;
+    const kelimeDk = sn > 0 ? Math.round((kelimeSayisi * 60) / sn) : 0;
+    return { kelimeSayisi, kelimeDk };
+  }
+
   // -------------------- 1. Konuşma & Gölgeleme Antrenörü (5 dk)
   function konusmaModuluCiz(kutu) {
     const aktifKartlar = D.sira.filter(k => !pasifMi(k));
     const mikVar = Boolean(globalThis.calismaYardim?.sesleYazmaDestegi?.());
-    let mod = 'golgeleme'; // 'golgeleme' | 'kur'
+    let mod = 'golgeleme'; // 'golgeleme' | 'kur' | 'akicilik'
     let havuz = konusmaHavuzuSec(aktifKartlar, D.durum, 12, mod);
     let sira = 0, hiz = 1.0, metinGizli = false, kalanSn = 300, sayacAcik = false;
     let skorlar = [];
@@ -748,7 +1140,34 @@ globalThis.studyoMotor = (() => {
     const ciz = () => {
       bitirRec();
       if (!havuz.length) {
-        kutu.innerHTML = '<div class="panel"><p class="muted">Aktif ünitelerde bu konuşma modu için uygun cümle bulunamadı.</p></div>';
+        kutu.innerHTML = `<div class="panel studyo-kart">
+          <div class="row spread" style="margin-bottom:12px">
+            <div class="row">
+              <button type="button" class="btn small${mod === 'golgeleme' ? ' primary' : ''}" data-kon-mod="golgeleme">Gölgeleme (Dinle &amp; Tekrar Et)</button>
+              <button type="button" class="btn small${mod === 'kur' ? ' primary' : ''}" data-kon-mod="kur">Konuşarak Kur (TR → DE)</button>
+              <button type="button" class="btn small${mod === 'akicilik' ? ' primary' : ''}" data-kon-mod="akicilik">Akıcılık 4/3/2 (Kolay)</button>
+            </div>
+          </div>
+          <p class="muted">Aktif ünitelerde bu konuşma modu için uygun cümle bulunamadı; dilersen <b>Akıcılık 4/3/2 (Kolay)</b> ile hemen konuşmaya başlayabilirsin.</p>
+        </div>`;
+        kutu.querySelectorAll('[data-kon-mod]').forEach(b => {
+          b.onclick = () => {
+            if (mod === b.dataset.konMod) return;
+            mod = b.dataset.konMod;
+            if (mod === 'akicilik') {
+              akicilikModuluCiz(kutu, (yeniMod) => {
+                mod = yeniMod;
+                havuz = konusmaHavuzuSec(aktifKartlar, D.durum, 12, mod);
+                sira = 0; kalanSn = 300; sayacAcik = false; skorlar = [];
+                ciz();
+              });
+              return;
+            }
+            havuz = konusmaHavuzuSec(aktifKartlar, D.durum, 12, mod);
+            sira = 0; kalanSn = 300; skorlar = [];
+            ciz();
+          };
+        });
         return;
       }
       if (sira >= havuz.length) {
@@ -766,6 +1185,7 @@ globalThis.studyoMotor = (() => {
           <div class="row">
             <button type="button" class="btn small${mod === 'golgeleme' ? ' primary' : ''}" data-kon-mod="golgeleme">Gölgeleme (Dinle &amp; Tekrar Et)</button>
             <button type="button" class="btn small${mod === 'kur' ? ' primary' : ''}" data-kon-mod="kur">Konuşarak Kur (TR → DE)</button>
+            <button type="button" class="btn small${mod === 'akicilik' ? ' primary' : ''}" data-kon-mod="akicilik">Akıcılık 4/3/2 (Kolay)</button>
           </div>
           <span class="chip" id="kon-sure" aria-live="off">${sureFmt(kalanSn)} · ${sira + 1}/${havuz.length}</span>
         </div>
@@ -819,9 +1239,24 @@ globalThis.studyoMotor = (() => {
       kutu.querySelectorAll('[data-kon-mod]').forEach(b => {
         b.onclick = () => {
           if (mod === b.dataset.konMod) return;
+          bitirRec();
+          if (aktifZamanlayici) { clearInterval(aktifZamanlayici); aktifZamanlayici = null; sayacAcik = false; }
           mod = b.dataset.konMod;
+          if (mod === 'akicilik') {
+            akicilikModuluCiz(kutu, (yeniMod) => {
+              mod = yeniMod;
+              havuz = konusmaHavuzuSec(aktifKartlar, D.durum, 12, mod);
+              sira = 0;
+              kalanSn = 300;
+              sayacAcik = false;
+              skorlar = [];
+              ciz();
+            });
+            return;
+          }
           havuz = konusmaHavuzuSec(aktifKartlar, D.durum, 12, mod);
           sira = 0;
+          kalanSn = 300;
           skorlar = [];
           ciz();
         };
@@ -899,6 +1334,357 @@ globalThis.studyoMotor = (() => {
 
       $('#kon-onceki', kutu).onclick = () => { if (sira > 0) { sira--; ciz(); } };
       $('#kon-sonraki', kutu).onclick = () => { sira++; ciz(); };
+    };
+
+    ciz();
+  }
+
+  function akicilikModuluCiz(kutu, modaDonFn) {
+    const mikVar = Boolean(globalThis.calismaYardim?.sesleYazmaDestegi?.());
+    let seviye = 'A1';
+    let sureMod = 'kolay';
+    let konuIdx = 0;
+    let asama = 'hazirlik'; // 'hazirlik' | 'tur' | 'ara' | 'ozet'
+    let turNo = 1; // 1..3
+    let manuelTam = false;
+    let ornekAcik = false;
+    let kalanSn = AKICILIK_SURELER[sureMod].turlar[0];
+    let baslangicSn = kalanSn;
+    let turMetin = '';
+    let sonuclar = []; // [{ turNo, sureSn, gecenSn, metin, kelimeSayisi, kelimeDk, his }]
+    let aktifRec = null;
+
+    const bitirRec = () => {
+      if (aktifRec) {
+        const rec = aktifRec;
+        aktifRec = null;
+        rec.onresult = null;
+        rec.onerror = null;
+        rec.onend = null;
+        try { if (typeof rec.abort === 'function') rec.abort(); else rec.stop(); } catch {}
+      }
+    };
+    const sayacDurdur = () => {
+      if (aktifZamanlayici) { clearInterval(aktifZamanlayici); aktifZamanlayici = null; }
+    };
+    sesDurdurucu = bitirRec;
+
+    const filtreliKonular = () => seviye === 'tumu'
+      ? AKICILIK_KONULARI
+      : AKICILIK_KONULARI.filter(k => k.seviye === seviye);
+
+    const aktifKonu = () => {
+      const liste = filtreliKonular();
+      if (!liste.length) return AKICILIK_KONULARI[0];
+      if (konuIdx >= liste.length) konuIdx = 0;
+      return liste[konuIdx];
+    };
+
+    const ustBarHtml = () => `<div class="row spread" style="margin-bottom:12px">
+      <div class="row">
+        <button type="button" class="btn small" data-aki-ust="golgeleme">Gölgeleme (Dinle &amp; Tekrar Et)</button>
+        <button type="button" class="btn small" data-aki-ust="kur">Konuşarak Kur (TR → DE)</button>
+        <button type="button" class="btn small primary" data-aki-ust="akicilik">Akıcılık 4/3/2 (Kolay)</button>
+      </div>
+      <span class="chip">${AKICILIK_SURELER[sureMod].turlar.join(' → ')} sn</span>
+    </div>`;
+
+    const yardimBlokHtml = (konu, yardim) => {
+      const bloklar = [];
+      if (yardim.plan) {
+        bloklar.push(`<div class="aki-kutu">
+          <div class="aki-kutu-baslik">1. Ne söyleyeceksin? (Mini Plan)</div>
+          <ol class="aki-plan">${konu.plan.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
+        </div>`);
+      }
+      if (yardim.baslaticilar) {
+        bloklar.push(`<div class="aki-kutu">
+          <div class="aki-kutu-baslik">2. Hazır Cümle Başlatıcıları <span class="small muted">(dinlemek için dokun)</span></div>
+          <div class="aki-baslaticilar">${konu.baslaticilar.map(b => `<button type="button" class="aki-kalip-btn" data-aki-ses="${esc(b.de.replace(/…/g, ''))}"><b lang="de">${esc(b.de)}</b><span class="small muted">${esc(b.tr)}</span></button>`).join('')}</div>
+        </div>`);
+      }
+      if (yardim.kelimeler) {
+        bloklar.push(`<div class="aki-kutu">
+          <div class="aki-kutu-baslik">3. İşine Yarayacak Kelimeler <span class="small muted">(dinlemek için dokun)</span></div>
+          <div class="aki-kelimeler">${konu.kelimeler.map(w => `<button type="button" class="aki-kel-btn" data-aki-ses="${esc(w.de)}"><b lang="de">${esc(w.de)}</b> <span>${esc(w.tr)}</span></button>`).join('')}</div>
+        </div>`);
+      }
+      if (yardim.ornek && (asama !== 'hazirlik' || ornekAcik)) {
+        bloklar.push(`<div class="aki-kutu aki-ornek">
+          <div class="row spread"><span class="aki-kutu-baslik" style="margin:0">Örnek Kısa Konuşma</span><button type="button" class="btn small" id="aki-ornek-dinle">${SES_SVG} Örneği Dinle</button></div>
+          <p lang="de" style="margin:8px 0 4px;line-height:1.55">${esc(konu.ornek.de)}</p>
+          <p class="small muted" style="margin:0">${esc(konu.ornek.tr)}</p>
+        </div>`);
+      }
+      return `<div class="aki-yardim-izgara">${bloklar.join('')}</div>`;
+    };
+
+    const ortakBagla = (konu) => {
+      kutu.querySelectorAll('[data-aki-ust]').forEach(b => {
+        b.onclick = () => {
+          const m = b.dataset.akiUst;
+          if (m === 'akicilik') return;
+          bitirRec();
+          sayacDurdur();
+          modaDonFn(m);
+        };
+      });
+      kutu.querySelectorAll('[data-aki-ses]').forEach(b => {
+        b.onclick = () => seslendir(b.dataset.akiSes);
+      });
+      $('#aki-ornek-dinle', kutu)?.addEventListener('click', () => seslendir(konu.ornek.de, 0.92));
+    };
+
+    const turuBitirVeAra = () => {
+      bitirRec();
+      sayacDurdur();
+      const inputEl = $('#aki-girdi', kutu);
+      if (inputEl) turMetin = inputEl.value.trim();
+      const gecenSn = Math.max(1, baslangicSn - kalanSn);
+      const { kelimeSayisi, kelimeDk } = akicilikHizHesapla(turMetin, gecenSn);
+      sonuclar[turNo - 1] = { turNo, sureSn: baslangicSn, gecenSn, metin: turMetin, kelimeSayisi, kelimeDk, his: '' };
+      asama = 'ara';
+      ciz();
+    };
+
+    const ciz = () => {
+      bitirRec();
+      sayacDurdur();
+      const konular = filtreliKonular();
+      const konu = aktifKonu();
+      const turlar = AKICILIK_SURELER[sureMod].turlar;
+
+      if (asama === 'hazirlik') {
+        const yardim = akicilikYardimSeviyesi(0, true);
+        kutu.innerHTML = `<div class="panel studyo-kart">
+          ${ustBarHtml()}
+          <div class="aki-filtre-satir">
+            <div class="row">
+              ${['A1', 'A2', 'B1', 'B2', 'tumu'].map(s => `<button type="button" class="btn small${seviye === s ? ' primary-soft' : ''}" data-aki-sev="${s}">${s === 'tumu' ? 'Tümü' : (s === 'A1' ? 'A1 (Çok Kolay)' : s)}</button>`).join('')}
+            </div>
+            <div class="row">
+              <select id="aki-sure-sec" aria-label="Süre temposu">
+                ${Object.entries(AKICILIK_SURELER).map(([k, v]) => `<option value="${k}"${sureMod === k ? ' selected' : ''}>${esc(v.ad)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="aki-konu-secici">
+            ${konular.map((k, i) => `<button type="button" class="aki-konu-hap${i === konuIdx ? ' on' : ''}" data-aki-konu="${i}"><span class="chip">${esc(k.seviye)}</span> <b>${esc(k.baslik)}</b></button>`).join('')}
+          </div>
+
+          <div class="kon-sahne" style="margin-top:12px">
+            <div class="row spread" style="margin-bottom:6px">
+              <span class="chip kademe-temel">${esc(konu.seviye)} · ${esc(yardim.etiket)}</span>
+              <div class="row">
+                <button type="button" class="btn small" id="aki-model-dinle">${SES_SVG} Modeli Dinle</button>
+                <button type="button" class="btn small" id="aki-ornek-ac">${ornekAcik ? 'Örnek Metni Gizle' : 'Örnek Metni Göster'}</button>
+              </div>
+            </div>
+            <h2 style="margin:6px 0 4px">${esc(konu.baslik)}</h2>
+            <p class="small muted" style="margin:0 0 12px">${esc(konu.soruTr)}</p>
+            ${yardimBlokHtml(konu, yardim)}
+          </div>
+
+          <div class="row spread" style="margin-top:14px">
+            <span class="small muted">Aynı konuyu 3 kısa turda söyleyeceksin: yardım azalır, akıcılık hızlanır.</span>
+            <button type="button" class="btn primary" id="aki-basla">1. Tura Başla (${turlar[0]} sn · Tam Yardım)</button>
+          </div>
+        </div>`;
+
+        ortakBagla(konu);
+        kutu.querySelectorAll('[data-aki-sev]').forEach(b => {
+          b.onclick = () => { seviye = b.dataset.akiSev; konuIdx = 0; ciz(); };
+        });
+        kutu.querySelectorAll('[data-aki-konu]').forEach(b => {
+          b.onclick = () => { konuIdx = Number(b.dataset.akiKonu) || 0; ciz(); };
+        });
+        $('#aki-sure-sec', kutu).onchange = e => { sureMod = e.target.value; ciz(); };
+        $('#aki-model-dinle', kutu).onclick = () => seslendir(konu.ornek.de, 0.92);
+        $('#aki-ornek-ac', kutu).onclick = () => { ornekAcik = !ornekAcik; ciz(); };
+        $('#aki-basla', kutu).onclick = () => {
+          turNo = 1;
+          manuelTam = false;
+          sonuclar = [];
+          baslangicSn = turlar[0];
+          kalanSn = baslangicSn;
+          turMetin = '';
+          asama = 'tur';
+          ciz();
+        };
+        return;
+      }
+
+      if (asama === 'tur') {
+        const yardim = akicilikYardimSeviyesi(turNo, manuelTam);
+        const oran = Math.max(0, Math.min(100, (kalanSn / baslangicSn) * 100));
+        kutu.innerHTML = `<div class="panel studyo-kart">
+          ${ustBarHtml()}
+          <div class="row spread" style="margin-bottom:8px">
+            <span class="chip kademe-${turNo === 1 ? 'temel' : turNo === 2 ? 'orta' : 'olgun'}">${esc(yardim.etiket)} · Tur ${turNo}/3</span>
+            <div class="row">
+              <button type="button" class="btn small" id="aki-yardim-degis">${manuelTam ? 'Yardımı Azalt' : 'Yardımı Göster'}</button>
+              <span class="aki-sure-rozet" id="aki-sayac">${sureFmt(kalanSn)}</span>
+            </div>
+          </div>
+          <div class="prog" style="margin-bottom:12px"><i id="aki-prog-ic" style="width:${oran}%;background:var(--acc)"></i></div>
+          <div class="kon-sahne">
+            <h2 style="margin:0 0 4px">${esc(konu.baslik)}</h2>
+            <p class="small muted" style="margin:0 0 10px">${esc(konu.soruTr)}</p>
+            ${yardimBlokHtml(konu, yardim)}
+            <div class="row" style="margin-top:12px">
+              ${mikVar ? '<button type="button" class="btn primary mik-btn" id="aki-mik">Mikrofonla Konuş (Canlı)</button>' : ''}
+              <button type="button" class="btn primary-soft" id="aki-tur-bitir">${turNo < 3 ? 'Bu Turu Bitir' : '3. Turu Bitir'}</button>
+            </div>
+            <textarea class="giris" id="aki-girdi" rows="2" style="margin-top:10px;font-size:15px" lang="de" placeholder="${mikVar ? 'Mikrofon açıkken söylediklerin buraya yazılır (istersen mikrofonsuz yüksek sesle konuşup direkt Turu Bitir diyebilirsin)…' : 'Yüksek sesle Almanca anlat — istersen aklında kalanları buraya da not alabilirsin…'}">${esc(turMetin)}</textarea>
+          </div>
+          <div class="row spread" style="margin-top:12px">
+            <button type="button" class="btn small" id="aki-hazirlik-don">Konuya Dön</button>
+            <span class="small muted">Duraksarsan Türkçe kelime karıştırma — basit tut, akmaya devam et.</span>
+          </div>
+        </div>`;
+
+        ortakBagla(konu);
+        aktifZamanlayici = setInterval(() => {
+          const sEl = $('#aki-sayac', kutu);
+          if (!sEl?.isConnected) { sayacDurdur(); return; }
+          kalanSn = Math.max(0, kalanSn - 1);
+          sEl.textContent = sureFmt(kalanSn);
+          const pEl = $('#aki-prog-ic', kutu);
+          if (pEl) pEl.style.width = `${Math.max(0, Math.min(100, (kalanSn / baslangicSn) * 100))}%`;
+          if (kalanSn === 0) {
+            toast(`${turNo}. tur süresi doldu!`);
+            turuBitirVeAra();
+          }
+        }, 1000);
+
+        $('#aki-yardim-degis', kutu).onclick = () => {
+          turMetin = $('#aki-girdi', kutu)?.value || '';
+          manuelTam = !manuelTam;
+          ciz();
+        };
+        $('#aki-tur-bitir', kutu).onclick = turuBitirVeAra;
+        $('#aki-hazirlik-don', kutu).onclick = () => { asama = 'hazirlik'; ciz(); };
+
+        const mikBtn = $('#aki-mik', kutu);
+        if (mikBtn) {
+          let kesinMetin = turMetin ? turMetin + ' ' : '';
+          mikBtn.onclick = () => {
+            if (aktifRec) { bitirRec(); mikBtn.classList.remove('dinliyor'); mikBtn.textContent = 'Mikrofonla Konuş (Canlı)'; return; }
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) return;
+            const rec = new SR();
+            aktifRec = rec;
+            rec.lang = 'de-DE';
+            rec.continuous = true;
+            rec.interimResults = true;
+            mikBtn.classList.add('dinliyor');
+            mikBtn.textContent = 'Dinleniyor… (Durdur)';
+            const bitir = () => {
+              if (aktifRec !== rec) return;
+              aktifRec = null;
+              mikBtn.classList.remove('dinliyor');
+              mikBtn.textContent = 'Mikrofonla Konuş (Canlı)';
+            };
+            rec.onresult = ev => {
+              if (aktifRec !== rec) return;
+              let ara = '';
+              for (let i = ev.resultIndex; i < ev.results.length; i++) {
+                const parca = ev.results[i][0]?.transcript || '';
+                if (ev.results[i].isFinal) kesinMetin += parca + ' ';
+                else ara += parca;
+              }
+              const birlesik = (kesinMetin + ara).trim();
+              turMetin = birlesik;
+              const gEl = $('#aki-girdi', kutu);
+              if (gEl) gEl.value = birlesik;
+            };
+            rec.onerror = ev => {
+              if (aktifRec !== rec) return;
+              bitir();
+              if (ev?.error && ev.error !== 'aborted') toast('Mikrofon hatası: ' + ev.error);
+            };
+            rec.onend = bitir;
+            try { rec.start(); } catch { bitir(); toast('Mikrofon başlatılamadı.'); }
+          };
+        }
+        return;
+      }
+
+      if (asama === 'ara') {
+        const son = sonuclar[turNo - 1] || { gecenSn: baslangicSn, kelimeSayisi: 0, kelimeDk: 0, metin: '' };
+        const sonrakiSn = turlar[turNo] || null;
+        kutu.innerHTML = `<div class="panel studyo-kart">
+          ${ustBarHtml()}
+          <h2 style="margin:0 0 6px">${turNo}. Tur Tamamlandı!</h2>
+          <p class="small muted" style="margin:0 0 12px">Süre: <b>${son.gecenSn} sn</b>${son.kelimeSayisi ? ` · <b>${son.kelimeSayisi} kelime</b> (~<b>${son.kelimeDk}</b> kelime/dk)` : ''}</p>
+          ${son.metin ? `<p class="small" lang="de" style="background:var(--panel-2);padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--line)">${esc(son.metin)}</p>` : ''}
+          <p class="small" style="margin:12px 0 8px"><b>Bu tur kendini nasıl hissettin?</b></p>
+          <div class="row" style="margin-bottom:14px">
+            ${[['tikandim', 'Tıkandım'], ['orta', 'Biraz duraksadım'], ['akici', 'Akıcıydı']].map(([kod, ad]) => `<button type="button" class="btn small${son.his === ad ? ' primary-soft' : ''}" data-aki-his="${esc(ad)}">${ad}</button>`).join('')}
+          </div>
+          <div class="row spread">
+            <button type="button" class="btn small" id="aki-model-ara">${SES_SVG} Modeli Tekrar Dinle</button>
+            ${turNo < 3
+              ? `<button type="button" class="btn primary" id="aki-sonraki-tur">${turNo + 1}. Tura Geç (${sonrakiSn} sn — biraz daha hızlı)</button>`
+              : `<button type="button" class="btn primary" id="aki-ozet-gor">3 Turun Özetini Gör</button>`}
+          </div>
+        </div>`;
+
+        ortakBagla(konu);
+        $('#aki-model-ara', kutu).onclick = () => seslendir(konu.ornek.de, 0.92);
+        kutu.querySelectorAll('[data-aki-his]').forEach(b => {
+          b.onclick = () => { son.his = b.dataset.akiHis; ciz(); };
+        });
+        $('#aki-sonraki-tur', kutu)?.addEventListener('click', () => {
+          turNo++;
+          manuelTam = false;
+          baslangicSn = turlar[turNo - 1];
+          kalanSn = baslangicSn;
+          turMetin = '';
+          asama = 'tur';
+          ciz();
+        });
+        $('#aki-ozet-gor', kutu)?.addEventListener('click', () => {
+          asama = 'ozet';
+          ciz();
+        });
+        return;
+      }
+
+      // asama === 'ozet'
+      const birlesikMetin = sonuclar.map(r => r?.metin).filter(Boolean).join('\n\n');
+      kutu.innerHTML = `<div class="panel bitti">
+        ${ustBarHtml()}
+        <h2>4/3/2 Akıcılık Özeti · ${esc(konu.baslik)}</h2>
+        <div class="sp-tablo-kapsam" style="margin:12px 0">
+          <table class="sp-tablo">
+            <thead><tr><th>Tur</th><th>Hedef / Geçen</th><th>Kelime</th><th>Hız</th><th>His</th></tr></thead>
+            <tbody>${sonuclar.map(r => `<tr>
+              <td><b>${r.turNo}. Tur</b></td>
+              <td>${r.sureSn} sn / ${r.gecenSn} sn</td>
+              <td>${r.kelimeSayisi || '—'}</td>
+              <td>${r.kelimeDk ? r.kelimeDk + ' kel/dk' : '—'}</td>
+              <td>${esc(r.his || '—')}</td>
+            </tr>`).join('')}</tbody>
+          </table>
+        </div>
+        <div class="row" style="justify-content:center;margin-top:12px">
+          ${birlesikMetin ? '<button type="button" class="btn" id="aki-kopyala">Transkripti Kopyala</button>' : ''}
+          <button type="button" class="btn" id="aki-tekrar">Aynı Konuyu Tekrarla</button>
+          <button type="button" class="btn primary" id="aki-sonraki-konu">Sonraki Konu</button>
+        </div>
+      </div>`;
+
+      ortakBagla(konu);
+      $('#aki-kopyala', kutu)?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard?.writeText?.(birlesikMetin);
+          toast('Konuşma transkripti panoya kopyalandı');
+        } catch { toast('Panoya kopyalanamadı'); }
+      });
+      $('#aki-tekrar', kutu).onclick = () => { asama = 'hazirlik'; ciz(); };
+      $('#aki-sonraki-konu', kutu).onclick = () => { konuIdx = (konuIdx + 1) % konular.length; asama = 'hazirlik'; ciz(); };
     };
 
     ciz();
@@ -1108,6 +1894,357 @@ globalThis.studyoMotor = (() => {
       $('#ok-sifirla', kutu)?.addEventListener('click', () => {
         cevaplar = {}; kontrolEdildi = false; ciz();
       });
+    };
+
+    ciz();
+  }
+
+  function akicilikModuluCiz(kutu, modaDonFn) {
+    const mikVar = Boolean(globalThis.calismaYardim?.sesleYazmaDestegi?.());
+    let seviye = 'A1';
+    let sureMod = 'kolay';
+    let konuIdx = 0;
+    let asama = 'hazirlik'; // 'hazirlik' | 'tur' | 'ara' | 'ozet'
+    let turNo = 1; // 1..3
+    let manuelTam = false;
+    let ornekAcik = false;
+    let kalanSn = AKICILIK_SURELER[sureMod].turlar[0];
+    let baslangicSn = kalanSn;
+    let turMetin = '';
+    let sonuclar = []; // [{ turNo, sureSn, gecenSn, metin, kelimeSayisi, kelimeDk, his }]
+    let aktifRec = null;
+
+    const bitirRec = () => {
+      if (aktifRec) {
+        const rec = aktifRec;
+        aktifRec = null;
+        rec.onresult = null;
+        rec.onerror = null;
+        rec.onend = null;
+        try { if (typeof rec.abort === 'function') rec.abort(); else rec.stop(); } catch {}
+      }
+    };
+    const sayacDurdur = () => {
+      if (aktifZamanlayici) { clearInterval(aktifZamanlayici); aktifZamanlayici = null; }
+    };
+    sesDurdurucu = bitirRec;
+
+    const filtreliKonular = () => seviye === 'tumu'
+      ? AKICILIK_KONULARI
+      : AKICILIK_KONULARI.filter(k => k.seviye === seviye);
+
+    const aktifKonu = () => {
+      const liste = filtreliKonular();
+      if (!liste.length) return AKICILIK_KONULARI[0];
+      if (konuIdx >= liste.length) konuIdx = 0;
+      return liste[konuIdx];
+    };
+
+    const ustBarHtml = () => `<div class="row spread" style="margin-bottom:12px">
+      <div class="row">
+        <button type="button" class="btn small" data-aki-ust="golgeleme">Gölgeleme (Dinle &amp; Tekrar Et)</button>
+        <button type="button" class="btn small" data-aki-ust="kur">Konuşarak Kur (TR → DE)</button>
+        <button type="button" class="btn small primary" data-aki-ust="akicilik">Akıcılık 4/3/2 (Kolay)</button>
+      </div>
+      <span class="chip">${AKICILIK_SURELER[sureMod].turlar.join(' → ')} sn</span>
+    </div>`;
+
+    const yardimBlokHtml = (konu, yardim) => {
+      const bloklar = [];
+      if (yardim.plan) {
+        bloklar.push(`<div class="aki-kutu">
+          <div class="aki-kutu-baslik">1. Ne söyleyeceksin? (Mini Plan)</div>
+          <ol class="aki-plan">${konu.plan.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
+        </div>`);
+      }
+      if (yardim.baslaticilar) {
+        bloklar.push(`<div class="aki-kutu">
+          <div class="aki-kutu-baslik">2. Hazır Cümle Başlatıcıları <span class="small muted">(dinlemek için dokun)</span></div>
+          <div class="aki-baslaticilar">${konu.baslaticilar.map(b => `<button type="button" class="aki-kalip-btn" data-aki-ses="${esc(b.de.replace(/…/g, ''))}"><b lang="de">${esc(b.de)}</b><span class="small muted">${esc(b.tr)}</span></button>`).join('')}</div>
+        </div>`);
+      }
+      if (yardim.kelimeler) {
+        bloklar.push(`<div class="aki-kutu">
+          <div class="aki-kutu-baslik">3. İşine Yarayacak Kelimeler <span class="small muted">(dinlemek için dokun)</span></div>
+          <div class="aki-kelimeler">${konu.kelimeler.map(w => `<button type="button" class="aki-kel-btn" data-aki-ses="${esc(w.de)}"><b lang="de">${esc(w.de)}</b> <span>${esc(w.tr)}</span></button>`).join('')}</div>
+        </div>`);
+      }
+      if (yardim.ornek && (asama !== 'hazirlik' || ornekAcik)) {
+        bloklar.push(`<div class="aki-kutu aki-ornek">
+          <div class="row spread"><span class="aki-kutu-baslik" style="margin:0">Örnek Kısa Konuşma</span><button type="button" class="btn small" id="aki-ornek-dinle">${SES_SVG} Örneği Dinle</button></div>
+          <p lang="de" style="margin:8px 0 4px;line-height:1.55">${esc(konu.ornek.de)}</p>
+          <p class="small muted" style="margin:0">${esc(konu.ornek.tr)}</p>
+        </div>`);
+      }
+      return `<div class="aki-yardim-izgara">${bloklar.join('')}</div>`;
+    };
+
+    const ortakBagla = (konu) => {
+      kutu.querySelectorAll('[data-aki-ust]').forEach(b => {
+        b.onclick = () => {
+          const m = b.dataset.akiUst;
+          if (m === 'akicilik') return;
+          bitirRec();
+          sayacDurdur();
+          modaDonFn(m);
+        };
+      });
+      kutu.querySelectorAll('[data-aki-ses]').forEach(b => {
+        b.onclick = () => seslendir(b.dataset.akiSes);
+      });
+      $('#aki-ornek-dinle', kutu)?.addEventListener('click', () => seslendir(konu.ornek.de, 0.92));
+    };
+
+    const turuBitirVeAra = () => {
+      bitirRec();
+      sayacDurdur();
+      const inputEl = $('#aki-girdi', kutu);
+      if (inputEl) turMetin = inputEl.value.trim();
+      const gecenSn = Math.max(1, baslangicSn - kalanSn);
+      const { kelimeSayisi, kelimeDk } = akicilikHizHesapla(turMetin, gecenSn);
+      sonuclar[turNo - 1] = { turNo, sureSn: baslangicSn, gecenSn, metin: turMetin, kelimeSayisi, kelimeDk, his: '' };
+      asama = 'ara';
+      ciz();
+    };
+
+    const ciz = () => {
+      bitirRec();
+      sayacDurdur();
+      const konular = filtreliKonular();
+      const konu = aktifKonu();
+      const turlar = AKICILIK_SURELER[sureMod].turlar;
+
+      if (asama === 'hazirlik') {
+        const yardim = akicilikYardimSeviyesi(0, true);
+        kutu.innerHTML = `<div class="panel studyo-kart">
+          ${ustBarHtml()}
+          <div class="aki-filtre-satir">
+            <div class="row">
+              ${['A1', 'A2', 'B1', 'B2', 'tumu'].map(s => `<button type="button" class="btn small${seviye === s ? ' primary-soft' : ''}" data-aki-sev="${s}">${s === 'tumu' ? 'Tümü' : (s === 'A1' ? 'A1 (Çok Kolay)' : s)}</button>`).join('')}
+            </div>
+            <div class="row">
+              <select id="aki-sure-sec" aria-label="Süre temposu">
+                ${Object.entries(AKICILIK_SURELER).map(([k, v]) => `<option value="${k}"${sureMod === k ? ' selected' : ''}>${esc(v.ad)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="aki-konu-secici">
+            ${konular.map((k, i) => `<button type="button" class="aki-konu-hap${i === konuIdx ? ' on' : ''}" data-aki-konu="${i}"><span class="chip">${esc(k.seviye)}</span> <b>${esc(k.baslik)}</b></button>`).join('')}
+          </div>
+
+          <div class="kon-sahne" style="margin-top:12px">
+            <div class="row spread" style="margin-bottom:6px">
+              <span class="chip kademe-temel">${esc(konu.seviye)} · ${esc(yardim.etiket)}</span>
+              <div class="row">
+                <button type="button" class="btn small" id="aki-model-dinle">${SES_SVG} Modeli Dinle</button>
+                <button type="button" class="btn small" id="aki-ornek-ac">${ornekAcik ? 'Örnek Metni Gizle' : 'Örnek Metni Göster'}</button>
+              </div>
+            </div>
+            <h2 style="margin:6px 0 4px">${esc(konu.baslik)}</h2>
+            <p class="small muted" style="margin:0 0 12px">${esc(konu.soruTr)}</p>
+            ${yardimBlokHtml(konu, yardim)}
+          </div>
+
+          <div class="row spread" style="margin-top:14px">
+            <span class="small muted">Aynı konuyu 3 kısa turda söyleyeceksin: yardım azalır, akıcılık hızlanır.</span>
+            <button type="button" class="btn primary" id="aki-basla">1. Tura Başla (${turlar[0]} sn · Tam Yardım)</button>
+          </div>
+        </div>`;
+
+        ortakBagla(konu);
+        kutu.querySelectorAll('[data-aki-sev]').forEach(b => {
+          b.onclick = () => { seviye = b.dataset.akiSev; konuIdx = 0; ciz(); };
+        });
+        kutu.querySelectorAll('[data-aki-konu]').forEach(b => {
+          b.onclick = () => { konuIdx = Number(b.dataset.akiKonu) || 0; ciz(); };
+        });
+        $('#aki-sure-sec', kutu).onchange = e => { sureMod = e.target.value; ciz(); };
+        $('#aki-model-dinle', kutu).onclick = () => seslendir(konu.ornek.de, 0.92);
+        $('#aki-ornek-ac', kutu).onclick = () => { ornekAcik = !ornekAcik; ciz(); };
+        $('#aki-basla', kutu).onclick = () => {
+          turNo = 1;
+          manuelTam = false;
+          sonuclar = [];
+          baslangicSn = turlar[0];
+          kalanSn = baslangicSn;
+          turMetin = '';
+          asama = 'tur';
+          ciz();
+        };
+        return;
+      }
+
+      if (asama === 'tur') {
+        const yardim = akicilikYardimSeviyesi(turNo, manuelTam);
+        const oran = Math.max(0, Math.min(100, (kalanSn / baslangicSn) * 100));
+        kutu.innerHTML = `<div class="panel studyo-kart">
+          ${ustBarHtml()}
+          <div class="row spread" style="margin-bottom:8px">
+            <span class="chip kademe-${turNo === 1 ? 'temel' : turNo === 2 ? 'orta' : 'olgun'}">${esc(yardim.etiket)} · Tur ${turNo}/3</span>
+            <div class="row">
+              <button type="button" class="btn small" id="aki-yardim-degis">${manuelTam ? 'Yardımı Azalt' : 'Yardımı Göster'}</button>
+              <span class="aki-sure-rozet" id="aki-sayac">${sureFmt(kalanSn)}</span>
+            </div>
+          </div>
+          <div class="prog" style="margin-bottom:12px"><i id="aki-prog-ic" style="width:${oran}%;background:var(--acc)"></i></div>
+          <div class="kon-sahne">
+            <h2 style="margin:0 0 4px">${esc(konu.baslik)}</h2>
+            <p class="small muted" style="margin:0 0 10px">${esc(konu.soruTr)}</p>
+            ${yardimBlokHtml(konu, yardim)}
+            <div class="row" style="margin-top:12px">
+              ${mikVar ? '<button type="button" class="btn primary mik-btn" id="aki-mik">Mikrofonla Konuş (Canlı)</button>' : ''}
+              <button type="button" class="btn primary-soft" id="aki-tur-bitir">${turNo < 3 ? 'Bu Turu Bitir' : '3. Turu Bitir'}</button>
+            </div>
+            <textarea class="giris" id="aki-girdi" rows="2" style="margin-top:10px;font-size:15px" lang="de" placeholder="${mikVar ? 'Mikrofon açıkken söylediklerin buraya yazılır (istersen mikrofonsuz yüksek sesle konuşup direkt Turu Bitir diyebilirsin)…' : 'Yüksek sesle Almanca anlat — istersen aklında kalanları buraya da not alabilirsin…'}">${esc(turMetin)}</textarea>
+          </div>
+          <div class="row spread" style="margin-top:12px">
+            <button type="button" class="btn small" id="aki-hazirlik-don">Konuya Dön</button>
+            <span class="small muted">Duraksarsan Türkçe kelime karıştırma — basit tut, akmaya devam et.</span>
+          </div>
+        </div>`;
+
+        ortakBagla(konu);
+        aktifZamanlayici = setInterval(() => {
+          const sEl = $('#aki-sayac', kutu);
+          if (!sEl?.isConnected) { sayacDurdur(); return; }
+          kalanSn = Math.max(0, kalanSn - 1);
+          sEl.textContent = sureFmt(kalanSn);
+          const pEl = $('#aki-prog-ic', kutu);
+          if (pEl) pEl.style.width = `${Math.max(0, Math.min(100, (kalanSn / baslangicSn) * 100))}%`;
+          if (kalanSn === 0) {
+            toast(`${turNo}. tur süresi doldu!`);
+            turuBitirVeAra();
+          }
+        }, 1000);
+
+        $('#aki-yardim-degis', kutu).onclick = () => {
+          turMetin = $('#aki-girdi', kutu)?.value || '';
+          manuelTam = !manuelTam;
+          ciz();
+        };
+        $('#aki-tur-bitir', kutu).onclick = turuBitirVeAra;
+        $('#aki-hazirlik-don', kutu).onclick = () => { asama = 'hazirlik'; ciz(); };
+
+        const mikBtn = $('#aki-mik', kutu);
+        if (mikBtn) {
+          let kesinMetin = turMetin ? turMetin + ' ' : '';
+          mikBtn.onclick = () => {
+            if (aktifRec) { bitirRec(); mikBtn.classList.remove('dinliyor'); mikBtn.textContent = 'Mikrofonla Konuş (Canlı)'; return; }
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) return;
+            const rec = new SR();
+            aktifRec = rec;
+            rec.lang = 'de-DE';
+            rec.continuous = true;
+            rec.interimResults = true;
+            mikBtn.classList.add('dinliyor');
+            mikBtn.textContent = 'Dinleniyor… (Durdur)';
+            const bitir = () => {
+              if (aktifRec !== rec) return;
+              aktifRec = null;
+              mikBtn.classList.remove('dinliyor');
+              mikBtn.textContent = 'Mikrofonla Konuş (Canlı)';
+            };
+            rec.onresult = ev => {
+              if (aktifRec !== rec) return;
+              let ara = '';
+              for (let i = ev.resultIndex; i < ev.results.length; i++) {
+                const parca = ev.results[i][0]?.transcript || '';
+                if (ev.results[i].isFinal) kesinMetin += parca + ' ';
+                else ara += parca;
+              }
+              const birlesik = (kesinMetin + ara).trim();
+              turMetin = birlesik;
+              const gEl = $('#aki-girdi', kutu);
+              if (gEl) gEl.value = birlesik;
+            };
+            rec.onerror = ev => {
+              if (aktifRec !== rec) return;
+              bitir();
+              if (ev?.error && ev.error !== 'aborted') toast('Mikrofon hatası: ' + ev.error);
+            };
+            rec.onend = bitir;
+            try { rec.start(); } catch { bitir(); toast('Mikrofon başlatılamadı.'); }
+          };
+        }
+        return;
+      }
+
+      if (asama === 'ara') {
+        const son = sonuclar[turNo - 1] || { gecenSn: baslangicSn, kelimeSayisi: 0, kelimeDk: 0, metin: '' };
+        const sonrakiSn = turlar[turNo] || null;
+        kutu.innerHTML = `<div class="panel studyo-kart">
+          ${ustBarHtml()}
+          <h2 style="margin:0 0 6px">${turNo}. Tur Tamamlandı!</h2>
+          <p class="small muted" style="margin:0 0 12px">Süre: <b>${son.gecenSn} sn</b>${son.kelimeSayisi ? ` · <b>${son.kelimeSayisi} kelime</b> (~<b>${son.kelimeDk}</b> kelime/dk)` : ''}</p>
+          ${son.metin ? `<p class="small" lang="de" style="background:var(--panel-2);padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--line)">${esc(son.metin)}</p>` : ''}
+          <p class="small" style="margin:12px 0 8px"><b>Bu tur kendini nasıl hissettin?</b></p>
+          <div class="row" style="margin-bottom:14px">
+            ${[['tikandim', 'Tıkandım'], ['orta', 'Biraz duraksadım'], ['akici', 'Akıcıydı']].map(([kod, ad]) => `<button type="button" class="btn small${son.his === ad ? ' primary-soft' : ''}" data-aki-his="${esc(ad)}">${ad}</button>`).join('')}
+          </div>
+          <div class="row spread">
+            <button type="button" class="btn small" id="aki-model-ara">${SES_SVG} Modeli Tekrar Dinle</button>
+            ${turNo < 3
+              ? `<button type="button" class="btn primary" id="aki-sonraki-tur">${turNo + 1}. Tura Geç (${sonrakiSn} sn — biraz daha hızlı)</button>`
+              : `<button type="button" class="btn primary" id="aki-ozet-gor">3 Turun Özetini Gör</button>`}
+          </div>
+        </div>`;
+
+        ortakBagla(konu);
+        $('#aki-model-ara', kutu).onclick = () => seslendir(konu.ornek.de, 0.92);
+        kutu.querySelectorAll('[data-aki-his]').forEach(b => {
+          b.onclick = () => { son.his = b.dataset.akiHis; ciz(); };
+        });
+        $('#aki-sonraki-tur', kutu)?.addEventListener('click', () => {
+          turNo++;
+          manuelTam = false;
+          baslangicSn = turlar[turNo - 1];
+          kalanSn = baslangicSn;
+          turMetin = '';
+          asama = 'tur';
+          ciz();
+        });
+        $('#aki-ozet-gor', kutu)?.addEventListener('click', () => {
+          asama = 'ozet';
+          ciz();
+        });
+        return;
+      }
+
+      // asama === 'ozet'
+      const birlesikMetin = sonuclar.map(r => r?.metin).filter(Boolean).join('\n\n');
+      kutu.innerHTML = `<div class="panel bitti">
+        ${ustBarHtml()}
+        <h2>4/3/2 Akıcılık Özeti · ${esc(konu.baslik)}</h2>
+        <div class="sp-tablo-kapsam" style="margin:12px 0">
+          <table class="sp-tablo">
+            <thead><tr><th>Tur</th><th>Hedef / Geçen</th><th>Kelime</th><th>Hız</th><th>His</th></tr></thead>
+            <tbody>${sonuclar.map(r => `<tr>
+              <td><b>${r.turNo}. Tur</b></td>
+              <td>${r.sureSn} sn / ${r.gecenSn} sn</td>
+              <td>${r.kelimeSayisi || '—'}</td>
+              <td>${r.kelimeDk ? r.kelimeDk + ' kel/dk' : '—'}</td>
+              <td>${esc(r.his || '—')}</td>
+            </tr>`).join('')}</tbody>
+          </table>
+        </div>
+        <div class="row" style="justify-content:center;margin-top:12px">
+          ${birlesikMetin ? '<button type="button" class="btn" id="aki-kopyala">Transkripti Kopyala</button>' : ''}
+          <button type="button" class="btn" id="aki-tekrar">Aynı Konuyu Tekrarla</button>
+          <button type="button" class="btn primary" id="aki-sonraki-konu">Sonraki Konu</button>
+        </div>
+      </div>`;
+
+      ortakBagla(konu);
+      $('#aki-kopyala', kutu)?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard?.writeText?.(birlesikMetin);
+          toast('Konuşma transkripti panoya kopyalandı');
+        } catch { toast('Panoya kopyalanamadı'); }
+      });
+      $('#aki-tekrar', kutu).onclick = () => { asama = 'hazirlik'; ciz(); };
+      $('#aki-sonraki-konu', kutu).onclick = () => { konuIdx = (konuIdx + 1) % konular.length; asama = 'hazirlik'; ciz(); };
     };
 
     ciz();
@@ -1391,6 +2528,10 @@ globalThis.studyoMotor = (() => {
     DNA_KATEGORILER,
     SPRINT_SKOR_ANAHTAR,
     FSRS_KAL_ANAHTAR,
+    AKICILIK_SURELER,
+    AKICILIK_KONULARI,
+    akicilikYardimSeviyesi,
+    akicilikHizHesapla,
     hataSiniflandir,
     hataDnaAnaliz,
     sniperDrillSorulari,
