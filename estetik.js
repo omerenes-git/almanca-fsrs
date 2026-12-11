@@ -453,7 +453,7 @@ globalThis.estetikMotor = (() => {
   }
 
   function vitrinModeli() {
-    const model = kaideModeli();
+    const model = [];
 
     // TV kulesi: ince beton gövde, metal seyir kabini, kırmızı-beyaz anten.
     const kuleX = -1.02, kuleZ = 0.56;
@@ -573,7 +573,7 @@ globalThis.estetikMotor = (() => {
       cp: Math.cos(VITRIN_PITCH), sp: Math.sin(VITRIN_PITCH),
       mesafe: 7, odak: 1, cx: 0, cyEkr: 0,
     };
-    const noktalar = VITRIN_MODEL.flatMap(yuz => yuz.kose.map(p => nokta3dCevir(p, cam)));
+    const noktalar = [...HARITA_KAIDE, ...VITRIN_MODEL].flatMap(yuz => yuz.kose.map(p => nokta3dCevir(p, cam)));
     const x = noktalar.map(p => p.sx), y = noktalar.map(p => p.sy);
     const sol = Math.min(...x), sag = Math.max(...x);
     const ust = Math.min(...y), alt = Math.max(...y);
@@ -631,7 +631,7 @@ globalThis.estetikMotor = (() => {
   }
 
   function semtModeli(veriler) {
-    const model = [...HARITA_KAIDE];
+    const model = [];
     for (const seviye of HAT_SEVIYELERI) {
       const grup = veriler.filter(v => v.seviye === seviye);
       if (!grup.length) continue;
@@ -721,7 +721,9 @@ globalThis.estetikMotor = (() => {
     const vitrin = mod === 'vitrin';
     const cam = sahneKamerasi(w, h, yaw, pitch, zoom, mod);
     kagitZeminCiz(ctx, w, h, cam);
-    maketCiz(ctx, model, cam);
+    // Kamera kaidenin üstünde kalır. Maket parçalarını kaidenin üzerine çiz.
+    maketCiz(ctx, HARITA_KAIDE, cam);
+    if (model) maketCiz(ctx, model, cam);
     if (vitrin) vitrinTabelaCiz(ctx, cam);
 
     const projeksiyon = haritaProjeksiyon(veriler, { yaw, pitch, zoom, genislik: w, yukseklik: h, mod });
@@ -1035,7 +1037,7 @@ globalThis.estetikMotor = (() => {
       ctx.save();
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, w, h);
-      sonProjeksiyon = sahne3dCiz(ctx, { w, h, veriler, model: mod === 'yol' ? HARITA_KAIDE : semtler, yaw, pitch, zoom, mod, seciliId, hoverId });
+      sonProjeksiyon = sahne3dCiz(ctx, { w, h, veriler, model: mod === 'kure' ? semtler : null, yaw, pitch, zoom, mod, seciliId, hoverId });
       ctx.restore();
     };
 
