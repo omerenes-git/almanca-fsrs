@@ -1,0 +1,703 @@
+{
+  "surum": 3,
+  "id": "u05-ev-yasam",
+  "unite": "unite-05",
+  "sahneler": [
+    {
+      "id": "akkusativ_matris",
+      "baslik": "1. Akkusativ",
+      "altyaziBaslik": "Akkusativ (-i Hâli): Yalnızca Eril Değişir",
+      "ornekDe": "Ich habe einen Tisch.",
+      "startMs": 220,
+      "endMs": 20797,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Akkusativ (-i Hâli): Yalnızca Eril Değişir!",
+        "etiket": "Ünite 5 · Ev",
+        "sutunlar": [
+          "Nominativ (Özne)",
+          "Akkusativ (Nesne)",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 900,
+            "odakBasMs": 9343,
+            "odakBitMs": 14500,
+            "rol": "warn",
+            "hucreler": [
+              {
+                "art": "der",
+                "metin": "der / ein / kein"
+              },
+              {
+                "metin": "den / einen / keinen",
+                "rol": "warn",
+                "altCizgi": true
+              },
+              {
+                "parcalar": [
+                  {
+                    "metin": "Ich habe ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "einen",
+                    "rol": "warn"
+                  },
+                  {
+                    "metin": " Tisch.",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 13800,
+            "rol": "ok",
+            "hucreler": [
+              {
+                "art": "die",
+                "metin": "die / eine / keine"
+              },
+              "die / eine / keine (aynı)",
+              "Ich habe eine Lampe."
+            ]
+          },
+          {
+            "gosterMs": 15800,
+            "rol": "ok",
+            "hucreler": [
+              {
+                "art": "das",
+                "metin": "das / ein / kein"
+              },
+              "das / ein / kein (aynı)",
+              "Ich habe ein Bett."
+            ]
+          },
+          {
+            "gosterMs": 17500,
+            "rol": "ok",
+            "hucreler": [
+              {
+                "art": "die",
+                "metin": "die / — / keine (pl)"
+              },
+              "die / — / keine (aynı)",
+              "Ich habe keine Stühle."
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 14500,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "Yalnız eril değişir: ",
+              "rol": "notr"
+            },
+            {
+              "art": "der",
+              "metin": "der"
+            },
+            {
+              "metin": " → ",
+              "rol": "notr"
+            },
+            {
+              "metin": "den / einen / keinen",
+              "rol": "warn"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "es_gibt_sandvic",
+      "baslik": "2. es gibt",
+      "altyaziBaslik": "es gibt + Akkusativ ve Soru Formu",
+      "ornekDe": "Es gibt einen Balkon.",
+      "startMs": 20797,
+      "endMs": 40905,
+      "sablon": "formul_sandvic",
+      "veri": {
+        "ustBaslik": "„… var“ Kalıbı: es gibt + Akkusativ",
+        "etiket": "Her zaman Akkusativ",
+        "parcalar": [
+          {
+            "metin": "Es",
+            "alt": "yapısal özne",
+            "rol": "notr",
+            "gosterMs": 21400
+          },
+          {
+            "metin": "gibt",
+            "alt": "2. fiil",
+            "rol": "acc",
+            "gosterMs": 23500
+          },
+          {
+            "metin": "einen Balkon",
+            "alt": "Akkusativ (eril)",
+            "rol": "warn",
+            "gosterMs": 25600
+          }
+        ],
+        "sonuc": {
+          "metin": "Es gibt einen Balkon.",
+          "alt": "Olumlu",
+          "gosterMs": 27400
+        },
+        "ornekler": [
+          {
+            "on": "dişil / nötr: ",
+            "vurgulu": "eine Küche · ein Bad",
+            "gosterMs": 29200
+          },
+          {
+            "on": "olumsuz: ",
+            "vurgulu": "Es gibt keinen Balkon.",
+            "gosterMs": 31226
+          }
+        ],
+        "istisna": {
+          "kural": "Soru:",
+          "aciklama": " fiil başa geçer → ",
+          "ornekler": "Gibt es einen Aufzug?",
+          "gosterMs": 35600
+        }
+      }
+    },
+    {
+      "id": "akk_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "Eril Akkusativ Tuzağı ve Aktif Tahmin",
+      "ornekDe": "Es gibt einen Balkon.",
+      "startMs": 40905,
+      "endMs": 69892,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "haben / es gibt + Akkusativ",
+            "rol": "acc",
+            "gosterMs": 41300,
+            "parcalar": [
+              {
+                "art": "der",
+                "metin": "der Balkon"
+              },
+              {
+                "metin": " → ",
+                "rol": "notr"
+              },
+              {
+                "metin": "einen Balkon",
+                "rol": "warn"
+              }
+            ]
+          },
+          {
+            "baslik": "Tipik Hata: ein / der Bırakma!",
+            "rol": "bad",
+            "gosterMs": 45200,
+            "parcalar": [
+              {
+                "metin": "Ich habe der Stuhl ✗ → ",
+                "rol": "bad"
+              },
+              {
+                "metin": "den Stuhl ✓",
+                "rol": "ok"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Bir balkon var“ (der Balkon — eril)",
+          "secenekler": [
+            {
+              "id": "yanlis",
+              "metin": "Es gibt ein Balkon."
+            },
+            {
+              "id": "dogru",
+              "metin": "Es gibt einen Balkon."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun ya da geri sayımı bekle.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! der Balkon eril olduğu için Akkusativ’de einen alır.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! es gibt her zaman Akkusativ ister: einen Balkon.",
+          "kilitDurum": "Cevap: einen Balkon",
+          "kilitMesaj": "Doğru cevap: Es gibt einen Balkon.",
+          "soruBasMs": 49240,
+          "geriSayimBasMs": 60197,
+          "geriSayimBitMs": 61747,
+          "cevapBasMs": 61747
+        }
+      }
+    },
+    {
+      "id": "konum_dativ",
+      "baslik": "4. Wo + Dativ",
+      "altyaziBaslik": "Konum Edatları + Dativ (auf dem / an der / zwischen den)",
+      "ornekDe": "Die Vase ist auf dem Tisch.",
+      "startMs": 69892,
+      "endMs": 94271,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Konum Edatları (Wo? → Dativ)",
+        "etiket": "in·auf·an·unter·über·neben·vor·hinter·zwischen",
+        "sutunlar": [
+          "Artikel",
+          "Dativ Dönüşüm",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 70600,
+            "odakBasMs": 74000,
+            "odakBitMs": 82200,
+            "rol": "warn",
+            "hucreler": [
+              {
+                "parcalar": [
+                  {
+                    "art": "der",
+                    "metin": "der"
+                  },
+                  {
+                    "metin": " / ",
+                    "rol": "notr"
+                  },
+                  {
+                    "art": "das",
+                    "metin": "das"
+                  }
+                ]
+              },
+              {
+                "metin": "dem (im / am)",
+                "rol": "warn"
+              },
+              "auf dem Tisch · unter dem Bett · im Schrank"
+            ]
+          },
+          {
+            "gosterMs": 82301,
+            "odakBasMs": 82301,
+            "odakBitMs": 87800,
+            "rol": "acc",
+            "hucreler": [
+              {
+                "art": "die",
+                "metin": "die (dişil)"
+              },
+              {
+                "metin": "der",
+                "rol": "acc"
+              },
+              "an der Wand · neben der Tür"
+            ]
+          },
+          {
+            "gosterMs": 87600,
+            "odakBasMs": 87900,
+            "odakBitMs": 94000,
+            "rol": "ok",
+            "hucreler": [
+              {
+                "art": "die",
+                "metin": "die (çoğul)"
+              },
+              {
+                "metin": "den + isme -n",
+                "rol": "ok"
+              },
+              "zwischen den Stühlen"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 88200,
+          "rol": "ok",
+          "parcalar": [
+            {
+              "metin": "Kısayol: m./n. → ",
+              "rol": "notr"
+            },
+            {
+              "metin": "dem",
+              "rol": "warn"
+            },
+            {
+              "metin": " · f. → ",
+              "rol": "notr"
+            },
+            {
+              "metin": "der",
+              "rol": "acc"
+            },
+            {
+              "metin": " · pl. → ",
+              "rol": "notr"
+            },
+            {
+              "metin": "den (-n)",
+              "rol": "ok"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ev_sifat_ozet",
+      "baslik": "5. Sıfat & Özet",
+      "altyaziBaslik": "Yüklem Sıfatları (Değişmez) ve Altın Özet",
+      "ornekDe": "Die Wohnung ist groß und hell.",
+      "startMs": 94271,
+      "endMs": 115538,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Yüklem Sıfatı (Çekilmez!)",
+            "rol": "ok",
+            "gosterMs": 94600,
+            "parcalar": [
+              {
+                "metin": "Die Wohnung ",
+                "rol": "notr"
+              },
+              {
+                "metin": "ist",
+                "rol": "acc"
+              },
+              {
+                "metin": " ",
+                "rol": "notr"
+              },
+              {
+                "metin": "groß und hell",
+                "rol": "ok"
+              },
+              {
+                "metin": ".",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Sıfat Olumsuzu (nicht)",
+            "rol": "warn",
+            "gosterMs": 99800,
+            "parcalar": [
+              {
+                "metin": "Die Küche ist ",
+                "rol": "notr"
+              },
+              {
+                "metin": "nicht",
+                "rol": "warn"
+              },
+              {
+                "metin": " groß, ",
+                "rol": "notr"
+              },
+              {
+                "metin": "sondern",
+                "rol": "acc"
+              },
+              {
+                "metin": " klein.",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 104366,
+        "ozetParcalar": [
+          {
+            "metin": "es gibt / haben + eril ",
+            "rol": "notr"
+          },
+          {
+            "metin": "einen",
+            "rol": "warn"
+          },
+          {
+            "metin": " · konum (Wo?) ",
+            "rol": "notr"
+          },
+          {
+            "metin": "Dativ",
+            "rol": "acc"
+          },
+          {
+            "metin": " · yüklem sıfatı ",
+            "rol": "notr"
+          },
+          {
+            "metin": "değişmez",
+            "rol": "ok"
+          },
+          {
+            "metin": "!",
+            "rol": "notr"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "akkusativ_matris",
+      "lang": "tr",
+      "text": "Almancada fiilin doğrudan etkilediği nesne Akkusativ olur. İyi haber: dört cinsiyetten yalnızca eril değişir!",
+      "startMs": 220,
+      "endMs": 9103
+    },
+    {
+      "index": 2,
+      "sahneId": "akkusativ_matris",
+      "lang": "tr",
+      "text": "Eril der → den, ein → einen, kein → keinen olur: Ich habe einen Tisch. Dişil die, nötr das ve çoğul hiç değişmez: eine Lampe, ein Bett!",
+      "startMs": 9343,
+      "endMs": 20437
+    },
+    {
+      "index": 3,
+      "sahneId": "es_gibt_sandvic",
+      "lang": "tr",
+      "text": "Türkçedeki 'var' için ev anlatırken es gibt kullanılır ve ardından her zaman Akkusativ gelir: Es gibt einen Tisch, eine Küche, ein Bad!",
+      "startMs": 20797,
+      "endMs": 30986
+    },
+    {
+      "index": 4,
+      "sahneId": "es_gibt_sandvic",
+      "lang": "tr",
+      "text": "Olumsuzda keinen: Es gibt keinen Balkon. Soruda ise fiil başa geçer: Gibt es einen Aufzug?",
+      "startMs": 31226,
+      "endMs": 40545
+    },
+    {
+      "index": 5,
+      "sahneId": "akk_tahmin",
+      "lang": "tr",
+      "text": "En sık yapılan hata, eril nesnede der veya ein demeye devam etmektir. haben ve es gibt her zaman Akkusativ ister!",
+      "startMs": 40905,
+      "endMs": 49020
+    },
+    {
+      "index": 6,
+      "sahneId": "akk_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: der Balkon eril bir isimdir. 'Bir balkon var' derken hangisi doğru? Es gibt ein Balkon mı, yoksa Es gibt einen Balkon mı? Düşün!",
+      "startMs": 49240,
+      "endMs": 60197
+    },
+    {
+      "index": 7,
+      "sahneId": "akk_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Es gibt einen Balkon! Eril isim Akkusativ'de her zaman -en alır: einen Balkon!",
+      "startMs": 61747,
+      "endMs": 69532
+    },
+    {
+      "index": 8,
+      "sahneId": "konum_dativ",
+      "lang": "tr",
+      "text": "Eşyaların yerini söylerken Wo? sorusuna Dativ ile cevap verilir: der ve das dem olur — auf dem Tisch, unter dem Bett, im Schrank.",
+      "startMs": 69892,
+      "endMs": 82061
+    },
+    {
+      "index": 9,
+      "sahneId": "konum_dativ",
+      "lang": "tr",
+      "text": "Dişil die, der olur: an der Wand, neben der Tür! Çoğulda ise den gelir ve isme -n eklenir: zwischen den Stühlen!",
+      "startMs": 82301,
+      "endMs": 93911
+    },
+    {
+      "index": 10,
+      "sahneId": "ev_sifat_ozet",
+      "lang": "tr",
+      "text": "Evi tarif ederken yüklem sonundaki sıfat hiç çekilmez: Die Wohnung ist groß und hell; Die Miete ist günstig!",
+      "startMs": 94271,
+      "endMs": 104126
+    },
+    {
+      "index": 11,
+      "sahneId": "ev_sifat_ozet",
+      "lang": "tr",
+      "text": "Özet: es gibt ve haben ile eril Akkusativ einen olur, konum edatları Dativ alır, yüklemdeki sıfat hiç değişmez!",
+      "startMs": 104366,
+      "endMs": 115138
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "Akkusativ & es gibt Dönüştürücü",
+    "aciklama": "Eşya ve hâli (Nominativ vs Akkusativ) seç; yalnız eril (der) artikelinin değiştiğini gör.",
+    "gruplar": [
+      {
+        "id": "nesne",
+        "etiket": "Eşya",
+        "secenekler": [
+          {
+            "id": "tisch",
+            "etiket": "der Tisch (eril)"
+          },
+          {
+            "id": "lampe",
+            "etiket": "die Lampe (dişil)"
+          },
+          {
+            "id": "bett",
+            "etiket": "das Bett (nötr)"
+          },
+          {
+            "id": "stuhle",
+            "etiket": "die Stühle (çoğul)"
+          }
+        ]
+      },
+      {
+        "id": "hal",
+        "etiket": "Cümle Görevi",
+        "secenekler": [
+          {
+            "id": "nom",
+            "etiket": "Nominativ (Özne)"
+          },
+          {
+            "id": "akk",
+            "etiket": "Akkusativ (es gibt / haben)"
+          },
+          {
+            "id": "olumsuz",
+            "etiket": "Olumsuz Akkusativ"
+          }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "tisch|nom": {
+        "de": "Der Tisch ist groß.",
+        "vurgu": "Der",
+        "art": "der",
+        "tr": "Masa büyük.",
+        "kural": "Nominativde eril artikel der olarak kalır."
+      },
+      "tisch|akk": {
+        "de": "Es gibt einen Tisch. · Ich kaufe den Tisch.",
+        "vurgu": "einen / den",
+        "art": "der",
+        "tr": "Bir masa var. · Masayı alıyorum.",
+        "kural": "Yalnız eril (der) Akkusativde değişir: der → den, ein → einen!"
+      },
+      "tisch|olumsuz": {
+        "de": "Ich habe keinen Tisch.",
+        "vurgu": "keinen",
+        "art": "der",
+        "tr": "Masam yok.",
+        "kural": "Eril Akkusativ olumsuz: kein → keinen!"
+      },
+      "lampe|nom": {
+        "de": "Die Lampe ist modern.",
+        "vurgu": "Die",
+        "art": "die",
+        "tr": "Lamba modern.",
+        "kural": "Dişil özne: die Lampe."
+      },
+      "lampe|akk": {
+        "de": "Es gibt eine Lampe. · Ich sehe die Lampe.",
+        "vurgu": "eine / die",
+        "art": "die",
+        "tr": "Bir lamba var. · Lambayı görüyorum.",
+        "kural": "Dişil Akkusativde değişmez: yine die / eine!"
+      },
+      "lampe|olumsuz": {
+        "de": "Ich habe keine Lampe.",
+        "vurgu": "keine",
+        "art": "die",
+        "tr": "Lambam yok.",
+        "kural": "Dişil Akkusativ olumsuz aynı kalır: keine."
+      },
+      "bett|nom": {
+        "de": "Das Bett ist bequem.",
+        "vurgu": "Das",
+        "art": "das",
+        "tr": "Yatak rahat.",
+        "kural": "Nötr özne: das Bett."
+      },
+      "bett|akk": {
+        "de": "Es gibt ein Bett. · Ich kaufe das Bett.",
+        "vurgu": "ein / das",
+        "art": "das",
+        "tr": "Bir yatak var. · Yatağı alıyorum.",
+        "kural": "Nötr Akkusativde değişmez: yine das / ein!"
+      },
+      "bett|olumsuz": {
+        "de": "Ich habe kein Bett.",
+        "vurgu": "kein",
+        "art": "das",
+        "tr": "Yatağım yok.",
+        "kural": "Nötr Akkusativ olumsuz aynı kalır: kein."
+      },
+      "stuhle|nom": {
+        "de": "Die Stühle sind neu.",
+        "vurgu": "Die",
+        "art": "die",
+        "tr": "Sandalyeler yeni.",
+        "kural": "Çoğul özne: die Stühle (fiil sind)."
+      },
+      "stuhle|akk": {
+        "de": "Es gibt zwei Stühle. · Ich sehe die Stühle.",
+        "vurgu": "die Stühle",
+        "art": "die",
+        "tr": "İki sandalye var. · Sandalyeleri görüyorum.",
+        "kural": "Çoğul Akkusativde değişmez: yine die (belirsizde artikel yok)!"
+      },
+      "stuhle|olumsuz": {
+        "de": "Ich habe keine Stühle.",
+        "vurgu": "keine",
+        "art": "die",
+        "tr": "Sandalyem (sandalyelerim) yok.",
+        "kural": "Çoğul Akkusativ olumsuz: keine."
+      }
+    },
+    "cumleKur": [
+      {
+        "tr": "Bir balkon var. (der Balkon)",
+        "kelimeler": [
+          "Es",
+          "gibt",
+          "einen",
+          "Balkon."
+        ],
+        "kural": "es gibt daima Akkusativ ister; der Balkon eril olduğu için einen Balkon olur."
+      },
+      {
+        "tr": "Masam yok. (der Tisch)",
+        "kelimeler": [
+          "Ich",
+          "habe",
+          "keinen",
+          "Tisch."
+        ],
+        "kural": "haben + eril nesne → Akkusativ (-en): keinen Tisch."
+      }
+    ]
+  }
+}

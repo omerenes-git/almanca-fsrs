@@ -1,0 +1,293 @@
+{
+  "id": "u07-yiyecek-icecek",
+  "unite": "unite-07",
+  "baslik": "Yiyecek ve İçecek: möchte, mögen, kein/nicht ve schmecken",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 130654,
+  "durationInFrames": 3920,
+  "sahneler": [
+    {
+      "id": "mochte_kopru",
+      "baslik": "1. möchte",
+      "altyaziBaslik": "Nezaket Anahtarı möchte ve Cümle Çerçevesi",
+      "ornekDe": "Ich möchte heute Pizza essen.",
+      "startMs": 220,
+      "endMs": 22531,
+      "startFrame": 7,
+      "endFrame": 676,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "mochte_kopru",
+          "lang": "tr",
+          "text": "Kafede ve restoranda nezaketin anahtarı möchte'dir: ich ve er möchte, du möchtest, wir ve Sie möchten, ihr möchtet.",
+          "startMs": 220,
+          "endMs": 11754,
+          "startFrame": 7,
+          "endFrame": 353
+        },
+        {
+          "index": 2,
+          "sahneId": "mochte_kopru",
+          "lang": "tr",
+          "text": "Sakın sert gelen Ich will deme! Başka bir fiille kullanılınca asıl fiil en sona gider: Ich möchte heute Pizza essen.",
+          "startMs": 11994,
+          "endMs": 22171,
+          "startFrame": 360,
+          "endFrame": 665
+        }
+      ]
+    },
+    {
+      "id": "mogen_miktar",
+      "baslik": "2. mögen & Miktar",
+      "altyaziBaslik": "mögen Çekimi ve Miktar İfadeleri (+ Akkusativ)",
+      "ornekDe": "Ich mag Kaffee, aber kein Fleisch.",
+      "startMs": 22531,
+      "endMs": 51415,
+      "startFrame": 676,
+      "endFrame": 1542,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "mogen_miktar",
+          "lang": "tr",
+          "text": "Beğeni için mögen kullanılır: ich ve er mag, du magst; wir ve Sie mögen, ihr mögt. Ich mag Kaffee, er mag kein Fleisch!",
+          "startMs": 22531,
+          "endMs": 38577,
+          "startFrame": 676,
+          "endFrame": 1157
+        },
+        {
+          "index": 4,
+          "sahneId": "mogen_miktar",
+          "lang": "tr",
+          "text": "Siparişte miktar kalıpları Akkusativ'dir: eine Tasse Kaffee, ein Glas Wasser, ein Stück Kuchen, ein Kilo Tomaten. Paket için: Ich nehme einen Kaffee mit!",
+          "startMs": 38817,
+          "endMs": 51055,
+          "startFrame": 1165,
+          "endFrame": 1532
+        }
+      ]
+    },
+    {
+      "id": "kein_nicht_tahmin",
+      "baslik": "3. kein / nicht",
+      "altyaziBaslik": "kein vs nicht Ayrımı ve Aktif Tahmin",
+      "ornekDe": "Ich esse kein Fleisch.",
+      "startMs": 51415,
+      "endMs": 83918,
+      "startFrame": 1542,
+      "endFrame": 2518,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "kein_nicht_tahmin",
+          "lang": "tr",
+          "text": "Olumsuzluk kuralı çok net: artikelsiz veya ein alan isimde kein kullanılır! Fiil, sıfat veya der/die/das önünde ise nicht gelir.",
+          "startMs": 51415,
+          "endMs": 64247,
+          "startFrame": 1542,
+          "endFrame": 1927
+        },
+        {
+          "index": 6,
+          "sahneId": "kein_nicht_tahmin",
+          "lang": "tr",
+          "text": "Test edelim: 'Et yemiyorum' derken hangisi doğru? Ich esse nicht Fleisch mı, yoksa Ich esse kein Fleisch mı? Düşün!",
+          "startMs": 64467,
+          "endMs": 74194,
+          "startFrame": 1934,
+          "endFrame": 2226
+        },
+        {
+          "index": 7,
+          "sahneId": "kein_nicht_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Ich esse kein Fleisch! Çünkü Fleisch artikelsiz bir isimdir, olumsuzda kein alır.",
+          "startMs": 75744,
+          "endMs": 83558,
+          "startFrame": 2272,
+          "endFrame": 2507
+        }
+      ]
+    },
+    {
+      "id": "schmecken_cogul",
+      "baslik": "4. schmecken",
+      "altyaziBaslik": "schmecken + Dativ ve Sofra Çoğulları",
+      "ornekDe": "Mir schmeckt die Pizza.",
+      "startMs": 83918,
+      "endMs": 106376,
+      "startFrame": 2518,
+      "endFrame": 3191,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "schmecken_cogul",
+          "lang": "tr",
+          "text": "Bir yemeği beğendiğini schmecken ile söylersin: yemek özne, kişi Dativ olur — Mir schmeckt die Pizza! Das Essen schmeckt uns.",
+          "startMs": 83918,
+          "endMs": 94068,
+          "startFrame": 2518,
+          "endFrame": 2822
+        },
+        {
+          "index": 9,
+          "sahneId": "schmecken_cogul",
+          "lang": "tr",
+          "text": "Mutfak çoğullarında artikel hep die'dir: die Tomaten, die Eier, die Gläser, die Äpfel ve değişmeyen die Brötchen!",
+          "startMs": 94308,
+          "endMs": 106016,
+          "startFrame": 2829,
+          "endFrame": 3180
+        }
+      ]
+    },
+    {
+      "id": "siparis_ozet",
+      "baslik": "5. Özet",
+      "altyaziBaslik": "Sipariş Kalıpları ve Altın Özet",
+      "ornekDe": "Ich möchte einen Kaffee, bitte.",
+      "startMs": 106376,
+      "endMs": 130654,
+      "startFrame": 3191,
+      "endFrame": 3920,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "siparis_ozet",
+          "lang": "tr",
+          "text": "Siparişte Akkusativ'i koru: Ich möchte einen Kaffee, eine Cola und ein Stück Kuchen. Acıktıysan: Ich habe Hunger!",
+          "startMs": 106376,
+          "endMs": 117420,
+          "startFrame": 3191,
+          "endFrame": 3523
+        },
+        {
+          "index": 11,
+          "sahneId": "siparis_ozet",
+          "lang": "tr",
+          "text": "Özet: Kibar istekte möchte ve sonda mastar, artikelsiz isimde kein, fiilde nicht, lezzet için Mir schmeckt!",
+          "startMs": 117660,
+          "endMs": 130254,
+          "startFrame": 3530,
+          "endFrame": 3908
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "mochte_kopru",
+      "lang": "tr",
+      "text": "Kafede ve restoranda nezaketin anahtarı möchte'dir: ich ve er möchte, du möchtest, wir ve Sie möchten, ihr möchtet.",
+      "startMs": 220,
+      "endMs": 11754,
+      "startFrame": 7,
+      "endFrame": 353
+    },
+    {
+      "index": 2,
+      "sahneId": "mochte_kopru",
+      "lang": "tr",
+      "text": "Sakın sert gelen Ich will deme! Başka bir fiille kullanılınca asıl fiil en sona gider: Ich möchte heute Pizza essen.",
+      "startMs": 11994,
+      "endMs": 22171,
+      "startFrame": 360,
+      "endFrame": 665
+    },
+    {
+      "index": 3,
+      "sahneId": "mogen_miktar",
+      "lang": "tr",
+      "text": "Beğeni için mögen kullanılır: ich ve er mag, du magst; wir ve Sie mögen, ihr mögt. Ich mag Kaffee, er mag kein Fleisch!",
+      "startMs": 22531,
+      "endMs": 38577,
+      "startFrame": 676,
+      "endFrame": 1157
+    },
+    {
+      "index": 4,
+      "sahneId": "mogen_miktar",
+      "lang": "tr",
+      "text": "Siparişte miktar kalıpları Akkusativ'dir: eine Tasse Kaffee, ein Glas Wasser, ein Stück Kuchen, ein Kilo Tomaten. Paket için: Ich nehme einen Kaffee mit!",
+      "startMs": 38817,
+      "endMs": 51055,
+      "startFrame": 1165,
+      "endFrame": 1532
+    },
+    {
+      "index": 5,
+      "sahneId": "kein_nicht_tahmin",
+      "lang": "tr",
+      "text": "Olumsuzluk kuralı çok net: artikelsiz veya ein alan isimde kein kullanılır! Fiil, sıfat veya der/die/das önünde ise nicht gelir.",
+      "startMs": 51415,
+      "endMs": 64247,
+      "startFrame": 1542,
+      "endFrame": 1927
+    },
+    {
+      "index": 6,
+      "sahneId": "kein_nicht_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Et yemiyorum' derken hangisi doğru? Ich esse nicht Fleisch mı, yoksa Ich esse kein Fleisch mı? Düşün!",
+      "startMs": 64467,
+      "endMs": 74194,
+      "startFrame": 1934,
+      "endFrame": 2226
+    },
+    {
+      "index": 7,
+      "sahneId": "kein_nicht_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich esse kein Fleisch! Çünkü Fleisch artikelsiz bir isimdir, olumsuzda kein alır.",
+      "startMs": 75744,
+      "endMs": 83558,
+      "startFrame": 2272,
+      "endFrame": 2507
+    },
+    {
+      "index": 8,
+      "sahneId": "schmecken_cogul",
+      "lang": "tr",
+      "text": "Bir yemeği beğendiğini schmecken ile söylersin: yemek özne, kişi Dativ olur — Mir schmeckt die Pizza! Das Essen schmeckt uns.",
+      "startMs": 83918,
+      "endMs": 94068,
+      "startFrame": 2518,
+      "endFrame": 2822
+    },
+    {
+      "index": 9,
+      "sahneId": "schmecken_cogul",
+      "lang": "tr",
+      "text": "Mutfak çoğullarında artikel hep die'dir: die Tomaten, die Eier, die Gläser, die Äpfel ve değişmeyen die Brötchen!",
+      "startMs": 94308,
+      "endMs": 106016,
+      "startFrame": 2829,
+      "endFrame": 3180
+    },
+    {
+      "index": 10,
+      "sahneId": "siparis_ozet",
+      "lang": "tr",
+      "text": "Siparişte Akkusativ'i koru: Ich möchte einen Kaffee, eine Cola und ein Stück Kuchen. Acıktıysan: Ich habe Hunger!",
+      "startMs": 106376,
+      "endMs": 117420,
+      "startFrame": 3191,
+      "endFrame": 3523
+    },
+    {
+      "index": 11,
+      "sahneId": "siparis_ozet",
+      "lang": "tr",
+      "text": "Özet: Kibar istekte möchte ve sonda mastar, artikelsiz isimde kein, fiilde nicht, lezzet için Mir schmeckt!",
+      "startMs": 117660,
+      "endMs": 130254,
+      "startFrame": 3530,
+      "endFrame": 3908
+    }
+  ]
+}

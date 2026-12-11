@@ -1,0 +1,293 @@
+{
+  "id": "u06-tekrar-1-5",
+  "unite": "unite-06",
+  "baslik": "Tekrar Ünitesi (1–5): Lego Cümle Mantığı ve Büyük Özet",
+  "fps": 30,
+  "motor": "gemini-2.5-pro-preview-tts/Zephyr",
+  "totalMs": 130501,
+  "durationInFrames": 3916,
+  "sahneler": [
+    {
+      "id": "lego_kopru",
+      "baslik": "1. Lego Sırası",
+      "altyaziBaslik": "Ünite 1–5 Cümle Blokları (Lego Mantığı)",
+      "ornekDe": "Ich kaufe jeden Samstag im Supermarkt Brot ein.",
+      "startMs": 220,
+      "endMs": 22060,
+      "startFrame": 7,
+      "endFrame": 662,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "lego_kopru",
+          "lang": "tr",
+          "text": "İlk beş ünitenin bütün parçalarını artık tek bir Lego cümlesinde birleştirebilirsin: özne, ikinci sırada fiil, zaman, yer ve sonda önek!",
+          "startMs": 220,
+          "endMs": 10054,
+          "startFrame": 7,
+          "endFrame": 302
+        },
+        {
+          "index": 2,
+          "sahneId": "lego_kopru",
+          "lang": "tr",
+          "text": "Örneğe bak: Ich kaufe jeden Samstag im Supermarkt Brot ein. Çekimli fiil ikinci sırada, zaman yerden önce, ayrılabilir önek en sonda!",
+          "startMs": 10294,
+          "endMs": 21700,
+          "startFrame": 309,
+          "endFrame": 651
+        }
+      ]
+    },
+    {
+      "id": "sein_haben_matris",
+      "baslik": "2. sein / haben",
+      "altyaziBaslik": "Temel Fiiller: sein ve haben Yan Yana",
+      "ornekDe": "Wir sind fünf und haben zwei Zimmer.",
+      "startMs": 22060,
+      "endMs": 44193,
+      "startFrame": 662,
+      "endFrame": 1326,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "sein_haben_matris",
+          "lang": "tr",
+          "text": "İki temel fiili yan yana hatırla: kimlik, meslek ve yaş için sein — ich bin, du bist, er ist, wir sind, ihr seid.",
+          "startMs": 22060,
+          "endMs": 33069,
+          "startFrame": 662,
+          "endFrame": 992
+        },
+        {
+          "index": 4,
+          "sahneId": "sein_haben_matris",
+          "lang": "tr",
+          "text": "Sahip olma ve aile için haben — ich habe, du hast, er hat, wir haben, ihr habt. İkisini asla karıştırma!",
+          "startMs": 33309,
+          "endMs": 43833,
+          "startFrame": 999,
+          "endFrame": 1315
+        }
+      ]
+    },
+    {
+      "id": "tekrar_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "Tekrar Kontrolü: Eril Akkusativ (Aktif Tahmin)",
+      "ornekDe": "Die Wohnung hat keinen Balkon.",
+      "startMs": 44193,
+      "endMs": 79557,
+      "startFrame": 1326,
+      "endFrame": 2387,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "tekrar_tahmin",
+          "lang": "tr",
+          "text": "Ünite 1–5 tekrarında iki altın artikel kuralı: haben ve es gibt ile eril Akkusativ -en alır; Wo konumunda ise Dativ dem ve der gelir.",
+          "startMs": 44193,
+          "endMs": 56189,
+          "startFrame": 1326,
+          "endFrame": 1686
+        },
+        {
+          "index": 6,
+          "sahneId": "tekrar_tahmin",
+          "lang": "tr",
+          "text": "Hadi kendini test et: 'Dairede balkon yok' derken hangisi doğru? Die Wohnung hat kein Balkon mı, yoksa Die Wohnung hat keinen Balkon mı? Düşün!",
+          "startMs": 56409,
+          "endMs": 68749,
+          "startFrame": 1692,
+          "endFrame": 2062
+        },
+        {
+          "index": 7,
+          "sahneId": "tekrar_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Die Wohnung hat keinen Balkon! Çünkü der Balkon erildir ve haben sonrası Akkusativ alır.",
+          "startMs": 70299,
+          "endMs": 79197,
+          "startFrame": 2109,
+          "endFrame": 2376
+        }
+      ]
+    },
+    {
+      "id": "hizli_kontrol",
+      "baslik": "4. Saat & Önek",
+      "altyaziBaslik": "Saat, Zaman Edatı, Dativ ve İyelik Hızlı Kontrol",
+      "ornekDe": "Ich stehe um halb sieben auf.",
+      "startMs": 79557,
+      "endMs": 103850,
+      "startFrame": 2387,
+      "endFrame": 3116,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "hizli_kontrol",
+          "lang": "tr",
+          "text": "Hızlı saat ve edat kontrolü: 06:30 halb sieben, saatte um, günde am, ayda im! Ich stehe um halb sieben auf.",
+          "startMs": 79557,
+          "endMs": 93813,
+          "startFrame": 2387,
+          "endFrame": 2814
+        },
+        {
+          "index": 9,
+          "sahneId": "hizli_kontrol",
+          "lang": "tr",
+          "text": "Konumda Dativ: An der Wand hängt ein Bild. Dişil iyelikte -e: Meine Wohnung ist klein, aber hell!",
+          "startMs": 94053,
+          "endMs": 103490,
+          "startFrame": 2822,
+          "endFrame": 3105
+        }
+      ]
+    },
+    {
+      "id": "tanitim_ozet",
+      "baslik": "5. Özet",
+      "altyaziBaslik": "Kendini Tanıtma ve Ünite 1–5 Altın Özeti",
+      "ornekDe": "Hallo, ich komme aus der Türkei und wohne in Berlin.",
+      "startMs": 103850,
+      "endMs": 130501,
+      "startFrame": 3116,
+      "endFrame": 3916,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "tanitim_ozet",
+          "lang": "tr",
+          "text": "Artık tek nefeste kendini, aileni, gününü ve evini anlatabilirsin: Ich komme aus der Türkei, stehe um sieben auf und habe eine helle Wohnung!",
+          "startMs": 103850,
+          "endMs": 116117,
+          "startFrame": 3116,
+          "endFrame": 3484
+        },
+        {
+          "index": 11,
+          "sahneId": "tanitim_ozet",
+          "lang": "tr",
+          "text": "İlk beş ünitenin altın özeti: fiil ikinci sırada, zaman yerden önce, eril Akkusativ -en, konumda Dativ, önek hep en sonda!",
+          "startMs": 116357,
+          "endMs": 130101,
+          "startFrame": 3491,
+          "endFrame": 3903
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "lego_kopru",
+      "lang": "tr",
+      "text": "İlk beş ünitenin bütün parçalarını artık tek bir Lego cümlesinde birleştirebilirsin: özne, ikinci sırada fiil, zaman, yer ve sonda önek!",
+      "startMs": 220,
+      "endMs": 10054,
+      "startFrame": 7,
+      "endFrame": 302
+    },
+    {
+      "index": 2,
+      "sahneId": "lego_kopru",
+      "lang": "tr",
+      "text": "Örneğe bak: Ich kaufe jeden Samstag im Supermarkt Brot ein. Çekimli fiil ikinci sırada, zaman yerden önce, ayrılabilir önek en sonda!",
+      "startMs": 10294,
+      "endMs": 21700,
+      "startFrame": 309,
+      "endFrame": 651
+    },
+    {
+      "index": 3,
+      "sahneId": "sein_haben_matris",
+      "lang": "tr",
+      "text": "İki temel fiili yan yana hatırla: kimlik, meslek ve yaş için sein — ich bin, du bist, er ist, wir sind, ihr seid.",
+      "startMs": 22060,
+      "endMs": 33069,
+      "startFrame": 662,
+      "endFrame": 992
+    },
+    {
+      "index": 4,
+      "sahneId": "sein_haben_matris",
+      "lang": "tr",
+      "text": "Sahip olma ve aile için haben — ich habe, du hast, er hat, wir haben, ihr habt. İkisini asla karıştırma!",
+      "startMs": 33309,
+      "endMs": 43833,
+      "startFrame": 999,
+      "endFrame": 1315
+    },
+    {
+      "index": 5,
+      "sahneId": "tekrar_tahmin",
+      "lang": "tr",
+      "text": "Ünite 1–5 tekrarında iki altın artikel kuralı: haben ve es gibt ile eril Akkusativ -en alır; Wo konumunda ise Dativ dem ve der gelir.",
+      "startMs": 44193,
+      "endMs": 56189,
+      "startFrame": 1326,
+      "endFrame": 1686
+    },
+    {
+      "index": 6,
+      "sahneId": "tekrar_tahmin",
+      "lang": "tr",
+      "text": "Hadi kendini test et: 'Dairede balkon yok' derken hangisi doğru? Die Wohnung hat kein Balkon mı, yoksa Die Wohnung hat keinen Balkon mı? Düşün!",
+      "startMs": 56409,
+      "endMs": 68749,
+      "startFrame": 1692,
+      "endFrame": 2062
+    },
+    {
+      "index": 7,
+      "sahneId": "tekrar_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Die Wohnung hat keinen Balkon! Çünkü der Balkon erildir ve haben sonrası Akkusativ alır.",
+      "startMs": 70299,
+      "endMs": 79197,
+      "startFrame": 2109,
+      "endFrame": 2376
+    },
+    {
+      "index": 8,
+      "sahneId": "hizli_kontrol",
+      "lang": "tr",
+      "text": "Hızlı saat ve edat kontrolü: 06:30 halb sieben, saatte um, günde am, ayda im! Ich stehe um halb sieben auf.",
+      "startMs": 79557,
+      "endMs": 93813,
+      "startFrame": 2387,
+      "endFrame": 2814
+    },
+    {
+      "index": 9,
+      "sahneId": "hizli_kontrol",
+      "lang": "tr",
+      "text": "Konumda Dativ: An der Wand hängt ein Bild. Dişil iyelikte -e: Meine Wohnung ist klein, aber hell!",
+      "startMs": 94053,
+      "endMs": 103490,
+      "startFrame": 2822,
+      "endFrame": 3105
+    },
+    {
+      "index": 10,
+      "sahneId": "tanitim_ozet",
+      "lang": "tr",
+      "text": "Artık tek nefeste kendini, aileni, gününü ve evini anlatabilirsin: Ich komme aus der Türkei, stehe um sieben auf und habe eine helle Wohnung!",
+      "startMs": 103850,
+      "endMs": 116117,
+      "startFrame": 3116,
+      "endFrame": 3484
+    },
+    {
+      "index": 11,
+      "sahneId": "tanitim_ozet",
+      "lang": "tr",
+      "text": "İlk beş ünitenin altın özeti: fiil ikinci sırada, zaman yerden önce, eril Akkusativ -en, konumda Dativ, önek hep en sonda!",
+      "startMs": 116357,
+      "endMs": 130101,
+      "startFrame": 3491,
+      "endFrame": 3903
+    }
+  ]
+}

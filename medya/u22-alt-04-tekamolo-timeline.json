@@ -1,0 +1,189 @@
+{
+  "id": "u22-alt-04-tekamolo",
+  "unite": "unite-22",
+  "baslik": "Cümle Düzeni (Te-Ka-Mo-Lo): Zaman → Sebep → Tarz → Yer",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 65195,
+  "durationInFrames": 1956,
+  "sahneler": [
+    {
+      "id": "tekamolo_kopru",
+      "baslik": "1. Te-Ka-Mo-Lo Şeması",
+      "altyaziBaslik": "Temporal (Zaman) → Kausal (Sebep) → Modal (Tarz) → Lokal (Yer)",
+      "ornekDe": "Ich fahre morgen wegen der Arbeit nach Berlin.",
+      "startMs": 220,
+      "endMs": 18455,
+      "startFrame": 7,
+      "endFrame": 554,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "tekamolo_kopru",
+          "lang": "tr",
+          "text": "Bir cümlede zaman, sebep, tarz ve yer birlikte geçiyorsa Almancanın doğal sırası Te-Ka-Mo-Lo'dur.",
+          "startMs": 220,
+          "endMs": 9075,
+          "startFrame": 7,
+          "endFrame": 272
+        },
+        {
+          "index": 2,
+          "sahneId": "tekamolo_kopru",
+          "lang": "tr",
+          "text": "Yani önce ne zaman, sonra neden, ardından nasıl, en sonda ise nerede veya nereye bilgisi gelir!",
+          "startMs": 9315,
+          "endMs": 18095,
+          "startFrame": 279,
+          "endFrame": 543
+        }
+      ]
+    },
+    {
+      "id": "tekamolo_donusum",
+      "baslik": "2. Zamir + Te-Ka-Mo-Lo",
+      "altyaziBaslik": "Zamir (dir) Fiilden Hemen Sonra · İsim Nesne (ein Geschenk) Sonda",
+      "ornekDe": "Ich gebe dir morgen gerne in der Schule ein Geschenk.",
+      "startMs": 18455,
+      "endMs": 35492,
+      "startFrame": 554,
+      "endFrame": 1065,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "tekamolo_donusum",
+          "lang": "tr",
+          "text": "Uzun bir örnekte zamir nesne dir çekimli fiilin hemen arkasına yerleşir, sonra Te-Ka-Mo-Lo akar:",
+          "startMs": 18455,
+          "endMs": 26803,
+          "startFrame": 554,
+          "endFrame": 804
+        },
+        {
+          "index": 4,
+          "sahneId": "tekamolo_donusum",
+          "lang": "tr",
+          "text": "Ich gebe dir morgen wegen deines Geburtstags gerne in der Schule ein Geschenk! İsim nesne sona yakın durur.",
+          "startMs": 27043,
+          "endMs": 35132,
+          "startFrame": 811,
+          "endFrame": 1054
+        }
+      ]
+    },
+    {
+      "id": "tekamolo_tahmin",
+      "baslik": "3. Sıra Tuzağı",
+      "altyaziBaslik": "Zaman (morgen) + Tarz (gerne) + Yer (nach Berlin)",
+      "ornekDe": "Ich fahre morgen gerne nach Berlin.",
+      "startMs": 35492,
+      "endMs": 65195,
+      "startFrame": 1065,
+      "endFrame": 1956,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "tekamolo_tahmin",
+          "lang": "tr",
+          "text": "Günlük kısa cümlelerde de yer ifadesi zaman ve tarzdan sonra gelir; yeri öne çekme.",
+          "startMs": 35492,
+          "endMs": 41536,
+          "startFrame": 1065,
+          "endFrame": 1246
+        },
+        {
+          "index": 6,
+          "sahneId": "tekamolo_tahmin",
+          "lang": "tr",
+          "text": "Tahmin et: 'Yarın severek Berlin'e gidiyorum' hangisi doğal? Ich fahre morgen gerne nach Berlin mi, nach Berlin morgen gerne mi? Düşün!",
+          "startMs": 41756,
+          "endMs": 52929,
+          "startFrame": 1253,
+          "endFrame": 1588
+        },
+        {
+          "index": 7,
+          "sahneId": "tekamolo_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Ich fahre morgen gerne nach Berlin! Önce zaman morgen, sonra tarz gerne, en sonda yer nach Berlin!",
+          "startMs": 54479,
+          "endMs": 64795,
+          "startFrame": 1634,
+          "endFrame": 1944
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "tekamolo_kopru",
+      "lang": "tr",
+      "text": "Bir cümlede zaman, sebep, tarz ve yer birlikte geçiyorsa Almancanın doğal sırası Te-Ka-Mo-Lo'dur.",
+      "startMs": 220,
+      "endMs": 9075,
+      "startFrame": 7,
+      "endFrame": 272
+    },
+    {
+      "index": 2,
+      "sahneId": "tekamolo_kopru",
+      "lang": "tr",
+      "text": "Yani önce ne zaman, sonra neden, ardından nasıl, en sonda ise nerede veya nereye bilgisi gelir!",
+      "startMs": 9315,
+      "endMs": 18095,
+      "startFrame": 279,
+      "endFrame": 543
+    },
+    {
+      "index": 3,
+      "sahneId": "tekamolo_donusum",
+      "lang": "tr",
+      "text": "Uzun bir örnekte zamir nesne dir çekimli fiilin hemen arkasına yerleşir, sonra Te-Ka-Mo-Lo akar:",
+      "startMs": 18455,
+      "endMs": 26803,
+      "startFrame": 554,
+      "endFrame": 804
+    },
+    {
+      "index": 4,
+      "sahneId": "tekamolo_donusum",
+      "lang": "tr",
+      "text": "Ich gebe dir morgen wegen deines Geburtstags gerne in der Schule ein Geschenk! İsim nesne sona yakın durur.",
+      "startMs": 27043,
+      "endMs": 35132,
+      "startFrame": 811,
+      "endFrame": 1054
+    },
+    {
+      "index": 5,
+      "sahneId": "tekamolo_tahmin",
+      "lang": "tr",
+      "text": "Günlük kısa cümlelerde de yer ifadesi zaman ve tarzdan sonra gelir; yeri öne çekme.",
+      "startMs": 35492,
+      "endMs": 41536,
+      "startFrame": 1065,
+      "endFrame": 1246
+    },
+    {
+      "index": 6,
+      "sahneId": "tekamolo_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Yarın severek Berlin'e gidiyorum' hangisi doğal? Ich fahre morgen gerne nach Berlin mi, nach Berlin morgen gerne mi? Düşün!",
+      "startMs": 41756,
+      "endMs": 52929,
+      "startFrame": 1253,
+      "endFrame": 1588
+    },
+    {
+      "index": 7,
+      "sahneId": "tekamolo_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich fahre morgen gerne nach Berlin! Önce zaman morgen, sonra tarz gerne, en sonda yer nach Berlin!",
+      "startMs": 54479,
+      "endMs": 64795,
+      "startFrame": 1634,
+      "endFrame": 1944
+    }
+  ]
+}

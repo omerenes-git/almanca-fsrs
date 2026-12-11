@@ -1,0 +1,189 @@
+{
+  "id": "u01-alt-05-fiil-2-konum",
+  "unite": "unite-01",
+  "baslik": "Cümle Dizimi: Fiil 2. Konumda (V2)",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 62976,
+  "durationInFrames": 1890,
+  "sahneler": [
+    {
+      "id": "v2_donusum",
+      "baslik": "1. Fiil Çivili",
+      "altyaziBaslik": "Ich wohne in Berlin. ↔ In Berlin wohne ich. ↔ Bist du müde?",
+      "ornekDe": "In Berlin wohne ich.",
+      "startMs": 220,
+      "endMs": 18943,
+      "startFrame": 7,
+      "endFrame": 568,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "v2_donusum",
+          "lang": "tr",
+          "text": "Almancanın altın kuralı şudur: bildirme cümlesinde çekimli fiil her zaman ikinci sıraya çivilidir!",
+          "startMs": 220,
+          "endMs": 8182,
+          "startFrame": 7,
+          "endFrame": 245
+        },
+        {
+          "index": 2,
+          "sahneId": "v2_donusum",
+          "lang": "tr",
+          "text": "In Berlin başa gelirse wohne ikinci yerde kalır, ich üçe kayar! Evet-hayır sorusunda ise fiil başa gelir: Bist du müde?",
+          "startMs": 8422,
+          "endMs": 18583,
+          "startFrame": 253,
+          "endFrame": 557
+        }
+      ]
+    },
+    {
+      "id": "v2_tahmin",
+      "baslik": "2. Zaman Başta Tuzağı",
+      "altyaziBaslik": "Zaman Başa Gelince Özne Fiilin Arkasına Geçer",
+      "ornekDe": "Heute bin ich müde.",
+      "startMs": 18943,
+      "endMs": 46505,
+      "startFrame": 568,
+      "endFrame": 1395,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "v2_tahmin",
+          "lang": "tr",
+          "text": "Vurgu için cümleye heute yani 'bugün' sözcüğüyle başlarsak fiil yine ikinci sırada kalmalıdır.",
+          "startMs": 18943,
+          "endMs": 26343,
+          "startFrame": 568,
+          "endFrame": 790
+        },
+        {
+          "index": 4,
+          "sahneId": "v2_tahmin",
+          "lang": "tr",
+          "text": "Tahmin et: 'Bugün yorgunum' hangisi doğru? Heute bin ich müde mi, Heute ich bin müde mi? Düşün!",
+          "startMs": 26563,
+          "endMs": 35218,
+          "startFrame": 797,
+          "endFrame": 1057
+        },
+        {
+          "index": 5,
+          "sahneId": "v2_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Heute bin ich müde! İlk sırayı heute aldığı için bin ikide kalır ve ich üçüncü sıraya geçer.",
+          "startMs": 36768,
+          "endMs": 46145,
+          "startFrame": 1103,
+          "endFrame": 1384
+        }
+      ]
+    },
+    {
+      "id": "v2_ozet",
+      "baslik": "3. Tek Çekimli Fiil",
+      "altyaziBaslik": "İki Çekimli Fiil Yan Yana Olmaz · V2 Bildirme / V1 Soru",
+      "ornekDe": "Mein Name ist Murat.",
+      "startMs": 46505,
+      "endMs": 62976,
+      "startFrame": 1395,
+      "endFrame": 1890,
+      "segmentler": [
+        {
+          "index": 6,
+          "sahneId": "v2_ozet",
+          "lang": "tr",
+          "text": "Bir cümlede iki çekimli fiil asla yan yana gelmez: 'ist heiße' veya 'bin komme' yanlıştır!",
+          "startMs": 46505,
+          "endMs": 54480,
+          "startFrame": 1395,
+          "endFrame": 1634
+        },
+        {
+          "index": 7,
+          "sahneId": "v2_ozet",
+          "lang": "tr",
+          "text": "Özetle bildirmede çekimli fiil daima 2. konumda, evet-hayır sorusunda ise 1. konumda durur!",
+          "startMs": 54720,
+          "endMs": 62576,
+          "startFrame": 1642,
+          "endFrame": 1877
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "v2_donusum",
+      "lang": "tr",
+      "text": "Almancanın altın kuralı şudur: bildirme cümlesinde çekimli fiil her zaman ikinci sıraya çivilidir!",
+      "startMs": 220,
+      "endMs": 8182,
+      "startFrame": 7,
+      "endFrame": 245
+    },
+    {
+      "index": 2,
+      "sahneId": "v2_donusum",
+      "lang": "tr",
+      "text": "In Berlin başa gelirse wohne ikinci yerde kalır, ich üçe kayar! Evet-hayır sorusunda ise fiil başa gelir: Bist du müde?",
+      "startMs": 8422,
+      "endMs": 18583,
+      "startFrame": 253,
+      "endFrame": 557
+    },
+    {
+      "index": 3,
+      "sahneId": "v2_tahmin",
+      "lang": "tr",
+      "text": "Vurgu için cümleye heute yani 'bugün' sözcüğüyle başlarsak fiil yine ikinci sırada kalmalıdır.",
+      "startMs": 18943,
+      "endMs": 26343,
+      "startFrame": 568,
+      "endFrame": 790
+    },
+    {
+      "index": 4,
+      "sahneId": "v2_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Bugün yorgunum' hangisi doğru? Heute bin ich müde mi, Heute ich bin müde mi? Düşün!",
+      "startMs": 26563,
+      "endMs": 35218,
+      "startFrame": 797,
+      "endFrame": 1057
+    },
+    {
+      "index": 5,
+      "sahneId": "v2_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Heute bin ich müde! İlk sırayı heute aldığı için bin ikide kalır ve ich üçüncü sıraya geçer.",
+      "startMs": 36768,
+      "endMs": 46145,
+      "startFrame": 1103,
+      "endFrame": 1384
+    },
+    {
+      "index": 6,
+      "sahneId": "v2_ozet",
+      "lang": "tr",
+      "text": "Bir cümlede iki çekimli fiil asla yan yana gelmez: 'ist heiße' veya 'bin komme' yanlıştır!",
+      "startMs": 46505,
+      "endMs": 54480,
+      "startFrame": 1395,
+      "endFrame": 1634
+    },
+    {
+      "index": 7,
+      "sahneId": "v2_ozet",
+      "lang": "tr",
+      "text": "Özetle bildirmede çekimli fiil daima 2. konumda, evet-hayır sorusunda ise 1. konumda durur!",
+      "startMs": 54720,
+      "endMs": 62576,
+      "startFrame": 1642,
+      "endFrame": 1877
+    }
+  ]
+}

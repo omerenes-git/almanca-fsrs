@@ -1,0 +1,293 @@
+{
+  "id": "u13-perfekt-haben",
+  "unite": "unite-13",
+  "baslik": "Perfekt I: haben ve Düzenli Fiiller",
+  "fps": 30,
+  "motor": "gemini-2.5-flash-preview-tts/Zephyr",
+  "totalMs": 146292,
+  "durationInFrames": 4389,
+  "sahneler": [
+    {
+      "id": "kopru",
+      "baslik": "1. Köprü",
+      "altyaziBaslik": "Türkçeden Almancaya: Tek Fiilden İki Parçaya",
+      "ornekDe": "Ich habe gestern einen Kaffee gekauft.",
+      "startMs": 220,
+      "endMs": 22173,
+      "startFrame": 7,
+      "endFrame": 665,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "kopru",
+          "lang": "tr",
+          "text": "Türkçede 'Dün bir kahve aldım' derken, geçmiş zaman tek bir fiille biter.",
+          "startMs": 220,
+          "endMs": 6320,
+          "startFrame": 7,
+          "endFrame": 190
+        },
+        {
+          "index": 2,
+          "sahneId": "kopru",
+          "lang": "tr",
+          "text": "Almanca konuşma dilinde ise dünü anlatırken Perfekt kullanılır ve fiil iki parçaya ayrılır: çekimli haben ikinci sıraya, Partizip II ise cümlenin en sonuna gider: Ich habe gestern einen Kaffee gekauft.",
+          "startMs": 6580,
+          "endMs": 21793,
+          "startFrame": 197,
+          "endFrame": 654
+        }
+      ]
+    },
+    {
+      "id": "sandvic",
+      "baslik": "2. Sandviç",
+      "altyaziBaslik": "Partizip II Sandviçi: ge- + Gövde + -t / -et",
+      "ornekDe": "Er hat im Büro gearbeitet.",
+      "startMs": 22173,
+      "endMs": 53477,
+      "startFrame": 665,
+      "endFrame": 1604,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "sandvic",
+          "lang": "tr",
+          "text": "Düzenli fiilde Partizip II üretmek çok kolaydır; şu sandviç formülünü kur: başa ge-, ortaya fiilin gövdesi, sona -t! machen → gemacht, kaufen → gekauft, lernen → gelernt.",
+          "startMs": 22173,
+          "endMs": 36583,
+          "startFrame": 665,
+          "endFrame": 1097
+        },
+        {
+          "index": 4,
+          "sahneId": "sandvic",
+          "lang": "tr",
+          "text": "Küçük bir söyleyiş tuzağı var: gövde -t, -d veya -fn ile bitiyorsa araya -e- girer ve sonu -et olur: arbeiten → gearbeitet, warten → gewartet, öffnen → geöffnet.",
+          "startMs": 36843,
+          "endMs": 53097,
+          "startFrame": 1105,
+          "endFrame": 1593
+        }
+      ]
+    },
+    {
+      "id": "ge_yok_tahmin",
+      "baslik": "3. ge- Yok!",
+      "altyaziBaslik": "İki İstisna (-ieren ve Ayrılmaz Önekler) + Tahmin",
+      "ornekDe": "Wir haben Berlin besucht.",
+      "startMs": 53477,
+      "endMs": 96656,
+      "startFrame": 1604,
+      "endFrame": 2900,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "ge_yok_tahmin",
+          "lang": "tr",
+          "text": "Peki her düzenli fiil ge- alır mı? Hayır! İki grupta ge- ön eki kesinlikle yoktur: -ieren ile biten fiiller ve be-, ver-, er- gibi ayrılmaz ön ekliler.",
+          "startMs": 53477,
+          "endMs": 67720,
+          "startFrame": 1604,
+          "endFrame": 2032
+        },
+        {
+          "index": 6,
+          "sahneId": "ge_yok_tahmin",
+          "lang": "tr",
+          "text": "Hadi test edelim: 'Berlin'i ziyaret ettik' derken besuchen fiilinin Partizip II hâli hangisi doğru? gebesucht mı, yoksa besucht mı? Düşün!",
+          "startMs": 67940,
+          "endMs": 79952,
+          "startFrame": 2038,
+          "endFrame": 2399
+        },
+        {
+          "index": 7,
+          "sahneId": "ge_yok_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: besucht! Wir haben Berlin besucht. Çünkü be- ayrılmaz ön ektir, ge- almaz. Aynı şekilde telefonieren de telefoniert olur; getelefoniert denmez!",
+          "startMs": 81502,
+          "endMs": 96276,
+          "startFrame": 2445,
+          "endFrame": 2888
+        }
+      ]
+    },
+    {
+      "id": "ayrilabilir",
+      "baslik": "4. Ayrılabilir",
+      "altyaziBaslik": "Ayrılabilir Fiilde ge- Ortaya Sıkışır",
+      "ornekDe": "Ich habe gestern eingekauft.",
+      "startMs": 96656,
+      "endMs": 122573,
+      "startFrame": 2900,
+      "endFrame": 3677,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "ayrilabilir",
+          "lang": "tr",
+          "text": "Ayrılabilir fiillerde ise çok net bir görüntü hatırla: ge- başa değil, ön ek ile gövdenin tam ortasına sıkışır! einkaufen → ein-ge-kauft, aufräumen → auf-ge-räumt, zumachen → zu-ge-macht.",
+          "startMs": 96656,
+          "endMs": 113886,
+          "startFrame": 2900,
+          "endFrame": 3417
+        },
+        {
+          "index": 9,
+          "sahneId": "ayrilabilir",
+          "lang": "tr",
+          "text": "Cümlede de yine en sona gider: Ich habe gestern eingekauft; Sie hat ihr Zimmer aufgeräumt.",
+          "startMs": 114126,
+          "endMs": 122193,
+          "startFrame": 3424,
+          "endFrame": 3666
+        }
+      ]
+    },
+    {
+      "id": "soru_olumsuz",
+      "baslik": "5. Soru & Özet",
+      "altyaziBaslik": "Soru Sırası, Olumsuz ve Altın Özet",
+      "ornekDe": "Hast du gestern gearbeitet?",
+      "startMs": 122573,
+      "endMs": 146292,
+      "startFrame": 3677,
+      "endFrame": 4389,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "soru_olumsuz",
+          "lang": "tr",
+          "text": "Evet/hayır sorusunda haben birinci sıraya geçer: Hast du gestern gearbeitet? Olumsuzda ise nicht ya da kein, Partizip II'nin hemen önünde durur: Ich habe keinen Kaffee gekauft.",
+          "startMs": 122573,
+          "endMs": 136622,
+          "startFrame": 3677,
+          "endFrame": 4099
+        },
+        {
+          "index": 11,
+          "sahneId": "soru_olumsuz",
+          "lang": "tr",
+          "text": "Özet tek cümle: Çekimli haben başta ya da ikinci sırada, değişmeyen Partizip II her zaman cümlenin en sonunda!",
+          "startMs": 136862,
+          "endMs": 145872,
+          "startFrame": 4106,
+          "endFrame": 4376
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "kopru",
+      "lang": "tr",
+      "text": "Türkçede 'Dün bir kahve aldım' derken, geçmiş zaman tek bir fiille biter.",
+      "startMs": 220,
+      "endMs": 6320,
+      "startFrame": 7,
+      "endFrame": 190
+    },
+    {
+      "index": 2,
+      "sahneId": "kopru",
+      "lang": "tr",
+      "text": "Almanca konuşma dilinde ise dünü anlatırken Perfekt kullanılır ve fiil iki parçaya ayrılır: çekimli haben ikinci sıraya, Partizip II ise cümlenin en sonuna gider: Ich habe gestern einen Kaffee gekauft.",
+      "startMs": 6580,
+      "endMs": 21793,
+      "startFrame": 197,
+      "endFrame": 654
+    },
+    {
+      "index": 3,
+      "sahneId": "sandvic",
+      "lang": "tr",
+      "text": "Düzenli fiilde Partizip II üretmek çok kolaydır; şu sandviç formülünü kur: başa ge-, ortaya fiilin gövdesi, sona -t! machen → gemacht, kaufen → gekauft, lernen → gelernt.",
+      "startMs": 22173,
+      "endMs": 36583,
+      "startFrame": 665,
+      "endFrame": 1097
+    },
+    {
+      "index": 4,
+      "sahneId": "sandvic",
+      "lang": "tr",
+      "text": "Küçük bir söyleyiş tuzağı var: gövde -t, -d veya -fn ile bitiyorsa araya -e- girer ve sonu -et olur: arbeiten → gearbeitet, warten → gewartet, öffnen → geöffnet.",
+      "startMs": 36843,
+      "endMs": 53097,
+      "startFrame": 1105,
+      "endFrame": 1593
+    },
+    {
+      "index": 5,
+      "sahneId": "ge_yok_tahmin",
+      "lang": "tr",
+      "text": "Peki her düzenli fiil ge- alır mı? Hayır! İki grupta ge- ön eki kesinlikle yoktur: -ieren ile biten fiiller ve be-, ver-, er- gibi ayrılmaz ön ekliler.",
+      "startMs": 53477,
+      "endMs": 67720,
+      "startFrame": 1604,
+      "endFrame": 2032
+    },
+    {
+      "index": 6,
+      "sahneId": "ge_yok_tahmin",
+      "lang": "tr",
+      "text": "Hadi test edelim: 'Berlin'i ziyaret ettik' derken besuchen fiilinin Partizip II hâli hangisi doğru? gebesucht mı, yoksa besucht mı? Düşün!",
+      "startMs": 67940,
+      "endMs": 79952,
+      "startFrame": 2038,
+      "endFrame": 2399
+    },
+    {
+      "index": 7,
+      "sahneId": "ge_yok_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: besucht! Wir haben Berlin besucht. Çünkü be- ayrılmaz ön ektir, ge- almaz. Aynı şekilde telefonieren de telefoniert olur; getelefoniert denmez!",
+      "startMs": 81502,
+      "endMs": 96276,
+      "startFrame": 2445,
+      "endFrame": 2888
+    },
+    {
+      "index": 8,
+      "sahneId": "ayrilabilir",
+      "lang": "tr",
+      "text": "Ayrılabilir fiillerde ise çok net bir görüntü hatırla: ge- başa değil, ön ek ile gövdenin tam ortasına sıkışır! einkaufen → ein-ge-kauft, aufräumen → auf-ge-räumt, zumachen → zu-ge-macht.",
+      "startMs": 96656,
+      "endMs": 113886,
+      "startFrame": 2900,
+      "endFrame": 3417
+    },
+    {
+      "index": 9,
+      "sahneId": "ayrilabilir",
+      "lang": "tr",
+      "text": "Cümlede de yine en sona gider: Ich habe gestern eingekauft; Sie hat ihr Zimmer aufgeräumt.",
+      "startMs": 114126,
+      "endMs": 122193,
+      "startFrame": 3424,
+      "endFrame": 3666
+    },
+    {
+      "index": 10,
+      "sahneId": "soru_olumsuz",
+      "lang": "tr",
+      "text": "Evet/hayır sorusunda haben birinci sıraya geçer: Hast du gestern gearbeitet? Olumsuzda ise nicht ya da kein, Partizip II'nin hemen önünde durur: Ich habe keinen Kaffee gekauft.",
+      "startMs": 122573,
+      "endMs": 136622,
+      "startFrame": 3677,
+      "endFrame": 4099
+    },
+    {
+      "index": 11,
+      "sahneId": "soru_olumsuz",
+      "lang": "tr",
+      "text": "Özet tek cümle: Çekimli haben başta ya da ikinci sırada, değişmeyen Partizip II her zaman cümlenin en sonunda!",
+      "startMs": 136862,
+      "endMs": 145872,
+      "startFrame": 4106,
+      "endFrame": 4376
+    }
+  ]
+}

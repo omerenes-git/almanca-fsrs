@@ -1,0 +1,255 @@
+{
+  "surum": 3,
+  "id": "u01-alt-02-duzenli-fiiller",
+  "unite": "unite-01",
+  "sahneler": [
+    {
+      "id": "cekim_sandvic",
+      "baslik": "1. Gövde + Ek",
+      "altyaziBaslik": "ich -e · du -st · er/sie/es -t · wir/sie/Sie -en · ihr -t",
+      "ornekDe": "Ich wohne in Berlin.",
+      "startMs": 220,
+      "endMs": 18132,
+      "sablon": "formul_sandvic",
+      "veri": {
+        "ustBaslik": "Düzenli Fiil Çekimi (kommen / wohnen)",
+        "etiket": "Gövde + Kişi Eki",
+        "parcalar": [
+          { "metin": "komm / wohn", "alt": "mastardan -en at", "rol": "notr", "gosterMs": 600 },
+          { "metin": "-e / -st / -t", "alt": "ich · du · er/sie/es", "rol": "acc", "gosterMs": 4200 },
+          { "metin": "-en / -t / -en", "alt": "wir · ihr · sie/Sie", "rol": "ok", "gosterMs": 9520 }
+        ],
+        "sonuc": { "metin": "ich komme", "alt": "1. tekil (-e)", "gosterMs": 6200 },
+        "ornekler": [
+          { "on": "du ", "vurgulu": "kommst", "gosterMs": 7200 },
+          { "on": "er ", "vurgulu": "kommt", "gosterMs": 8200 },
+          { "on": "wir ", "vurgulu": "wohnen", "gosterMs": 12200 }
+        ],
+        "istisna": {
+          "kural": "ihr → -t:",
+          "aciklama": " er ve ihr aynı eki alır → ",
+          "ornekler": "ihr wohnt · Sie kommen",
+          "gosterMs": 14000
+        }
+      }
+    },
+    {
+      "id": "heissen_tahmin",
+      "baslik": "2. -ß Tuzağı",
+      "altyaziBaslik": "heißen: du heißt (Ekstra s Gelmez!)",
+      "ornekDe": "Wie heißt du?",
+      "startMs": 18132,
+      "endMs": 47235,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Kural: Gövde -ß / -s / -z İle Biterse",
+            "rol": "warn",
+            "gosterMs": 18500,
+            "parcalar": [
+              { "metin": "heiß + ", "rol": "notr" },
+              { "metin": "-t", "rol": "ok", "altCizgi": true },
+              { "metin": " (du formunda -s düşer!)", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "Karşılaştırma: du vs er/sie",
+            "rol": "acc",
+            "gosterMs": 22500,
+            "parcalar": [
+              { "metin": "ich heiße · du ", "rol": "notr" },
+              { "metin": "heißt", "rol": "acc", "altCizgi": true },
+              { "metin": " · er ", "rol": "notr" },
+              { "metin": "heißt", "rol": "acc" }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Senin adın ne?“ hangisi doğru?",
+          "secenekler": [
+            { "id": "dogru", "metin": "Wie heißt du?" },
+            { "id": "yanlis", "metin": "Wie heißst du?" }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Gövde zaten -ß ile bittiği için du formunda yalnız -t eklenir: du heißt.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! -ß zaten s sesi taşır; ekstra s konmaz, doğrusu: Wie heißt du?",
+          "kilitDurum": "Cevap: Wie heißt du?",
+          "kilitMesaj": "Doğru cevap: Wie heißt du? (du heißt = er heißt)",
+          "soruBasMs": 26622,
+          "geriSayimBasMs": 35268,
+          "geriSayimBitMs": 36818,
+          "cevapBasMs": 36818
+        }
+      }
+    },
+    {
+      "id": "in_aus_ozet",
+      "baslik": "3. in vs aus",
+      "altyaziBaslik": "wohnen in + Şehir · kommen aus + Ülke/Şehir",
+      "ornekDe": "Ich komme aus der Türkei.",
+      "startMs": 47235,
+      "endMs": 69510,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Oturulan Yer: wohnen + in",
+            "rol": "acc",
+            "gosterMs": 47600,
+            "parcalar": [
+              { "metin": "Ich wohne ", "rol": "notr" },
+              { "metin": "in", "rol": "acc", "altCizgi": true },
+              { "metin": " Berlin. (nach değil!)", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "Köken: kommen + aus",
+            "rol": "ok",
+            "gosterMs": 57697,
+            "parcalar": [
+              { "metin": "Ich komme ", "rol": "notr" },
+              { "metin": "aus", "rol": "ok", "altCizgi": true },
+              { "metin": " der Türkei. (von değil!)", "rol": "notr" }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 62500,
+        "ozetParcalar": [
+          { "metin": "Ekler: ", "rol": "notr" },
+          { "metin": "-e / -st / -t / -en", "rol": "acc" },
+          { "metin": " · heißen → ", "rol": "notr" },
+          { "metin": "du heißt", "rol": "warn" },
+          { "metin": " · ", "rol": "notr" },
+          { "metin": "wohnen in · kommen aus", "rol": "ok" }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "cekim_sandvic",
+      "lang": "tr",
+      "text": "Düzenli fiillerde mastardaki -en atılır, kalan gövdeye kişi eki gelir: ich komme, du kommst, er kommt!",
+      "startMs": 220,
+      "endMs": 9280,
+      "startFrame": 7,
+      "endFrame": 278
+    },
+    {
+      "index": 2,
+      "sahneId": "cekim_sandvic",
+      "lang": "tr",
+      "text": "wir ve Sie formlarında ek -en olarak kalır: wir wohnen, ihr wohnt, Sie kommen.",
+      "startMs": 9520,
+      "endMs": 17772,
+      "startFrame": 286,
+      "endFrame": 533
+    },
+    {
+      "index": 3,
+      "sahneId": "heissen_tahmin",
+      "lang": "tr",
+      "text": "heißen fiilinin gövdesi zaten -ß sesiyle biter; bu yüzden du çekiminde önemli bir ayrıntı vardır.",
+      "startMs": 18132,
+      "endMs": 26402,
+      "startFrame": 544,
+      "endFrame": 792
+    },
+    {
+      "index": 4,
+      "sahneId": "heissen_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Senin adın ne?' derken hangisi doğru? Wie heißt du mu, Wie heißst du mu? Düşün!",
+      "startMs": 26622,
+      "endMs": 35268,
+      "startFrame": 799,
+      "endFrame": 1058
+    },
+    {
+      "index": 5,
+      "sahneId": "heissen_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Wie heißt du! Gövdede zaten ß olduğu için sadece -t eklenir, böylece du ve er aynı olur.",
+      "startMs": 36818,
+      "endMs": 46875,
+      "startFrame": 1105,
+      "endFrame": 1406
+    },
+    {
+      "index": 6,
+      "sahneId": "in_aus_ozet",
+      "lang": "tr",
+      "text": "Oturulan yer için wohnen ile in kullanılır: Ich wohne in Berlin. Köken için ise kommen ile aus gelir!",
+      "startMs": 47235,
+      "endMs": 57457,
+      "startFrame": 1417,
+      "endFrame": 1724
+    },
+    {
+      "index": 7,
+      "sahneId": "in_aus_ozet",
+      "lang": "tr",
+      "text": "Ich komme aus der Türkei! Özetle ekler -e, -st, -t, -en; heißen'da ekstra s yok!",
+      "startMs": 57697,
+      "endMs": 69110,
+      "startFrame": 1731,
+      "endFrame": 2073
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "Düzenli Fiil Çekim Matrisi (kommen / wohnen / heißen)",
+    "aciklama": "Fiili ve özneyi seç; fiil sonundaki kişi ekinin nasıl değiştiğini incele.",
+    "gruplar": [
+      {
+        "etiket": "Fiil",
+        "secenekler": [
+          { "id": "kommen", "etiket": "kommen (gelmek)" },
+          { "id": "wohnen", "etiket": "wohnen (oturmak)" },
+          { "id": "heissen", "etiket": "heißen (adı olmak)" }
+        ]
+      },
+      {
+        "etiket": "Kişi",
+        "secenekler": [
+          { "id": "ich", "etiket": "ich" },
+          { "id": "du", "etiket": "du" },
+          { "id": "er", "etiket": "er/sie" },
+          { "id": "wir", "etiket": "wir/Sie" }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "kommen|ich": { "de": "Ich komme aus Izmir.", "vurgu": "komme", "tr": "İzmir'den geliyorum.", "kural": "ich → -e · köken için aus." },
+      "kommen|du": { "de": "Du kommst aus Spanien.", "vurgu": "kommst", "tr": "İspanya'dan geliyorsun.", "kural": "du → -st." },
+      "kommen|er": { "de": "Er kommt aus der Türkei.", "vurgu": "kommt", "tr": "O Türkiye'den geliyor.", "kural": "er/sie/es → -t." },
+      "kommen|wir": { "de": "Wir kommen aus Ankara.", "vurgu": "kommen", "tr": "Ankara'dan geliyoruz.", "kural": "wir/sie/Sie → -en." },
+      "wohnen|ich": { "de": "Ich wohne in Berlin.", "vurgu": "wohne", "tr": "Berlin'de oturuyorum.", "kural": "ich → -e · oturulan yer için in." },
+      "wohnen|du": { "de": "Du wohnst in München.", "vurgu": "wohnst", "tr": "Münih'te oturuyorsun.", "kural": "du → -st." },
+      "wohnen|er": { "de": "Er wohnt in Köln.", "vurgu": "wohnt", "tr": "O Köln'de oturuyor.", "kural": "er/sie/es → -t." },
+      "wohnen|wir": { "de": "Wir wohnen in Hamburg.", "vurgu": "wohnen", "tr": "Hamburg'da oturuyoruz.", "kural": "wir/sie/Sie → -en." },
+      "heissen|ich": { "de": "Ich heiße Murat.", "vurgu": "heiße", "tr": "Benim adım Murat.", "kural": "ich → -e." },
+      "heissen|du": { "de": "Du heißt Ayşe.", "vurgu": "heißt", "tr": "Senin adın Ayşe.", "kural": "-ß kökünde du yalnız -t alır (ekstra s yok)." },
+      "heissen|er": { "de": "Sie heißt Anna.", "vurgu": "heißt", "tr": "Onun (kadın) adı Anna.", "kural": "er/sie/es → -t." },
+      "heissen|wir": { "de": "Wir heißen Müller.", "vurgu": "heißen", "tr": "Bizim soyadımız Müller.", "kural": "wir/sie/Sie → -en." }
+    },
+    "cumleKur": [
+      {
+        "tr": "Senin adın Murat.",
+        "kelimeler": ["Du", "heißt", "Murat."],
+        "kural": "heißen kökünde -ß olduğu için du formunda heißt yazılır."
+      },
+      {
+        "tr": "Ben Berlin'de oturuyorum.",
+        "kelimeler": ["Ich", "wohne", "in", "Berlin."],
+        "kural": "ich → wohne (-e) · şehirde oturmak: wohnen in."
+      }
+    ]
+  }
+}

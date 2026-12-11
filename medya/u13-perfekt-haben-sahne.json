@@ -1,0 +1,586 @@
+{
+  "surum": 3,
+  "id": "u13-perfekt-haben",
+  "unite": "unite-13",
+  "sahneler": [
+    {
+      "id": "kopru",
+      "baslik": "1. Köprü",
+      "altyaziBaslik": "Türkçeden Almancaya: Tek Fiilden İki Parçaya",
+      "ornekDe": "Ich habe gestern einen Kaffee gekauft.",
+      "startMs": 220,
+      "endMs": 22173,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "Tek fiilden iki parçaya: Satzklammer",
+        "etiket": "Ünite 13 · Perfekt",
+        "trParca": "Dün bir kahve",
+        "trFiil": "aldım",
+        "slotlar": [
+          {
+            "metin": "Ich",
+            "alt": "1. Özne",
+            "rol": "notr",
+            "gosterMs": 8500
+          },
+          {
+            "metin": "habe",
+            "alt": "2. Yardımcı",
+            "rol": "acc",
+            "gosterMs": 11200,
+            "odakBitMs": 15800
+          },
+          {
+            "metin": "gestern…",
+            "alt": "Orta alan",
+            "rol": "notr",
+            "gosterMs": 13200
+          },
+          {
+            "metin": "gekauft.",
+            "alt": "SON",
+            "rol": "ok",
+            "gosterMs": 15000,
+            "odakBitMs": 21500
+          }
+        ],
+        "parantezBaslik": "Satzklammer (Cümle Çerçevesi)",
+        "parantezBasMs": 15200,
+        "parantezBitMs": 18500
+      }
+    },
+    {
+      "id": "sandvic",
+      "baslik": "2. Sandviç",
+      "altyaziBaslik": "Partizip II Sandviçi: ge- + Gövde + -t / -et",
+      "ornekDe": "Er hat im Büro gearbeitet.",
+      "startMs": 22173,
+      "endMs": 53477,
+      "sablon": "formul_sandvic",
+      "veri": {
+        "ustBaslik": "Partizip II Sandviçi",
+        "etiket": "Düzenli Fiiller",
+        "parcalar": [
+          {
+            "metin": "ge-",
+            "alt": "ön ek",
+            "rol": "warn",
+            "gosterMs": 25200
+          },
+          {
+            "metin": "mach",
+            "alt": "gövde",
+            "rol": "notr",
+            "gosterMs": 26600
+          },
+          {
+            "metin": "-t",
+            "alt": "son ek",
+            "rol": "ok",
+            "gosterMs": 27900
+          }
+        ],
+        "sonuc": {
+          "metin": "gemacht",
+          "alt": "Partizip II",
+          "gosterMs": 29200
+        },
+        "ornekler": [
+          {
+            "on": "kaufen → ",
+            "vurgulu": "gekauft",
+            "gosterMs": 31200
+          },
+          {
+            "on": "lernen → ",
+            "vurgulu": "gelernt",
+            "gosterMs": 33400
+          }
+        ],
+        "istisna": {
+          "kural": "-t / -d / -fn",
+          "aciklama": " gövde sonu → araya -e- gelir (-et)",
+          "ornekler": "gearbeitet · gewartet · geöffnet",
+          "gosterMs": 37200
+        }
+      }
+    },
+    {
+      "id": "ge_yok_tahmin",
+      "baslik": "3. ge- Yok!",
+      "altyaziBaslik": "İki İstisna (-ieren ve Ayrılmaz Önekler) + Tahmin",
+      "ornekDe": "Wir haben Berlin besucht.",
+      "startMs": 53477,
+      "endMs": 96656,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "-ieren (ge- YOK)",
+            "on": "telefonieren → ",
+            "vurgulu": "telefoniert",
+            "rol": "warn",
+            "gosterMs": 56000
+          },
+          {
+            "baslik": "be- / ver- / er-",
+            "on": "bezahlen → ",
+            "vurgulu": "bezahlt",
+            "rol": "acc",
+            "gosterMs": 60500
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Berlin’i ziyaret ettik“ (besuchen)",
+          "secenekler": [
+            {
+              "id": "yanlis",
+              "metin": "gebesucht"
+            },
+            {
+              "id": "dogru",
+              "metin": "besucht"
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun ya da geri sayımı bekle.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! be- ayrılmaz önek olduğu için ge- almaz.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! be- ayrılmaz önek olduğu için doğru biçim besucht.",
+          "kilitDurum": "Cevap: besucht",
+          "kilitMesaj": "Doğru cevap: Wir haben Berlin besucht (ge- yok!).",
+          "soruBasMs": 67940,
+          "geriSayimBasMs": 78200,
+          "geriSayimBitMs": 81502,
+          "cevapBasMs": 81502
+        }
+      }
+    },
+    {
+      "id": "ayrilabilir",
+      "baslik": "4. Ayrılabilir",
+      "altyaziBaslik": "Ayrılabilir Fiilde ge- Ortaya Sıkışır",
+      "ornekDe": "Ich habe gestern eingekauft.",
+      "startMs": 96656,
+      "endMs": 122573,
+      "sablon": "araya_sikis",
+      "veri": {
+        "ustBaslik": "Ayrılabilir Fiil: ",
+        "ustOnEk": "ein",
+        "ustGovde": "kaufen",
+        "etiket": "ge- araya sıkışır!",
+        "onEk": {
+          "metin": "ein",
+          "alt": "ön ek"
+        },
+        "ortaEk": {
+          "metin": "+ ge +",
+          "alt": "ortaya!"
+        },
+        "govdeEk": {
+          "metin": "kauft",
+          "alt": "gövde + t"
+        },
+        "ayrilmaMs": 100500,
+        "sonuc": "eingekauft",
+        "ornekler": [
+          {
+            "bas": "auf",
+            "orta": "ge",
+            "son": "räumt"
+          },
+          {
+            "bas": "zu",
+            "orta": "ge",
+            "son": "macht"
+          }
+        ],
+        "ornekGosterMs": 106000,
+        "cumleGosterMs": 114126,
+        "cumleParcalari": [
+          {
+            "metin": "Ich ",
+            "rol": "notr"
+          },
+          {
+            "metin": "habe",
+            "rol": "acc"
+          },
+          {
+            "metin": " gestern ",
+            "rol": "notr"
+          },
+          {
+            "metin": "eingekauft",
+            "rol": "ok"
+          },
+          {
+            "metin": ".",
+            "rol": "notr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "soru_olumsuz",
+      "baslik": "5. Soru & Özet",
+      "altyaziBaslik": "Soru Sırası, Olumsuz ve Altın Özet",
+      "ornekDe": "Hast du gestern gearbeitet?",
+      "startMs": 122573,
+      "endMs": 146292,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Evet / Hayır Sorusu (Pos 1)",
+            "rol": "acc",
+            "gosterMs": 123000,
+            "parcalar": [
+              {
+                "metin": "Hast",
+                "rol": "acc",
+                "altCizgi": true
+              },
+              {
+                "metin": " du gestern ",
+                "rol": "notr"
+              },
+              {
+                "metin": "gearbeitet",
+                "rol": "ok"
+              },
+              {
+                "metin": "?",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Olumsuz (nicht / kein → Partizip önü)",
+            "rol": "notr",
+            "gosterMs": 129000,
+            "parcalar": [
+              {
+                "metin": "Ich ",
+                "rol": "notr"
+              },
+              {
+                "metin": "habe",
+                "rol": "acc"
+              },
+              {
+                "metin": " ",
+                "rol": "notr"
+              },
+              {
+                "metin": "keinen",
+                "rol": "warn",
+                "altCizgi": true
+              },
+              {
+                "metin": " Kaffee ",
+                "rol": "notr"
+              },
+              {
+                "metin": "gekauft",
+                "rol": "ok"
+              },
+              {
+                "metin": ".",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 136862,
+        "ozetParcalar": [
+          {
+            "metin": "Çekimli ",
+            "rol": "notr"
+          },
+          {
+            "metin": "haben",
+            "rol": "acc"
+          },
+          {
+            "metin": " başta / 2. sırada · ",
+            "rol": "notr"
+          },
+          {
+            "metin": "Partizip II",
+            "rol": "ok"
+          },
+          {
+            "metin": " her zaman EN SONDA!",
+            "rol": "notr"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "kopru",
+      "lang": "tr",
+      "text": "Türkçede 'Dün bir kahve aldım' derken, geçmiş zaman tek bir fiille biter.",
+      "startMs": 220,
+      "endMs": 6320
+    },
+    {
+      "index": 2,
+      "sahneId": "kopru",
+      "lang": "tr",
+      "text": "Almanca konuşma dilinde ise dünü anlatırken Perfekt kullanılır ve fiil iki parçaya ayrılır: çekimli haben ikinci sıraya, Partizip II ise cümlenin en sonuna gider: Ich habe gestern einen Kaffee gekauft.",
+      "startMs": 6580,
+      "endMs": 21793
+    },
+    {
+      "index": 3,
+      "sahneId": "sandvic",
+      "lang": "tr",
+      "text": "Düzenli fiilde Partizip II üretmek çok kolaydır; şu sandviç formülünü kur: başa ge-, ortaya fiilin gövdesi, sona -t! machen → gemacht, kaufen → gekauft, lernen → gelernt.",
+      "startMs": 22173,
+      "endMs": 36583
+    },
+    {
+      "index": 4,
+      "sahneId": "sandvic",
+      "lang": "tr",
+      "text": "Küçük bir söyleyiş tuzağı var: gövde -t, -d veya -fn ile bitiyorsa araya -e- girer ve sonu -et olur: arbeiten → gearbeitet, warten → gewartet, öffnen → geöffnet.",
+      "startMs": 36843,
+      "endMs": 53097
+    },
+    {
+      "index": 5,
+      "sahneId": "ge_yok_tahmin",
+      "lang": "tr",
+      "text": "Peki her düzenli fiil ge- alır mı? Hayır! İki grupta ge- ön eki kesinlikle yoktur: -ieren ile biten fiiller ve be-, ver-, er- gibi ayrılmaz ön ekliler.",
+      "startMs": 53477,
+      "endMs": 67720
+    },
+    {
+      "index": 6,
+      "sahneId": "ge_yok_tahmin",
+      "lang": "tr",
+      "text": "Hadi test edelim: 'Berlin'i ziyaret ettik' derken besuchen fiilinin Partizip II hâli hangisi doğru? gebesucht mı, yoksa besucht mı? Düşün!",
+      "startMs": 67940,
+      "endMs": 79952
+    },
+    {
+      "index": 7,
+      "sahneId": "ge_yok_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: besucht! Wir haben Berlin besucht. Çünkü be- ayrılmaz ön ektir, ge- almaz. Aynı şekilde telefonieren de telefoniert olur; getelefoniert denmez!",
+      "startMs": 81502,
+      "endMs": 96276
+    },
+    {
+      "index": 8,
+      "sahneId": "ayrilabilir",
+      "lang": "tr",
+      "text": "Ayrılabilir fiillerde ise çok net bir görüntü hatırla: ge- başa değil, ön ek ile gövdenin tam ortasına sıkışır! einkaufen → ein-ge-kauft, aufräumen → auf-ge-räumt, zumachen → zu-ge-macht.",
+      "startMs": 96656,
+      "endMs": 113886
+    },
+    {
+      "index": 9,
+      "sahneId": "ayrilabilir",
+      "lang": "tr",
+      "text": "Cümlede de yine en sona gider: Ich habe gestern eingekauft; Sie hat ihr Zimmer aufgeräumt.",
+      "startMs": 114126,
+      "endMs": 122193
+    },
+    {
+      "index": 10,
+      "sahneId": "soru_olumsuz",
+      "lang": "tr",
+      "text": "Evet/hayır sorusunda haben birinci sıraya geçer: Hast du gestern gearbeitet? Olumsuzda ise nicht ya da kein, Partizip II'nin hemen önünde durur: Ich habe keinen Kaffee gekauft.",
+      "startMs": 122573,
+      "endMs": 136622
+    },
+    {
+      "index": 11,
+      "sahneId": "soru_olumsuz",
+      "lang": "tr",
+      "text": "Özet tek cümle: Çekimli haben başta ya da ikinci sırada, değişmeyen Partizip II her zaman cümlenin en sonunda!",
+      "startMs": 136862,
+      "endMs": 145872
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "Präsens → Perfekt FLIP Laboratuvarı",
+    "aciklama": "Şimdiki zamandan Perfekt’e geç; tek fiilin nasıl haben + Partizip II olarak ikiye ayrıldığını izle.",
+    "durumlar": [
+      {
+        "id": "prasens",
+        "etiket": "Şimdi (Präsens)",
+        "kural": "Şimdiki zamanda tek çekimli fiil (kaufe) 2. sıradadır.",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "kaufe",
+            "alt": "2 · Tek fiil",
+            "rol": "acc"
+          },
+          {
+            "id": "zaman",
+            "metin": "heute",
+            "alt": "Zaman",
+            "rol": "notr"
+          },
+          {
+            "id": "nesne",
+            "metin": "einen Kaffee.",
+            "alt": "Nesne",
+            "rol": "notr"
+          }
+        ]
+      },
+      {
+        "id": "perfekt",
+        "etiket": "Geçmiş (Perfekt)",
+        "kural": "Perfekt’te haben 2. sırayı alır; asıl fiil ge- + gövde + -t (gekauft) olarak EN SONA uçar!",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "habe",
+            "alt": "2 · Yardımcı",
+            "rol": "acc"
+          },
+          {
+            "id": "zaman",
+            "metin": "gestern",
+            "alt": "Zaman",
+            "rol": "notr"
+          },
+          {
+            "id": "nesne",
+            "metin": "einen Kaffee",
+            "alt": "Nesne",
+            "rol": "notr"
+          },
+          {
+            "id": "partizip",
+            "metin": "gekauft.",
+            "alt": "SON · Partizip II",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "soru",
+        "etiket": "Perfekt Soru",
+        "kural": "Soruda çekimli haben 1. sıraya geçer; Partizip II (gekauft) yerinden kıpırdamaz: EN SONDA!",
+        "parcalar": [
+          {
+            "id": "fiil",
+            "metin": "Hast",
+            "alt": "1 · Yardımcı başa",
+            "rol": "acc"
+          },
+          {
+            "id": "ozne",
+            "metin": "du",
+            "alt": "2 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "zaman",
+            "metin": "gestern",
+            "alt": "Zaman",
+            "rol": "notr"
+          },
+          {
+            "id": "nesne",
+            "metin": "einen Kaffee",
+            "alt": "Nesne",
+            "rol": "notr"
+          },
+          {
+            "id": "partizip",
+            "metin": "gekauft?",
+            "alt": "SON · Partizip II",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "ayrilir",
+        "etiket": "Ayrılabilir (ein-ge-kauft)",
+        "kural": "Ayrılabilir fiilde ge- önekle gövdenin arasına sıkışır: eingekauft!",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "habe",
+            "alt": "2 · Yardımcı",
+            "rol": "acc"
+          },
+          {
+            "id": "zaman",
+            "metin": "gestern",
+            "alt": "Zaman",
+            "rol": "notr"
+          },
+          {
+            "id": "nesne",
+            "metin": "im Supermarkt",
+            "alt": "Yer",
+            "rol": "notr"
+          },
+          {
+            "id": "partizip",
+            "metin": "eingekauft.",
+            "alt": "SON · ein+ge+kauft",
+            "rol": "warn"
+          }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "Dün bir kahve aldım.",
+        "kelimeler": [
+          "Ich",
+          "habe",
+          "gestern",
+          "einen",
+          "Kaffee",
+          "gekauft."
+        ],
+        "kural": "haben 2. sırada çekilir, gekauft (ge- + kauf + -t) en sonda yer alır."
+      },
+      {
+        "tr": "Berlin’i ziyaret ettik. (besuchen — dikkat: ge- yok!)",
+        "kelimeler": [
+          "Wir",
+          "haben",
+          "Berlin",
+          "besucht."
+        ],
+        "kural": "be- ayrılmaz önek olduğu için Partizip II gebesucht değil besucht olur!"
+      }
+    ]
+  }
+}

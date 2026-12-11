@@ -1,0 +1,283 @@
+{
+  "surum": 3,
+  "id": "u22-alt-05-dativ-edatlari",
+  "unite": "unite-22",
+  "sahneler": [
+    {
+      "id": "yedi_dativ_tablo",
+      "baslik": "1. 7 Sabit Dativ Edatı",
+      "altyaziBaslik": "aus · bei · mit · nach · seit · von · zu (beim · vom · zum · zur)",
+      "ornekDe": "Er fährt mit dem Fahrrad zur Arbeit.",
+      "startMs": 220,
+      "endMs": 25260,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Her Zaman Dativ İsteyen 7 Edat",
+        "etiket": "Wo/Wohin Dinlemez!",
+        "sutunlar": ["Edat", "Anlam", "Örnek"],
+        "satirlar": [
+          {
+            "gosterMs": 600,
+            "odakBasMs": 1200,
+            "odakBitMs": 7000,
+            "rol": "acc",
+            "hucreler": ["aus · von · bei", "-den / yanında", "aus der Türkei · beim Arzt"]
+          },
+          {
+            "gosterMs": 5000,
+            "odakBasMs": 7000,
+            "odakBitMs": 11834,
+            "rol": "ok",
+            "hucreler": ["mit · nach · seit · zu", "ile / sonra / -dır / -e", "mit dem Bus · zur Post"]
+          },
+          {
+            "gosterMs": 12074,
+            "odakBasMs": 12074,
+            "odakBitMs": 24900,
+            "rol": "warn",
+            "hucreler": [
+              "Kaynaşmalar",
+              { "metin": "beim · vom · zum · zur", "rol": "warn" },
+              "bei dem · von dem · zu dem · zu der"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 16000,
+          "rol": "acc",
+          "parcalar": [
+            { "metin": "Soru değişse de hâl değişmez: ", "rol": "notr" },
+            { "metin": "mit / bei / von / zu / aus / nach / seit → DAİMA Dativ", "rol": "acc" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "seit_tahmin",
+      "baslik": "2. seit + Präsens & -n",
+      "altyaziBaslik": "seit + Dativ Çoğul (-n) + Şimdiki Zaman (Präsens)",
+      "ornekDe": "Ich lerne seit zwei Jahren Deutsch.",
+      "startMs": 25260,
+      "endMs": 56896,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "seit + Şimdiki Zaman (Präsens)",
+            "rol": "ok",
+            "gosterMs": 25600,
+            "parcalar": [
+              { "metin": "Ich ", "rol": "notr" },
+              { "metin": "lerne", "rol": "ok", "altCizgi": true },
+              { "metin": " seit einem Jahr Deutsch. (sürüyor!)", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "Dativ Çoğulda İsim Sonuna -n",
+            "rol": "warn",
+            "gosterMs": 29500,
+            "parcalar": [
+              { "metin": "zwei Jahre → seit zwei ", "rol": "notr" },
+              { "metin": "Jahren", "rol": "warn", "altCizgi": true },
+              { "metin": " · mit den ", "rol": "notr" },
+              { "metin": "Kindern", "rol": "warn" }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „İki yıldır Almanca öğreniyorum“ hangisi doğru?",
+          "secenekler": [
+            { "id": "dogru", "metin": "Ich lerne seit zwei Jahren Deutsch." },
+            { "id": "yanlis", "metin": "Ich habe seit zwei Jahre gelernt." }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Süregelen eylemde seit + Präsens (lerne) ve Dativ çoğul -n (Jahren) kullanılır.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! seit ile Perfekt değil Präsens kullanılır ve çoğul Jahre → Jahren olur.",
+          "kilitDurum": "Cevap: lerne seit zwei Jahren",
+          "kilitMesaj": "Doğru cevap: Ich lerne seit zwei Jahren Deutsch.",
+          "soruBasMs": 34167,
+          "geriSayimBasMs": 45288,
+          "geriSayimBitMs": 46838,
+          "cevapBasMs": 46838
+        }
+      }
+    },
+    {
+      "id": "dativ_ozet",
+      "baslik": "3. Artikel Özeti",
+      "altyaziBaslik": "Eril/Nötr: dem (einem) · Dişil: der (einer) · Çoğul: den + -n",
+      "ornekDe": "Ich wohne bei meinen Eltern.",
+      "startMs": 56896,
+      "endMs": 72331,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Tekil Dativ Ekleri",
+            "rol": "acc",
+            "gosterMs": 57200,
+            "parcalar": [
+              { "metin": "der/das → ", "rol": "notr" },
+              { "metin": "dem / einem", "rol": "acc" },
+              { "metin": " · die → ", "rol": "notr" },
+              { "metin": "der / einer", "rol": "warn" }
+            ]
+          },
+          {
+            "baslik": "Çoğul Dativ (den + -n)",
+            "rol": "ok",
+            "gosterMs": 62000,
+            "parcalar": [
+              { "metin": "mit den ", "rol": "notr" },
+              { "metin": "Kindern", "rol": "ok" },
+              { "metin": " · bei meinen ", "rol": "notr" },
+              { "metin": "Eltern", "rol": "ok" }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 68090,
+        "ozetParcalar": [
+          { "metin": "aus · bei · mit · nach · seit · von · zu", "rol": "acc" },
+          { "metin": " → Düşünmeden ", "rol": "notr" },
+          { "metin": "Dativ (dem / der / den + -n)", "rol": "ok" }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "yedi_dativ_tablo",
+      "lang": "tr",
+      "text": "aus, bei, mit, nach, seit, von, zu — bu yedi edat her zaman Dativ ister!",
+      "startMs": 220,
+      "endMs": 11834,
+      "startFrame": 7,
+      "endFrame": 355
+    },
+    {
+      "index": 2,
+      "sahneId": "yedi_dativ_tablo",
+      "lang": "tr",
+      "text": "Kaynaşmalar: bei dem = beim, von dem = vom, zu dem = zum, zu der = zur.",
+      "startMs": 12074,
+      "endMs": 24900,
+      "startFrame": 362,
+      "endFrame": 747
+    },
+    {
+      "index": 3,
+      "sahneId": "seit_tahmin",
+      "lang": "tr",
+      "text": "Türkçede 'iki yıldır öğreniyorum' dediğimiz yapıda iki tuzak birden vardır: zaman seçimi ve Dativ çoğul eki!",
+      "startMs": 25260,
+      "endMs": 33947,
+      "startFrame": 758,
+      "endFrame": 1018
+    },
+    {
+      "index": 4,
+      "sahneId": "seit_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'İki yıldır Almanca öğreniyorum' hangisi doğru? Ich lerne seit zwei Jahren Deutsch mı, Ich habe seit zwei Jahre gelernt mı? Düşün!",
+      "startMs": 34167,
+      "endMs": 45288,
+      "startFrame": 1025,
+      "endFrame": 1359
+    },
+    {
+      "index": 5,
+      "sahneId": "seit_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich lerne seit zwei Jahren Deutsch! Eylem sürdüğü için Präsens kullanılır ve Jahre sonuna -n alır.",
+      "startMs": 46838,
+      "endMs": 56536,
+      "startFrame": 1405,
+      "endFrame": 1696
+    },
+    {
+      "index": 6,
+      "sahneId": "dativ_ozet",
+      "lang": "tr",
+      "text": "Dativ'de eril ve nötr dem, dişil der, çoğul ise den ve isim sonuna -n alır: mit den Kindern.",
+      "startMs": 56896,
+      "endMs": 67850,
+      "startFrame": 1707,
+      "endFrame": 2036
+    },
+    {
+      "index": 7,
+      "sahneId": "dativ_ozet",
+      "lang": "tr",
+      "text": "Bu yedi edatı gördüğün an düşünmeden Dativ çek!",
+      "startMs": 68090,
+      "endMs": 71931,
+      "startFrame": 2043,
+      "endFrame": 2158
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "7 Sabit Dativ Edatı × Artikel Dönüştürücü",
+    "aciklama": "Dativ edatını ve ismin cinsiyetini seç; kaynaşma ve -n çoğul ekinin nasıl oluştuğunu gör.",
+    "gruplar": [
+      {
+        "etiket": "Edat",
+        "secenekler": [
+          { "id": "mit", "etiket": "mit" },
+          { "id": "bei", "etiket": "bei" },
+          { "id": "von", "etiket": "von" },
+          { "id": "zu", "etiket": "zu" },
+          { "id": "seit", "etiket": "seit" }
+        ]
+      },
+      {
+        "etiket": "İsim / Artikel",
+        "secenekler": [
+          { "id": "der", "etiket": "der (eril)" },
+          { "id": "die", "etiket": "die (dişil)" },
+          { "id": "das", "etiket": "das (nötr)" },
+          { "id": "pl", "etiket": "die (çoğul)" }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "mit|der": { "art": "der", "de": "Ich spreche mit dem Bruder.", "vurgu": "mit dem", "tr": "Erkek kardeşimle konuşuyorum.", "kural": "mit + Dativ eril → dem." },
+      "mit|die": { "art": "die", "de": "Sie fährt mit der U-Bahn.", "vurgu": "mit der", "tr": "Metro ile gidiyor.", "kural": "mit + Dativ dişil → der." },
+      "mit|das": { "art": "das", "de": "Er fährt mit dem Fahrrad.", "vurgu": "mit dem", "tr": "Bisikletle gidiyor.", "kural": "mit + Dativ nötr → dem." },
+      "mit|pl": { "art": "die", "de": "Wir spielen mit den Kindern.", "vurgu": "Kindern", "tr": "Çocuklarla oynuyoruz.", "kural": "Dativ çoğul → den + isim sonuna -n." },
+      "bei|der": { "art": "der", "de": "Er ist beim Friseur.", "vurgu": "beim", "tr": "Şu an berberde.", "kural": "bei + dem = beim." },
+      "bei|die": { "art": "die", "de": "Sie arbeitet bei der Firma.", "vurgu": "bei der", "tr": "Şirkette çalışıyor.", "kural": "bei + Dativ dişil → der." },
+      "bei|das": { "art": "das", "de": "Ich bin beim Essen.", "vurgu": "beim", "tr": "Yemekteyim.", "kural": "bei + dem = beim." },
+      "bei|pl": { "art": "die", "de": "Ich wohne bei meinen Eltern.", "vurgu": "meinen Eltern", "tr": "Anne-babamın yanında oturuyorum.", "kural": "Dativ çoğul: meinen Eltern." },
+      "von|der": { "art": "der", "de": "Ich komme gerade vom Arzt.", "vurgu": "vom", "tr": "Az önce doktordan geliyorum.", "kural": "von + dem = vom." },
+      "von|die": { "art": "die", "de": "Das ist von meiner Schwester.", "vurgu": "meiner", "tr": "Bu kız kardeşimden.", "kural": "von + Dativ dişil → -er." },
+      "von|das": { "art": "das", "de": "Er kommt vom Bahnhof.", "vurgu": "vom", "tr": "İstasyondan geliyor.", "kural": "von + dem = vom (der Bahnhof)." },
+      "von|pl": { "art": "die", "de": "Grüße von den Freunden!", "vurgu": "Freunden", "tr": "Arkadaşlardan selamlar!", "kural": "Dativ çoğul → den + -n." },
+      "zu|der": { "art": "der", "de": "Wir gehen zum Bahnhof.", "vurgu": "zum", "tr": "İstasyona gidiyoruz.", "kural": "zu + dem = zum." },
+      "zu|die": { "art": "die", "de": "Ich gehe jetzt zur Post.", "vurgu": "zur", "tr": "Şimdi postaneye gidiyorum.", "kural": "zu + der = zur." },
+      "zu|das": { "art": "das", "de": "Ich fahre zum Kino.", "vurgu": "zum", "tr": "Sinemaya gidiyorum.", "kural": "zu + dem = zum (das Kino)." },
+      "zu|pl": { "art": "die", "de": "Ich gehe zu den Nachbarn.", "vurgu": "Nachbarn", "tr": "Komşulara gidiyorum.", "kural": "zu + Dativ çoğul → zu den + -n." },
+      "seit|der": { "art": "der", "de": "Seit dem Unfall fährt er vorsichtig.", "vurgu": "Seit dem", "tr": "Kazadan beri dikkatli sürüyor.", "kural": "seit + Dativ eril → dem." },
+      "seit|die": { "art": "die", "de": "Sie arbeitet seit einer Woche hier.", "vurgu": "einer", "tr": "Bir haftadır burada çalışıyor.", "kural": "seit + Dativ dişil → einer + Präsens." },
+      "seit|das": { "art": "das", "de": "Ich lerne seit einem Jahr Deutsch.", "vurgu": "einem", "tr": "Bir yıldır Almanca öğreniyorum.", "kural": "seit + Dativ nötr → einem + Präsens." },
+      "seit|pl": { "art": "die", "de": "Wir wohnen seit drei Jahren in Köln.", "vurgu": "Jahren", "tr": "Üç yıldır Köln'de oturuyoruz.", "kural": "Dativ çoğul → Jahre sonuna -n alır: Jahren." }
+    },
+    "cumleKur": [
+      {
+        "tr": "İki yıldır Almanca öğreniyorum.",
+        "kelimeler": ["Ich", "lerne", "seit", "zwei", "Jahren", "Deutsch."],
+        "kural": "seit + Präsens (lerne) ve Dativ çoğul -n (Jahren)."
+      },
+      {
+        "tr": "Şimdi postaneye gidiyorum.",
+        "kelimeler": ["Ich", "gehe", "jetzt", "zur", "Post."],
+        "kural": "zu + die Post (Dativ) → zur Post."
+      }
+    ]
+  }
+}

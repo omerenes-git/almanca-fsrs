@@ -1,0 +1,293 @@
+{
+  "id": "u02-aile",
+  "unite": "unite-02",
+  "baslik": "Aile ve Yakın Çevre: haben, İyelik Zamirleri ve Artikel",
+  "fps": 30,
+  "motor": "gemini-2.5-pro-preview-tts/Zephyr",
+  "totalMs": 129162,
+  "durationInFrames": 3875,
+  "sahneler": [
+    {
+      "id": "haben_matris",
+      "baslik": "1. haben",
+      "altyaziBaslik": "haben Fiili (Var / Sahip Olmak)",
+      "ornekDe": "Ich habe zwei Brüder.",
+      "startMs": 220,
+      "endMs": 24130,
+      "startFrame": 7,
+      "endFrame": 724,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "haben_matris",
+          "lang": "tr",
+          "text": "Aileni anlatırken 'kardeşim var' demek için sein değil haben kullanılır: ich habe, wir ve Sie haben, ihr habt.",
+          "startMs": 220,
+          "endMs": 10926,
+          "startFrame": 7,
+          "endFrame": 328
+        },
+        {
+          "index": 2,
+          "sahneId": "haben_matris",
+          "lang": "tr",
+          "text": "Dikkat: du ve er/sie/es çekiminde b harfi düşer — du hast, er hat! Örnek: Ich habe zwei Brüder; Hast du Geschwister?",
+          "startMs": 11166,
+          "endMs": 23770,
+          "startFrame": 335,
+          "endFrame": 713
+        }
+      ]
+    },
+    {
+      "id": "artikel_matris",
+      "baslik": "2. Artikel",
+      "altyaziBaslik": "Belirli (der/die/das), Belirsiz (ein/eine) ve Olumsuz (kein)",
+      "ornekDe": "Ich habe keine Kinder.",
+      "startMs": 24130,
+      "endMs": 49199,
+      "startFrame": 724,
+      "endFrame": 1476,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "artikel_matris",
+          "lang": "tr",
+          "text": "Almancada her ismin artikeli vardır: eril der, dişil die, nötr das, çoğul yine die! Belirsizde ein ve eine, olumsuzda kein ve keine kullanılır.",
+          "startMs": 24130,
+          "endMs": 39114,
+          "startFrame": 724,
+          "endFrame": 1173
+        },
+        {
+          "index": 4,
+          "sahneId": "artikel_matris",
+          "lang": "tr",
+          "text": "Çoğulda ein yoktur ama olumsuzda keine vardır: Ich habe keine Kinder. Dişil ve çoğul her zaman -e sonunu alır!",
+          "startMs": 39354,
+          "endMs": 48839,
+          "startFrame": 1181,
+          "endFrame": 1465
+        }
+      ]
+    },
+    {
+      "id": "iyelik_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "İyelikte Cinsiyet Uyumu ve Aktif Tahmin",
+      "ornekDe": "Das ist meine Mutter.",
+      "startMs": 49199,
+      "endMs": 81548,
+      "startFrame": 1476,
+      "endFrame": 2446,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "iyelik_tahmin",
+          "lang": "tr",
+          "text": "İyelik zamiri arkasındaki ismin cinsiyetine uyar: eril ve nötrde mein Vater, mein Kind; dişil ve çoğulda -e gelir: meine Mutter, meine Eltern!",
+          "startMs": 49199,
+          "endMs": 60886,
+          "startFrame": 1476,
+          "endFrame": 1827
+        },
+        {
+          "index": 6,
+          "sahneId": "iyelik_tahmin",
+          "lang": "tr",
+          "text": "Test edelim: 'Bu benim annem' derken hangisi doğru? Das ist mein Mutter mı, yoksa Das ist meine Mutter mı? Düşün!",
+          "startMs": 61106,
+          "endMs": 69343,
+          "startFrame": 1833,
+          "endFrame": 2080
+        },
+        {
+          "index": 7,
+          "sahneId": "iyelik_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Das ist meine Mutter! Çünkü die Mutter dişildir ve iyelik zamiri -e alır. Ayrıca 'annem' derken iyeliği asla unutma!",
+          "startMs": 70893,
+          "endMs": 81188,
+          "startFrame": 2127,
+          "endFrame": 2436
+        }
+      ]
+    },
+    {
+      "id": "iyelik_tablo",
+      "baslik": "4. İyelikler",
+      "altyaziBaslik": "Tüm Kişilerde İyelik Zamirleri (mein..Ihr)",
+      "ornekDe": "Unsere Eltern sind nett.",
+      "startMs": 81548,
+      "endMs": 105688,
+      "startFrame": 2446,
+      "endFrame": 3171,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "iyelik_tablo",
+          "lang": "tr",
+          "text": "Tüm iyelikler aynı mantıkla çalışır: ich mein, du dein, erkek er için sein, kadın sie için ihr!",
+          "startMs": 81548,
+          "endMs": 91647,
+          "startFrame": 2446,
+          "endFrame": 2749
+        },
+        {
+          "index": 9,
+          "sahneId": "iyelik_tablo",
+          "lang": "tr",
+          "text": "Çoğulda wir unser, ihr euer — dikkat -e gelince eure olur — onlar ihr, resmî Sie ise büyük harfle Ihr!",
+          "startMs": 91887,
+          "endMs": 105328,
+          "startFrame": 2757,
+          "endFrame": 3160
+        }
+      ]
+    },
+    {
+      "id": "cogul_ozet",
+      "baslik": "5. Çoğul & Özet",
+      "altyaziBaslik": "Çoğul Yolları (die) ve Altın Özet",
+      "ornekDe": "Die Kinder sind zehn Jahre alt.",
+      "startMs": 105688,
+      "endMs": 129162,
+      "startFrame": 3171,
+      "endFrame": 3875,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "cogul_ozet",
+          "lang": "tr",
+          "text": "Almancada çoğul tek ekle yapılmaz: Schwestern, Freunde, Kinder, Brüder, Autos gibi beş yol vardır ama çoğulun artikeli her zaman die'dir!",
+          "startMs": 105688,
+          "endMs": 118129,
+          "startFrame": 3171,
+          "endFrame": 3544
+        },
+        {
+          "index": 11,
+          "sahneId": "cogul_ozet",
+          "lang": "tr",
+          "text": "Özet: haben çekiminde hast ve hat'ı bil, dişil ve çoğulda -e ekini unutma, her ismi artikeli ve çoğuluyla öğren!",
+          "startMs": 118369,
+          "endMs": 128762,
+          "startFrame": 3551,
+          "endFrame": 3863
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "haben_matris",
+      "lang": "tr",
+      "text": "Aileni anlatırken 'kardeşim var' demek için sein değil haben kullanılır: ich habe, wir ve Sie haben, ihr habt.",
+      "startMs": 220,
+      "endMs": 10926,
+      "startFrame": 7,
+      "endFrame": 328
+    },
+    {
+      "index": 2,
+      "sahneId": "haben_matris",
+      "lang": "tr",
+      "text": "Dikkat: du ve er/sie/es çekiminde b harfi düşer — du hast, er hat! Örnek: Ich habe zwei Brüder; Hast du Geschwister?",
+      "startMs": 11166,
+      "endMs": 23770,
+      "startFrame": 335,
+      "endFrame": 713
+    },
+    {
+      "index": 3,
+      "sahneId": "artikel_matris",
+      "lang": "tr",
+      "text": "Almancada her ismin artikeli vardır: eril der, dişil die, nötr das, çoğul yine die! Belirsizde ein ve eine, olumsuzda kein ve keine kullanılır.",
+      "startMs": 24130,
+      "endMs": 39114,
+      "startFrame": 724,
+      "endFrame": 1173
+    },
+    {
+      "index": 4,
+      "sahneId": "artikel_matris",
+      "lang": "tr",
+      "text": "Çoğulda ein yoktur ama olumsuzda keine vardır: Ich habe keine Kinder. Dişil ve çoğul her zaman -e sonunu alır!",
+      "startMs": 39354,
+      "endMs": 48839,
+      "startFrame": 1181,
+      "endFrame": 1465
+    },
+    {
+      "index": 5,
+      "sahneId": "iyelik_tahmin",
+      "lang": "tr",
+      "text": "İyelik zamiri arkasındaki ismin cinsiyetine uyar: eril ve nötrde mein Vater, mein Kind; dişil ve çoğulda -e gelir: meine Mutter, meine Eltern!",
+      "startMs": 49199,
+      "endMs": 60886,
+      "startFrame": 1476,
+      "endFrame": 1827
+    },
+    {
+      "index": 6,
+      "sahneId": "iyelik_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Bu benim annem' derken hangisi doğru? Das ist mein Mutter mı, yoksa Das ist meine Mutter mı? Düşün!",
+      "startMs": 61106,
+      "endMs": 69343,
+      "startFrame": 1833,
+      "endFrame": 2080
+    },
+    {
+      "index": 7,
+      "sahneId": "iyelik_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Das ist meine Mutter! Çünkü die Mutter dişildir ve iyelik zamiri -e alır. Ayrıca 'annem' derken iyeliği asla unutma!",
+      "startMs": 70893,
+      "endMs": 81188,
+      "startFrame": 2127,
+      "endFrame": 2436
+    },
+    {
+      "index": 8,
+      "sahneId": "iyelik_tablo",
+      "lang": "tr",
+      "text": "Tüm iyelikler aynı mantıkla çalışır: ich mein, du dein, erkek er için sein, kadın sie için ihr!",
+      "startMs": 81548,
+      "endMs": 91647,
+      "startFrame": 2446,
+      "endFrame": 2749
+    },
+    {
+      "index": 9,
+      "sahneId": "iyelik_tablo",
+      "lang": "tr",
+      "text": "Çoğulda wir unser, ihr euer — dikkat -e gelince eure olur — onlar ihr, resmî Sie ise büyük harfle Ihr!",
+      "startMs": 91887,
+      "endMs": 105328,
+      "startFrame": 2757,
+      "endFrame": 3160
+    },
+    {
+      "index": 10,
+      "sahneId": "cogul_ozet",
+      "lang": "tr",
+      "text": "Almancada çoğul tek ekle yapılmaz: Schwestern, Freunde, Kinder, Brüder, Autos gibi beş yol vardır ama çoğulun artikeli her zaman die'dir!",
+      "startMs": 105688,
+      "endMs": 118129,
+      "startFrame": 3171,
+      "endFrame": 3544
+    },
+    {
+      "index": 11,
+      "sahneId": "cogul_ozet",
+      "lang": "tr",
+      "text": "Özet: haben çekiminde hast ve hat'ı bil, dişil ve çoğulda -e ekini unutma, her ismi artikeli ve çoğuluyla öğren!",
+      "startMs": 118369,
+      "endMs": 128762,
+      "startFrame": 3551,
+      "endFrame": 3863
+    }
+  ]
+}

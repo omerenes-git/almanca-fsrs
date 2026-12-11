@@ -1,0 +1,266 @@
+{
+  "surum": 3,
+  "id": "u01-alt-05-fiil-2-konum",
+  "unite": "unite-01",
+  "sahneler": [
+    {
+      "id": "v2_donusum",
+      "baslik": "1. Fiil Çivili",
+      "altyaziBaslik": "Ich wohne in Berlin. ↔ In Berlin wohne ich. ↔ Bist du müde?",
+      "ornekDe": "In Berlin wohne ich.",
+      "startMs": 220,
+      "endMs": 18943,
+      "sablon": "donusum",
+      "veri": {
+        "ustBaslik": "Çekimli Fiil 2. Konumda (V2) vs Soruda 1. Konumda (V1)",
+        "durumlar": [
+          {
+            "ms": 220,
+            "etiket": "Özne Başta → Fiil 2. sırada",
+            "aciklama": "Bildirme cümlesinde çekimli fiil (wohne) her zaman 2. konumda çivilidir.",
+            "parcalar": [
+              { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+              { "id": "fiil", "metin": "wohne", "alt": "2 · FİİL", "rol": "acc" },
+              { "id": "yer", "metin": "in Berlin.", "alt": "3 · Yer", "rol": "ok" }
+            ]
+          },
+          {
+            "ms": 8422,
+            "etiket": "Yer Başta → Fiil YİNE 2. sırada!",
+            "aciklama": "In Berlin 1. sıraya gelince wohne yerinden kıpırdamaz, Ich 3. sıraya kayar!",
+            "parcalar": [
+              { "id": "yer", "metin": "In Berlin", "alt": "1 · Yer vurgusu", "rol": "warn" },
+              { "id": "fiil", "metin": "wohne", "alt": "2 · FİİL", "rol": "acc" },
+              { "id": "ozne", "metin": "ich.", "alt": "3 · Özne", "rol": "notr" }
+            ]
+          },
+          {
+            "ms": 14000,
+            "etiket": "Evet/Hayır Sorusu → Fiil 1. sırada!",
+            "aciklama": "Soru sözcüğü olmayan soruda çekimli fiil (Bist) en başa gelir.",
+            "parcalar": [
+              { "id": "fiil", "metin": "Bist", "alt": "1 · FİİL başa", "rol": "acc" },
+              { "id": "ozne", "metin": "du", "alt": "2 · Özne", "rol": "notr" },
+              { "id": "yer", "metin": "müde?", "alt": "3 · Sıfat", "rol": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "v2_tahmin",
+      "baslik": "2. Zaman Başta Tuzağı",
+      "altyaziBaslik": "Zaman Başa Gelince Özne Fiilin Arkasına Geçer",
+      "ornekDe": "Heute bin ich müde.",
+      "startMs": 18943,
+      "endMs": 46505,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "1. Sıra Doluysa (Zaman / Yer Başta)",
+            "rol": "acc",
+            "gosterMs": 19300,
+            "parcalar": [
+              { "metin": "Heute [1] ", "rol": "warn" },
+              { "metin": "bin [2]", "rol": "acc", "altCizgi": true },
+              { "metin": " ich [3] müde.", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "Yasak Sıra (İki Öğe Fiilden Önce!)",
+            "rol": "bad",
+            "gosterMs": 22500,
+            "parcalar": [
+              { "metin": "✗ Heute ich ", "rol": "bad" },
+              { "metin": "bin [3!]", "rol": "bad", "altCizgi": true },
+              { "metin": " müde.", "rol": "notr" }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Bugün yorgunum“ hangisi doğru?",
+          "secenekler": [
+            { "id": "dogru", "metin": "Heute bin ich müde." },
+            { "id": "yanlis", "metin": "Heute ich bin müde." }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Heute 1. sırayı aldığı için çekimli fiil bin 2. sırada kalır, ich 3. sıraya geçer.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! Fiilden önce en fazla 1 öğe olabilir; doğrusu: Heute bin ich müde.",
+          "kilitDurum": "Cevap: Heute bin ich müde.",
+          "kilitMesaj": "Doğru cevap: Heute bin ich müde. (Zaman [1] + Fiil [2] + Özne [3])",
+          "soruBasMs": 26563,
+          "geriSayimBasMs": 35218,
+          "geriSayimBitMs": 36768,
+          "cevapBasMs": 36768
+        }
+      }
+    },
+    {
+      "id": "v2_ozet",
+      "baslik": "3. Tek Çekimli Fiil",
+      "altyaziBaslik": "İki Çekimli Fiil Yan Yana Olmaz · V2 Bildirme / V1 Soru",
+      "ornekDe": "Mein Name ist Murat.",
+      "startMs": 46505,
+      "endMs": 62976,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Yasak: İki Çekimli Fiil Yan Yana",
+            "rol": "bad",
+            "gosterMs": 46800,
+            "parcalar": [
+              { "metin": "✗ Mein Name ist heiße Murat. → ", "rol": "bad" },
+              { "metin": "✓ Mein Name ist Murat.", "rol": "ok" }
+            ]
+          },
+          {
+            "baslik": "Yasak: sein + Başka Çekimli Fiil",
+            "rol": "warn",
+            "gosterMs": 51000,
+            "parcalar": [
+              { "metin": "✗ Du bist kommst… → ", "rol": "bad" },
+              { "metin": "✓ Du kommst aus Berlin.", "rol": "ok" }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 54720,
+        "ozetParcalar": [
+          { "metin": "Bildirme: çekimli fiil ", "rol": "notr" },
+          { "metin": "2. konumda (V2)", "rol": "acc" },
+          { "metin": " · Evet/Hayır sorusu: ", "rol": "notr" },
+          { "metin": "1. konumda (V1)", "rol": "ok" }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "v2_donusum",
+      "lang": "tr",
+      "text": "Almancanın altın kuralı şudur: bildirme cümlesinde çekimli fiil her zaman ikinci sıraya çivilidir!",
+      "startMs": 220,
+      "endMs": 8182,
+      "startFrame": 7,
+      "endFrame": 245
+    },
+    {
+      "index": 2,
+      "sahneId": "v2_donusum",
+      "lang": "tr",
+      "text": "In Berlin başa gelirse wohne ikinci yerde kalır, ich üçe kayar! Evet-hayır sorusunda ise fiil başa gelir: Bist du müde?",
+      "startMs": 8422,
+      "endMs": 18583,
+      "startFrame": 253,
+      "endFrame": 557
+    },
+    {
+      "index": 3,
+      "sahneId": "v2_tahmin",
+      "lang": "tr",
+      "text": "Vurgu için cümleye heute yani 'bugün' sözcüğüyle başlarsak fiil yine ikinci sırada kalmalıdır.",
+      "startMs": 18943,
+      "endMs": 26343,
+      "startFrame": 568,
+      "endFrame": 790
+    },
+    {
+      "index": 4,
+      "sahneId": "v2_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Bugün yorgunum' hangisi doğru? Heute bin ich müde mi, Heute ich bin müde mi? Düşün!",
+      "startMs": 26563,
+      "endMs": 35218,
+      "startFrame": 797,
+      "endFrame": 1057
+    },
+    {
+      "index": 5,
+      "sahneId": "v2_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Heute bin ich müde! İlk sırayı heute aldığı için bin ikide kalır ve ich üçüncü sıraya geçer.",
+      "startMs": 36768,
+      "endMs": 46145,
+      "startFrame": 1103,
+      "endFrame": 1384
+    },
+    {
+      "index": 6,
+      "sahneId": "v2_ozet",
+      "lang": "tr",
+      "text": "Bir cümlede iki çekimli fiil asla yan yana gelmez: 'ist heiße' veya 'bin komme' yanlıştır!",
+      "startMs": 46505,
+      "endMs": 54480,
+      "startFrame": 1395,
+      "endFrame": 1634
+    },
+    {
+      "index": 7,
+      "sahneId": "v2_ozet",
+      "lang": "tr",
+      "text": "Özetle bildirmede çekimli fiil daima 2. konumda, evet-hayır sorusunda ise 1. konumda durur!",
+      "startMs": 54720,
+      "endMs": 62576,
+      "startFrame": 1642,
+      "endFrame": 1877
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "V2 / V1 Fiil Konumu FLIP Laboratuvarı",
+    "aciklama": "Öge sırasını değiştirirken çekimli fiilin (bin / wohne) nasıl 2. sıraya kilitlendiğini gör.",
+    "durumlar": [
+      {
+        "id": "ozne_bas",
+        "etiket": "1. Özne Başta",
+        "kural": "Düz cümlede özne 1. sırada, çekimli fiil 2. sıradadır.",
+        "parcalar": [
+          { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+          { "id": "fiil", "metin": "bin", "alt": "2 · FİİL", "rol": "acc" },
+          { "id": "zaman", "metin": "heute", "alt": "3 · Zaman", "rol": "warn" },
+          { "id": "sifat", "metin": "müde.", "alt": "4 · Sıfat", "rol": "ok" }
+        ]
+      },
+      {
+        "id": "zaman_bas",
+        "etiket": "2. Zaman Başta",
+        "kural": "Heute başa geçince fiil (bin) 2. sıradan kıpırdamaz, özne (ich) 3. sıraya kayar!",
+        "parcalar": [
+          { "id": "zaman", "metin": "Heute", "alt": "1 · Zaman", "rol": "warn" },
+          { "id": "fiil", "metin": "bin", "alt": "2 · FİİL", "rol": "acc" },
+          { "id": "ozne", "metin": "ich", "alt": "3 · Özne", "rol": "notr" },
+          { "id": "sifat", "metin": "müde.", "alt": "4 · Sıfat", "rol": "ok" }
+        ]
+      },
+      {
+        "id": "soru_v1",
+        "etiket": "3. Evet/Hayır Sorusu",
+        "kural": "Evet/Hayır sorusunda çekimli fiil 1. konuma (V1) geçer!",
+        "parcalar": [
+          { "id": "fiil", "metin": "Bin", "alt": "1 · FİİL başa!", "rol": "acc" },
+          { "id": "ozne", "metin": "ich", "alt": "2 · Özne", "rol": "notr" },
+          { "id": "zaman", "metin": "heute", "alt": "3 · Zaman", "rol": "warn" },
+          { "id": "sifat", "metin": "müde?", "alt": "4 · Sıfat", "rol": "ok" }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "Bugün yorgunum. (Heute ile başla)",
+        "kelimeler": ["Heute", "bin", "ich", "müde."],
+        "kural": "Zaman başa gelince çekimli fiil bin 2. sırada kalır."
+      },
+      {
+        "tr": "Berlin'de oturuyorum. (In Berlin ile başla)",
+        "kelimeler": ["In", "Berlin", "wohne", "ich."],
+        "kural": "Yer (In Berlin) 1. öge olunca fiil (wohne) 2. sırada durur."
+      }
+    ]
+  }
+}

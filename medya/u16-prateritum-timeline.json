@@ -1,0 +1,293 @@
+{
+  "id": "u16-prateritum",
+  "unite": "unite-16",
+  "baslik": "Präteritum: Geçmiş Zaman ve Modal Fiiller",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 159859,
+  "durationInFrames": 4796,
+  "sahneler": [
+    {
+      "id": "zaman_haritasi",
+      "baslik": "1. Zaman Haritası",
+      "altyaziBaslik": "Konuşmada Perfekt, Yazıda ve 3 Özel Grupta Präteritum",
+      "ornekDe": "Gestern war ich müde, aber ich habe viel gelernt.",
+      "startMs": 220,
+      "endMs": 17200,
+      "startFrame": 7,
+      "endFrame": 516,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "zaman_haritasi",
+          "lang": "tr",
+          "text": "Almancada iki geçmiş zaman yarışır: günlük konuşmada eylemler için Perfekt kullanırız — Gestern habe ich viel gelernt.",
+          "startMs": 220,
+          "endMs": 8070,
+          "startFrame": 7,
+          "endFrame": 242
+        },
+        {
+          "index": 2,
+          "sahneId": "zaman_haritasi",
+          "lang": "tr",
+          "text": "Ancak roman ve haber dili için bir de tek kelimelik Präteritum vardır! Konuşurken ise yalnızca üç şeyi Präteritum'da söyleriz.",
+          "startMs": 8310,
+          "endMs": 16840,
+          "startFrame": 249,
+          "endFrame": 505
+        }
+      ]
+    },
+    {
+      "id": "konusma_uc",
+      "baslik": "2. war, hatte, modal",
+      "altyaziBaslik": "Konuşmada Altın Üçlü: war, hatte ve Modal Präteritum",
+      "ornekDe": "Ich hatte gestern keine Zeit.",
+      "startMs": 17200,
+      "endMs": 47614,
+      "startFrame": 516,
+      "endFrame": 1428,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "konusma_uc",
+          "lang": "tr",
+          "text": "Konuşmada Präteritum kalan altın üçlü: sein için war, haben için hatte ve altı modal fiil — konnte, musste, durfte, wollte, sollte, mochte! Üstelik ich ve er biçimi eksiz ve aynıdır.",
+          "startMs": 17200,
+          "endMs": 38231,
+          "startFrame": 516,
+          "endFrame": 1147
+        },
+        {
+          "index": 4,
+          "sahneId": "konusma_uc",
+          "lang": "tr",
+          "text": "Söylemesi Perfekt'ten kat kat kısadır: Ich war krank, wir hatten viel zu tun, er konnte leider nicht kommen!",
+          "startMs": 38471,
+          "endMs": 47254,
+          "startFrame": 1154,
+          "endFrame": 1418
+        }
+      ]
+    },
+    {
+      "id": "modal_tuzak_tahmin",
+      "baslik": "3. Modal Tuzağı",
+      "altyaziBaslik": "Modal Geçmişi: Präteritum vs Çift Mastar Tahmini",
+      "ornekDe": "Ich konnte gestern nicht kommen.",
+      "startMs": 47614,
+      "endMs": 91392,
+      "startFrame": 1428,
+      "endFrame": 2742,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "modal_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Modal fiillerin geçmişinde öğrencilerin en sık yaptığı hata, Perfekt'te gekonnt + kommen yazmaktır. Gerçekte Perfekt kurulsa bile çift mastar gelir: Ich habe arbeiten müssen. Konuşmada ise tek parça Präteritum seçilir!",
+          "startMs": 47614,
+          "endMs": 65952,
+          "startFrame": 1428,
+          "endFrame": 1979
+        },
+        {
+          "index": 6,
+          "sahneId": "modal_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Hadi seç: 'Dün gelemedim' derken hangisi doğal ve doğrudur? Ich konnte gestern nicht kommen mı, yoksa Ich habe gestern nicht gekonnt kommen mı? Düşün!",
+          "startMs": 66172,
+          "endMs": 78712,
+          "startFrame": 1985,
+          "endFrame": 2361
+        },
+        {
+          "index": 7,
+          "sahneId": "modal_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Ich konnte gestern nicht kommen! Hem Präteritum'dur hem gekonnt kommen hatasına düşmez; asıl fiil mastar olarak en sonda kalır.",
+          "startMs": 80262,
+          "endMs": 91032,
+          "startFrame": 2408,
+          "endFrame": 2731
+        }
+      ]
+    },
+    {
+      "id": "duzenli_sandvic",
+      "baslik": "4. -te / -ete",
+      "altyaziBaslik": "Yazılı Dilde Düzenli Präteritum: kök + -te / -ete",
+      "ornekDe": "Er arbeitete den ganzen Tag.",
+      "startMs": 91392,
+      "endMs": 118611,
+      "startFrame": 2742,
+      "endFrame": 3558,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "duzenli_sandvic",
+          "lang": "tr",
+          "text": "Yazılı metinlerde düzenli fiillerin Präteritum'u köke -te eki eklenerek yapılır: machen → ich machte, er machte; telefonieren → telefonierte.",
+          "startMs": 91392,
+          "endMs": 104441,
+          "startFrame": 2742,
+          "endFrame": 3133
+        },
+        {
+          "index": 9,
+          "sahneId": "duzenli_sandvic",
+          "lang": "tr",
+          "text": "Kök -t ya da -d ile bitiyorsa okunuş rahatlasın diye araya bir e girer ve -ete olur: arbeiten → Er arbeitete den ganzen Tag.",
+          "startMs": 104681,
+          "endMs": 118251,
+          "startFrame": 3140,
+          "endFrame": 3548
+        }
+      ]
+    },
+    {
+      "id": "duzensiz_ozet",
+      "baslik": "5. Düzensiz & Özet",
+      "altyaziBaslik": "Yazılı Dilde 20 Sık Düzensiz Präteritum ve Altın Özet",
+      "ornekDe": "Er ging nach Hause und las ein Buch.",
+      "startMs": 118611,
+      "endMs": 159859,
+      "startFrame": 3558,
+      "endFrame": 4796,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "duzensiz_ozet",
+          "lang": "tr",
+          "text": "Metin okurken sık karşılaşacağın düzensiz Präteritum köklerini tanı: gehen → ging, kommen → kam, fahren → fuhr, sehen → sah, lesen → las, geben → gab, bleiben → blieb, wissen → wusste!",
+          "startMs": 118611,
+          "endMs": 143815,
+          "startFrame": 3558,
+          "endFrame": 4314
+        },
+        {
+          "index": 11,
+          "sahneId": "duzensiz_ozet",
+          "lang": "tr",
+          "text": "Özet: konuşurken war, hatte ve konnte/musste üçlüsünü kullan; düzenli yazılı fiilde -te/-ete ekle; ich ve er/sie/es biçiminin her zaman eksiz ve aynı kaldığını unutma!",
+          "startMs": 144055,
+          "endMs": 159459,
+          "startFrame": 4322,
+          "endFrame": 4784
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "zaman_haritasi",
+      "lang": "tr",
+      "text": "Almancada iki geçmiş zaman yarışır: günlük konuşmada eylemler için Perfekt kullanırız — Gestern habe ich viel gelernt.",
+      "startMs": 220,
+      "endMs": 8070,
+      "startFrame": 7,
+      "endFrame": 242
+    },
+    {
+      "index": 2,
+      "sahneId": "zaman_haritasi",
+      "lang": "tr",
+      "text": "Ancak roman ve haber dili için bir de tek kelimelik Präteritum vardır! Konuşurken ise yalnızca üç şeyi Präteritum'da söyleriz.",
+      "startMs": 8310,
+      "endMs": 16840,
+      "startFrame": 249,
+      "endFrame": 505
+    },
+    {
+      "index": 3,
+      "sahneId": "konusma_uc",
+      "lang": "tr",
+      "text": "Konuşmada Präteritum kalan altın üçlü: sein için war, haben için hatte ve altı modal fiil — konnte, musste, durfte, wollte, sollte, mochte! Üstelik ich ve er biçimi eksiz ve aynıdır.",
+      "startMs": 17200,
+      "endMs": 38231,
+      "startFrame": 516,
+      "endFrame": 1147
+    },
+    {
+      "index": 4,
+      "sahneId": "konusma_uc",
+      "lang": "tr",
+      "text": "Söylemesi Perfekt'ten kat kat kısadır: Ich war krank, wir hatten viel zu tun, er konnte leider nicht kommen!",
+      "startMs": 38471,
+      "endMs": 47254,
+      "startFrame": 1154,
+      "endFrame": 1418
+    },
+    {
+      "index": 5,
+      "sahneId": "modal_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Modal fiillerin geçmişinde öğrencilerin en sık yaptığı hata, Perfekt'te gekonnt + kommen yazmaktır. Gerçekte Perfekt kurulsa bile çift mastar gelir: Ich habe arbeiten müssen. Konuşmada ise tek parça Präteritum seçilir!",
+      "startMs": 47614,
+      "endMs": 65952,
+      "startFrame": 1428,
+      "endFrame": 1979
+    },
+    {
+      "index": 6,
+      "sahneId": "modal_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Hadi seç: 'Dün gelemedim' derken hangisi doğal ve doğrudur? Ich konnte gestern nicht kommen mı, yoksa Ich habe gestern nicht gekonnt kommen mı? Düşün!",
+      "startMs": 66172,
+      "endMs": 78712,
+      "startFrame": 1985,
+      "endFrame": 2361
+    },
+    {
+      "index": 7,
+      "sahneId": "modal_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich konnte gestern nicht kommen! Hem Präteritum'dur hem gekonnt kommen hatasına düşmez; asıl fiil mastar olarak en sonda kalır.",
+      "startMs": 80262,
+      "endMs": 91032,
+      "startFrame": 2408,
+      "endFrame": 2731
+    },
+    {
+      "index": 8,
+      "sahneId": "duzenli_sandvic",
+      "lang": "tr",
+      "text": "Yazılı metinlerde düzenli fiillerin Präteritum'u köke -te eki eklenerek yapılır: machen → ich machte, er machte; telefonieren → telefonierte.",
+      "startMs": 91392,
+      "endMs": 104441,
+      "startFrame": 2742,
+      "endFrame": 3133
+    },
+    {
+      "index": 9,
+      "sahneId": "duzenli_sandvic",
+      "lang": "tr",
+      "text": "Kök -t ya da -d ile bitiyorsa okunuş rahatlasın diye araya bir e girer ve -ete olur: arbeiten → Er arbeitete den ganzen Tag.",
+      "startMs": 104681,
+      "endMs": 118251,
+      "startFrame": 3140,
+      "endFrame": 3548
+    },
+    {
+      "index": 10,
+      "sahneId": "duzensiz_ozet",
+      "lang": "tr",
+      "text": "Metin okurken sık karşılaşacağın düzensiz Präteritum köklerini tanı: gehen → ging, kommen → kam, fahren → fuhr, sehen → sah, lesen → las, geben → gab, bleiben → blieb, wissen → wusste!",
+      "startMs": 118611,
+      "endMs": 143815,
+      "startFrame": 3558,
+      "endFrame": 4314
+    },
+    {
+      "index": 11,
+      "sahneId": "duzensiz_ozet",
+      "lang": "tr",
+      "text": "Özet: konuşurken war, hatte ve konnte/musste üçlüsünü kullan; düzenli yazılı fiilde -te/-ete ekle; ich ve er/sie/es biçiminin her zaman eksiz ve aynı kaldığını unutma!",
+      "startMs": 144055,
+      "endMs": 159459,
+      "startFrame": 4322,
+      "endFrame": 4784
+    }
+  ]
+}

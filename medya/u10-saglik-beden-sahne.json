@@ -1,0 +1,754 @@
+{
+  "surum": 3,
+  "id": "u10-saglik-beden",
+  "unite": "unite-10",
+  "sahneler": [
+    {
+      "id": "weh_tun_kopru",
+      "baslik": "1. weh tun",
+      "altyaziBaslik": "weh tun + Dativ: Ağrıyan Organ Özne, Kişi Dativ",
+      "ornekDe": "Mir tut der Kopf weh.",
+      "startMs": 220,
+      "endMs": 20647,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "Organ özne, kişi Dativ! Çoğul: Mir tun die Augen weh!",
+        "etiket": "Ünite 10 · Sağlık",
+        "trParca": "Başım",
+        "trFiil": "ağrıyor",
+        "slotlar": [
+          {
+            "metin": "Mir",
+            "alt": "1. Dativ (kişi)",
+            "rol": "warn",
+            "gosterMs": 3600,
+            "odakBitMs": 7400
+          },
+          {
+            "metin": "tut",
+            "alt": "2. Çekimli fiil",
+            "rol": "acc",
+            "gosterMs": 5400,
+            "odakBitMs": 10800
+          },
+          {
+            "metin": "der Kopf",
+            "alt": "Özne (organ)",
+            "rol": "notr",
+            "gosterMs": 7000
+          },
+          {
+            "metin": "weh.",
+            "alt": "SON · Parça",
+            "rol": "ok",
+            "gosterMs": 8600,
+            "odakBitMs": 19800
+          }
+        ],
+        "parantezBaslik": "tun + die Augen (çoğul) · Ich habe Kopfschmerzen",
+        "parantezBasMs": 11025,
+        "parantezBitMs": 16500
+      }
+    },
+    {
+      "id": "imperativ_matris",
+      "baslik": "2. Imperativ",
+      "altyaziBaslik": "Emir Kipi: du / ihr / Sie ve Düzensiz Biçimler",
+      "ornekDe": "Nehmen Sie diese Tabletten!",
+      "startMs": 20647,
+      "endMs": 43693,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Emir Kipi: du · ihr · Sie",
+        "etiket": "Tavsiye & Doktor",
+        "sutunlar": [
+          "Kişi",
+          "Kural",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 21000,
+            "odakBasMs": 21500,
+            "odakBitMs": 30900,
+            "rol": "acc",
+            "hucreler": [
+              {
+                "metin": "du (sen)",
+                "rol": "acc"
+              },
+              "Kök (-st yok, özne yok)",
+              {
+                "parcalar": [
+                  {
+                    "metin": "Trink",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": " viel Wasser! · ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "Nimm! Sprich!",
+                    "rol": "warn"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 31107,
+            "odakBasMs": 31107,
+            "odakBitMs": 34400,
+            "rol": "ok",
+            "hucreler": [
+              {
+                "metin": "ihr (siz)",
+                "rol": "ok"
+              },
+              "-t çekimi (özne yok)",
+              {
+                "parcalar": [
+                  {
+                    "metin": "Nehmt",
+                    "rol": "ok"
+                  },
+                  {
+                    "metin": " die Tabletten!",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 34200,
+            "odakBasMs": 34500,
+            "odakBitMs": 39200,
+            "rol": "acc",
+            "hucreler": [
+              {
+                "metin": "Sie (resmî)",
+                "rol": "acc"
+              },
+              "Mastar + Sie (özne kalır)",
+              {
+                "parcalar": [
+                  {
+                    "metin": "Bleiben Sie",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": " zu Hause!",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 38800,
+            "odakBasMs": 39300,
+            "odakBitMs": 43500,
+            "rol": "warn",
+            "hucreler": [
+              {
+                "metin": "sein (özel)",
+                "rol": "warn"
+              },
+              "Düzensiz kalıp",
+              {
+                "parcalar": [
+                  {
+                    "metin": "Sei",
+                    "rol": "warn"
+                  },
+                  {
+                    "metin": " · ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "Seid",
+                    "rol": "warn"
+                  },
+                  {
+                    "metin": " · ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "Seien Sie!",
+                    "rol": "warn"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 39500,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "Ayrılabilir / refleksif emir: ",
+              "rol": "notr"
+            },
+            {
+              "metin": "Ruh dich aus!",
+              "rol": "warn"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "durfen_tahmin",
+      "baslik": "3. dürfen",
+      "altyaziBaslik": "Modal Fiil dürfen (İzin / Yasak) ve Aktif Tahmin",
+      "ornekDe": "Du darfst heute keinen Sport machen.",
+      "startMs": 43693,
+      "endMs": 76411,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "dürfen (İzin · ü → a)",
+            "rol": "acc",
+            "gosterMs": 44100,
+            "parcalar": [
+              {
+                "metin": "ich/er ",
+                "rol": "notr"
+              },
+              {
+                "metin": "darf",
+                "rol": "acc"
+              },
+              {
+                "metin": " · du ",
+                "rol": "notr"
+              },
+              {
+                "metin": "darfst",
+                "rol": "acc"
+              },
+              {
+                "metin": " · wir/Sie ",
+                "rol": "notr"
+              },
+              {
+                "metin": "dürfen",
+                "rol": "acc"
+              }
+            ]
+          },
+          {
+            "baslik": "müssen nicht ≠ nicht dürfen",
+            "rol": "bad",
+            "gosterMs": 50500,
+            "parcalar": [
+              {
+                "metin": "müssen nicht",
+                "rol": "warn"
+              },
+              {
+                "metin": " = gerek yok · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "nicht dürfen",
+                "rol": "bad"
+              },
+              {
+                "metin": " = YASAK!",
+                "rol": "bad"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: Doktor „Bugün spor yapmana izin yok“ diyor",
+          "secenekler": [
+            {
+              "id": "yanlis",
+              "metin": "Du musst heute keinen Sport machen."
+            },
+            {
+              "id": "dogru",
+              "metin": "Du darfst heute keinen Sport machen."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun ya da geri sayımı bekle.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Yasak her zaman nicht / kein + dürfen ile kurulur.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! müssen sadece zorunluluk; yasakta dürfen gerekir.",
+          "kilitDurum": "Cevap: darfst",
+          "kilitMesaj": "Doğru cevap: Du darfst heute keinen Sport machen.",
+          "soruBasMs": 56576,
+          "geriSayimBasMs": 66882,
+          "geriSayimBitMs": 68432,
+          "cevapBasMs": 68432
+        }
+      }
+    },
+    {
+      "id": "refleksif_matris",
+      "baslik": "4. sich",
+      "altyaziBaslik": "Refleksif Fiiller ve sich Zamiri",
+      "ornekDe": "Ich fühle mich heute viel besser.",
+      "startMs": 76411,
+      "endMs": 95844,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Refleksif Zamirler (sich fühlen)",
+        "etiket": "Ünite 10 · Refleksif",
+        "sutunlar": [
+          "Özne",
+          "Refleksif",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 77000,
+            "odakBasMs": 80500,
+            "odakBitMs": 86400,
+            "rol": "acc",
+            "hucreler": [
+              "ich · du",
+              {
+                "metin": "mich · dich",
+                "rol": "acc"
+              },
+              {
+                "parcalar": [
+                  {
+                    "metin": "Ich fühle ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "mich",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": " besser.",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 83000,
+            "odakBasMs": 83200,
+            "odakBitMs": 86400,
+            "rol": "acc",
+            "hucreler": [
+              "wir · ihr",
+              {
+                "metin": "uns · euch",
+                "rol": "acc"
+              },
+              {
+                "parcalar": [
+                  {
+                    "metin": "Wir fühlen ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "uns",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": " gut.",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 86468,
+            "odakBasMs": 86468,
+            "odakBitMs": 95600,
+            "rol": "warn",
+            "hucreler": [
+              "er/sie/es · sie · Sie",
+              {
+                "metin": "sich",
+                "rol": "warn"
+              },
+              {
+                "parcalar": [
+                  {
+                    "metin": "Setzen Sie ",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": "sich",
+                    "rol": "warn",
+                    "altCizgi": true
+                  },
+                  {
+                    "metin": ", bitte!",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 89500,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "Sık A1 refleksifler: ",
+              "rol": "warn"
+            },
+            {
+              "metin": "sich fühlen · sich ausruhen · sich setzen · sich waschen · sich freuen",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "saglik_ozet",
+      "baslik": "5. Özet",
+      "altyaziBaslik": "Refleksif Emir, Geçmiş Olsun ve Altın Özet",
+      "ornekDe": "Ruh dich aus! Gute Besserung!",
+      "startMs": 95844,
+      "endMs": 115725,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Refleksif Emir (Önek Sonda)",
+            "rol": "acc",
+            "gosterMs": 96200,
+            "parcalar": [
+              {
+                "metin": "Ruh",
+                "rol": "acc",
+                "altCizgi": true
+              },
+              {
+                "metin": " ",
+                "rol": "notr"
+              },
+              {
+                "metin": "dich",
+                "rol": "warn"
+              },
+              {
+                "metin": " ",
+                "rol": "notr"
+              },
+              {
+                "metin": "aus",
+                "rol": "ok",
+                "altCizgi": true
+              },
+              {
+                "metin": "! · Setzen Sie ",
+                "rol": "notr"
+              },
+              {
+                "metin": "sich",
+                "rol": "warn"
+              },
+              {
+                "metin": "!",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Doktor & Geçmiş Olsun",
+            "rol": "ok",
+            "gosterMs": 101800,
+            "parcalar": [
+              {
+                "metin": "Mir ",
+                "rol": "warn"
+              },
+              {
+                "metin": "tut",
+                "rol": "acc"
+              },
+              {
+                "metin": " der Kopf ",
+                "rol": "notr"
+              },
+              {
+                "metin": "weh",
+                "rol": "ok"
+              },
+              {
+                "metin": ". · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "Gute Besserung!",
+                "rol": "ok"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 105979,
+        "ozetParcalar": [
+          {
+            "metin": "Ağrıda kişi ",
+            "rol": "notr"
+          },
+          {
+            "metin": "Dativ",
+            "rol": "warn"
+          },
+          {
+            "metin": " · yasakta ",
+            "rol": "notr"
+          },
+          {
+            "metin": "dürfen",
+            "rol": "bad"
+          },
+          {
+            "metin": " · du/ihr öznesiz ",
+            "rol": "notr"
+          },
+          {
+            "metin": "emir",
+            "rol": "acc"
+          },
+          {
+            "metin": " · 3. şahısta ",
+            "rol": "notr"
+          },
+          {
+            "metin": "sich",
+            "rol": "warn"
+          },
+          {
+            "metin": "!",
+            "rol": "notr"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "weh_tun_kopru",
+      "lang": "tr",
+      "text": "Ağrıyı anlatırken organ özne, kişi Dativ olur: Mir tut der Kopf weh! Fiil tut ikinci sırada, weh en sonda.",
+      "startMs": 220,
+      "endMs": 10785
+    },
+    {
+      "index": 2,
+      "sahneId": "weh_tun_kopru",
+      "lang": "tr",
+      "text": "Organ çoğulsa fiil tun olur: Mir tun die Augen weh! Alternatif kalıp: Ich habe Kopfschmerzen.",
+      "startMs": 11025,
+      "endMs": 20287
+    },
+    {
+      "index": 3,
+      "sahneId": "imperativ_matris",
+      "lang": "tr",
+      "text": "Emir kipinde du için -st ve özne düşer: Trink viel Wasser! e → i fiillerde kök değişir: Nimm!, Sprich!",
+      "startMs": 20647,
+      "endMs": 30867
+    },
+    {
+      "index": 4,
+      "sahneId": "imperativ_matris",
+      "lang": "tr",
+      "text": "ihr'de özne düşer: Nehmt die Tabletten! Resmî Sie'de özne kalır: Bleiben Sie zu Hause! sein: Sei, Seid, Seien Sie!",
+      "startMs": 31107,
+      "endMs": 43333
+    },
+    {
+      "index": 5,
+      "sahneId": "durfen_tahmin",
+      "lang": "tr",
+      "text": "İzin ve yasak modalı dürfen: ich/er darf, du darfst; wir/Sie dürfen, ihr dürft. müssen nicht zorunlu değil, ama nicht dürfen KESİN YASAK!",
+      "startMs": 43693,
+      "endMs": 56356
+    },
+    {
+      "index": 6,
+      "sahneId": "durfen_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Bugün spor yapmana izin yok.' Du musst heute keinen Sport machen mı, yoksa Du darfst heute keinen Sport machen mı? Düşün!",
+      "startMs": 56576,
+      "endMs": 66882
+    },
+    {
+      "index": 7,
+      "sahneId": "durfen_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Du darfst heute keinen Sport machen! Yasaklar her zaman dürfen ile söylenir.",
+      "startMs": 68432,
+      "endMs": 76051
+    },
+    {
+      "index": 8,
+      "sahneId": "refleksif_matris",
+      "lang": "tr",
+      "text": "Refleksif fiillerde özne ile nesne aynıdır: ich → mich, du → dich, wir → uns, ihr → euch.",
+      "startMs": 76411,
+      "endMs": 86228
+    },
+    {
+      "index": 9,
+      "sahneId": "refleksif_matris",
+      "lang": "tr",
+      "text": "Tek fark: er, sie, es, onlar ve resmî Sie için hep sich! Ich fühle mich besser; Setzen Sie sich!",
+      "startMs": 86468,
+      "endMs": 95484
+    },
+    {
+      "index": 10,
+      "sahneId": "saglik_ozet",
+      "lang": "tr",
+      "text": "Refleksif emirde zamir fiilden hemen sonra, ayrılabilir önek sonda: Ruh dich aus! Ve geçmiş olsun: Gute Besserung!",
+      "startMs": 95844,
+      "endMs": 105739
+    },
+    {
+      "index": 11,
+      "sahneId": "saglik_ozet",
+      "lang": "tr",
+      "text": "Özet: Ağrıda kişi Dativ, yasakta dürfen, du ve ihr öznesiz emir, üçüncü şahıs refleksifte sich!",
+      "startMs": 105979,
+      "endMs": 115325
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "Sağlık: weh tun + Dativ · Imperativ · dürfen",
+    "aciklama": "Durumu ve kişiyi değiştir; tekil/çoğul weh tun ve emir kipini canlı gör.",
+    "gruplar": [
+      {
+        "id": "konu",
+        "etiket": "Yapı",
+        "secenekler": [
+          {
+            "id": "tekil",
+            "etiket": "Ağrı (tekil)"
+          },
+          {
+            "id": "cogul",
+            "etiket": "Ağrı (çoğul)"
+          },
+          {
+            "id": "emir",
+            "etiket": "Emir (Imperativ)"
+          },
+          {
+            "id": "yasak",
+            "etiket": "İzin / Yasak (dürfen)"
+          }
+        ]
+      },
+      {
+        "id": "kisi",
+        "etiket": "Kişi",
+        "secenekler": [
+          {
+            "id": "samimi",
+            "etiket": "du / ich (Samimi)"
+          },
+          {
+            "id": "resmi",
+            "etiket": "Sie (Resmî)"
+          }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "tekil|samimi": {
+        "de": "Mein Kopf tut mir weh.",
+        "vurgu": "tut mir weh",
+        "art": "der",
+        "tr": "Başım ağrıyor.",
+        "kural": "Özne tekilse (Mein Kopf) fiil tut olur; ağrıyan kişi Dativ (mir) alır, weh en sonda!"
+      },
+      "tekil|resmi": {
+        "de": "Tut Ihnen der Rücken weh?",
+        "vurgu": "Tut Ihnen … weh",
+        "art": "der",
+        "tr": "Sırtınız ağrıyor mu?",
+        "kural": "Resmî soruda: Tut + Ihnen + organ + weh?"
+      },
+      "cogul|samimi": {
+        "de": "Meine Augen tun mir weh.",
+        "vurgu": "tun mir weh",
+        "art": "die",
+        "tr": "Gözlerim ağrıyor.",
+        "kural": "Özne çoğulsa (Meine Augen) fiil tut değil tun olur!"
+      },
+      "cogul|resmi": {
+        "de": "Meine Beine tun mir weh, Herr Doktor.",
+        "vurgu": "tun mir weh",
+        "art": "die",
+        "tr": "Bacaklarım ağrıyor, Doktor Bey.",
+        "kural": "Çoğul organ → tun … weh; kişi yine Dativ (mir)."
+      },
+      "emir|samimi": {
+        "de": "Trink viel Wasser! · Nimm die Tablette!",
+        "vurgu": "Trink · Nimm",
+        "tr": "Bol su iç! · Hapı al!",
+        "kural": "du emir kipinde özne ve -st atılır (du trinkst → Trink!)."
+      },
+      "emir|resmi": {
+        "de": "Trinken Sie viel Wasser! · Bleiben Sie im Bett!",
+        "vurgu": "Trinken Sie",
+        "tr": "Bol su içiniz! · Yatakta kalınız!",
+        "kural": "Resmî Sie emir kipinde fiil başta ve Sie hemen yanında kalır."
+      },
+      "yasak|samimi": {
+        "de": "Du darfst heute nicht rausgehen.",
+        "vurgu": "darfst … nicht",
+        "tr": "Bugün dışarı çıkamazsın (yasak).",
+        "kural": "nicht dürfen = yasak / izin yok!"
+      },
+      "yasak|resmi": {
+        "de": "Sie dürfen hier nicht rauchen.",
+        "vurgu": "dürfen … nicht",
+        "tr": "Burada sigara içemezsiniz (yasak).",
+        "kural": "Resmî yasaklarda Sie dürfen nicht + mastar (sonda)."
+      }
+    },
+    "cumleKur": [
+      {
+        "tr": "Başım ağrıyor.",
+        "kelimeler": [
+          "Mein",
+          "Kopf",
+          "tut",
+          "mir",
+          "weh."
+        ],
+        "kural": "weh tun ayrılır: tut 2. sırada, kişi Dativ (mir), weh en sonda."
+      },
+      {
+        "tr": "Burada sigara içemezsiniz (yasak).",
+        "kelimeler": [
+          "Sie",
+          "dürfen",
+          "hier",
+          "nicht",
+          "rauchen."
+        ],
+        "kural": "dürfen nicht = kesin yasak; asıl fiil mastar olarak en sonda."
+      }
+    ]
+  }
+}

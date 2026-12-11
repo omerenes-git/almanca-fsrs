@@ -1,0 +1,652 @@
+{
+  "surum": 3,
+  "id": "u09-ulasim-yon",
+  "unite": "unite-09",
+  "sahneler": [
+    {
+      "id": "wo_wohin",
+      "baslik": "1. Wo / Wohin",
+      "altyaziBaslik": "Wo? (Dativ Konum) vs Wohin? (Akkusativ Yön)",
+      "ornekDe": "Der Bus fährt in die Stadt.",
+      "startMs": 220,
+      "endMs": 20719,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Konum mu (Wo?) · Hareket mi (Wohin?)",
+        "etiket": "Ünite 9 · Ulaşım",
+        "sutunlar": [
+          "Soru",
+          "Hâl",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 800,
+            "odakBasMs": 2500,
+            "odakBitMs": 8800,
+            "rol": "warn",
+            "hucreler": [
+              {
+                "metin": "Wo? (Nerede?)",
+                "rol": "warn"
+              },
+              "Dativ · Konum",
+              {
+                "parcalar": [
+                  {
+                    "metin": "an ",
+                    "rol": "warn"
+                  },
+                  {
+                    "art": "die",
+                    "metin": "der Haltestelle"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 8910,
+            "odakBasMs": 8910,
+            "odakBitMs": 15800,
+            "rol": "acc",
+            "hucreler": [
+              {
+                "metin": "Wohin? (Nereye?)",
+                "rol": "acc"
+              },
+              "Akkusativ · Yön",
+              {
+                "parcalar": [
+                  {
+                    "metin": "in ",
+                    "rol": "acc"
+                  },
+                  {
+                    "art": "die",
+                    "metin": "die Stadt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 15800,
+            "odakBasMs": 16200,
+            "odakBitMs": 20500,
+            "rol": "ok",
+            "hucreler": [
+              "Kısa birleşim",
+              "im · am ↔ ins",
+              {
+                "parcalar": [
+                  {
+                    "metin": "am ",
+                    "rol": "warn"
+                  },
+                  {
+                    "metin": "Bahnhof · ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "ins",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": " Kino",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 16600,
+          "rol": "acc",
+          "parcalar": [
+            {
+              "metin": "in+dem = ",
+              "rol": "notr"
+            },
+            {
+              "metin": "im",
+              "rol": "warn"
+            },
+            {
+              "metin": " · an+dem = ",
+              "rol": "notr"
+            },
+            {
+              "metin": "am",
+              "rol": "warn"
+            },
+            {
+              "metin": " · in+das = ",
+              "rol": "notr"
+            },
+            {
+              "metin": "ins (Akk)",
+              "rol": "acc"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mit_dativ",
+      "baslik": "2. mit + Dativ",
+      "altyaziBaslik": "Ulaşım Araçları (mit + Dativ) ve zu Fuß İstisnası",
+      "ornekDe": "Ich fahre mit dem Bus.",
+      "startMs": 20719,
+      "endMs": 40689,
+      "sablon": "formul_sandvic",
+      "veri": {
+        "ustBaslik": "Ulaşım Aracı: mit + Dativ",
+        "etiket": "Her zaman Dativ",
+        "parcalar": [
+          {
+            "metin": "mit",
+            "alt": "edat",
+            "rol": "acc",
+            "gosterMs": 21200
+          },
+          {
+            "metin": "dem / der",
+            "alt": "Dativ artikel",
+            "rol": "warn",
+            "gosterMs": 23500
+          },
+          {
+            "metin": "Bus",
+            "alt": "araç",
+            "rol": "notr",
+            "gosterMs": 25600
+          }
+        ],
+        "sonuc": {
+          "metin": "mit dem Bus",
+          "alt": "der/das → dem",
+          "gosterMs": 26600
+        },
+        "ornekler": [
+          {
+            "on": "die U-Bahn → ",
+            "vurgulu": "mit der U-Bahn",
+            "gosterMs": 28200
+          },
+          {
+            "on": "das Auto → ",
+            "vurgulu": "mit dem Auto",
+            "gosterMs": 29800
+          }
+        ],
+        "istisna": {
+          "kural": "Yürüyerek:",
+          "aciklama": " sakın mit Fuß deme → ",
+          "ornekler": "Ich gehe zu Fuß.",
+          "gosterMs": 31613
+        }
+      }
+    },
+    {
+      "id": "yon_edat_tahmin",
+      "baslik": "3. zu/nach/in",
+      "altyaziBaslik": "Yön Edatları (zu / nach / in) ve Aktif Tahmin",
+      "ornekDe": "Wir fliegen in die Türkei.",
+      "startMs": 40689,
+      "endMs": 76496,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "nach · zu (+ Dativ)",
+            "rol": "warn",
+            "gosterMs": 41200,
+            "parcalar": [
+              {
+                "metin": "nach",
+                "rol": "warn"
+              },
+              {
+                "metin": " Berlin / Hause · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "zum",
+                "rol": "warn"
+              },
+              {
+                "metin": " Bahnhof · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "zur",
+                "rol": "warn"
+              },
+              {
+                "metin": " Arbeit",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "in + Akk (İçine / Artikelli Ülke)",
+            "rol": "acc",
+            "gosterMs": 50000,
+            "parcalar": [
+              {
+                "metin": "ins",
+                "rol": "acc"
+              },
+              {
+                "metin": " Kino · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "in den",
+                "rol": "acc"
+              },
+              {
+                "metin": " Park · ",
+                "rol": "notr"
+              },
+              {
+                "art": "die",
+                "metin": "in die Schweiz"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Türkiye’ye uçuyoruz“ (die Türkei)",
+          "secenekler": [
+            {
+              "id": "yanlis",
+              "metin": "nach Türkei"
+            },
+            {
+              "id": "dogru",
+              "metin": "in die Türkei"
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun ya da geri sayımı bekle.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Artikelli ülkelerde (die Türkei) in + Akkusativ kullanılır.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! Artikelli ülke (die Türkei) nach değil in die Türkei alır.",
+          "kilitDurum": "Cevap: in die Türkei",
+          "kilitMesaj": "Doğru cevap: Wir fliegen in die Türkei.",
+          "soruBasMs": 56589,
+          "geriSayimBasMs": 65843,
+          "geriSayimBitMs": 67393,
+          "cevapBasMs": 67393
+        }
+      }
+    },
+    {
+      "id": "mussen_kopru",
+      "baslik": "4. müssen",
+      "altyaziBaslik": "Modal Fiil müssen: Zorunluluk ve Cümle Çerçevesi",
+      "ornekDe": "Du musst hier umsteigen.",
+      "startMs": 76496,
+      "endMs": 96078,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "Zorunluluk: ich/er muss · du musst · wir/Sie müssen",
+        "etiket": "Ünite 9 · müssen",
+        "trParca": "Burada aktarma",
+        "trFiil": "yapmalısın",
+        "slotlar": [
+          {
+            "metin": "Du",
+            "alt": "1. Özne",
+            "rol": "notr",
+            "gosterMs": 86353
+          },
+          {
+            "metin": "musst",
+            "alt": "2. Modal",
+            "rol": "acc",
+            "gosterMs": 87600,
+            "odakBitMs": 90800
+          },
+          {
+            "metin": "hier",
+            "alt": "Orta alan",
+            "rol": "notr",
+            "gosterMs": 88900
+          },
+          {
+            "metin": "umsteigen.",
+            "alt": "SON · Mastar",
+            "rol": "ok",
+            "gosterMs": 90100,
+            "odakBitMs": 95500
+          }
+        ],
+        "parantezBaslik": "müssen nicht = zorunda değilsin (yasak değil!)",
+        "parantezBasMs": 91200,
+        "parantezBitMs": 94200
+      }
+    },
+    {
+      "id": "tarif_ozet",
+      "baslik": "5. Tarif & Özet",
+      "altyaziBaslik": "Sie-Imperativ, d-f-g-o-u Edatları ve Altın Özet",
+      "ornekDe": "Biegen Sie an der Ampel rechts ab.",
+      "startMs": 96078,
+      "endMs": 123692,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Yön Tarifinde Resmî Emir (Sie)",
+            "rol": "acc",
+            "gosterMs": 96400,
+            "parcalar": [
+              {
+                "metin": "Gehen Sie",
+                "rol": "acc",
+                "altCizgi": true
+              },
+              {
+                "metin": " geradeaus! · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "Biegen Sie",
+                "rol": "acc"
+              },
+              {
+                "metin": " rechts ",
+                "rol": "notr"
+              },
+              {
+                "metin": "ab",
+                "rol": "warn",
+                "altCizgi": true
+              },
+              {
+                "metin": "!",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Akkusativ Edatları (d-f-g-o-u)",
+            "rol": "warn",
+            "gosterMs": 105200,
+            "parcalar": [
+              {
+                "metin": "durch · für · gegen · ohne · um → ",
+                "rol": "warn"
+              },
+              {
+                "metin": "durch ",
+                "rol": "notr"
+              },
+              {
+                "art": "der",
+                "metin": "den Park"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 112073,
+        "ozetParcalar": [
+          {
+            "metin": "Wo + ",
+            "rol": "notr"
+          },
+          {
+            "metin": "Dativ",
+            "rol": "warn"
+          },
+          {
+            "metin": " · Wohin + ",
+            "rol": "notr"
+          },
+          {
+            "metin": "Akk / zu / nach",
+            "rol": "acc"
+          },
+          {
+            "metin": " · araçta ",
+            "rol": "notr"
+          },
+          {
+            "metin": "mit + Dat",
+            "rol": "warn"
+          },
+          {
+            "metin": " · müssen ile ",
+            "rol": "notr"
+          },
+          {
+            "metin": "mastar",
+            "rol": "ok"
+          },
+          {
+            "metin": " sonda!",
+            "rol": "notr"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "wo_wohin",
+      "lang": "tr",
+      "text": "Almanca konum ile yönü ayırır. Wo? sorusu Dativ ister: Der Bus ist an der Haltestelle; am Bahnhof.",
+      "startMs": 220,
+      "endMs": 8670
+    },
+    {
+      "index": 2,
+      "sahneId": "wo_wohin",
+      "lang": "tr",
+      "text": "Wohin? sorusu ise Akkusativ ister: Der Bus fährt in die Stadt; Ich gehe ins Kino. Birleşimler: im, am, ins!",
+      "startMs": 8910,
+      "endMs": 20359
+    },
+    {
+      "index": 3,
+      "sahneId": "mit_dativ",
+      "lang": "tr",
+      "text": "Ulaşım aracı her zaman mit + Dativ alır! der ve das → dem: mit dem Bus, mit dem Auto; die → der: mit der U-Bahn.",
+      "startMs": 20719,
+      "endMs": 31373
+    },
+    {
+      "index": 4,
+      "sahneId": "mit_dativ",
+      "lang": "tr",
+      "text": "Tek istisna: 'yürüyerek' için mit Fuß değil, sabit deyim kullanılır: Ich gehe zu Fuß.",
+      "startMs": 31613,
+      "endMs": 40329
+    },
+    {
+      "index": 5,
+      "sahneId": "yon_edat_tahmin",
+      "lang": "tr",
+      "text": "Üç yön edatı: artikelsiz şehir, ülke ve Hause → nach; kişi veya yer yanına → zu + Dativ (zum Bahnhof, zur Arbeit); içine veya artikelli ülke → in + Akkusativ!",
+      "startMs": 40689,
+      "endMs": 56369
+    },
+    {
+      "index": 6,
+      "sahneId": "yon_edat_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Türkiye'ye uçuyoruz' derken hangisi doğru? nach Türkei mı, yoksa in die Türkei mı? Düşün!",
+      "startMs": 56589,
+      "endMs": 65843
+    },
+    {
+      "index": 7,
+      "sahneId": "yon_edat_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: in die Türkei! Wir fliegen in die Türkei. Artikelli ülkeler hep in + Akkusativ alır!",
+      "startMs": 67393,
+      "endMs": 76136
+    },
+    {
+      "index": 8,
+      "sahneId": "mussen_kopru",
+      "lang": "tr",
+      "text": "Zorunluluk için müssen kullanılır: ich ve er muss, du musst; wir ve Sie müssen, ihr müsst.",
+      "startMs": 76496,
+      "endMs": 86113
+    },
+    {
+      "index": 9,
+      "sahneId": "mussen_kopru",
+      "lang": "tr",
+      "text": "Çekimli müssen ikinci sırada, asıl fiil en sonda: Du musst hier umsteigen. Unutma: müssen nicht yasak değil!",
+      "startMs": 86353,
+      "endMs": 95718
+    },
+    {
+      "index": 10,
+      "sahneId": "tarif_ozet",
+      "lang": "tr",
+      "text": "Yön tarifinde fiil başa, Sie arkaya gelir: Gehen Sie geradeaus; Biegen Sie rechts ab! Ayrıca durch, für, gegen, ohne, um hep Akkusativ'dir.",
+      "startMs": 96078,
+      "endMs": 111833
+    },
+    {
+      "index": 11,
+      "sahneId": "tarif_ozet",
+      "lang": "tr",
+      "text": "Özet: Wo + Dativ, Wohin + Akkusativ veya zu ve nach, araçta mit + Dativ, müssen ile mastar sonda!",
+      "startMs": 112073,
+      "endMs": 123292
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "Yön (Wohin) · Konum (Wo) · Araç (mit + Dativ)",
+    "aciklama": "Hedef türünü veya ulaşım aracını seç; nach, zu (zum/zur), in (ins) ve mit + Dativ farkını gör.",
+    "gruplar": [
+      {
+        "id": "hedef",
+        "etiket": "Ne Anlatıyorsun?",
+        "secenekler": [
+          {
+            "id": "sehir",
+            "etiket": "Şehir / Ülke (nach)"
+          },
+          {
+            "id": "istasyon",
+            "etiket": "Yer / Kişi (zu → Dat)"
+          },
+          {
+            "id": "sinema",
+            "etiket": "Kapalı Alan (in)"
+          },
+          {
+            "id": "arac",
+            "etiket": "Ulaşım Aracı (mit)"
+          }
+        ]
+      },
+      {
+        "id": "soru",
+        "etiket": "Durum",
+        "secenekler": [
+          {
+            "id": "wohin",
+            "etiket": "Wohin? (Hareket)"
+          },
+          {
+            "id": "wo",
+            "etiket": "Wo? (Konum / Kural)"
+          }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "sehir|wohin": {
+        "de": "Ich fahre nach Berlin.",
+        "vurgu": "nach Berlin",
+        "tr": "Berlin’e gidiyorum.",
+        "kural": "Artikelsiz şehir, ülke ve kıtalara yönelirken daima nach kullanılır!"
+      },
+      "sehir|wo": {
+        "de": "Ich bin in Berlin.",
+        "vurgu": "in Berlin",
+        "tr": "Berlin’deyim.",
+        "kural": "Şehir/ülke içinde bulunurken (Wo?) nach değil in kullanılır!"
+      },
+      "istasyon|wohin": {
+        "de": "Ich gehe zum Bahnhof. · Ich gehe zur Post.",
+        "vurgu": "zum / zur",
+        "art": "der",
+        "tr": "İstasyona / postaneye gidiyorum.",
+        "kural": "zu + Dativ: der/das → zum (zu dem), die → zur (zu der)!"
+      },
+      "istasyon|wo": {
+        "de": "Ich bin am Bahnhof. · Ich bin bei der Post.",
+        "vurgu": "am / bei der",
+        "art": "der",
+        "tr": "İstasyondayım. / Postanedeyim.",
+        "kural": "Konumda zu kullanılmaz; am/bei + Dativ tercih edilir."
+      },
+      "sinema|wohin": {
+        "de": "Wir gehen ins Kino.",
+        "vurgu": "ins Kino",
+        "art": "das",
+        "tr": "Sinemaya (içine) gidiyoruz.",
+        "kural": "İçine girilen yerde Wohin? → in + Akkusativ (in das = ins)!"
+      },
+      "sinema|wo": {
+        "de": "Wir sind im Kino.",
+        "vurgu": "im Kino",
+        "art": "das",
+        "tr": "Sinemadayız.",
+        "kural": "İçinde bulunurken Wo? → in + Dativ (in dem = im)!"
+      },
+      "arac|wohin": {
+        "de": "Ich fahre mit dem Bus zur Arbeit.",
+        "vurgu": "mit dem Bus",
+        "art": "der",
+        "tr": "İşe otobüsle gidiyorum.",
+        "kural": "mit daima Dativ ister: der Bus → mit dem Bus, die U-Bahn → mit der U-Bahn!"
+      },
+      "arac|wo": {
+        "de": "Du musst hier links abbiegen.",
+        "vurgu": "links abbiegen",
+        "tr": "Burada sola dönmelisin.",
+        "kural": "Yön tarifinde müssen 2. sırada, mastar (abbiegen) en sondadır."
+      }
+    },
+    "cumleKur": [
+      {
+        "tr": "Otobüsle gidiyorum. (der Bus)",
+        "kelimeler": [
+          "Ich",
+          "fahre",
+          "mit",
+          "dem",
+          "Bus."
+        ],
+        "kural": "mit edatı her zaman Dativ ister: der Bus → dem Bus."
+      },
+      {
+        "tr": "Bugün sinemaya gidiyoruz. (das Kino)",
+        "kelimeler": [
+          "Wir",
+          "gehen",
+          "heute",
+          "ins",
+          "Kino."
+        ],
+        "kural": "İçine girilen kapalı alan + hareket (Wohin?) → in das = ins Kino."
+      }
+    ]
+  }
+}

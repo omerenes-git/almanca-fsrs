@@ -1,0 +1,249 @@
+{
+  "surum": 3,
+  "id": "u22-alt-04-tekamolo",
+  "unite": "unite-22",
+  "sahneler": [
+    {
+      "id": "tekamolo_kopru",
+      "baslik": "1. Te-Ka-Mo-Lo Şeması",
+      "altyaziBaslik": "Temporal (Zaman) → Kausal (Sebep) → Modal (Tarz) → Lokal (Yer)",
+      "ornekDe": "Ich fahre morgen wegen der Arbeit nach Berlin.",
+      "startMs": 220,
+      "endMs": 18455,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "Orta Alan Sıralama Anahtarı: Te-Ka-Mo-Lo",
+        "etiket": "Zaman → Sebep → Tarz → Yer",
+        "trParca": "Yarın iş nedeniyle severek",
+        "trFiil": "Berlin'e gidiyorum",
+        "slotlar": [
+          { "metin": "morgen", "alt": "Te · Zaman", "rol": "warn", "gosterMs": 9315, "odakBitMs": 12500 },
+          { "metin": "wegen der Arbeit", "alt": "Ka · Sebep", "rol": "acc", "gosterMs": 11500, "odakBitMs": 14500 },
+          { "metin": "gerne", "alt": "Mo · Tarz", "rol": "notr", "gosterMs": 13500, "odakBitMs": 16200 },
+          { "metin": "nach Berlin.", "alt": "Lo · Yer", "rol": "ok", "gosterMs": 15200, "odakBitMs": 18095 }
+        ],
+        "parantezBaslik": "Te (Zaman) → Ka (Sebep) → Mo (Tarz) → Lo (Yer)",
+        "parantezBasMs": 14500,
+        "parantezBitMs": 18000
+      }
+    },
+    {
+      "id": "tekamolo_donusum",
+      "baslik": "2. Zamir + Te-Ka-Mo-Lo",
+      "altyaziBaslik": "Zamir (dir) Fiilden Hemen Sonra · İsim Nesne (ein Geschenk) Sonda",
+      "ornekDe": "Ich gebe dir morgen gerne in der Schule ein Geschenk.",
+      "startMs": 18455,
+      "endMs": 35492,
+      "sablon": "donusum",
+      "veri": {
+        "ustBaslik": "Zamir Nesne + Te-Ka-Mo-Lo + İsim Nesne",
+        "durumlar": [
+          {
+            "ms": 18455,
+            "etiket": "1. Zamir Fiilden Hemen Sonra",
+            "aciklama": "Dativ zamir (dir) çekimli fiilin (gebe) hemen arkasında durur.",
+            "parcalar": [
+              { "id": "ozne", "metin": "Ich", "alt": "Özne", "rol": "notr" },
+              { "id": "fiil", "metin": "gebe", "alt": "Fiil (2)", "rol": "notr" },
+              { "id": "dat", "metin": "dir", "alt": "Zamir önce!", "rol": "warn" },
+              { "id": "akk", "metin": "ein Geschenk.", "alt": "Akk İsim", "rol": "acc" }
+            ]
+          },
+          {
+            "ms": 27043,
+            "etiket": "2. Te-Ka-Mo-Lo Araya Girer, İsim Nesne Sona!",
+            "aciklama": "Zaman (morgen) → Sebep (wegen…) → Tarz (gerne) → Yer (in der Schule) → İsim nesne!",
+            "parcalar": [
+              { "id": "ozne", "metin": "Ich", "alt": "Özne", "rol": "notr" },
+              { "id": "fiil", "metin": "gebe", "alt": "Fiil (2)", "rol": "notr" },
+              { "id": "dat", "metin": "dir", "alt": "Zamir", "rol": "warn" },
+              { "id": "teka", "metin": "morgen wegen… gerne", "alt": "Te-Ka-Mo", "rol": "ok" },
+              { "id": "lo", "metin": "in der Schule", "alt": "Lo (Yer)", "rol": "ok" },
+              { "id": "akk", "metin": "ein Geschenk.", "alt": "Akk İsim", "rol": "acc" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tekamolo_tahmin",
+      "baslik": "3. Sıra Tuzağı",
+      "altyaziBaslik": "Zaman (morgen) + Tarz (gerne) + Yer (nach Berlin)",
+      "ornekDe": "Ich fahre morgen gerne nach Berlin.",
+      "startMs": 35492,
+      "endMs": 65195,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Doğal Te-Mo-Lo Sırası",
+            "rol": "ok",
+            "gosterMs": 35800,
+            "parcalar": [
+              { "metin": "morgen ", "rol": "warn" },
+              { "metin": "(Te) · ", "rol": "notr" },
+              { "metin": "gerne ", "rol": "acc" },
+              { "metin": "(Mo) · ", "rol": "notr" },
+              { "metin": "nach Berlin", "rol": "ok", "altCizgi": true },
+              { "metin": " (Lo)", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "Türkçe Etkisiyle Yeri Öne Almak",
+            "rol": "bad",
+            "gosterMs": 38800,
+            "parcalar": [
+              { "metin": "✗ nach Berlin ", "rol": "bad", "altCizgi": true },
+              { "metin": "morgen gerne", "rol": "bad" }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Yarın severek Berlin'e gidiyorum“ hangisi doğal?",
+          "secenekler": [
+            { "id": "dogru", "metin": "Ich fahre morgen gerne nach Berlin." },
+            { "id": "yanlis", "metin": "Ich fahre nach Berlin morgen gerne." }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Önce zaman (morgen), sonra tarz (gerne), en sonda yer (nach Berlin) gelir.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! Te-Ka-Mo-Lo kuralına göre yer (Lo) zaman ve tarzdan sonra gelir.",
+          "kilitDurum": "Cevap: morgen gerne nach Berlin",
+          "kilitMesaj": "Doğru cevap: Ich fahre morgen gerne nach Berlin. (Te → Mo → Lo)",
+          "soruBasMs": 41756,
+          "geriSayimBasMs": 52929,
+          "geriSayimBitMs": 54479,
+          "cevapBasMs": 54479
+        }
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "tekamolo_kopru",
+      "lang": "tr",
+      "text": "Bir cümlede zaman, sebep, tarz ve yer birlikte geçiyorsa Almancanın doğal sırası Te-Ka-Mo-Lo'dur.",
+      "startMs": 220,
+      "endMs": 9075,
+      "startFrame": 7,
+      "endFrame": 272
+    },
+    {
+      "index": 2,
+      "sahneId": "tekamolo_kopru",
+      "lang": "tr",
+      "text": "Yani önce ne zaman, sonra neden, ardından nasıl, en sonda ise nerede veya nereye bilgisi gelir!",
+      "startMs": 9315,
+      "endMs": 18095,
+      "startFrame": 279,
+      "endFrame": 543
+    },
+    {
+      "index": 3,
+      "sahneId": "tekamolo_donusum",
+      "lang": "tr",
+      "text": "Uzun bir örnekte zamir nesne dir çekimli fiilin hemen arkasına yerleşir, sonra Te-Ka-Mo-Lo akar:",
+      "startMs": 18455,
+      "endMs": 26803,
+      "startFrame": 554,
+      "endFrame": 804
+    },
+    {
+      "index": 4,
+      "sahneId": "tekamolo_donusum",
+      "lang": "tr",
+      "text": "Ich gebe dir morgen wegen deines Geburtstags gerne in der Schule ein Geschenk! İsim nesne sona yakın durur.",
+      "startMs": 27043,
+      "endMs": 35132,
+      "startFrame": 811,
+      "endFrame": 1054
+    },
+    {
+      "index": 5,
+      "sahneId": "tekamolo_tahmin",
+      "lang": "tr",
+      "text": "Günlük kısa cümlelerde de yer ifadesi zaman ve tarzdan sonra gelir; yeri öne çekme.",
+      "startMs": 35492,
+      "endMs": 41536,
+      "startFrame": 1065,
+      "endFrame": 1246
+    },
+    {
+      "index": 6,
+      "sahneId": "tekamolo_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Yarın severek Berlin'e gidiyorum' hangisi doğal? Ich fahre morgen gerne nach Berlin mi, nach Berlin morgen gerne mi? Düşün!",
+      "startMs": 41756,
+      "endMs": 52929,
+      "startFrame": 1253,
+      "endFrame": 1588
+    },
+    {
+      "index": 7,
+      "sahneId": "tekamolo_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich fahre morgen gerne nach Berlin! Önce zaman morgen, sonra tarz gerne, en sonda yer nach Berlin!",
+      "startMs": 54479,
+      "endMs": 64795,
+      "startFrame": 1634,
+      "endFrame": 1944
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "Te-Ka-Mo-Lo Cümle Düzeni FLIP Laboratuvarı",
+    "aciklama": "Zaman (Te), tarz (Mo), yer (Lo) ve zamir nesnelerin nasıl sıralandığını canlı izle.",
+    "durumlar": [
+      {
+        "id": "te_lo",
+        "etiket": "1. Zaman + Yer (Te → Lo)",
+        "kural": "Zaman (morgen) yerden (nach Berlin) önce gelir.",
+        "parcalar": [
+          { "id": "ozne", "metin": "Ich", "alt": "Özne", "rol": "notr" },
+          { "id": "fiil", "metin": "fahre", "alt": "Fiil (2)", "rol": "acc" },
+          { "id": "te", "metin": "morgen", "alt": "Te (Zaman)", "rol": "warn" },
+          { "id": "lo", "metin": "nach Berlin.", "alt": "Lo (Yer)", "rol": "ok" }
+        ]
+      },
+      {
+        "id": "te_mo_lo",
+        "etiket": "2. Zaman + Tarz + Yer",
+        "kural": "Tarz (gerne) zaman ile yerin arasına yerleşir: morgen gerne nach Berlin.",
+        "parcalar": [
+          { "id": "ozne", "metin": "Ich", "alt": "Özne", "rol": "notr" },
+          { "id": "fiil", "metin": "fahre", "alt": "Fiil (2)", "rol": "acc" },
+          { "id": "te", "metin": "morgen", "alt": "Te (Zaman)", "rol": "warn" },
+          { "id": "mo", "metin": "gerne", "alt": "Mo (Tarz)", "rol": "notr" },
+          { "id": "lo", "metin": "nach Berlin.", "alt": "Lo (Yer)", "rol": "ok" }
+        ]
+      },
+      {
+        "id": "te_bas",
+        "etiket": "3. Zaman Başta (V2!)",
+        "kural": "Zamanı vurgulamak için başa alırsan fiil (fahre) 2. sırada kalır!",
+        "parcalar": [
+          { "id": "te", "metin": "Morgen", "alt": "Te (1. sıra)", "rol": "warn" },
+          { "id": "fiil", "metin": "fahre", "alt": "Fiil (2)", "rol": "acc" },
+          { "id": "ozne", "metin": "ich", "alt": "Özne (3)", "rol": "notr" },
+          { "id": "mo", "metin": "gerne", "alt": "Mo (Tarz)", "rol": "notr" },
+          { "id": "lo", "metin": "nach Berlin.", "alt": "Lo (Yer)", "rol": "ok" }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "Yarın severek Berlin'e gidiyorum.",
+        "kelimeler": ["Ich", "fahre", "morgen", "gerne", "nach", "Berlin."],
+        "kural": "Te (morgen) → Mo (gerne) → Lo (nach Berlin)."
+      },
+      {
+        "tr": "Bunu (eşya) sana yarın gönderirim.",
+        "kelimeler": ["Ich", "schicke", "es", "dir", "morgen."],
+        "kural": "İki zamir (es dir) fiilden hemen sonra, zaman (morgen) sonda."
+      }
+    ]
+  }
+}

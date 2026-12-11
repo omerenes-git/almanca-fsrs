@@ -1,0 +1,753 @@
+{
+  "surum": 3,
+  "id": "u04-gunluk-rutin",
+  "unite": "unite-04",
+  "sahneler": [
+    {
+      "id": "ayrilabilir_kopru",
+      "baslik": "1. Ayrılma",
+      "altyaziBaslik": "Ayrılabilir Fiiller: Önek Sona Gider",
+      "ornekDe": "Ich stehe um 7 Uhr auf.",
+      "startMs": 220,
+      "endMs": 19850,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "aufstehen → Gövde 2. Sırada · Önek EN SONDA",
+        "etiket": "Ünite 4 · Rutin",
+        "trParca": "Saat 7’de",
+        "trFiil": "kalkıyorum",
+        "slotlar": [
+          {
+            "metin": "Ich",
+            "alt": "1. Özne",
+            "rol": "notr",
+            "gosterMs": 10296
+          },
+          {
+            "metin": "stehe",
+            "alt": "2. Çekimli gövde",
+            "rol": "acc",
+            "gosterMs": 11800,
+            "odakBitMs": 15200
+          },
+          {
+            "metin": "um 7 Uhr",
+            "alt": "Orta alan",
+            "rol": "notr",
+            "gosterMs": 13200
+          },
+          {
+            "metin": "auf.",
+            "alt": "SON · Önek",
+            "rol": "ok",
+            "gosterMs": 14600,
+            "odakBitMs": 19500
+          }
+        ],
+        "parantezBaslik": "Satzklammer: stehe ↔ auf (Ich aufstehe ✗)",
+        "parantezBasMs": 14800,
+        "parantezBitMs": 18200
+      }
+    },
+    {
+      "id": "ayrilabilir_matris",
+      "baslik": "2. Örnekler",
+      "altyaziBaslik": "Sık Ayrılabilir Fiiller vs Ayrılmaz Önekler",
+      "ornekDe": "Wir kaufen im Supermarkt ein.",
+      "startMs": 19850,
+      "endMs": 44783,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Ayrılabilir vs Ayrılmaz Fiiller",
+        "etiket": "Vurgu Testi",
+        "sutunlar": [
+          "Fiil",
+          "Durum",
+          "Örnek Cümle"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 20400,
+            "odakBasMs": 22500,
+            "odakBitMs": 32000,
+            "rol": "ok",
+            "hucreler": [
+              {
+                "parcalar": [
+                  {
+                    "metin": "auf",
+                    "rol": "warn"
+                  },
+                  {
+                    "metin": "stehen",
+                    "rol": "notr"
+                  }
+                ]
+              },
+              "Ayrılır",
+              {
+                "parcalar": [
+                  {
+                    "metin": "Ich ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "stehe",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": " früh ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "auf",
+                    "rol": "ok"
+                  },
+                  {
+                    "metin": ".",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 26000,
+            "odakBasMs": 32015,
+            "odakBitMs": 36000,
+            "rol": "ok",
+            "hucreler": [
+              {
+                "parcalar": [
+                  {
+                    "metin": "ein",
+                    "rol": "warn"
+                  },
+                  {
+                    "metin": "kaufen",
+                    "rol": "notr"
+                  }
+                ]
+              },
+              "Ayrılır",
+              {
+                "parcalar": [
+                  {
+                    "metin": "Wir ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "kaufen",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": " Brot ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "ein",
+                    "rol": "ok"
+                  },
+                  {
+                    "metin": ".",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 34500,
+            "odakBasMs": 36000,
+            "odakBitMs": 40500,
+            "rol": "ok",
+            "hucreler": [
+              {
+                "parcalar": [
+                  {
+                    "metin": "fern",
+                    "rol": "warn"
+                  },
+                  {
+                    "metin": "sehen · ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "an",
+                    "rol": "warn"
+                  },
+                  {
+                    "metin": "rufen",
+                    "rol": "notr"
+                  }
+                ]
+              },
+              "Ayrılır",
+              {
+                "parcalar": [
+                  {
+                    "metin": "Rufst",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": " du mich ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "an",
+                    "rol": "ok"
+                  },
+                  {
+                    "metin": "?",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 40500,
+            "odakBasMs": 40800,
+            "odakBitMs": 44500,
+            "rol": "warn",
+            "hucreler": [
+              {
+                "metin": "bezahlen · verstehen",
+                "rol": "warn"
+              },
+              "Ayrılmaz",
+              "Ich bezahle jetzt. (be- / ver-)"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 40800,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "Vurgu önekte → ",
+              "rol": "notr"
+            },
+            {
+              "metin": "ayrılır",
+              "rol": "ok"
+            },
+            {
+              "metin": " · Vurgu kökte → ",
+              "rol": "notr"
+            },
+            {
+              "metin": "ayrılmaz",
+              "rol": "warn"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ayrilma_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "Önek Sona Gitmezse Hata! (Aktif Tahmin)",
+      "ornekDe": "Die Schule fängt um 8 Uhr an.",
+      "startMs": 44783,
+      "endMs": 77508,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Kural: Gövde 2. Sırada · Önek Sonda",
+            "rol": "ok",
+            "gosterMs": 45200,
+            "parcalar": [
+              {
+                "metin": "an",
+                "rol": "warn"
+              },
+              {
+                "metin": "fangen → ",
+                "rol": "notr"
+              },
+              {
+                "metin": "fängt",
+                "rol": "acc"
+              },
+              {
+                "metin": " … ",
+                "rol": "notr"
+              },
+              {
+                "metin": "an",
+                "rol": "ok"
+              }
+            ]
+          },
+          {
+            "baslik": "Öğrenci Tuzağı (Sözlük Hâli ✗)",
+            "rol": "bad",
+            "gosterMs": 49200,
+            "parcalar": [
+              {
+                "metin": "anfängt ✗ → ",
+                "rol": "bad"
+              },
+              {
+                "metin": "önek en sona gider!",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Okul saat 8’de başlıyor“ (anfangen)",
+          "secenekler": [
+            {
+              "id": "yanlis",
+              "metin": "Die Schule anfängt um 8 Uhr."
+            },
+            {
+              "id": "dogru",
+              "metin": "Die Schule fängt um 8 Uhr an."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun ya da geri sayımı bekle.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Çekimli fängt 2. sırada, an öneki EN SONDA.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! Ayrılabilir fiilde an öneki cümle sonuna gider.",
+          "kilitDurum": "Cevap: fängt … an",
+          "kilitMesaj": "Doğru cevap: Die Schule fängt um 8 Uhr an.",
+          "soruBasMs": 53300,
+          "geriSayimBasMs": 65740,
+          "geriSayimBitMs": 67290,
+          "cevapBasMs": 67290
+        }
+      }
+    },
+    {
+      "id": "siklik_matris",
+      "baslik": "4. Sıklık",
+      "altyaziBaslik": "Sıklık Zarfları ve Zaman Önce Kuralı",
+      "ornekDe": "Am Montag stehe ich um 6 Uhr auf.",
+      "startMs": 77508,
+      "endMs": 103231,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Sıklık Zarfları ve Zaman → Yer Sırası",
+        "etiket": "TE before LO",
+        "sutunlar": [
+          "Konu",
+          "Kural",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 78000,
+            "odakBasMs": 79500,
+            "odakBitMs": 85500,
+            "rol": "acc",
+            "hucreler": [
+              "immer · meistens · oft",
+              "%100 → %60",
+              "Ich gehe immer um 23 Uhr ins Bett."
+            ]
+          },
+          {
+            "gosterMs": 84000,
+            "odakBasMs": 85500,
+            "odakBitMs": 90500,
+            "rol": "warn",
+            "hucreler": [
+              "manchmal · selten · nie",
+              "%40 → %0 (nicht yok!)",
+              "Ich trinke nie Kaffee am Abend."
+            ]
+          },
+          {
+            "gosterMs": 90623,
+            "odakBasMs": 91200,
+            "odakBitMs": 96500,
+            "rol": "ok",
+            "hucreler": [
+              "Zaman Önce",
+              "Zaman → Yer",
+              "Wir frühstücken um 8 zu Hause."
+            ]
+          },
+          {
+            "gosterMs": 96200,
+            "odakBasMs": 96600,
+            "odakBitMs": 103000,
+            "rol": "acc",
+            "hucreler": [
+              "Zaman Başta",
+              "Fiil yine 2. sırada!",
+              "Am Montag stehe ich früh auf."
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 97000,
+          "rol": "acc",
+          "parcalar": [
+            {
+              "metin": "Am Montag ",
+              "rol": "warn"
+            },
+            {
+              "metin": "stehe",
+              "rol": "acc"
+            },
+            {
+              "metin": " ich um 6 Uhr ",
+              "rol": "notr"
+            },
+            {
+              "metin": "auf",
+              "rol": "ok"
+            },
+            {
+              "metin": ".",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "arbeiten_ozet",
+      "baslik": "5. -et & Özet",
+      "altyaziBaslik": "-t Gövde (-e-) Tuzağı ve Altın Özet",
+      "ornekDe": "Du arbeitest jeden Tag.",
+      "startMs": 103231,
+      "endMs": 126643,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "-t / -d Gövde (-e- Girer)",
+            "rol": "warn",
+            "gosterMs": 103600,
+            "parcalar": [
+              {
+                "metin": "arbeiten → du arbeit",
+                "rol": "notr"
+              },
+              {
+                "metin": "e",
+                "rol": "warn",
+                "altCizgi": true
+              },
+              {
+                "metin": "st · er arbeit",
+                "rol": "notr"
+              },
+              {
+                "metin": "e",
+                "rol": "warn",
+                "altCizgi": true
+              },
+              {
+                "metin": "t",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Günlük Rutin Kalıbı",
+            "rol": "acc",
+            "gosterMs": 110500,
+            "parcalar": [
+              {
+                "metin": "Du ",
+                "rol": "notr"
+              },
+              {
+                "metin": "arbeitest",
+                "rol": "acc"
+              },
+              {
+                "metin": " jeden Tag.",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 116199,
+        "ozetParcalar": [
+          {
+            "metin": "Ayrılabilir önek ",
+            "rol": "notr"
+          },
+          {
+            "metin": "EN SONDA",
+            "rol": "ok"
+          },
+          {
+            "metin": " · ",
+            "rol": "notr"
+          },
+          {
+            "metin": "zaman",
+            "rol": "acc"
+          },
+          {
+            "metin": " yerden önce · -t gövdede araya ",
+            "rol": "notr"
+          },
+          {
+            "metin": "-e-",
+            "rol": "warn"
+          },
+          {
+            "metin": "!",
+            "rol": "notr"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "ayrilabilir_kopru",
+      "lang": "tr",
+      "text": "Almancanın en karakteristik kuralı ayrılabilir fiillerdir: aufstehen, einkaufen, anrufen gibi fiillerde vurgu baştaki önektedir.",
+      "startMs": 220,
+      "endMs": 10056
+    },
+    {
+      "index": 2,
+      "sahneId": "ayrilabilir_kopru",
+      "lang": "tr",
+      "text": "Cümlede bu önek kopup en sona gider, gövde ikinci sırada çekilir: Ich stehe um sieben Uhr auf! Sakın Ich aufstehe deme!",
+      "startMs": 10296,
+      "endMs": 19490
+    },
+    {
+      "index": 3,
+      "sahneId": "ayrilabilir_matris",
+      "lang": "tr",
+      "text": "Günlük rutinde en sık dört ayrılabilir fiil: aufstehen, einkaufen, fernsehen ve anrufen. Hepsinde önek cümle sonuna uçar!",
+      "startMs": 19850,
+      "endMs": 31775
+    },
+    {
+      "index": 4,
+      "sahneId": "ayrilabilir_matris",
+      "lang": "tr",
+      "text": "Örneğin: Wir kaufen im Supermarkt ein; Er sieht abends fern; Rufst du mich heute an? Vurgu kökteyse — bezahlen gibi — ayrılmaz!",
+      "startMs": 32015,
+      "endMs": 44423
+    },
+    {
+      "index": 5,
+      "sahneId": "ayrilma_tahmin",
+      "lang": "tr",
+      "text": "Unutma: Ayrılabilir fiili sözlük hâliyle ortada bırakmak en sık hatadır! Önek sona gitmeden cümle Almanca olmaz.",
+      "startMs": 44783,
+      "endMs": 53080
+    },
+    {
+      "index": 6,
+      "sahneId": "ayrilma_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Okul saat sekizde başlıyor.' Hangisi doğru? Die Schule anfängt um acht Uhr mı, yoksa Die Schule fängt um acht Uhr an mı? Düşün!",
+      "startMs": 53300,
+      "endMs": 65740
+    },
+    {
+      "index": 7,
+      "sahneId": "ayrilma_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Die Schule fängt um acht Uhr an! Çekimli gövde fängt ikinci sırada, an öneki en sonda!",
+      "startMs": 67290,
+      "endMs": 77148
+    },
+    {
+      "index": 8,
+      "sahneId": "siklik_matris",
+      "lang": "tr",
+      "text": "Sıklık zarfları rutini canlandırır: immer, meistens, oft, manchmal, selten ve nie. Dikkat: nie zaten asla demektir, ekstra nicht konmaz!",
+      "startMs": 77508,
+      "endMs": 90383
+    },
+    {
+      "index": 9,
+      "sahneId": "siklik_matris",
+      "lang": "tr",
+      "text": "Cümlede zaman bilgisi yerden önce gelir: Wir frühstücken um acht zu Hause. Zaman başa gelirse fiil ikinci sırada kalır: Am Montag stehe ich früh auf.",
+      "startMs": 90623,
+      "endMs": 102871
+    },
+    {
+      "index": 10,
+      "sahneId": "arbeiten_ozet",
+      "lang": "tr",
+      "text": "Son küçük kural: arbeiten, warten gibi -t ile biten fiillerde du, er ve ihr için araya -e- girer: du arbeitest, er arbeitet!",
+      "startMs": 103231,
+      "endMs": 115959
+    },
+    {
+      "index": 11,
+      "sahneId": "arbeiten_ozet",
+      "lang": "tr",
+      "text": "Özet: Ayrılabilir fiilde önek en sonda, cümlede zaman yerden önce, -t ile biten fiillerde araya -e- eklenir!",
+      "startMs": 116199,
+      "endMs": 126243
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "Ayrılabilir Fiil & Zaman Önce Laboratuvarı",
+    "aciklama": "Cümle tipini değiştir; ayrılabilir önekin (auf) nasıl en sona uçtuğunu izle.",
+    "durumlar": [
+      {
+        "id": "duz",
+        "etiket": "Düz cümle",
+        "kural": "aufstehen ayrılır: çekimli gövde (stehe) 2. sırada, önek (auf) en sonda!",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "govde",
+            "metin": "stehe",
+            "alt": "2 · Gövde",
+            "rol": "acc"
+          },
+          {
+            "id": "zaman",
+            "metin": "um 7 Uhr",
+            "alt": "Zaman",
+            "rol": "notr"
+          },
+          {
+            "id": "onek",
+            "metin": "auf.",
+            "alt": "SON · Önek",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "zaman",
+        "etiket": "Zaman başta",
+        "kural": "Zaman (Um 7 Uhr) başa gelirse gövde yine 2. sırada kalır, önek yine en sonda!",
+        "parcalar": [
+          {
+            "id": "zaman",
+            "metin": "Um 7 Uhr",
+            "alt": "1 · Zaman",
+            "rol": "warn"
+          },
+          {
+            "id": "govde",
+            "metin": "stehe",
+            "alt": "2 · Gövde",
+            "rol": "acc"
+          },
+          {
+            "id": "ozne",
+            "metin": "ich",
+            "alt": "3 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "onek",
+            "metin": "auf.",
+            "alt": "SON · Önek",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "soru",
+        "etiket": "Soru (Pos 1)",
+        "kural": "Soruda yalnız çekimli gövde (Stehst) başa geçer; önek (auf) yine sonda kalır!",
+        "parcalar": [
+          {
+            "id": "govde",
+            "metin": "Stehst",
+            "alt": "1 · Gövde başa",
+            "rol": "acc"
+          },
+          {
+            "id": "ozne",
+            "metin": "du",
+            "alt": "2 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "zaman",
+            "metin": "um 7 Uhr",
+            "alt": "Zaman",
+            "rol": "notr"
+          },
+          {
+            "id": "onek",
+            "metin": "auf?",
+            "alt": "SON · Önek",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "ayrilmaz",
+        "etiket": "be-/ver- ayrılmaz",
+        "kural": "Dikkat: bezahlen gibi be-/ver- önekleri vurgusuzdur ve ASLA ayrılmaz!",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "govde",
+            "metin": "bezahle",
+            "alt": "2 · Ayrılmaz fiil",
+            "rol": "warn"
+          },
+          {
+            "id": "zaman",
+            "metin": "jetzt.",
+            "alt": "Zaman",
+            "rol": "notr"
+          }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "Okul saat sekizde başlıyor. (anfangen)",
+        "kelimeler": [
+          "Die",
+          "Schule",
+          "fängt",
+          "um",
+          "acht",
+          "Uhr",
+          "an."
+        ],
+        "kural": "anfangen ayrılır: çekimli fängt 2. sırada, an öneki en sonda."
+      },
+      {
+        "tr": "Pazartesi günü erken kalkıyorum. (aufstehen)",
+        "kelimeler": [
+          "Am",
+          "Montag",
+          "stehe",
+          "ich",
+          "früh",
+          "auf."
+        ],
+        "kural": "Zaman başta olunca fiil gövdesi (stehe) 2. sıradadır, auf en sonda!"
+      }
+    ]
+  }
+}

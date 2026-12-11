@@ -1,0 +1,670 @@
+{
+  "surum": 3,
+  "id": "u22-ikili-nesne-wechsel",
+  "unite": "unite-22",
+  "sahneler": [
+    {
+      "id": "ikili_nesne_donusum",
+      "baslik": "1. İkili Nesne FLIP",
+      "altyaziBaslik": "2 İsim (Dat → Akk) · Zamir Önce · 2 Zamir (Akk → Dat)",
+      "ornekDe": "Ich gebe dem Mann das Buch.",
+      "startMs": 220,
+      "endMs": 21409,
+      "sablon": "donusum",
+      "veri": {
+        "ustBaslik": "İkili Nesne Sırası (geben / schenken / zeigen)",
+        "durumlar": [
+          {
+            "ms": 220,
+            "etiket": "2 İsim → Dativ önce, Akkusativ sonra",
+            "aciklama": "İki nesne de isim olduğunda önce Dativ (kime?), sonra Akkusativ (neyi?) gelir.",
+            "parcalar": [
+              {
+                "id": "ozne",
+                "metin": "Ich",
+                "alt": "1 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "fiil",
+                "metin": "gebe",
+                "alt": "2 · Fiil",
+                "rol": "notr"
+              },
+              {
+                "id": "dat",
+                "metin": "dem Mann",
+                "alt": "Dativ (İsim)",
+                "rol": "warn"
+              },
+              {
+                "id": "akk",
+                "metin": "das Buch.",
+                "alt": "Akkusativ (İsim)",
+                "rol": "acc"
+              }
+            ]
+          },
+          {
+            "ms": 10373,
+            "etiket": "1 Zamir + 1 İsim → Zamir Önce!",
+            "aciklama": "Akkusativ zamire (es) dönüşünce hemen öne fırlar!",
+            "parcalar": [
+              {
+                "id": "ozne",
+                "metin": "Ich",
+                "alt": "1 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "fiil",
+                "metin": "gebe",
+                "alt": "2 · Fiil",
+                "rol": "notr"
+              },
+              {
+                "id": "akk",
+                "metin": "es",
+                "alt": "Zamir ÖNCE!",
+                "rol": "ok"
+              },
+              {
+                "id": "dat",
+                "metin": "dem Mann.",
+                "alt": "Dativ (İsim)",
+                "rol": "warn"
+              }
+            ]
+          },
+          {
+            "ms": 15500,
+            "etiket": "2 Zamir → Akk (es) + Dat (ihm)!",
+            "aciklama": "İki nesne de zamir olduğunda Akkusativ önde kalır: Ich gebe es ihm!",
+            "parcalar": [
+              {
+                "id": "ozne",
+                "metin": "Ich",
+                "alt": "1 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "fiil",
+                "metin": "gebe",
+                "alt": "2 · Fiil",
+                "rol": "notr"
+              },
+              {
+                "id": "akk",
+                "metin": "es",
+                "alt": "1. Zamir · Akk",
+                "rol": "ok"
+              },
+              {
+                "id": "dat",
+                "metin": "ihm.",
+                "alt": "2. Zamir · Dat",
+                "rol": "warn"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wechsel_tablo",
+      "baslik": "2. 9 Edat Tablosu",
+      "altyaziBaslik": "9 Wechselpräposition: Wo? (Dativ) vs Wohin? (Akkusativ)",
+      "ornekDe": "Das Bild hängt an der Wand.",
+      "startMs": 21409,
+      "endMs": 46791,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "9 Wechselpräposition: in · an · auf · vor · hinter · neben · über · unter · zwischen",
+        "etiket": "Wo? Dat · Wohin? Akk",
+        "sutunlar": [
+          "Soru / Mantık",
+          "Hâl",
+          "Örnekler (Bitişik Formlarla)"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 22000,
+            "odakBasMs": 31525,
+            "odakBitMs": 39500,
+            "rol": "acc",
+            "hucreler": [
+              "Wo? (Sabit Konum)",
+              {
+                "metin": "Dativ (im · am)",
+                "rol": "acc"
+              },
+              "in der Stadt · am Tisch · auf dem Sofa"
+            ]
+          },
+          {
+            "gosterMs": 36000,
+            "odakBasMs": 39500,
+            "odakBitMs": 46400,
+            "rol": "warn",
+            "hucreler": [
+              "Wohin? (Hareket / Yön)",
+              {
+                "metin": "Akkusativ (ins · ans)",
+                "rol": "warn"
+              },
+              "in die Stadt · ans Fenster · aufs Dach"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 39500,
+          "rol": "ok",
+          "parcalar": [
+            {
+              "metin": "Kısaltmalar: ",
+              "rol": "notr"
+            },
+            {
+              "metin": "im = in dem · am = an dem",
+              "rol": "acc"
+            },
+            {
+              "metin": " (Dativ) · ",
+              "rol": "notr"
+            },
+            {
+              "metin": "ins = in das · ans = an das",
+              "rol": "warn"
+            },
+            {
+              "metin": " (Akkusativ)",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wechsel_tuzak_tahmin",
+      "baslik": "3. Wo / Wohin Tuzağı",
+      "altyaziBaslik": "Hareket (legen → Akk) vs Konum (liegen → Dat) Tahmini",
+      "ornekDe": "Ich lege das Buch auf den Tisch.",
+      "startMs": 46791,
+      "endMs": 80931,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Wohin? (Hareket → legen / stellen)",
+            "rol": "warn",
+            "gosterMs": 47200,
+            "parcalar": [
+              {
+                "metin": "auf ",
+                "rol": "notr"
+              },
+              {
+                "metin": "den",
+                "rol": "warn",
+                "altCizgi": true
+              },
+              {
+                "metin": " Tisch (Akkusativ)",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Wo? (Sabit Konum → liegen / stehen)",
+            "rol": "acc",
+            "gosterMs": 52500,
+            "parcalar": [
+              {
+                "metin": "auf ",
+                "rol": "notr"
+              },
+              {
+                "metin": "dem",
+                "rol": "acc",
+                "altCizgi": true
+              },
+              {
+                "metin": " Tisch (Dativ)",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Kitabı masanın üstüne koyuyorum“ (der Tisch)",
+          "secenekler": [
+            {
+              "id": "dogru",
+              "metin": "Ich lege das Buch auf den Tisch."
+            },
+            {
+              "id": "yanlis",
+              "metin": "Ich lege das Buch auf dem Tisch."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! legen yönelme/hareket (Wohin?) bildirdiği için Akkusativ gelir: auf den Tisch!",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! auf dem Tisch yalnız liegen (durmak) ile olur; koyarken Wohin → auf den Tisch!",
+          "kilitDurum": "Cevap: auf den Tisch",
+          "kilitMesaj": "Doğru cevap: Ich lege das Buch auf den Tisch.",
+          "soruBasMs": 58451,
+          "geriSayimBasMs": 67737,
+          "geriSayimBitMs": 69287,
+          "cevapBasMs": 69287
+        }
+      }
+    },
+    {
+      "id": "fiil_cift_kopru",
+      "baslik": "4. 4 Fiil Çifti",
+      "altyaziBaslik": "stellen/stehen · legen/liegen · setzen/sitzen · hängen/hängen",
+      "ornekDe": "Ich stelle die Vase auf den Tisch.",
+      "startMs": 80931,
+      "endMs": 108765,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "4 Koyma (Wohin + Akk) vs 4 Durma (Wo + Dat) Fiili",
+        "etiket": "Hareket vs Konum",
+        "trParca": "Vazoyu masanın üstüne",
+        "trFiil": "koyuyorum",
+        "slotlar": [
+          {
+            "metin": "stellen → stehen",
+            "alt": "Dik koy / Dik dur",
+            "rol": "warn",
+            "gosterMs": 82000,
+            "odakBitMs": 88000
+          },
+          {
+            "metin": "legen → liegen",
+            "alt": "Yatay koy / Yatay dur",
+            "rol": "acc",
+            "gosterMs": 86500,
+            "odakBitMs": 94500
+          },
+          {
+            "metin": "setzen · hängen",
+            "alt": "Oturt / As (+ Akk)",
+            "rol": "notr",
+            "gosterMs": 91000,
+            "odakBitMs": 99000
+          },
+          {
+            "metin": "Die Vase steht auf dem Tisch.",
+            "alt": "Konum (Wo? Dativ)",
+            "rol": "ok",
+            "gosterMs": 98500,
+            "odakBitMs": 108000
+          }
+        ],
+        "parantezBaslik": "Eylem = Akkusativ (auf den) · Duruş = Dativ (auf dem)!",
+        "parantezBasMs": 95500,
+        "parantezBitMs": 107000
+      }
+    },
+    {
+      "id": "dativ_edat_ozet",
+      "baslik": "5. 7 Dativ & seit",
+      "altyaziBaslik": "Her Zaman Dativ 7 Edat ve seit + Präsens / bis",
+      "ornekDe": "Ich lerne seit einem Jahr Deutsch.",
+      "startMs": 108765,
+      "endMs": 135496,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Her Zaman Dativ İsteyen 7 Edat",
+            "rol": "acc",
+            "gosterMs": 109300,
+            "parcalar": [
+              {
+                "metin": "aus · bei · mit · nach · seit · von · zu",
+                "rol": "acc"
+              },
+              {
+                "metin": " (beim · vom · zum · zur)",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "seit + Präsens vs bis",
+            "rol": "warn",
+            "gosterMs": 117500,
+            "parcalar": [
+              {
+                "metin": "Ich lerne ",
+                "rol": "notr"
+              },
+              {
+                "metin": "seit einem Jahr",
+                "rol": "warn"
+              },
+              {
+                "metin": " Deutsch. · bis 20 Uhr · bis zum Ende",
+                "rol": "ok"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 125727,
+        "ozetParcalar": [
+          {
+            "metin": "Zamir isimden ÖNCE · ",
+            "rol": "notr"
+          },
+          {
+            "metin": "2 zamirde Akk → Dat (es ihm)",
+            "rol": "ok"
+          },
+          {
+            "metin": " · Wo? = ",
+            "rol": "notr"
+          },
+          {
+            "metin": "Dativ",
+            "rol": "acc"
+          },
+          {
+            "metin": " · Wohin? = ",
+            "rol": "notr"
+          },
+          {
+            "metin": "Akkusativ!",
+            "rol": "warn"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "ikili_nesne_donusum",
+      "lang": "tr",
+      "text": "geben veya schenken gibi fiiller iki nesne alır! İkisi de isimse önce Dativ, sonra Akkusativ gelir: Ich gebe dem Mann das Buch.",
+      "startMs": 220,
+      "endMs": 10133,
+      "startFrame": 7,
+      "endFrame": 304
+    },
+    {
+      "index": 2,
+      "sahneId": "ikili_nesne_donusum",
+      "lang": "tr",
+      "text": "Nesnelerden biri zamire dönüşürse zamir hemen öne geçer: Ich gebe es dem Mann! İkisi de zamir olursa Akkusativ öne oturur ve Ich gebe es ihm olur!",
+      "startMs": 10373,
+      "endMs": 21049,
+      "startFrame": 311,
+      "endFrame": 631
+    },
+    {
+      "index": 3,
+      "sahneId": "wechsel_tablo",
+      "lang": "tr",
+      "text": "in, an, auf, vor, hinter, neben, über, unter, zwischen — işte dokuz iki yönlü edat! Hepsini tek bir soru çözer.",
+      "startMs": 21409,
+      "endMs": 31285,
+      "startFrame": 642,
+      "endFrame": 939
+    },
+    {
+      "index": 4,
+      "sahneId": "wechsel_tablo",
+      "lang": "tr",
+      "text": "Eğer yer sabitse, yani Wo? sorusuna yanıt veriyorsan Dativ: in der Stadt, am Tisch! Eğer bir yere yöneliyorsan, yani Wohin? diyorsan Akkusativ: in die Stadt, ans Fenster!",
+      "startMs": 31525,
+      "endMs": 46431,
+      "startFrame": 946,
+      "endFrame": 1393
+    },
+    {
+      "index": 5,
+      "sahneId": "wechsel_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Şimdi en kritik ayrım: kitabı masanın üstüne koyarken elim hareket ediyor, yani hedef Wohin! Bu yüzden duruma göre Dativ değil Akkusativ seçmeliyiz.",
+      "startMs": 46791,
+      "endMs": 58231,
+      "startFrame": 1404,
+      "endFrame": 1747
+    },
+    {
+      "index": 6,
+      "sahneId": "wechsel_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Kitabı masanın üstüne koyuyorum' hangisi doğru? Ich lege das Buch auf den Tisch mi, yoksa auf dem Tisch mi? Düşün!",
+      "startMs": 58451,
+      "endMs": 67737,
+      "startFrame": 1754,
+      "endFrame": 2032
+    },
+    {
+      "index": 7,
+      "sahneId": "wechsel_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich lege das Buch auf den Tisch! Koyma eylemi Wohin olduğu için auf den Tisch; kitap orada dururken ise Das Buch liegt auf dem Tisch deriz.",
+      "startMs": 69287,
+      "endMs": 80571,
+      "startFrame": 2079,
+      "endFrame": 2417
+    },
+    {
+      "index": 8,
+      "sahneId": "fiil_cift_kopru",
+      "lang": "tr",
+      "text": "Türkçede tek bir 'koymak' fiili varken Almanca şekle göre seçer: dik koymak stellen, yatay koymak legen, oturtmak setzen, asmak hängen — bunların dördü de Akkusativ ister!",
+      "startMs": 80931,
+      "endMs": 94439,
+      "startFrame": 2428,
+      "endFrame": 2833
+    },
+    {
+      "index": 9,
+      "sahneId": "fiil_cift_kopru",
+      "lang": "tr",
+      "text": "Karşı tarafta hareketsiz duruş fiilleri vardır ve Dativ ile yaşar: stehen, liegen, sitzen ve hängen! Vazoyu koyarken stellen auf den, vazo dururken stehen auf dem!",
+      "startMs": 94679,
+      "endMs": 108405,
+      "startFrame": 2840,
+      "endFrame": 3252
+    },
+    {
+      "index": 10,
+      "sahneId": "dativ_edat_ozet",
+      "lang": "tr",
+      "text": "aus, bei, mit, nach, seit, von ve zu edatları ise Wo/Wohin dinlemez, her zaman Dativ ister! Unutma, seit şu anı kapsadığı için şimdiki zamanla kurulur: Ich lerne seit einem Jahr Deutsch.",
+      "startMs": 108765,
+      "endMs": 125487,
+      "startFrame": 3263,
+      "endFrame": 3765
+    },
+    {
+      "index": 11,
+      "sahneId": "dativ_edat_ozet",
+      "lang": "tr",
+      "text": "Özet: zamir daima isimden önce; iki zamirde Akk önde; Wo? eşittir Dativ, Wohin? eşittir Akkusativ!",
+      "startMs": 125727,
+      "endMs": 135096,
+      "startFrame": 3772,
+      "endFrame": 4053
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "İkili Nesne Sırası (Dativ / Akkusativ) FLIP Laboratuvarı",
+    "aciklama": "İki isimden tek zamire ve iki zamire geçerken es ile ihm kartlarının nasıl yer değiştirdiğini izle; sonra Cümle Kur ile pekiştir.",
+    "durumlar": [
+      {
+        "id": "iki_isim",
+        "etiket": "1. İki İsim (Dat → Akk)",
+        "kural": "İki nesne de isimse önce Dativ (kime?), sonra Akkusativ (neyi?) gelir.",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "gebe",
+            "alt": "2 · Fiil",
+            "rol": "notr"
+          },
+          {
+            "id": "dat",
+            "metin": "dem Mann",
+            "alt": "3 · Dativ İsim",
+            "rol": "warn"
+          },
+          {
+            "id": "akk",
+            "metin": "das Buch.",
+            "alt": "4 · Akk İsim",
+            "rol": "acc"
+          }
+        ]
+      },
+      {
+        "id": "akk_zamir",
+        "etiket": "2. Akk Zamir Önce",
+        "kural": "Akkusativ zamir olunca (es) isim olan Dativ'in (dem Mann) önüne geçer!",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "gebe",
+            "alt": "2 · Fiil",
+            "rol": "notr"
+          },
+          {
+            "id": "akk",
+            "metin": "es",
+            "alt": "3 · Zamir ÖNCE!",
+            "rol": "ok"
+          },
+          {
+            "id": "dat",
+            "metin": "dem Mann.",
+            "alt": "4 · Dativ İsim",
+            "rol": "warn"
+          }
+        ]
+      },
+      {
+        "id": "dat_zamir",
+        "etiket": "3. Dat Zamir Önce",
+        "kural": "Dativ zamir olunca (ihm) yine isim olan Akkusativ'in önünde durur!",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "gebe",
+            "alt": "2 · Fiil",
+            "rol": "notr"
+          },
+          {
+            "id": "dat",
+            "metin": "ihm",
+            "alt": "3 · Zamir ÖNCE!",
+            "rol": "warn"
+          },
+          {
+            "id": "akk",
+            "metin": "das Buch.",
+            "alt": "4 · Akk İsim",
+            "rol": "acc"
+          }
+        ]
+      },
+      {
+        "id": "iki_zamir",
+        "etiket": "4. İki Zamir (Akk → Dat)",
+        "kural": "İki nesne de zamir olduğunda sıra KİLİTLENİR: Akkusativ (es) + Dativ (ihm)!",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "gebe",
+            "alt": "2 · Fiil",
+            "rol": "notr"
+          },
+          {
+            "id": "akk",
+            "metin": "es",
+            "alt": "3 · Akk Zamir",
+            "rol": "ok"
+          },
+          {
+            "id": "dat",
+            "metin": "ihm.",
+            "alt": "4 · Dat Zamir",
+            "rol": "warn"
+          }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "Onu (nötr) adama veriyorum.",
+        "kelimeler": [
+          "Ich",
+          "gebe",
+          "es",
+          "dem",
+          "Mann."
+        ],
+        "kural": "Zamir (es) her zaman isimden (dem Mann) önce gelir."
+      },
+      {
+        "tr": "Kitabı masanın üstüne koyuyorum.",
+        "kelimeler": [
+          "Ich",
+          "lege",
+          "das",
+          "Buch",
+          "auf",
+          "den",
+          "Tisch."
+        ],
+        "kural": "legen + Wohin? → auf den Tisch (Akkusativ)."
+      },
+      {
+        "tr": "Bir yıldır Almanca öğreniyorum.",
+        "kelimeler": [
+          "Ich",
+          "lerne",
+          "seit",
+          "einem",
+          "Jahr",
+          "Deutsch."
+        ],
+        "kural": "seit + Dativ + şimdiki zaman (Präsens)."
+      }
+    ]
+  }
+}

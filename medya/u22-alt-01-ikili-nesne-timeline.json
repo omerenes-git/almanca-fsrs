@@ -1,0 +1,189 @@
+{
+  "id": "u22-alt-01-ikili-nesne",
+  "unite": "unite-22",
+  "baslik": "İkili Nesne (Akk + Dat): Üç Altın Kural",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 66384,
+  "durationInFrames": 1992,
+  "sahneler": [
+    {
+      "id": "ikili_donusum",
+      "baslik": "1. Üç Sıra FLIP",
+      "altyaziBaslik": "2 İsim: Dat → Akk · Karışık: Zamir Önce · 2 Zamir: Akk → Dat",
+      "ornekDe": "Ich gebe dem Mann das Buch.",
+      "startMs": 220,
+      "endMs": 21446,
+      "startFrame": 7,
+      "endFrame": 643,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "ikili_donusum",
+          "lang": "tr",
+          "text": "geben, schenken, zeigen gibi fiiller iki nesne alır. İkisi de isimse önce Dativ, sonra Akkusativ gelir: Ich gebe dem Mann das Buch.",
+          "startMs": 220,
+          "endMs": 12238,
+          "startFrame": 7,
+          "endFrame": 367
+        },
+        {
+          "index": 2,
+          "sahneId": "ikili_donusum",
+          "lang": "tr",
+          "text": "Nesnelerden biri zamire dönüşürse zamir hemen öne fırlar: Ich gebe es dem Mann veya Ich gebe ihm das Buch!",
+          "startMs": 12478,
+          "endMs": 21086,
+          "startFrame": 374,
+          "endFrame": 633
+        }
+      ]
+    },
+    {
+      "id": "ikili_tahmin",
+      "baslik": "2. İki Zamir Tuzağı",
+      "altyaziBaslik": "İki Zamirde Sıra Tersine Döner: Akk (es) + Dat (ihm)",
+      "ornekDe": "Ich gebe es ihm.",
+      "startMs": 21446,
+      "endMs": 49168,
+      "startFrame": 643,
+      "endFrame": 1475,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "ikili_tahmin",
+          "lang": "tr",
+          "text": "Peki iki nesnenin ikisi de zamir olursa ne olur? İşte burada çok dikkatli olmalısın.",
+          "startMs": 21446,
+          "endMs": 28030,
+          "startFrame": 643,
+          "endFrame": 841
+        },
+        {
+          "index": 4,
+          "sahneId": "ikili_tahmin",
+          "lang": "tr",
+          "text": "Tahmin et: 'Onu ona veriyorum' hangisi doğru? Ich gebe es ihm mi, Ich gebe ihm es mi? Düşün!",
+          "startMs": 28250,
+          "endMs": 38569,
+          "startFrame": 848,
+          "endFrame": 1157
+        },
+        {
+          "index": 5,
+          "sahneId": "ikili_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Ich gebe es ihm! İki zamir yan yana geldiğinde Akkusativ öne oturur, Dativ arkada kalır.",
+          "startMs": 40119,
+          "endMs": 48808,
+          "startFrame": 1204,
+          "endFrame": 1464
+        }
+      ]
+    },
+    {
+      "id": "ikili_ozet",
+      "baslik": "3. Günlük Örnekler",
+      "altyaziBaslik": "Ich schenke meiner Mutter Blumen. · Zeig mir das Foto!",
+      "ornekDe": "Kannst du mir das Foto zeigen?",
+      "startMs": 49168,
+      "endMs": 66384,
+      "startFrame": 1475,
+      "endFrame": 1992,
+      "segmentler": [
+        {
+          "index": 6,
+          "sahneId": "ikili_ozet",
+          "lang": "tr",
+          "text": "Günlük konuşmada da aynı kural işler: Ich schenke meiner Mutter Blumen veya emirde Zeig mir das Foto!",
+          "startMs": 49168,
+          "endMs": 56961,
+          "startFrame": 1475,
+          "endFrame": 1709
+        },
+        {
+          "index": 7,
+          "sahneId": "ikili_ozet",
+          "lang": "tr",
+          "text": "Özetle: iki isimde Dativ önce, zamir varsa zamir önce, iki zamirde ise daima Akkusativ önce!",
+          "startMs": 57201,
+          "endMs": 65984,
+          "startFrame": 1716,
+          "endFrame": 1980
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "ikili_donusum",
+      "lang": "tr",
+      "text": "geben, schenken, zeigen gibi fiiller iki nesne alır. İkisi de isimse önce Dativ, sonra Akkusativ gelir: Ich gebe dem Mann das Buch.",
+      "startMs": 220,
+      "endMs": 12238,
+      "startFrame": 7,
+      "endFrame": 367
+    },
+    {
+      "index": 2,
+      "sahneId": "ikili_donusum",
+      "lang": "tr",
+      "text": "Nesnelerden biri zamire dönüşürse zamir hemen öne fırlar: Ich gebe es dem Mann veya Ich gebe ihm das Buch!",
+      "startMs": 12478,
+      "endMs": 21086,
+      "startFrame": 374,
+      "endFrame": 633
+    },
+    {
+      "index": 3,
+      "sahneId": "ikili_tahmin",
+      "lang": "tr",
+      "text": "Peki iki nesnenin ikisi de zamir olursa ne olur? İşte burada çok dikkatli olmalısın.",
+      "startMs": 21446,
+      "endMs": 28030,
+      "startFrame": 643,
+      "endFrame": 841
+    },
+    {
+      "index": 4,
+      "sahneId": "ikili_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Onu ona veriyorum' hangisi doğru? Ich gebe es ihm mi, Ich gebe ihm es mi? Düşün!",
+      "startMs": 28250,
+      "endMs": 38569,
+      "startFrame": 848,
+      "endFrame": 1157
+    },
+    {
+      "index": 5,
+      "sahneId": "ikili_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich gebe es ihm! İki zamir yan yana geldiğinde Akkusativ öne oturur, Dativ arkada kalır.",
+      "startMs": 40119,
+      "endMs": 48808,
+      "startFrame": 1204,
+      "endFrame": 1464
+    },
+    {
+      "index": 6,
+      "sahneId": "ikili_ozet",
+      "lang": "tr",
+      "text": "Günlük konuşmada da aynı kural işler: Ich schenke meiner Mutter Blumen veya emirde Zeig mir das Foto!",
+      "startMs": 49168,
+      "endMs": 56961,
+      "startFrame": 1475,
+      "endFrame": 1709
+    },
+    {
+      "index": 7,
+      "sahneId": "ikili_ozet",
+      "lang": "tr",
+      "text": "Özetle: iki isimde Dativ önce, zamir varsa zamir önce, iki zamirde ise daima Akkusativ önce!",
+      "startMs": 57201,
+      "endMs": 65984,
+      "startFrame": 1716,
+      "endFrame": 1980
+    }
+  ]
+}

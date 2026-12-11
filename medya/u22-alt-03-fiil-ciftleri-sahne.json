@@ -1,0 +1,268 @@
+{
+  "surum": 3,
+  "id": "u22-alt-03-fiil-ciftleri",
+  "unite": "unite-22",
+  "sahneler": [
+    {
+      "id": "cift_tablo",
+      "baslik": "1. 4 Koyma & Durma Çifti",
+      "altyaziBaslik": "stellen/stehen (dik) · legen/liegen (yatay) · hängen · setzen/sitzen",
+      "ornekDe": "Die Vase steht auf dem Tisch.",
+      "startMs": 220,
+      "endMs": 21244,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "4 Koyma (Wohin? + Akk) vs 4 Durma (Wo? + Dat) Fiili",
+        "etiket": "Hareket vs Konum",
+        "sutunlar": ["Koymak (Wohin? Akk)", "Durmak (Wo? Dat)", "Duruş / Biçim"],
+        "satirlar": [
+          {
+            "gosterMs": 600,
+            "odakBasMs": 1200,
+            "odakBitMs": 5500,
+            "rol": "warn",
+            "hucreler": ["stellen", "stehen", "Dik nesne (vazo, şişe)"]
+          },
+          {
+            "gosterMs": 5000,
+            "odakBasMs": 5500,
+            "odakBitMs": 9422,
+            "rol": "acc",
+            "hucreler": ["legen", "liegen", "Yatay nesne (kitap, halı)"]
+          },
+          {
+            "gosterMs": 9662,
+            "odakBasMs": 9662,
+            "odakBitMs": 15000,
+            "rol": "ok",
+            "hucreler": ["hängen", "hängen", "Asılı (resim, ceket)"]
+          },
+          {
+            "gosterMs": 12500,
+            "odakBasMs": 15000,
+            "odakBitMs": 20884,
+            "rol": "acc",
+            "hucreler": ["setzen", "sitzen", "Oturtmak / oturmak"]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 15500,
+          "rol": "warn",
+          "parcalar": [
+            { "metin": "Türkçede tek ", "rol": "notr" },
+            { "metin": "„koymak“", "rol": "warn" },
+            { "metin": ", Almancada nesnenin şekline göre 4 fiile ayrılır!", "rol": "notr" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cift_donusum",
+      "baslik": "2. Koyma → Durma FLIP",
+      "altyaziBaslik": "Wohin? (stellen → auf den) · Wo? (stehen → auf dem)",
+      "ornekDe": "Ich stelle die Vase auf den Tisch.",
+      "startMs": 21244,
+      "endMs": 38413,
+      "sablon": "donusum",
+      "veri": {
+        "ustBaslik": "Koyma Eyleminden Sabit Duruma FLIP Geçişi",
+        "durumlar": [
+          {
+            "ms": 21244,
+            "etiket": "Wohin? (Dik Koymak) → stellen + Akkusativ",
+            "aciklama": "Vazoyu koyma hareketi Wohin? olduğu için stellen + auf den Tisch (Akk).",
+            "parcalar": [
+              { "id": "ozne", "metin": "Ich", "alt": "Özne", "rol": "notr" },
+              { "id": "fiil", "metin": "stelle", "alt": "Koymak (Wohin)", "rol": "warn" },
+              { "id": "nesne", "metin": "die Vase", "alt": "Dik nesne", "rol": "acc" },
+              { "id": "yer", "metin": "auf den Tisch.", "alt": "Akkusativ", "rol": "warn" }
+            ]
+          },
+          {
+            "ms": 28625,
+            "etiket": "Wo? (Dik Durmak) → stehen + Dativ!",
+            "aciklama": "Vazo artık masanın üstünde duruyor: Die Vase özne olur, stehen + auf dem Tisch!",
+            "parcalar": [
+              { "id": "nesne", "metin": "Die Vase", "alt": "Özne", "rol": "acc" },
+              { "id": "fiil", "metin": "steht", "alt": "Durmak (Wo?)", "rol": "ok" },
+              { "id": "yer", "metin": "auf dem Tisch.", "alt": "Dativ", "rol": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cift_tahmin",
+      "baslik": "3. legen vs liegen Tuzağı",
+      "altyaziBaslik": "Kitabı Koymak (legen + Akk) vs Kitabın Durması (liegen + Dat)",
+      "ornekDe": "Ich lege das Buch auf den Tisch.",
+      "startMs": 38413,
+      "endMs": 70513,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "legen (Yatay Koymak · Wohin? + Akk)",
+            "rol": "warn",
+            "gosterMs": 38800,
+            "parcalar": [
+              { "metin": "Ich ", "rol": "notr" },
+              { "metin": "lege", "rol": "warn", "altCizgi": true },
+              { "metin": " das Buch auf ", "rol": "notr" },
+              { "metin": "den", "rol": "warn" },
+              { "metin": " Tisch.", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "liegen (Yatay Durmak · Wo? + Dat)",
+            "rol": "ok",
+            "gosterMs": 42500,
+            "parcalar": [
+              { "metin": "Das Buch ", "rol": "notr" },
+              { "metin": "liegt", "rol": "ok", "altCizgi": true },
+              { "metin": " auf ", "rol": "notr" },
+              { "metin": "dem", "rol": "ok" },
+              { "metin": " Tisch.", "rol": "notr" }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Kitabı masaya koyuyorum“ (yatay)",
+          "secenekler": [
+            { "id": "dogru", "metin": "Ich lege das Buch auf den Tisch." },
+            { "id": "yanlis", "metin": "Ich liege das Buch auf dem Tisch." }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Bir şeyi yatay koyarken legen + Akkusativ (auf den Tisch) kullanılır.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! liegen nesne alamaz (kendisi durur); koyarken legen + auf den Tisch!",
+          "kilitDurum": "Cevap: legen + auf den Tisch",
+          "kilitMesaj": "Doğru cevap: Ich lege das Buch auf den Tisch.",
+          "soruBasMs": 46842,
+          "geriSayimBasMs": 58333,
+          "geriSayimBitMs": 59883,
+          "cevapBasMs": 59883
+        }
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "cift_tablo",
+      "lang": "tr",
+      "text": "Türkçede tek bir 'koymak' fiili varken Almanca nesnenin konumuna bakar: dik koymak stellen, yatay koymak legen!",
+      "startMs": 220,
+      "endMs": 9422,
+      "startFrame": 7,
+      "endFrame": 283
+    },
+    {
+      "index": 2,
+      "sahneId": "cift_tablo",
+      "lang": "tr",
+      "text": "Asmak hängen, oturtmak setzen; karşılarındaki durma fiilleri ise stehen, liegen, hängen ve sitzen'dir.",
+      "startMs": 9662,
+      "endMs": 20884,
+      "startFrame": 290,
+      "endFrame": 627
+    },
+    {
+      "index": 3,
+      "sahneId": "cift_donusum",
+      "lang": "tr",
+      "text": "Koyma fiilleri yönelme bildirdiği için Akkusativ ister: Ich stelle die Vase auf den Tisch.",
+      "startMs": 21244,
+      "endMs": 28385,
+      "startFrame": 637,
+      "endFrame": 852
+    },
+    {
+      "index": 4,
+      "sahneId": "cift_donusum",
+      "lang": "tr",
+      "text": "Vazo masanın üstünde durduğunda fiil stehen'e, artikel ise Dativ'e döner: Die Vase steht auf dem Tisch!",
+      "startMs": 28625,
+      "endMs": 38053,
+      "startFrame": 859,
+      "endFrame": 1142
+    },
+    {
+      "index": 5,
+      "sahneId": "cift_tahmin",
+      "lang": "tr",
+      "text": "Öğrencilerin en çok karıştırdığı çift yatay koymak anlamındaki legen ile durmak anlamındaki liegen'dir.",
+      "startMs": 38413,
+      "endMs": 46622,
+      "startFrame": 1152,
+      "endFrame": 1399
+    },
+    {
+      "index": 6,
+      "sahneId": "cift_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Kitabı masaya koyuyorum' hangisi doğru? Ich lege das Buch auf den Tisch mi, Ich liege das Buch auf dem Tisch mi? Düşün!",
+      "startMs": 46842,
+      "endMs": 58333,
+      "startFrame": 1405,
+      "endFrame": 1750
+    },
+    {
+      "index": 7,
+      "sahneId": "cift_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich lege das Buch auf den Tisch! Nesne koyan eylem fiili legen'dir ve Wohin nedeniyle Akkusativ alır.",
+      "startMs": 59883,
+      "endMs": 70113,
+      "startFrame": 1796,
+      "endFrame": 2103
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "4 Fiil Çifti (Koyma Akk ↔ Durma Dat) Laboratuvarı",
+    "aciklama": "Nesneyi ve eylem/durum seçeneğini değiştir; fiil çiftinin ve artikelin nasıl uyumlandığını gör.",
+    "gruplar": [
+      {
+        "etiket": "Nesne",
+        "secenekler": [
+          { "id": "vazo", "etiket": "Vazo (Dik)" },
+          { "id": "kitap", "etiket": "Kitap (Yatay)" },
+          { "id": "resim", "etiket": "Resim (Duvar)" },
+          { "id": "cocuk", "etiket": "Çocuk (Sandalye)" }
+        ]
+      },
+      {
+        "etiket": "Durum",
+        "secenekler": [
+          { "id": "koy", "etiket": "Koymak (Wohin? Akk)" },
+          { "id": "dur", "etiket": "Durmak (Wo? Dat)" }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "vazo|koy": { "art": "die", "de": "Ich stelle die Vase auf den Tisch.", "vurgu": "stelle", "tr": "Vazoyu masaya (dik) koyuyorum.", "kural": "Dik koymak: stellen + auf den Tisch (Akk)." },
+      "vazo|dur": { "art": "die", "de": "Die Vase steht auf dem Tisch.", "vurgu": "steht", "tr": "Vazo masada (dik) duruyor.", "kural": "Dik durmak: stehen + auf dem Tisch (Dat)." },
+      "kitap|koy": { "art": "das", "de": "Ich lege das Buch auf den Tisch.", "vurgu": "lege", "tr": "Kitabı masaya (yatay) koyuyorum.", "kural": "Yatay koymak: legen + auf den Tisch (Akk)." },
+      "kitap|dur": { "art": "das", "de": "Das Buch liegt auf dem Tisch.", "vurgu": "liegt", "tr": "Kitap masada (yatay) duruyor.", "kural": "Yatay durmak: liegen + auf dem Tisch (Dat)." },
+      "resim|koy": { "art": "das", "de": "Ich hänge das Bild an die Wand.", "vurgu": "an die", "tr": "Resmi duvara asıyorum.", "kural": "Asmak: hängen + an die Wand (Akk)." },
+      "resim|dur": { "art": "das", "de": "Das Bild hängt an der Wand.", "vurgu": "an der", "tr": "Resim duvarda asılı duruyor.", "kural": "Asılı durmak: hängen + an der Wand (Dat)." },
+      "cocuk|koy": { "art": "das", "de": "Sie setzt das Kind auf den Stuhl.", "vurgu": "setzt", "tr": "Çocuğu sandalyeye oturtuyor.", "kural": "Oturtmak: setzen + auf den Stuhl (Akk)." },
+      "cocuk|dur": { "art": "das", "de": "Das Kind sitzt auf dem Stuhl.", "vurgu": "sitzt", "tr": "Çocuk sandalyede oturuyor.", "kural": "Oturmak: sitzen + auf dem Stuhl (Dat)." }
+    },
+    "cumleKur": [
+      {
+        "tr": "Vazoyu masanın üstüne (dik) koyuyorum.",
+        "kelimeler": ["Ich", "stelle", "die", "Vase", "auf", "den", "Tisch."],
+        "kural": "Dik koymak: stellen + Wohin? → auf den Tisch."
+      },
+      {
+        "tr": "Kitaplar yerde duruyor. (yatay)",
+        "kelimeler": ["Die", "Bücher", "liegen", "auf", "dem", "Boden."],
+        "kural": "Yatay durmak: liegen + Wo? → auf dem Boden."
+      }
+    ]
+  }
+}

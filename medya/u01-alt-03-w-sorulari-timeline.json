@@ -1,0 +1,189 @@
+{
+  "id": "u01-alt-03-w-sorulari",
+  "unite": "unite-01",
+  "baslik": "W-Soruları: Wie, Woher, Wo, Wer",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 64947,
+  "durationInFrames": 1949,
+  "sahneler": [
+    {
+      "id": "w_kopru",
+      "baslik": "1. W-Soru Köprüsü",
+      "altyaziBaslik": "Soru Kelimesi (1) + Çekimli Fiil (2) + Özne (3)",
+      "ornekDe": "Wie heißt du?",
+      "startMs": 220,
+      "endMs": 18680,
+      "startFrame": 7,
+      "endFrame": 560,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "w_kopru",
+          "lang": "tr",
+          "text": "Türkçede 'Sen nerelisin?' derken özne başta kalır ama Almanca W-sorularında düzen katıdır.",
+          "startMs": 220,
+          "endMs": 8206,
+          "startFrame": 7,
+          "endFrame": 246
+        },
+        {
+          "index": 2,
+          "sahneId": "w_kopru",
+          "lang": "tr",
+          "text": "İlk sırada soru kelimesi, hemen ardından ikinci sırada çekimli fiil, üçüncü sırada ise özne gelir: Wie heißt du?",
+          "startMs": 8446,
+          "endMs": 18320,
+          "startFrame": 253,
+          "endFrame": 550
+        }
+      ]
+    },
+    {
+      "id": "w_donusum",
+      "baslik": "2. 4 Soru Kelimesi",
+      "altyaziBaslik": "Wie (Adın ne?) · Wo (Nerede?) · Woher (Nereden?) · Wer (Kim?)",
+      "ornekDe": "Woher kommst du?",
+      "startMs": 18680,
+      "endMs": 37872,
+      "startFrame": 560,
+      "endFrame": 1136,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "w_donusum",
+          "lang": "tr",
+          "text": "Du wohnst in Berlin cümlesini soruya çevirirken Wo başa geçer, wohnst ikinci sıraya yapışır: Wo wohnst du?",
+          "startMs": 18680,
+          "endMs": 28213,
+          "startFrame": 560,
+          "endFrame": 846
+        },
+        {
+          "index": 4,
+          "sahneId": "w_donusum",
+          "lang": "tr",
+          "text": "Aynı biçimde Woher kommst du ve Wer ist das kurulur; Wie heißt du kelimesi ise 'Adın ne?' demektir.",
+          "startMs": 28453,
+          "endMs": 37512,
+          "startFrame": 854,
+          "endFrame": 1125
+        }
+      ]
+    },
+    {
+      "id": "w_tahmin",
+      "baslik": "3. Sıra Tuzağı",
+      "altyaziBaslik": "Fiil Daima 2. Konumda: Wo wohnst du?",
+      "ornekDe": "Wo wohnst du?",
+      "startMs": 37872,
+      "endMs": 64947,
+      "startFrame": 1136,
+      "endFrame": 1949,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "w_tahmin",
+          "lang": "tr",
+          "text": "Türkçe düşünen öğrencilerin en sık yaptığı hata soru kelimesinden sonra doğrudan özneyi koymaktır.",
+          "startMs": 37872,
+          "endMs": 44689,
+          "startFrame": 1136,
+          "endFrame": 1341
+        },
+        {
+          "index": 6,
+          "sahneId": "w_tahmin",
+          "lang": "tr",
+          "text": "Tahmin et: 'Nerede oturuyorsun?' hangisi doğru? Wo wohnst du mu, Wo du wohnst mu? Düşün!",
+          "startMs": 44909,
+          "endMs": 54032,
+          "startFrame": 1347,
+          "endFrame": 1621
+        },
+        {
+          "index": 7,
+          "sahneId": "w_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Wo wohnst du! W-kelimesinden hemen sonra çekimli fiil gelir, özne üçüncü sıraya kayar.",
+          "startMs": 55582,
+          "endMs": 64547,
+          "startFrame": 1667,
+          "endFrame": 1936
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "w_kopru",
+      "lang": "tr",
+      "text": "Türkçede 'Sen nerelisin?' derken özne başta kalır ama Almanca W-sorularında düzen katıdır.",
+      "startMs": 220,
+      "endMs": 8206,
+      "startFrame": 7,
+      "endFrame": 246
+    },
+    {
+      "index": 2,
+      "sahneId": "w_kopru",
+      "lang": "tr",
+      "text": "İlk sırada soru kelimesi, hemen ardından ikinci sırada çekimli fiil, üçüncü sırada ise özne gelir: Wie heißt du?",
+      "startMs": 8446,
+      "endMs": 18320,
+      "startFrame": 253,
+      "endFrame": 550
+    },
+    {
+      "index": 3,
+      "sahneId": "w_donusum",
+      "lang": "tr",
+      "text": "Du wohnst in Berlin cümlesini soruya çevirirken Wo başa geçer, wohnst ikinci sıraya yapışır: Wo wohnst du?",
+      "startMs": 18680,
+      "endMs": 28213,
+      "startFrame": 560,
+      "endFrame": 846
+    },
+    {
+      "index": 4,
+      "sahneId": "w_donusum",
+      "lang": "tr",
+      "text": "Aynı biçimde Woher kommst du ve Wer ist das kurulur; Wie heißt du kelimesi ise 'Adın ne?' demektir.",
+      "startMs": 28453,
+      "endMs": 37512,
+      "startFrame": 854,
+      "endFrame": 1125
+    },
+    {
+      "index": 5,
+      "sahneId": "w_tahmin",
+      "lang": "tr",
+      "text": "Türkçe düşünen öğrencilerin en sık yaptığı hata soru kelimesinden sonra doğrudan özneyi koymaktır.",
+      "startMs": 37872,
+      "endMs": 44689,
+      "startFrame": 1136,
+      "endFrame": 1341
+    },
+    {
+      "index": 6,
+      "sahneId": "w_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Nerede oturuyorsun?' hangisi doğru? Wo wohnst du mu, Wo du wohnst mu? Düşün!",
+      "startMs": 44909,
+      "endMs": 54032,
+      "startFrame": 1347,
+      "endFrame": 1621
+    },
+    {
+      "index": 7,
+      "sahneId": "w_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Wo wohnst du! W-kelimesinden hemen sonra çekimli fiil gelir, özne üçüncü sıraya kayar.",
+      "startMs": 55582,
+      "endMs": 64547,
+      "startFrame": 1667,
+      "endFrame": 1936
+    }
+  ]
+}

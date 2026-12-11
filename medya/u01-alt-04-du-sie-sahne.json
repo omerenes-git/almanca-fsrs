@@ -1,0 +1,278 @@
+{
+  "surum": 3,
+  "id": "u01-alt-04-du-sie",
+  "unite": "unite-01",
+  "sahneler": [
+    {
+      "id": "du_sie_tablo",
+      "baslik": "1. du vs Sie",
+      "altyaziBaslik": "du (Samimi) · Sie (Resmî) · dir vs Ihnen",
+      "ornekDe": "Wie geht es Ihnen?",
+      "startMs": 220,
+      "endMs": 21274,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Samimi (du) ve Resmî (Sie) Hitap Karşılaştırması",
+        "etiket": "Kime Ne Dersin?",
+        "sutunlar": ["Hitap", "Kullanım Ortamı", "Örnek"],
+        "satirlar": [
+          {
+            "gosterMs": 600,
+            "odakBasMs": 1400,
+            "odakBitMs": 9981,
+            "rol": "ok",
+            "hucreler": [
+              { "metin": "du (samimi)", "rol": "ok" },
+              "Arkadaş · aile · çocuk",
+              {
+                "parcalar": [
+                  { "metin": "Wie geht's? Und ", "rol": "notr" },
+                  { "metin": "dir", "rol": "ok" },
+                  { "metin": "?", "rol": "notr" }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 10221,
+            "odakBasMs": 10221,
+            "odakBitMs": 20914,
+            "rol": "acc",
+            "hucreler": [
+              { "metin": "Sie (resmî)", "rol": "acc" },
+              "Yabancı yetişkin · iş · doktor",
+              {
+                "parcalar": [
+                  { "metin": "Wie geht es ", "rol": "notr" },
+                  { "metin": "Ihnen", "rol": "acc" },
+                  { "metin": "? Und Ihnen?", "rol": "notr" }
+                ]
+              }
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 15000,
+          "rol": "warn",
+          "parcalar": [
+            { "metin": "Dikkat: ", "rol": "warn" },
+            { "metin": "Wie geht es …?", "rol": "notr" },
+            { "metin": " Dativ ister → ", "rol": "notr" },
+            { "metin": "dir / Ihnen", "rol": "acc" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "du_sie_tahmin",
+      "baslik": "2. Hitap Seçimi",
+      "altyaziBaslik": "İlk Tanışmada Yetişkine Daima Sie ile Başlanır",
+      "ornekDe": "Wie heißen Sie?",
+      "startMs": 21274,
+      "endMs": 46421,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Tanımadığın Yetişkin / İş / Doktor",
+            "rol": "acc",
+            "gosterMs": 21600,
+            "parcalar": [
+              { "metin": "Daima ", "rol": "notr" },
+              { "metin": "Sie", "rol": "acc", "altCizgi": true },
+              { "metin": " ile başla (asla ayıp olmaz)", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "Yanlışlıkla du Demek",
+            "rol": "bad",
+            "gosterMs": 24500,
+            "parcalar": [
+              { "metin": "Tanımadığın yetişkine ", "rol": "notr" },
+              { "metin": "du", "rol": "bad", "altCizgi": true },
+              { "metin": " kabalık sayılabilir!", "rol": "notr" }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: İş görüşmesinde ilk tanışmada hangisi uygun?",
+          "secenekler": [
+            { "id": "dogru", "metin": "Wie heißen Sie?" },
+            { "id": "yanlis", "metin": "Wie heißt du?" }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! İlk tanışmada yetişkine her zaman resmî Sie ile hitap edilir.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! İş görüşmesinde du fazla samimidir; doğrusu: Wie heißen Sie?",
+          "kilitDurum": "Cevap: Wie heißen Sie?",
+          "kilitMesaj": "Doğru cevap: Wie heißen Sie? (Sie + -en)",
+          "soruBasMs": 28090,
+          "geriSayimBasMs": 35374,
+          "geriSayimBitMs": 36924,
+          "cevapBasMs": 36924
+        }
+      }
+    },
+    {
+      "id": "duzen_ozet",
+      "baslik": "3. du'ya Geçiş",
+      "altyaziBaslik": "Du kannst mich duzen. · Auf Wiedersehen vs Tschüss",
+      "ornekDe": "Du kannst mich duzen.",
+      "startMs": 46421,
+      "endMs": 64601,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "du'ya Geçiş İzni",
+            "rol": "ok",
+            "gosterMs": 46800,
+            "parcalar": [
+              { "metin": "„", "rol": "notr" },
+              { "metin": "Du kannst mich duzen.", "rol": "ok" },
+              { "metin": "“ → Artık ", "rol": "notr" },
+              { "metin": "du", "rol": "warn" },
+              { "metin": " diyebilirsin.", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "Veda Kalıpları",
+            "rol": "acc",
+            "gosterMs": 55086,
+            "parcalar": [
+              { "metin": "Samimi: ", "rol": "notr" },
+              { "metin": "Tschüss!", "rol": "ok" },
+              { "metin": " · Resmî: ", "rol": "notr" },
+              { "metin": "Auf Wiedersehen!", "rol": "acc" }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN KURAL",
+        "ozetGosterMs": 59500,
+        "ozetParcalar": [
+          { "metin": "Emin değilsen daima ", "rol": "notr" },
+          { "metin": "Sie", "rol": "acc" },
+          { "metin": " seç (", "rol": "notr" },
+          { "metin": "Sie sind / heißen Sie / Ihnen", "rol": "ok" },
+          { "metin": ")!", "rol": "notr" }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "du_sie_tablo",
+      "lang": "tr",
+      "text": "Almancada iki farklı hitap vardır: arkadaş, aile ve çocuklar için samimi du; tanımadığın yetişkinler için resmî Sie!",
+      "startMs": 220,
+      "endMs": 9981,
+      "startFrame": 7,
+      "endFrame": 299
+    },
+    {
+      "index": 2,
+      "sahneId": "du_sie_tablo",
+      "lang": "tr",
+      "text": "Hal hatır sorarken de değişir: samimi Wie geht's ve Und dir?, resmî ise Wie geht es Ihnen ve Und Ihnen?",
+      "startMs": 10221,
+      "endMs": 20914,
+      "startFrame": 307,
+      "endFrame": 627
+    },
+    {
+      "index": 3,
+      "sahneId": "du_sie_tahmin",
+      "lang": "tr",
+      "text": "Bir iş görüşmesinde ya da doktor muayenehanesinde tanımadığın bir yetişkinle ilk kez konuşuyorsun.",
+      "startMs": 21274,
+      "endMs": 27870,
+      "startFrame": 638,
+      "endFrame": 836
+    },
+    {
+      "index": 4,
+      "sahneId": "du_sie_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: İlk konuşmada hangisi uygun? Wie heißen Sie mi, Wie heißt du mu? Düşün!",
+      "startMs": 28090,
+      "endMs": 35374,
+      "startFrame": 843,
+      "endFrame": 1061
+    },
+    {
+      "index": 5,
+      "sahneId": "du_sie_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Wie heißen Sie! Tanımadığın bir yetişkine yanlışlıkla du demek kabalık sayılabilir, Sie daima güvenlidir.",
+      "startMs": 36924,
+      "endMs": 46061,
+      "startFrame": 1108,
+      "endFrame": 1382
+    },
+    {
+      "index": 6,
+      "sahneId": "duzen_ozet",
+      "lang": "tr",
+      "text": "Karşı taraf 'Du kannst mich duzen' yani bana sen diyebilirsin derse samimi du hitabına geçersin.",
+      "startMs": 46421,
+      "endMs": 54846,
+      "startFrame": 1393,
+      "endFrame": 1645
+    },
+    {
+      "index": 7,
+      "sahneId": "duzen_ozet",
+      "lang": "tr",
+      "text": "Vedalarda da aynı: arkadaşa Tschüss, resmî ortamda Auf Wiedersehen! Emin değilsen her zaman Sie seç!",
+      "startMs": 55086,
+      "endMs": 64201,
+      "startFrame": 1653,
+      "endFrame": 1926
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "du ↔ Sie Resmîlik Anahtarı",
+    "aciklama": "Hitap biçimini ve kalıbı seç; fiil ekinin, zamirin ve vedalaşmanın nasıl değiştiğini gör.",
+    "gruplar": [
+      {
+        "etiket": "Hitap",
+        "secenekler": [
+          { "id": "du", "etiket": "du (Samimi)" },
+          { "id": "Sie", "etiket": "Sie (Resmî)" }
+        ]
+      },
+      {
+        "etiket": "Durum",
+        "secenekler": [
+          { "id": "ad", "etiket": "Ad Sorma" },
+          { "id": "hal", "etiket": "Hal Hatır" },
+          { "id": "veda", "etiket": "Vedalaşma" }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "du|ad": { "de": "Wie heißt du?", "vurgu": "du", "tr": "Adın ne? (arkadaş / çocuk)", "kural": "du ile heißen → heißt." },
+      "Sie|ad": { "de": "Wie heißen Sie?", "vurgu": "Sie", "tr": "Adınız ne? (yetişkin / resmî)", "kural": "Sie ile heißen → heißen (-en) ve büyük S." },
+      "du|hal": { "de": "Wie geht's? Und dir?", "vurgu": "dir", "tr": "Nasılsın? Ya sen?", "kural": "Samimi Dativ zamiri: dir." },
+      "Sie|hal": { "de": "Wie geht es Ihnen? Und Ihnen?", "vurgu": "Ihnen", "tr": "Nasılsınız? Ya siz?", "kural": "Resmî Dativ zamiri: Ihnen (büyük İ ile)." },
+      "du|veda": { "de": "Tschüss, bis später!", "vurgu": "Tschüss", "tr": "Hoşça kal, sonra görüşürüz!", "kural": "Arkadaşlar arasında günlük veda." },
+      "Sie|veda": { "de": "Auf Wiedersehen!", "vurgu": "Auf Wiedersehen", "tr": "Görüşmek üzere! (resmî)", "kural": "Resmî yüz yüze veda (telefonda: Auf Wiederhören!)." }
+    },
+    "cumleKur": [
+      {
+        "tr": "Nasılsınız? (resmî)",
+        "kelimeler": ["Wie", "geht", "es", "Ihnen?"],
+        "kural": "Resmî hal hatırda Dativ zamiri Ihnen (büyük I) kullanılır."
+      },
+      {
+        "tr": "Adınız ne? (resmî)",
+        "kelimeler": ["Wie", "heißen", "Sie?"],
+        "kural": "Resmî Sie fiile -en eki getirir: heißen Sie."
+      }
+    ]
+  }
+}

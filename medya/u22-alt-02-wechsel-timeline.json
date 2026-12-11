@@ -1,0 +1,189 @@
+{
+  "id": "u22-alt-02-wechsel",
+  "unite": "unite-22",
+  "baslik": "9 Wechselpräposition: Wo? vs Wohin?",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 73246,
+  "durationInFrames": 2198,
+  "sahneler": [
+    {
+      "id": "dokuz_edat",
+      "baslik": "1. 9 Edat & Kısaltma",
+      "altyaziBaslik": "in · an · auf · vor · hinter · neben · über · unter · zwischen",
+      "ornekDe": "Wir wohnen in der Stadt.",
+      "startMs": 220,
+      "endMs": 27046,
+      "startFrame": 7,
+      "endFrame": 811,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "dokuz_edat",
+          "lang": "tr",
+          "text": "in, an, auf, vor, hinter, neben, über, unter, zwischen — bu dokuz edat hem Dativ hem Akkusativ alır.",
+          "startMs": 220,
+          "endMs": 15648,
+          "startFrame": 7,
+          "endFrame": 469
+        },
+        {
+          "index": 2,
+          "sahneId": "dokuz_edat",
+          "lang": "tr",
+          "text": "Sık görülen bitişik formlar: Dativ'de im ve am; Akkusativ'de ise ins, ans ve aufs kullanılır.",
+          "startMs": 15888,
+          "endMs": 26686,
+          "startFrame": 477,
+          "endFrame": 801
+        }
+      ]
+    },
+    {
+      "id": "wo_wohin_kopru",
+      "baslik": "2. Wo? vs Wohin?",
+      "altyaziBaslik": "Wo? (Sabit Konum → Dativ) · Wohin? (Hareket → Akkusativ)",
+      "ornekDe": "Ich gehe in den Garten.",
+      "startMs": 27046,
+      "endMs": 45735,
+      "startFrame": 811,
+      "endFrame": 1372,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "wo_wohin_kopru",
+          "lang": "tr",
+          "text": "Hâl seçiminin tek anahtarı vardır: yer sabitse Wo? sorusunu sor ve Dativ kullan: im Garten, vor dem Haus.",
+          "startMs": 27046,
+          "endMs": 36700,
+          "startFrame": 811,
+          "endFrame": 1101
+        },
+        {
+          "index": 4,
+          "sahneId": "wo_wohin_kopru",
+          "lang": "tr",
+          "text": "Bir yere yönelme veya hareket varsa Wohin? sor ve Akkusativ seç: in den Garten, vor das Haus!",
+          "startMs": 36940,
+          "endMs": 45375,
+          "startFrame": 1108,
+          "endFrame": 1361
+        }
+      ]
+    },
+    {
+      "id": "wechsel_tahmin",
+      "baslik": "3. Duvar Tuzağı",
+      "altyaziBaslik": "Asılı Durmak = Wo? (an der Wand) · Asmak = Wohin? (an die Wand)",
+      "ornekDe": "Das Bild hängt an der Wand.",
+      "startMs": 45735,
+      "endMs": 73246,
+      "startFrame": 1372,
+      "endFrame": 2198,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "wechsel_tahmin",
+          "lang": "tr",
+          "text": "Şimdi iki durumu ayırt edelim: resim duvara doğru asılmıyor, zaten duvarda sabit duruyor!",
+          "startMs": 45735,
+          "endMs": 53108,
+          "startFrame": 1372,
+          "endFrame": 1593
+        },
+        {
+          "index": 6,
+          "sahneId": "wechsel_tahmin",
+          "lang": "tr",
+          "text": "Tahmin et: 'Resim duvarda asılı duruyor' hangisi doğru? Das Bild hängt an der Wand mı, an die Wand mı? Düşün!",
+          "startMs": 53328,
+          "endMs": 62680,
+          "startFrame": 1600,
+          "endFrame": 1880
+        },
+        {
+          "index": 7,
+          "sahneId": "wechsel_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: an der Wand! Sabit konum Wo? olduğu için die Wand Dativ'de der Wand olur.",
+          "startMs": 64230,
+          "endMs": 72846,
+          "startFrame": 1927,
+          "endFrame": 2185
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "dokuz_edat",
+      "lang": "tr",
+      "text": "in, an, auf, vor, hinter, neben, über, unter, zwischen — bu dokuz edat hem Dativ hem Akkusativ alır.",
+      "startMs": 220,
+      "endMs": 15648,
+      "startFrame": 7,
+      "endFrame": 469
+    },
+    {
+      "index": 2,
+      "sahneId": "dokuz_edat",
+      "lang": "tr",
+      "text": "Sık görülen bitişik formlar: Dativ'de im ve am; Akkusativ'de ise ins, ans ve aufs kullanılır.",
+      "startMs": 15888,
+      "endMs": 26686,
+      "startFrame": 477,
+      "endFrame": 801
+    },
+    {
+      "index": 3,
+      "sahneId": "wo_wohin_kopru",
+      "lang": "tr",
+      "text": "Hâl seçiminin tek anahtarı vardır: yer sabitse Wo? sorusunu sor ve Dativ kullan: im Garten, vor dem Haus.",
+      "startMs": 27046,
+      "endMs": 36700,
+      "startFrame": 811,
+      "endFrame": 1101
+    },
+    {
+      "index": 4,
+      "sahneId": "wo_wohin_kopru",
+      "lang": "tr",
+      "text": "Bir yere yönelme veya hareket varsa Wohin? sor ve Akkusativ seç: in den Garten, vor das Haus!",
+      "startMs": 36940,
+      "endMs": 45375,
+      "startFrame": 1108,
+      "endFrame": 1361
+    },
+    {
+      "index": 5,
+      "sahneId": "wechsel_tahmin",
+      "lang": "tr",
+      "text": "Şimdi iki durumu ayırt edelim: resim duvara doğru asılmıyor, zaten duvarda sabit duruyor!",
+      "startMs": 45735,
+      "endMs": 53108,
+      "startFrame": 1372,
+      "endFrame": 1593
+    },
+    {
+      "index": 6,
+      "sahneId": "wechsel_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Resim duvarda asılı duruyor' hangisi doğru? Das Bild hängt an der Wand mı, an die Wand mı? Düşün!",
+      "startMs": 53328,
+      "endMs": 62680,
+      "startFrame": 1600,
+      "endFrame": 1880
+    },
+    {
+      "index": 7,
+      "sahneId": "wechsel_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: an der Wand! Sabit konum Wo? olduğu için die Wand Dativ'de der Wand olur.",
+      "startMs": 64230,
+      "endMs": 72846,
+      "startFrame": 1927,
+      "endFrame": 2185
+    }
+  ]
+}

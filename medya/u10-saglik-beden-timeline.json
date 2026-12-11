@@ -1,0 +1,293 @@
+{
+  "id": "u10-saglik-beden",
+  "unite": "unite-10",
+  "baslik": "Sağlık ve Beden: weh tun, Imperativ, dürfen ve sich",
+  "fps": 30,
+  "motor": "gemini-2.5-flash-preview-tts/Zephyr",
+  "totalMs": 115725,
+  "durationInFrames": 3472,
+  "sahneler": [
+    {
+      "id": "weh_tun_kopru",
+      "baslik": "1. weh tun",
+      "altyaziBaslik": "weh tun + Dativ: Ağrıyan Organ Özne, Kişi Dativ",
+      "ornekDe": "Mir tut der Kopf weh.",
+      "startMs": 220,
+      "endMs": 20647,
+      "startFrame": 7,
+      "endFrame": 619,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "weh_tun_kopru",
+          "lang": "tr",
+          "text": "Ağrıyı anlatırken organ özne, kişi Dativ olur: Mir tut der Kopf weh! Fiil tut ikinci sırada, weh en sonda.",
+          "startMs": 220,
+          "endMs": 10785,
+          "startFrame": 7,
+          "endFrame": 324
+        },
+        {
+          "index": 2,
+          "sahneId": "weh_tun_kopru",
+          "lang": "tr",
+          "text": "Organ çoğulsa fiil tun olur: Mir tun die Augen weh! Alternatif kalıp: Ich habe Kopfschmerzen.",
+          "startMs": 11025,
+          "endMs": 20287,
+          "startFrame": 331,
+          "endFrame": 609
+        }
+      ]
+    },
+    {
+      "id": "imperativ_matris",
+      "baslik": "2. Imperativ",
+      "altyaziBaslik": "Emir Kipi: du / ihr / Sie ve Düzensiz Biçimler",
+      "ornekDe": "Nehmen Sie diese Tabletten!",
+      "startMs": 20647,
+      "endMs": 43693,
+      "startFrame": 619,
+      "endFrame": 1311,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "imperativ_matris",
+          "lang": "tr",
+          "text": "Emir kipinde du için -st ve özne düşer: Trink viel Wasser! e → i fiillerde kök değişir: Nimm!, Sprich!",
+          "startMs": 20647,
+          "endMs": 30867,
+          "startFrame": 619,
+          "endFrame": 926
+        },
+        {
+          "index": 4,
+          "sahneId": "imperativ_matris",
+          "lang": "tr",
+          "text": "ihr'de özne düşer: Nehmt die Tabletten! Resmî Sie'de özne kalır: Bleiben Sie zu Hause! sein: Sei, Seid, Seien Sie!",
+          "startMs": 31107,
+          "endMs": 43333,
+          "startFrame": 933,
+          "endFrame": 1300
+        }
+      ]
+    },
+    {
+      "id": "durfen_tahmin",
+      "baslik": "3. dürfen",
+      "altyaziBaslik": "Modal Fiil dürfen (İzin / Yasak) ve Aktif Tahmin",
+      "ornekDe": "Du darfst heute keinen Sport machen.",
+      "startMs": 43693,
+      "endMs": 76411,
+      "startFrame": 1311,
+      "endFrame": 2292,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "durfen_tahmin",
+          "lang": "tr",
+          "text": "İzin ve yasak modalı dürfen: ich/er darf, du darfst; wir/Sie dürfen, ihr dürft. müssen nicht zorunlu değil, ama nicht dürfen KESİN YASAK!",
+          "startMs": 43693,
+          "endMs": 56356,
+          "startFrame": 1311,
+          "endFrame": 1691
+        },
+        {
+          "index": 6,
+          "sahneId": "durfen_tahmin",
+          "lang": "tr",
+          "text": "Test edelim: 'Bugün spor yapmana izin yok.' Du musst heute keinen Sport machen mı, yoksa Du darfst heute keinen Sport machen mı? Düşün!",
+          "startMs": 56576,
+          "endMs": 66882,
+          "startFrame": 1697,
+          "endFrame": 2006
+        },
+        {
+          "index": 7,
+          "sahneId": "durfen_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Du darfst heute keinen Sport machen! Yasaklar her zaman dürfen ile söylenir.",
+          "startMs": 68432,
+          "endMs": 76051,
+          "startFrame": 2053,
+          "endFrame": 2282
+        }
+      ]
+    },
+    {
+      "id": "refleksif_matris",
+      "baslik": "4. sich",
+      "altyaziBaslik": "Refleksif Fiiller ve sich Zamiri",
+      "ornekDe": "Ich fühle mich heute viel besser.",
+      "startMs": 76411,
+      "endMs": 95844,
+      "startFrame": 2292,
+      "endFrame": 2875,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "refleksif_matris",
+          "lang": "tr",
+          "text": "Refleksif fiillerde özne ile nesne aynıdır: ich → mich, du → dich, wir → uns, ihr → euch.",
+          "startMs": 76411,
+          "endMs": 86228,
+          "startFrame": 2292,
+          "endFrame": 2587
+        },
+        {
+          "index": 9,
+          "sahneId": "refleksif_matris",
+          "lang": "tr",
+          "text": "Tek fark: er, sie, es, onlar ve resmî Sie için hep sich! Ich fühle mich besser; Setzen Sie sich!",
+          "startMs": 86468,
+          "endMs": 95484,
+          "startFrame": 2594,
+          "endFrame": 2865
+        }
+      ]
+    },
+    {
+      "id": "saglik_ozet",
+      "baslik": "5. Özet",
+      "altyaziBaslik": "Refleksif Emir, Geçmiş Olsun ve Altın Özet",
+      "ornekDe": "Ruh dich aus! Gute Besserung!",
+      "startMs": 95844,
+      "endMs": 115725,
+      "startFrame": 2875,
+      "endFrame": 3472,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "saglik_ozet",
+          "lang": "tr",
+          "text": "Refleksif emirde zamir fiilden hemen sonra, ayrılabilir önek sonda: Ruh dich aus! Ve geçmiş olsun: Gute Besserung!",
+          "startMs": 95844,
+          "endMs": 105739,
+          "startFrame": 2875,
+          "endFrame": 3172
+        },
+        {
+          "index": 11,
+          "sahneId": "saglik_ozet",
+          "lang": "tr",
+          "text": "Özet: Ağrıda kişi Dativ, yasakta dürfen, du ve ihr öznesiz emir, üçüncü şahıs refleksifte sich!",
+          "startMs": 105979,
+          "endMs": 115325,
+          "startFrame": 3179,
+          "endFrame": 3460
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "weh_tun_kopru",
+      "lang": "tr",
+      "text": "Ağrıyı anlatırken organ özne, kişi Dativ olur: Mir tut der Kopf weh! Fiil tut ikinci sırada, weh en sonda.",
+      "startMs": 220,
+      "endMs": 10785,
+      "startFrame": 7,
+      "endFrame": 324
+    },
+    {
+      "index": 2,
+      "sahneId": "weh_tun_kopru",
+      "lang": "tr",
+      "text": "Organ çoğulsa fiil tun olur: Mir tun die Augen weh! Alternatif kalıp: Ich habe Kopfschmerzen.",
+      "startMs": 11025,
+      "endMs": 20287,
+      "startFrame": 331,
+      "endFrame": 609
+    },
+    {
+      "index": 3,
+      "sahneId": "imperativ_matris",
+      "lang": "tr",
+      "text": "Emir kipinde du için -st ve özne düşer: Trink viel Wasser! e → i fiillerde kök değişir: Nimm!, Sprich!",
+      "startMs": 20647,
+      "endMs": 30867,
+      "startFrame": 619,
+      "endFrame": 926
+    },
+    {
+      "index": 4,
+      "sahneId": "imperativ_matris",
+      "lang": "tr",
+      "text": "ihr'de özne düşer: Nehmt die Tabletten! Resmî Sie'de özne kalır: Bleiben Sie zu Hause! sein: Sei, Seid, Seien Sie!",
+      "startMs": 31107,
+      "endMs": 43333,
+      "startFrame": 933,
+      "endFrame": 1300
+    },
+    {
+      "index": 5,
+      "sahneId": "durfen_tahmin",
+      "lang": "tr",
+      "text": "İzin ve yasak modalı dürfen: ich/er darf, du darfst; wir/Sie dürfen, ihr dürft. müssen nicht zorunlu değil, ama nicht dürfen KESİN YASAK!",
+      "startMs": 43693,
+      "endMs": 56356,
+      "startFrame": 1311,
+      "endFrame": 1691
+    },
+    {
+      "index": 6,
+      "sahneId": "durfen_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Bugün spor yapmana izin yok.' Du musst heute keinen Sport machen mı, yoksa Du darfst heute keinen Sport machen mı? Düşün!",
+      "startMs": 56576,
+      "endMs": 66882,
+      "startFrame": 1697,
+      "endFrame": 2006
+    },
+    {
+      "index": 7,
+      "sahneId": "durfen_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Du darfst heute keinen Sport machen! Yasaklar her zaman dürfen ile söylenir.",
+      "startMs": 68432,
+      "endMs": 76051,
+      "startFrame": 2053,
+      "endFrame": 2282
+    },
+    {
+      "index": 8,
+      "sahneId": "refleksif_matris",
+      "lang": "tr",
+      "text": "Refleksif fiillerde özne ile nesne aynıdır: ich → mich, du → dich, wir → uns, ihr → euch.",
+      "startMs": 76411,
+      "endMs": 86228,
+      "startFrame": 2292,
+      "endFrame": 2587
+    },
+    {
+      "index": 9,
+      "sahneId": "refleksif_matris",
+      "lang": "tr",
+      "text": "Tek fark: er, sie, es, onlar ve resmî Sie için hep sich! Ich fühle mich besser; Setzen Sie sich!",
+      "startMs": 86468,
+      "endMs": 95484,
+      "startFrame": 2594,
+      "endFrame": 2865
+    },
+    {
+      "index": 10,
+      "sahneId": "saglik_ozet",
+      "lang": "tr",
+      "text": "Refleksif emirde zamir fiilden hemen sonra, ayrılabilir önek sonda: Ruh dich aus! Ve geçmiş olsun: Gute Besserung!",
+      "startMs": 95844,
+      "endMs": 105739,
+      "startFrame": 2875,
+      "endFrame": 3172
+    },
+    {
+      "index": 11,
+      "sahneId": "saglik_ozet",
+      "lang": "tr",
+      "text": "Özet: Ağrıda kişi Dativ, yasakta dürfen, du ve ihr öznesiz emir, üçüncü şahıs refleksifte sich!",
+      "startMs": 105979,
+      "endMs": 115325,
+      "startFrame": 3179,
+      "endFrame": 3460
+    }
+  ]
+}

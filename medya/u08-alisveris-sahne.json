@@ -1,0 +1,839 @@
+{
+  "surum": 3,
+  "id": "u08-alisveris",
+  "unite": "unite-08",
+  "sahneler": [
+    {
+      "id": "dativ_zamirler",
+      "baslik": "1. Dativ",
+      "altyaziBaslik": "Dativ Şahıs Zamirleri ve Mağaza Fiilleri",
+      "ornekDe": "Kann ich Ihnen helfen?",
+      "startMs": 220,
+      "endMs": 26594,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Dativ Şahıs Zamirleri (Kime?)",
+        "etiket": "Ünite 8 · Alışveriş",
+        "sutunlar": [
+          "Özne (Nom)",
+          "Dativ",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 1200,
+            "odakBasMs": 4200,
+            "odakBitMs": 10300,
+            "rol": "warn",
+            "hucreler": [
+              "ich · du",
+              {
+                "metin": "mir · dir",
+                "rol": "warn"
+              },
+              {
+                "parcalar": [
+                  {
+                    "metin": "Das gefällt ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "mir",
+                    "rol": "warn"
+                  },
+                  {
+                    "metin": ".",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 5600,
+            "odakBasMs": 6500,
+            "odakBitMs": 10300,
+            "rol": "warn",
+            "hucreler": [
+              "er/es · sie (o)",
+              {
+                "metin": "ihm · ihr",
+                "rol": "warn"
+              },
+              {
+                "parcalar": [
+                  {
+                    "metin": "Es passt ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "ihm / ihr",
+                    "rol": "warn"
+                  },
+                  {
+                    "metin": ".",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 10512,
+            "odakBasMs": 10512,
+            "odakBitMs": 13800,
+            "rol": "acc",
+            "hucreler": [
+              "wir · ihr",
+              {
+                "metin": "uns · euch",
+                "rol": "acc"
+              },
+              {
+                "parcalar": [
+                  {
+                    "metin": "Wir geben ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "euch",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": " Zeit.",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 11800,
+            "odakBasMs": 12600,
+            "odakBitMs": 15800,
+            "rol": "ok",
+            "hucreler": [
+              "sie · Sie (resmî)",
+              {
+                "metin": "ihnen · Ihnen",
+                "rol": "ok"
+              },
+              {
+                "parcalar": [
+                  {
+                    "metin": "Kann ich ",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": "Ihnen",
+                    "rol": "ok"
+                  },
+                  {
+                    "metin": " ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "helfen",
+                    "rol": "ok"
+                  },
+                  {
+                    "metin": "?",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 15600,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "5 Dativ fiili: ",
+              "rol": "warn"
+            },
+            {
+              "metin": "gefallen · passen · stehen · helfen · geben",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dieser_matris",
+      "baslik": "2. dieser",
+      "altyaziBaslik": "İşaret Sıfatları: dieser / diese / dieses → diesen",
+      "ornekDe": "Ich nehme diesen Rock.",
+      "startMs": 26594,
+      "endMs": 48800,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "İşaret Sıfatı: dieser / diese / dieses",
+        "etiket": "Nom → Akk",
+        "sutunlar": [
+          "Artikel",
+          "Nominatif",
+          "Akkusativ (Nesne)"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 27200,
+            "odakBasMs": 38082,
+            "odakBitMs": 48600,
+            "rol": "warn",
+            "hucreler": [
+              {
+                "art": "der",
+                "metin": "der Rock"
+              },
+              {
+                "metin": "dieser Rock",
+                "rol": "acc"
+              },
+              {
+                "parcalar": [
+                  {
+                    "metin": "Ich nehme ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "diesen",
+                    "rol": "warn",
+                    "altCizgi": true
+                  },
+                  {
+                    "metin": " Rock.",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 31800,
+            "rol": "notr",
+            "hucreler": [
+              {
+                "art": "die",
+                "metin": "die Hose"
+              },
+              "diese Hose",
+              {
+                "parcalar": [
+                  {
+                    "metin": "diese Hose",
+                    "rol": "ok"
+                  },
+                  {
+                    "metin": " (aynı)",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 33600,
+            "rol": "notr",
+            "hucreler": [
+              {
+                "art": "das",
+                "metin": "das Hemd"
+              },
+              "dieses Hemd",
+              {
+                "parcalar": [
+                  {
+                    "metin": "dieses Hemd",
+                    "rol": "ok"
+                  },
+                  {
+                    "metin": " (aynı)",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 35400,
+            "rol": "notr",
+            "hucreler": [
+              {
+                "art": "die",
+                "metin": "die Schuhe (pl)"
+              },
+              "diese Schuhe",
+              {
+                "parcalar": [
+                  {
+                    "metin": "diese Schuhe",
+                    "rol": "ok"
+                  },
+                  {
+                    "metin": " (aynı)",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 38500,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "Yalnız eril Akkusativ değişir: ",
+              "rol": "notr"
+            },
+            {
+              "art": "der",
+              "metin": "der"
+            },
+            {
+              "metin": " → ",
+              "rol": "notr"
+            },
+            {
+              "metin": "diesen Rock",
+              "rol": "warn"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dat_akk_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "Akkusativ vs Dativ Zamirleri ve Aktif Tahmin",
+      "ornekDe": "Kann ich dir helfen?",
+      "startMs": 48800,
+      "endMs": 78752,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Akkusativ (Kimi / Neyi?)",
+            "rol": "acc",
+            "gosterMs": 49200,
+            "parcalar": [
+              {
+                "art": "der",
+                "metin": "ihn"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "art": "die",
+                "metin": "sie"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "art": "das",
+                "metin": "es"
+              },
+              {
+                "metin": " · Ich sehe ",
+                "rol": "notr"
+              },
+              {
+                "metin": "dich",
+                "rol": "acc"
+              }
+            ]
+          },
+          {
+            "baslik": "Dativ (Kime?) · helfen + Dativ",
+            "rol": "warn",
+            "gosterMs": 56000,
+            "parcalar": [
+              {
+                "metin": "ich → ",
+                "rol": "notr"
+              },
+              {
+                "metin": "mir",
+                "rol": "warn"
+              },
+              {
+                "metin": " · du → ",
+                "rol": "notr"
+              },
+              {
+                "metin": "dir",
+                "rol": "warn"
+              },
+              {
+                "metin": " · Ich helfe ",
+                "rol": "notr"
+              },
+              {
+                "metin": "dir",
+                "rol": "warn"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Sana yardım edebilir miyim?“",
+          "secenekler": [
+            {
+              "id": "yanlis",
+              "metin": "Kann ich dich helfen?"
+            },
+            {
+              "id": "dogru",
+              "metin": "Kann ich dir helfen?"
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun ya da geri sayımı bekle.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! helfen fiili her zaman Dativ ister: du → dir.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! helfen + Dativ kuralı gereği dich değil dir kullanılır.",
+          "kilitDurum": "Cevap: dir",
+          "kilitMesaj": "Doğru cevap: Kann ich dir helfen? (helfen + Dativ).",
+          "soruBasMs": 62172,
+          "geriSayimBasMs": 69034,
+          "geriSayimBitMs": 70584,
+          "cevapBasMs": 70584
+        }
+      }
+    },
+    {
+      "id": "konnen_kopru",
+      "baslik": "4. können",
+      "altyaziBaslik": "Modal Fiil können: Çekim ve Cümle Çerçevesi",
+      "ornekDe": "Ich kann die Hose anprobieren.",
+      "startMs": 78752,
+      "endMs": 97091,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "Modal Çerçeve: ich/er kann · du kannst · wir/Sie können",
+        "etiket": "Ünite 8 · können",
+        "trParca": "Pantolonu",
+        "trFiil": "deneyebilirim",
+        "slotlar": [
+          {
+            "metin": "Ich",
+            "alt": "1. Özne",
+            "rol": "notr",
+            "gosterMs": 88590
+          },
+          {
+            "metin": "kann",
+            "alt": "2. Modal",
+            "rol": "acc",
+            "gosterMs": 89900,
+            "odakBitMs": 93200
+          },
+          {
+            "metin": "die Hose",
+            "alt": "Orta alan",
+            "rol": "notr",
+            "gosterMs": 91400
+          },
+          {
+            "metin": "anprobieren.",
+            "alt": "SON · Mastar",
+            "rol": "ok",
+            "gosterMs": 92800,
+            "odakBitMs": 96800
+          }
+        ],
+        "parantezBaslik": "Satzklammer: kann ↔ anprobieren",
+        "parantezBasMs": 93000,
+        "parantezBitMs": 95800
+      }
+    },
+    {
+      "id": "magaza_soru_ozet",
+      "baslik": "5. Özet",
+      "altyaziBaslik": "Mağazada Soru, Fiyat, İade ve Altın Özet",
+      "ornekDe": "Kann ich mit Karte bezahlen?",
+      "startMs": 97091,
+      "endMs": 115147,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Soruda können (Pos 1)",
+            "rol": "acc",
+            "gosterMs": 97400,
+            "parcalar": [
+              {
+                "metin": "Kann",
+                "rol": "acc",
+                "altCizgi": true
+              },
+              {
+                "metin": " ich mit Karte ",
+                "rol": "notr"
+              },
+              {
+                "metin": "bezahlen",
+                "rol": "ok"
+              },
+              {
+                "metin": "?",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Fiyat & Değişim",
+            "rol": "warn",
+            "gosterMs": 101200,
+            "parcalar": [
+              {
+                "metin": "Was ",
+                "rol": "notr"
+              },
+              {
+                "metin": "kostet",
+                "rol": "acc"
+              },
+              {
+                "metin": " ",
+                "rol": "notr"
+              },
+              {
+                "metin": "dieses",
+                "rol": "warn"
+              },
+              {
+                "metin": " Hemd? · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "umtauschen",
+                "rol": "ok"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 105256,
+        "ozetParcalar": [
+          {
+            "metin": "Mağaza fiillerinde ",
+            "rol": "notr"
+          },
+          {
+            "metin": "Dativ",
+            "rol": "warn"
+          },
+          {
+            "metin": " · eril Akkusativ ",
+            "rol": "notr"
+          },
+          {
+            "metin": "diesen",
+            "rol": "warn"
+          },
+          {
+            "metin": " · ",
+            "rol": "notr"
+          },
+          {
+            "metin": "können",
+            "rol": "acc"
+          },
+          {
+            "metin": " 1./2. sırada, ",
+            "rol": "notr"
+          },
+          {
+            "metin": "mastar",
+            "rol": "ok"
+          },
+          {
+            "metin": " sonda!",
+            "rol": "notr"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "dativ_zamirler",
+      "lang": "tr",
+      "text": "Alışverişte 'bana yakıştı' veya 'size yardım edebilir miyim' derken Dativ zamirleri kullanılır: mir, dir, ihm, ihr.",
+      "startMs": 220,
+      "endMs": 10272
+    },
+    {
+      "index": 2,
+      "sahneId": "dativ_zamirler",
+      "lang": "tr",
+      "text": "Çoğulda uns, euch, ihnen ve resmî Ihnen! Beş fiil hep Dativ ister: gefallen, passen, stehen, helfen, geben. Das gefällt mir!",
+      "startMs": 10512,
+      "endMs": 26234
+    },
+    {
+      "index": 3,
+      "sahneId": "dieser_matris",
+      "lang": "tr",
+      "text": "'Bu etek, bu pantolon' demek için dieser artikelin sonunu alır: dieser Rock, diese Hose, dieses Hemd, diese Schuhe.",
+      "startMs": 26594,
+      "endMs": 37842
+    },
+    {
+      "index": 4,
+      "sahneId": "dieser_matris",
+      "lang": "tr",
+      "text": "Dikkat: Akkusativ'de yalnızca eril değişir! Dieser Rock gefällt mir, ama Ich nehme diesen Rock. Diğer üçü aynı kalır!",
+      "startMs": 38082,
+      "endMs": 48440
+    },
+    {
+      "index": 5,
+      "sahneId": "dat_akk_tahmin",
+      "lang": "tr",
+      "text": "Akkusativ'de 'onu' artikele bakar: der → ihn, die → sie, das → es. Kimi Akkusativ, kime Dativ'dir: Ich sehe dich, Ich helfe dir.",
+      "startMs": 48800,
+      "endMs": 61952
+    },
+    {
+      "index": 6,
+      "sahneId": "dat_akk_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Sana yardım edebilir miyim?' Kann ich dich helfen mı, yoksa Kann ich dir helfen mı? Düşün!",
+      "startMs": 62172,
+      "endMs": 69034
+    },
+    {
+      "index": 7,
+      "sahneId": "dat_akk_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Kann ich dir helfen! Çünkü helfen her zaman Dativ ister: du → dir.",
+      "startMs": 70584,
+      "endMs": 78392
+    },
+    {
+      "index": 8,
+      "sahneId": "konnen_kopru",
+      "lang": "tr",
+      "text": "Mağazada kibar rica için können kullanılır: ich ve er kann, du kannst; wir ve Sie können, ihr könnt.",
+      "startMs": 78752,
+      "endMs": 88350
+    },
+    {
+      "index": 9,
+      "sahneId": "konnen_kopru",
+      "lang": "tr",
+      "text": "Cümlede çekimli kann ikinci sıraya, asıl fiil mastar olarak en sona gider: Ich kann die Hose anprobieren.",
+      "startMs": 88590,
+      "endMs": 96731
+    },
+    {
+      "index": 10,
+      "sahneId": "magaza_soru_ozet",
+      "lang": "tr",
+      "text": "Soruda können başa geçer: Kann ich mit Karte bezahlen? Fiyat için: Was kostet dieses Hemd?",
+      "startMs": 97091,
+      "endMs": 105016
+    },
+    {
+      "index": 11,
+      "sahneId": "magaza_soru_ozet",
+      "lang": "tr",
+      "text": "Özet: Mağaza fiilleriyle Dativ, eril Akkusativ'de diesen, können başta veya 2. sırada, asıl fiil en sonda!",
+      "startMs": 105256,
+      "endMs": 114747
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "Alışveriş: Dativ Zamiri & dieser Dönüştürücü",
+    "aciklama": "Kişiyi (Dativ) ve kıyafeti (der/die/das) seç; gefallen/stehen/passen ve dieser uyumunu gör.",
+    "gruplar": [
+      {
+        "id": "kisi",
+        "etiket": "Kişi (Dativ)",
+        "secenekler": [
+          {
+            "id": "ich",
+            "etiket": "ich → mir"
+          },
+          {
+            "id": "du",
+            "etiket": "du → dir"
+          },
+          {
+            "id": "er",
+            "etiket": "er → ihm"
+          },
+          {
+            "id": "sie",
+            "etiket": "sie → ihr"
+          },
+          {
+            "id": "Sie",
+            "etiket": "Sie → Ihnen"
+          }
+        ]
+      },
+      {
+        "id": "giysi",
+        "etiket": "Kıyafet (dieser)",
+        "secenekler": [
+          {
+            "id": "mantel",
+            "etiket": "der Mantel (eril)"
+          },
+          {
+            "id": "jacke",
+            "etiket": "die Jacke (dişil)"
+          },
+          {
+            "id": "hemd",
+            "etiket": "das Hemd (nötr)"
+          }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "ich|mantel": {
+        "de": "Dieser Mantel gefällt mir sehr.",
+        "vurgu": "Dieser · mir",
+        "art": "der",
+        "tr": "Bu palto çok hoşuma gidiyor.",
+        "kural": "der Mantel → Dieser Mantel (Nom); bana = mir (Dativ)."
+      },
+      "ich|jacke": {
+        "de": "Diese Jacke gefällt mir gut.",
+        "vurgu": "Diese · mir",
+        "art": "die",
+        "tr": "Bu ceket hoşuma gidiyor.",
+        "kural": "die Jacke → Diese Jacke (-e); gefallen + Dativ (mir)."
+      },
+      "ich|hemd": {
+        "de": "Dieses Hemd passt mir perfekt.",
+        "vurgu": "Dieses · mir",
+        "art": "das",
+        "tr": "Bu gömlek bana tam oluyor.",
+        "kural": "das Hemd → Dieses Hemd (-es); passen + Dativ (mir)."
+      },
+      "du|mantel": {
+        "de": "Dieser Mantel steht dir gut.",
+        "vurgu": "dir",
+        "art": "der",
+        "tr": "Bu palto sana yakışıyor.",
+        "kural": "stehen (yakışmak) Dativ ister: du → dir!"
+      },
+      "du|jacke": {
+        "de": "Gefällt dir diese Jacke?",
+        "vurgu": "dir · diese",
+        "art": "die",
+        "tr": "Bu ceket hoşuna gidiyor mu?",
+        "kural": "Soruda fiil (Gefällt) başa, Dativ zamiri (dir) hemen arkasına!"
+      },
+      "du|hemd": {
+        "de": "Passt dir dieses Hemd?",
+        "vurgu": "dir · dieses",
+        "art": "das",
+        "tr": "Bu gömlek sana oluyor mu?",
+        "kural": "das Hemd → dieses Hemd; du → dir."
+      },
+      "er|mantel": {
+        "de": "Dieser Mantel steht ihm sehr gut.",
+        "vurgu": "ihm",
+        "art": "der",
+        "tr": "Bu palto ona (erkek) çok yakışıyor.",
+        "kural": "er (o, erkek) Dativ hâlinde ihm olur!"
+      },
+      "er|jacke": {
+        "de": "Diese Jacke gefällt ihm nicht.",
+        "vurgu": "ihm",
+        "art": "die",
+        "tr": "Bu ceket onun hoşuna gitmiyor.",
+        "kural": "er → ihm; nicht cümle sonunda olumsuz yapar."
+      },
+      "er|hemd": {
+        "de": "Dieses Hemd passt ihm genau.",
+        "vurgu": "ihm",
+        "art": "das",
+        "tr": "Bu gömlek ona tam uyuyor.",
+        "kural": "das Hemd → dieses Hemd; er → ihm."
+      },
+      "sie|mantel": {
+        "de": "Dieser Mantel gefällt ihr.",
+        "vurgu": "ihr",
+        "art": "der",
+        "tr": "Bu palto onun (kadın) hoşuna gidiyor.",
+        "kural": "Dikkat! Kadın sie → Dativ ihr (er için ihm ile karıştırma)."
+      },
+      "sie|jacke": {
+        "de": "Diese Jacke steht ihr wunderbar.",
+        "vurgu": "ihr",
+        "art": "die",
+        "tr": "Bu ceket ona harika yakışıyor.",
+        "kural": "sie (kadın) → ihr; die Jacke → Diese Jacke."
+      },
+      "sie|hemd": {
+        "de": "Dieses Hemd ist ihr zu groß.",
+        "vurgu": "ihr",
+        "art": "das",
+        "tr": "Bu gömlek ona fazla büyük.",
+        "kural": "zu groß = fazla büyük; sie → ihr."
+      },
+      "Sie|mantel": {
+        "de": "Dieser Mantel steht Ihnen ausgezeichnet.",
+        "vurgu": "Ihnen",
+        "art": "der",
+        "tr": "Bu palto size çok yakışıyor.",
+        "kural": "Resmî Sie → Dativ büyük harfle Ihnen!"
+      },
+      "Sie|jacke": {
+        "de": "Gefällt Ihnen diese Jacke?",
+        "vurgu": "Ihnen",
+        "art": "die",
+        "tr": "Bu ceket hoşunuza gitti mi?",
+        "kural": "Resmî Sie → Ihnen daima büyük harfle yazılır."
+      },
+      "Sie|hemd": {
+        "de": "Passt Ihnen dieses Hemd?",
+        "vurgu": "Ihnen",
+        "art": "das",
+        "tr": "Bu gömlek size oluyor mu?",
+        "kural": "das Hemd → dieses Hemd; Sie → Ihnen."
+      }
+    },
+    "cumleKur": [
+      {
+        "tr": "Bu ceket çok hoşuma gidiyor. (die Jacke)",
+        "kelimeler": [
+          "Diese",
+          "Jacke",
+          "gefällt",
+          "mir",
+          "sehr."
+        ],
+        "kural": "die Jacke → Diese Jacke; gefallen + ich → mir."
+      },
+      {
+        "tr": "Bu gömlek ne kadar? (das Hemd)",
+        "kelimeler": [
+          "Wie",
+          "viel",
+          "kostet",
+          "dieses",
+          "Hemd?"
+        ],
+        "kural": "das Hemd nötr olduğu için dieses Hemd (-es) kullanılır."
+      }
+    ]
+  }
+}

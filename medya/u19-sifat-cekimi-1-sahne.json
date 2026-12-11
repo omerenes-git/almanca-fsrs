@@ -1,0 +1,616 @@
+{
+  "surum": 3,
+  "id": "u19-sifat-cekimi-1",
+  "unite": "unite-19",
+  "sahneler": [
+    {
+      "id": "yuklem_isim_kopru",
+      "baslik": "1. İki Konum",
+      "altyaziBaslik": "Yüklemde Eksiz Sıfat vs İsim Önünde Çekimli Sıfat",
+      "ornekDe": "Der große Tisch ist neu.",
+      "startMs": 220,
+      "endMs": 24579,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "Sıfatın Yeri: İsimden Sonra Eksiz · İsimden Önce Ekli",
+        "etiket": "Yüklem vs İsim Önü",
+        "trParca": "Büyük masa",
+        "trFiil": "yenidir",
+        "slotlar": [
+          {
+            "metin": "Der Tisch ist groß.",
+            "alt": "Yüklem (Eksiz)",
+            "rol": "notr",
+            "gosterMs": 5000,
+            "odakBitMs": 12500
+          },
+          {
+            "metin": "Der",
+            "alt": "Artikel (Nom Eril)",
+            "rol": "acc",
+            "gosterMs": 12747,
+            "odakBitMs": 16500
+          },
+          {
+            "metin": "große",
+            "alt": "İsim önü → -e!",
+            "rol": "warn",
+            "gosterMs": 15800,
+            "odakBitMs": 20500
+          },
+          {
+            "metin": "Tisch ist neu.",
+            "alt": "İsim + Yüklem",
+            "rol": "ok",
+            "gosterMs": 19500,
+            "odakBitMs": 24200
+          }
+        ],
+        "parantezBaslik": "Artikel ile ismin arasına girince sıfat çekim eki alır!",
+        "parantezBasMs": 15800,
+        "parantezBitMs": 23000
+      }
+    },
+    {
+      "id": "dort_e_tablo",
+      "baslik": "2. 4 -e / 12 -en",
+      "altyaziBaslik": "Belirli Artikelde Altın Kural: Yalnız 4 Yerde -e, Kalanı -en",
+      "ornekDe": "Die kleinen Kinder spielen im großen Garten.",
+      "startMs": 24579,
+      "endMs": 53435,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Belirli Artikel (der / die / das) Sıfat Çekimi (Schwache Deklination)",
+        "etiket": "4 tane -e · 12 tane -en",
+        "sutunlar": [
+          "Hâl",
+          "Eril (der)",
+          "Dişil (die) · Nötr (das) · Çoğul"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 25000,
+            "odakBasMs": 31000,
+            "odakBitMs": 42500,
+            "rol": "ok",
+            "hucreler": [
+              "Nominativ",
+              {
+                "metin": "der groß-e Tisch",
+                "rol": "ok"
+              },
+              "die groß-e Lampe · das groß-e Bett · die groß-en Tische"
+            ]
+          },
+          {
+            "gosterMs": 35000,
+            "odakBasMs": 42687,
+            "odakBitMs": 48500,
+            "rol": "warn",
+            "hucreler": [
+              "Akkusativ",
+              {
+                "metin": "den groß-en Tisch!",
+                "rol": "warn"
+              },
+              "die groß-e Lampe · das groß-e Bett · die groß-en Tische"
+            ]
+          },
+          {
+            "gosterMs": 42687,
+            "odakBasMs": 48500,
+            "odakBitMs": 53000,
+            "rol": "acc",
+            "hucreler": [
+              "Dativ (Hepsi -en)",
+              {
+                "metin": "dem groß-en Tisch",
+                "rol": "acc"
+              },
+              "der groß-en Lampe · dem groß-en Bett · den groß-en Tischen"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 44500,
+          "rol": "ok",
+          "parcalar": [
+            {
+              "metin": "Altın Kural: ",
+              "rol": "notr"
+            },
+            {
+              "metin": "Tekil Nom (der/die/das) + Dişil/Nötr Akk (die/das) = -e",
+              "rol": "ok"
+            },
+            {
+              "metin": " · Kalan HER YER = ",
+              "rol": "notr"
+            },
+            {
+              "metin": "-en!",
+              "rol": "warn"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eril_akk_tahmin",
+      "baslik": "3. Eril Akk Tuzağı",
+      "altyaziBaslik": "den + sıfat (-en): Eril Akkusativ Tahmini",
+      "ornekDe": "Ich kaufe den großen Tisch.",
+      "startMs": 53435,
+      "endMs": 89608,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Nominativ (Özne) → der + -e",
+            "rol": "acc",
+            "gosterMs": 54000,
+            "parcalar": [
+              {
+                "metin": "Der groß",
+                "rol": "notr"
+              },
+              {
+                "metin": "e",
+                "rol": "acc",
+                "altCizgi": true
+              },
+              {
+                "metin": " Tisch ist neu.",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Akkusativ (Nesne) → den + -en!",
+            "rol": "warn",
+            "gosterMs": 59500,
+            "parcalar": [
+              {
+                "metin": "den groß",
+                "rol": "notr"
+              },
+              {
+                "metin": "en",
+                "rol": "warn",
+                "altCizgi": true
+              },
+              {
+                "metin": " Tisch",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Büyük masayı satın alıyorum“ (der Tisch)",
+          "secenekler": [
+            {
+              "id": "dogru",
+              "metin": "Ich kaufe den großen Tisch."
+            },
+            {
+              "id": "yanlis",
+              "metin": "Ich kaufe den große Tisch."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Eril Akkusativ'de artikel den olduğu an sıfat da -en alır: den großen Tisch!",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! den + -e olmaz; eril Akkusativ 4 -e kutusunun dışındadır, daima -en alır.",
+          "kilitDurum": "Cevap: den großen Tisch",
+          "kilitMesaj": "Doğru cevap: Ich kaufe den großen Tisch. (eril Akk → -en!)",
+          "soruBasMs": 65503,
+          "geriSayimBasMs": 77347,
+          "geriSayimBitMs": 78897,
+          "cevapBasMs": 78897
+        }
+      }
+    },
+    {
+      "id": "coklu_sifat_sandvic",
+      "baslik": "4. Çoklu Sıfat",
+      "altyaziBaslik": "Peş Peşe Gelen Birden Fazla Sıfat Aynı Eki Alır",
+      "ornekDe": "Ich nehme das neue, blaue Hemd.",
+      "startMs": 89608,
+      "endMs": 111615,
+      "sablon": "formul_sandvic",
+      "veri": {
+        "ustBaslik": "Birden Fazla Sıfat → Aynı Ek!",
+        "etiket": "Değer → Millet → Malzeme",
+        "parcalar": [
+          {
+            "metin": "der",
+            "alt": "Artikel",
+            "rol": "acc",
+            "gosterMs": 90000
+          },
+          {
+            "metin": "neue",
+            "alt": "1. Sıfat (-e)",
+            "rol": "warn",
+            "gosterMs": 93500
+          },
+          {
+            "metin": "große",
+            "alt": "2. Sıfat (-e)",
+            "rol": "warn",
+            "gosterMs": 95800
+          }
+        ],
+        "sonuc": {
+          "metin": "Tisch",
+          "alt": "der neue, große Tisch",
+          "gosterMs": 97500
+        },
+        "ornekler": [
+          {
+            "on": "Akk: ",
+            "vurgulu": "das neue, blaue Hemd",
+            "gosterMs": 98500
+          },
+          {
+            "on": "Çoğul: ",
+            "vurgulu": "die jungen, fleißigen Studenten",
+            "gosterMs": 99200
+          }
+        ],
+        "istisna": {
+          "kural": "Dativ → Hepsi -en!",
+          "aciklama": " İki veya üç sıfat birden -en'e döner: ",
+          "ornekler": "mit dem neuen, großen Auto · in der schönen, alten Stadt",
+          "gosterMs": 99865
+        }
+      }
+    },
+    {
+      "id": "sifat1_ozet",
+      "baslik": "5. Altın Test",
+      "altyaziBaslik": "der / die / das Sıfat Çekimi İçin 4 Hızlı Test",
+      "ornekDe": "In der schönen alten Stadt wohnen viele Menschen.",
+      "startMs": 111615,
+      "endMs": 136092,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "4 Yerde -e",
+            "rol": "acc",
+            "gosterMs": 112200,
+            "parcalar": [
+              {
+                "metin": "der große Tisch · ",
+                "rol": "acc"
+              },
+              {
+                "metin": "die schöne Frau · das kleine Kind",
+                "rol": "ok"
+              }
+            ]
+          },
+          {
+            "baslik": "12 Yerde -en",
+            "rol": "warn",
+            "gosterMs": 121181,
+            "parcalar": [
+              {
+                "metin": "den neuen Film · ",
+                "rol": "warn"
+              },
+              {
+                "metin": "in der alten Stadt · die kleinen Kinder",
+                "rol": "acc"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 125000,
+        "ozetParcalar": [
+          {
+            "metin": "Tekil Nom + Dişil/Nötr Akk → ",
+            "rol": "notr"
+          },
+          {
+            "metin": "-e",
+            "rol": "acc"
+          },
+          {
+            "metin": " · Eril Akk (den), tüm Dativ ve tüm Çoğul → ",
+            "rol": "notr"
+          },
+          {
+            "metin": "-en!",
+            "rol": "warn"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "yuklem_isim_kopru",
+      "lang": "tr",
+      "text": "Almancada sıfatın davranışını cümledeki yeri belirler! İsimden sonra, yani sein fiiliyle yüklemdeyse sıfat hiçbir ek almaz: Der Tisch ist groß.",
+      "startMs": 220,
+      "endMs": 12507,
+      "startFrame": 7,
+      "endFrame": 375
+    },
+    {
+      "index": 2,
+      "sahneId": "yuklem_isim_kopru",
+      "lang": "tr",
+      "text": "Ama sıfat artikel ile ismin arasına girerse hemen çekim eki alır: Der große Tisch ist neu! İşte bu der/die/das sonrası zayıf çekimdir.",
+      "startMs": 12747,
+      "endMs": 24219,
+      "startFrame": 382,
+      "endFrame": 727
+    },
+    {
+      "index": 3,
+      "sahneId": "dort_e_tablo",
+      "lang": "tr",
+      "text": "der, die, das cinsiyeti zaten gösterdiği için sıfata sadece iki ek kalır: -e ve -en! Tabloda yalnız dört kutu -e alır: Nominativ tekil der, die, das ve Akkusativ tekil die, das.",
+      "startMs": 24579,
+      "endMs": 42447,
+      "startFrame": 737,
+      "endFrame": 1273
+    },
+    {
+      "index": 4,
+      "sahneId": "dort_e_tablo",
+      "lang": "tr",
+      "text": "Geri kalan on iki kutunun tamamı -en olur! Yani tüm Dativ'ler, tüm çoğullar ve değişen eril Akkusativ hep -en eki alır.",
+      "startMs": 42687,
+      "endMs": 53075,
+      "startFrame": 1281,
+      "endFrame": 1592
+    },
+    {
+      "index": 5,
+      "sahneId": "eril_akk_tahmin",
+      "lang": "tr",
+      "text": "En çok yapılan hata eril Akkusativ'de yaşanır! Nominativ'de der große Tisch deriz ama nesne olunca der artikelinin den olarak değiştiğini hatırla!",
+      "startMs": 53435,
+      "endMs": 65283,
+      "startFrame": 1603,
+      "endFrame": 1958
+    },
+    {
+      "index": 6,
+      "sahneId": "eril_akk_tahmin",
+      "lang": "tr",
+      "text": "Şimdi tahmin et: 'Büyük masayı satın alıyorum' derken hangisi doğru? Ich kaufe den großen Tisch mi, yoksa Ich kaufe den große Tisch mi? Düşün!",
+      "startMs": 65503,
+      "endMs": 77347,
+      "startFrame": 1965,
+      "endFrame": 2320
+    },
+    {
+      "index": 7,
+      "sahneId": "eril_akk_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich kaufe den großen Tisch! Artikel der'den den'e döndüğü anda sıfat dört -e kutusundan çıkar ve -en alır.",
+      "startMs": 78897,
+      "endMs": 89248,
+      "startFrame": 2367,
+      "endFrame": 2677
+    },
+    {
+      "index": 8,
+      "sahneId": "coklu_sifat_sandvic",
+      "lang": "tr",
+      "text": "Bir ismin önünde iki veya üç sıfat varsa hiçbiri ayrı kalmaz, hepsi birebir aynı eki alır: der neue, große Tisch.",
+      "startMs": 89608,
+      "endMs": 99625,
+      "startFrame": 2688,
+      "endFrame": 2989
+    },
+    {
+      "index": 9,
+      "sahneId": "coklu_sifat_sandvic",
+      "lang": "tr",
+      "text": "Dativ olursa hepsi birden -en'e döner: mit dem neuen, großen Auto! Önce öznel değer, sonra millet veya malzeme gelir.",
+      "startMs": 99865,
+      "endMs": 111255,
+      "startFrame": 2996,
+      "endFrame": 3338
+    },
+    {
+      "index": 10,
+      "sahneId": "sifat1_ozet",
+      "lang": "tr",
+      "text": "Kendini şu dört testle kontrol et: Tekil Nominativ mi? -e koy. Dişil veya nötr Akkusativ mi? Yine -e koy!",
+      "startMs": 111615,
+      "endMs": 120961,
+      "startFrame": 3348,
+      "endFrame": 3629
+    },
+    {
+      "index": 11,
+      "sahneId": "sifat1_ozet",
+      "lang": "tr",
+      "text": "Eril Akkusativ den mi gördün, yoksa Dativ veya çoğul mu var? Hiç düşünmeden -en ekle: den neuen Film, in der schönen alten Stadt, die kleinen Kinder!",
+      "startMs": 121181,
+      "endMs": 135692,
+      "startFrame": 3635,
+      "endFrame": 4071
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "der / die / das Sıfat Çekimi Dönüştürücüsü",
+    "aciklama": "Cinsiyet ve hâli değiştirerek 4 tane -e ile 12 tane -en kutusunun nasıl değiştiğini canlı gör; sonra Cümle Kur ile pekiştir.",
+    "gruplar": [
+      {
+        "etiket": "Cinsiyet / Sayı",
+        "secenekler": [
+          {
+            "id": "der",
+            "etiket": "der (Eril)"
+          },
+          {
+            "id": "die",
+            "etiket": "die (Dişil)"
+          },
+          {
+            "id": "das",
+            "etiket": "das (Nötr)"
+          },
+          {
+            "id": "pl",
+            "etiket": "die (Çoğul)"
+          }
+        ]
+      },
+      {
+        "etiket": "Hâl",
+        "secenekler": [
+          {
+            "id": "nom",
+            "etiket": "Nominativ"
+          },
+          {
+            "id": "akk",
+            "etiket": "Akkusativ"
+          },
+          {
+            "id": "dat",
+            "etiket": "Dativ"
+          }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "der|nom": {
+        "art": "der",
+        "de": "der große Tisch",
+        "vurgu": "große",
+        "tr": "Büyük masa (özne)",
+        "kural": "Tekil Nominativ → -e!"
+      },
+      "der|akk": {
+        "art": "der",
+        "de": "den großen Tisch",
+        "vurgu": "großen",
+        "tr": "Büyük masayı (nesne)",
+        "kural": "Eril Akkusativ değişir: den + -en!"
+      },
+      "der|dat": {
+        "art": "der",
+        "de": "dem großen Tisch",
+        "vurgu": "großen",
+        "tr": "Büyük masada / masaya",
+        "kural": "Tüm Dativ kutuları → -en!"
+      },
+      "die|nom": {
+        "art": "die",
+        "de": "die große Lampe",
+        "vurgu": "große",
+        "tr": "Büyük lamba (özne)",
+        "kural": "Tekil Nominativ → -e!"
+      },
+      "die|akk": {
+        "art": "die",
+        "de": "die große Lampe",
+        "vurgu": "große",
+        "tr": "Büyük lambayı (nesne)",
+        "kural": "Dişil Akkusativ değişmez → -e!"
+      },
+      "die|dat": {
+        "art": "die",
+        "de": "der großen Lampe",
+        "vurgu": "großen",
+        "tr": "Büyük lambada / lambaya",
+        "kural": "Dişil Dativ der + -en!"
+      },
+      "das|nom": {
+        "art": "das",
+        "de": "das große Bett",
+        "vurgu": "große",
+        "tr": "Büyük yatak (özne)",
+        "kural": "Tekil Nominativ → -e!"
+      },
+      "das|akk": {
+        "art": "das",
+        "de": "das große Bett",
+        "vurgu": "große",
+        "tr": "Büyük yatağı (nesne)",
+        "kural": "Nötr Akkusativ değişmez → -e!"
+      },
+      "das|dat": {
+        "art": "das",
+        "de": "dem großen Bett",
+        "vurgu": "großen",
+        "tr": "Büyük yatakta / yatağa",
+        "kural": "Nötr Dativ dem + -en!"
+      },
+      "pl|nom": {
+        "art": "pl",
+        "de": "die großen Tische",
+        "vurgu": "großen",
+        "tr": "Büyük masalar (özne)",
+        "kural": "Belirli çoğulda HER ZAMAN → -en!"
+      },
+      "pl|akk": {
+        "art": "pl",
+        "de": "die großen Tische",
+        "vurgu": "großen",
+        "tr": "Büyük masaları (nesne)",
+        "kural": "Belirli çoğulda HER ZAMAN → -en!"
+      },
+      "pl|dat": {
+        "art": "pl",
+        "de": "den großen Tischen",
+        "vurgu": "großen",
+        "tr": "Büyük masalarda",
+        "kural": "Çoğul Dativ den + -en (+ isimde -n)!"
+      }
+    },
+    "cumleKur": [
+      {
+        "tr": "Büyük masayı satın alıyorum.",
+        "kelimeler": [
+          "Ich",
+          "kaufe",
+          "den",
+          "großen",
+          "Tisch."
+        ],
+        "kural": "kaufen + Akkusativ (der Tisch) → den großen Tisch (-en)."
+      },
+      {
+        "tr": "Mavi gömleği alıyorum.",
+        "kelimeler": [
+          "Ich",
+          "nehme",
+          "das",
+          "blaue",
+          "Hemd."
+        ],
+        "kural": "Nötr Akkusativ (das Hemd) → 4 tane -e kutusundan biridir (-e)."
+      },
+      {
+        "tr": "Küçük çocuklar büyük bahçede oynuyor.",
+        "kelimeler": [
+          "Die",
+          "kleinen",
+          "Kinder",
+          "spielen",
+          "im",
+          "großen",
+          "Garten."
+        ],
+        "kural": "Çoğul Nom → die kleinen Kinder (-en); im (in dem) Dativ → im großen Garten (-en)."
+      }
+    ]
+  }
+}

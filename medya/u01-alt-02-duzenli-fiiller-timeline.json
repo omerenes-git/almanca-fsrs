@@ -1,0 +1,189 @@
+{
+  "id": "u01-alt-02-duzenli-fiiller",
+  "unite": "unite-01",
+  "baslik": "Düzenli Fiiller: heißen, kommen, wohnen",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 69510,
+  "durationInFrames": 2086,
+  "sahneler": [
+    {
+      "id": "cekim_sandvic",
+      "baslik": "1. Gövde + Ek",
+      "altyaziBaslik": "ich -e · du -st · er/sie/es -t · wir/sie/Sie -en · ihr -t",
+      "ornekDe": "Ich wohne in Berlin.",
+      "startMs": 220,
+      "endMs": 18132,
+      "startFrame": 7,
+      "endFrame": 544,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "cekim_sandvic",
+          "lang": "tr",
+          "text": "Düzenli fiillerde mastardaki -en atılır, kalan gövdeye kişi eki gelir: ich komme, du kommst, er kommt!",
+          "startMs": 220,
+          "endMs": 9280,
+          "startFrame": 7,
+          "endFrame": 278
+        },
+        {
+          "index": 2,
+          "sahneId": "cekim_sandvic",
+          "lang": "tr",
+          "text": "wir ve Sie formlarında ek -en olarak kalır: wir wohnen, ihr wohnt, Sie kommen.",
+          "startMs": 9520,
+          "endMs": 17772,
+          "startFrame": 286,
+          "endFrame": 533
+        }
+      ]
+    },
+    {
+      "id": "heissen_tahmin",
+      "baslik": "2. -ß Tuzağı",
+      "altyaziBaslik": "heißen: du heißt (Ekstra s Gelmez!)",
+      "ornekDe": "Wie heißt du?",
+      "startMs": 18132,
+      "endMs": 47235,
+      "startFrame": 544,
+      "endFrame": 1417,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "heissen_tahmin",
+          "lang": "tr",
+          "text": "heißen fiilinin gövdesi zaten -ß sesiyle biter; bu yüzden du çekiminde önemli bir ayrıntı vardır.",
+          "startMs": 18132,
+          "endMs": 26402,
+          "startFrame": 544,
+          "endFrame": 792
+        },
+        {
+          "index": 4,
+          "sahneId": "heissen_tahmin",
+          "lang": "tr",
+          "text": "Tahmin et: 'Senin adın ne?' derken hangisi doğru? Wie heißt du mu, Wie heißst du mu? Düşün!",
+          "startMs": 26622,
+          "endMs": 35268,
+          "startFrame": 799,
+          "endFrame": 1058
+        },
+        {
+          "index": 5,
+          "sahneId": "heissen_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Wie heißt du! Gövdede zaten ß olduğu için sadece -t eklenir, böylece du ve er aynı olur.",
+          "startMs": 36818,
+          "endMs": 46875,
+          "startFrame": 1105,
+          "endFrame": 1406
+        }
+      ]
+    },
+    {
+      "id": "in_aus_ozet",
+      "baslik": "3. in vs aus",
+      "altyaziBaslik": "wohnen in + Şehir · kommen aus + Ülke/Şehir",
+      "ornekDe": "Ich komme aus der Türkei.",
+      "startMs": 47235,
+      "endMs": 69510,
+      "startFrame": 1417,
+      "endFrame": 2086,
+      "segmentler": [
+        {
+          "index": 6,
+          "sahneId": "in_aus_ozet",
+          "lang": "tr",
+          "text": "Oturulan yer için wohnen ile in kullanılır: Ich wohne in Berlin. Köken için ise kommen ile aus gelir!",
+          "startMs": 47235,
+          "endMs": 57457,
+          "startFrame": 1417,
+          "endFrame": 1724
+        },
+        {
+          "index": 7,
+          "sahneId": "in_aus_ozet",
+          "lang": "tr",
+          "text": "Ich komme aus der Türkei! Özetle ekler -e, -st, -t, -en; heißen'da ekstra s yok!",
+          "startMs": 57697,
+          "endMs": 69110,
+          "startFrame": 1731,
+          "endFrame": 2073
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "cekim_sandvic",
+      "lang": "tr",
+      "text": "Düzenli fiillerde mastardaki -en atılır, kalan gövdeye kişi eki gelir: ich komme, du kommst, er kommt!",
+      "startMs": 220,
+      "endMs": 9280,
+      "startFrame": 7,
+      "endFrame": 278
+    },
+    {
+      "index": 2,
+      "sahneId": "cekim_sandvic",
+      "lang": "tr",
+      "text": "wir ve Sie formlarında ek -en olarak kalır: wir wohnen, ihr wohnt, Sie kommen.",
+      "startMs": 9520,
+      "endMs": 17772,
+      "startFrame": 286,
+      "endFrame": 533
+    },
+    {
+      "index": 3,
+      "sahneId": "heissen_tahmin",
+      "lang": "tr",
+      "text": "heißen fiilinin gövdesi zaten -ß sesiyle biter; bu yüzden du çekiminde önemli bir ayrıntı vardır.",
+      "startMs": 18132,
+      "endMs": 26402,
+      "startFrame": 544,
+      "endFrame": 792
+    },
+    {
+      "index": 4,
+      "sahneId": "heissen_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Senin adın ne?' derken hangisi doğru? Wie heißt du mu, Wie heißst du mu? Düşün!",
+      "startMs": 26622,
+      "endMs": 35268,
+      "startFrame": 799,
+      "endFrame": 1058
+    },
+    {
+      "index": 5,
+      "sahneId": "heissen_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Wie heißt du! Gövdede zaten ß olduğu için sadece -t eklenir, böylece du ve er aynı olur.",
+      "startMs": 36818,
+      "endMs": 46875,
+      "startFrame": 1105,
+      "endFrame": 1406
+    },
+    {
+      "index": 6,
+      "sahneId": "in_aus_ozet",
+      "lang": "tr",
+      "text": "Oturulan yer için wohnen ile in kullanılır: Ich wohne in Berlin. Köken için ise kommen ile aus gelir!",
+      "startMs": 47235,
+      "endMs": 57457,
+      "startFrame": 1417,
+      "endFrame": 1724
+    },
+    {
+      "index": 7,
+      "sahneId": "in_aus_ozet",
+      "lang": "tr",
+      "text": "Ich komme aus der Türkei! Özetle ekler -e, -st, -t, -en; heißen'da ekstra s yok!",
+      "startMs": 57697,
+      "endMs": 69110,
+      "startFrame": 1731,
+      "endFrame": 2073
+    }
+  ]
+}

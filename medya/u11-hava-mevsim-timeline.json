@@ -1,0 +1,293 @@
+{
+  "id": "u11-hava-mevsim",
+  "unite": "unite-11",
+  "baslik": "Hava ve Mevsimler: Es, Karşılaştırma (-er/als · so…wie) ve weil",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 142811,
+  "durationInFrames": 4285,
+  "sahneler": [
+    {
+      "id": "hava_matris",
+      "baslik": "1. Hava & Es",
+      "altyaziBaslik": "Hava Kalıpları (Es + Fiil) ve Dativ Hisler",
+      "ornekDe": "Es regnet und mir ist kalt.",
+      "startMs": 220,
+      "endMs": 23989,
+      "startFrame": 7,
+      "endFrame": 720,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "hava_matris",
+          "lang": "tr",
+          "text": "Almancada havayı anlatırken yapısal özne es şarttır: Es regnet, Es schneit, Es ist sonnig veya Es sind fünfundzwanzig Grad!",
+          "startMs": 220,
+          "endMs": 11215,
+          "startFrame": 7,
+          "endFrame": 336
+        },
+        {
+          "index": 2,
+          "sahneId": "hava_matris",
+          "lang": "tr",
+          "text": "Üşüdüm ya da sıcakladım derken kişi Dativ olur: Mir ist kalt, Mir ist heiß! Mevsimler ise im ile gelir: im Sommer, im Winter.",
+          "startMs": 11455,
+          "endMs": 23629,
+          "startFrame": 344,
+          "endFrame": 709
+        }
+      ]
+    },
+    {
+      "id": "karsilastirma_matris",
+      "baslik": "2. Karşılaştırma",
+      "altyaziBaslik": "Comparative (-er), Superlative (am …sten) ve Düzensizler",
+      "ornekDe": "Heute ist es kälter als gestern.",
+      "startMs": 23989,
+      "endMs": 56498,
+      "startFrame": 720,
+      "endFrame": 1695,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "karsilastirma_matris",
+          "lang": "tr",
+          "text": "Karşılaştırmada sıfatın sonuna -er gelir ve als ile bağlanır: schöner als; kısa sıfatlarda umlaut eklenir: kalt → kälter, warm → wärmer, groß → größer!",
+          "startMs": 23989,
+          "endMs": 39697,
+          "startFrame": 720,
+          "endFrame": 1191
+        },
+        {
+          "index": 4,
+          "sahneId": "karsilastirma_matris",
+          "lang": "tr",
+          "text": "Üç düzensizi mutlaka ezberle: gut → besser → am besten, gern → lieber → am liebsten, viel → mehr → am meisten! En üstünlükte am …sten kullanılır.",
+          "startMs": 39937,
+          "endMs": 56138,
+          "startFrame": 1198,
+          "endFrame": 1684
+        }
+      ]
+    },
+    {
+      "id": "als_wie_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "als vs wie Tuzağı ve Aktif Tahmin",
+      "ornekDe": "Berlin ist größer als Hamburg.",
+      "startMs": 56498,
+      "endMs": 94531,
+      "startFrame": 1695,
+      "endFrame": 2836,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "als_wie_tahmin",
+          "lang": "tr",
+          "text": "Eşitlikte sıfat yalın kalır ve wie kullanılır: Mein Bruder ist so groß wie ich. Ama daha büyük derken -er ile her zaman als gelir!",
+          "startMs": 56498,
+          "endMs": 68179,
+          "startFrame": 1695,
+          "endFrame": 2045
+        },
+        {
+          "index": 6,
+          "sahneId": "als_wie_tahmin",
+          "lang": "tr",
+          "text": "Test edelim: 'Berlin, Hamburg'dan daha büyük.' Hangisi doğru? Berlin ist größer wie Hamburg mı, yoksa Berlin ist größer als Hamburg mı? Düşün!",
+          "startMs": 68399,
+          "endMs": 82142,
+          "startFrame": 2052,
+          "endFrame": 2464
+        },
+        {
+          "index": 7,
+          "sahneId": "als_wie_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Berlin ist größer als Hamburg! -er eki varsa her zaman als; größer wie standart Almancada yanlıştır!",
+          "startMs": 83692,
+          "endMs": 94171,
+          "startFrame": 2511,
+          "endFrame": 2825
+        }
+      ]
+    },
+    {
+      "id": "weil_kopru",
+      "baslik": "4. weil (Fiil SON)",
+      "altyaziBaslik": "weil Yan Cümlesi: Çekimli Fiil Sonda (+ denn Farkı)",
+      "ornekDe": "Ich bleibe zu Hause, weil es kalt ist.",
+      "startMs": 94531,
+      "endMs": 119598,
+      "startFrame": 2836,
+      "endFrame": 3588,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "weil_kopru",
+          "lang": "tr",
+          "text": "Sebep anlatırken weil yan cümle başlatır ve o cümledeki çekimli fiili en sona fırlatır: Ich bleibe zu Hause, weil es kalt ist!",
+          "startMs": 94531,
+          "endMs": 105279,
+          "startFrame": 2836,
+          "endFrame": 3158
+        },
+        {
+          "index": 9,
+          "sahneId": "weil_kopru",
+          "lang": "tr",
+          "text": "Ayrılabilir fiil de weil sonunda tekrar birleşir: weil der Zug um zehn Uhr abfährt! Buna karşılık denn normal sırayı bozmaz: denn es ist kalt.",
+          "startMs": 105519,
+          "endMs": 119238,
+          "startFrame": 3166,
+          "endFrame": 3577
+        }
+      ]
+    },
+    {
+      "id": "hava_ozet",
+      "baslik": "5. Özet",
+      "altyaziBaslik": "Superlative Kalıpları ve Altın Özet",
+      "ornekDe": "Im Juli ist es am heißesten.",
+      "startMs": 119598,
+      "endMs": 142811,
+      "startFrame": 3588,
+      "endFrame": 4285,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "hava_ozet",
+          "lang": "tr",
+          "text": "En soğuk veya en iyi derken am …sten kullan: Im Januar ist es am kältesten; Ich mag den Frühling am liebsten.",
+          "startMs": 119598,
+          "endMs": 129539,
+          "startFrame": 3588,
+          "endFrame": 3886
+        },
+        {
+          "index": 11,
+          "sahneId": "hava_ozet",
+          "lang": "tr",
+          "text": "Özet: Havada özne es, karşılaştırmada -er artı als, eşitlikte so artı wie, weil yan cümlesinde çekimli fiil hep en sonda!",
+          "startMs": 129779,
+          "endMs": 142411,
+          "startFrame": 3893,
+          "endFrame": 4272
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "hava_matris",
+      "lang": "tr",
+      "text": "Almancada havayı anlatırken yapısal özne es şarttır: Es regnet, Es schneit, Es ist sonnig veya Es sind fünfundzwanzig Grad!",
+      "startMs": 220,
+      "endMs": 11215,
+      "startFrame": 7,
+      "endFrame": 336
+    },
+    {
+      "index": 2,
+      "sahneId": "hava_matris",
+      "lang": "tr",
+      "text": "Üşüdüm ya da sıcakladım derken kişi Dativ olur: Mir ist kalt, Mir ist heiß! Mevsimler ise im ile gelir: im Sommer, im Winter.",
+      "startMs": 11455,
+      "endMs": 23629,
+      "startFrame": 344,
+      "endFrame": 709
+    },
+    {
+      "index": 3,
+      "sahneId": "karsilastirma_matris",
+      "lang": "tr",
+      "text": "Karşılaştırmada sıfatın sonuna -er gelir ve als ile bağlanır: schöner als; kısa sıfatlarda umlaut eklenir: kalt → kälter, warm → wärmer, groß → größer!",
+      "startMs": 23989,
+      "endMs": 39697,
+      "startFrame": 720,
+      "endFrame": 1191
+    },
+    {
+      "index": 4,
+      "sahneId": "karsilastirma_matris",
+      "lang": "tr",
+      "text": "Üç düzensizi mutlaka ezberle: gut → besser → am besten, gern → lieber → am liebsten, viel → mehr → am meisten! En üstünlükte am …sten kullanılır.",
+      "startMs": 39937,
+      "endMs": 56138,
+      "startFrame": 1198,
+      "endFrame": 1684
+    },
+    {
+      "index": 5,
+      "sahneId": "als_wie_tahmin",
+      "lang": "tr",
+      "text": "Eşitlikte sıfat yalın kalır ve wie kullanılır: Mein Bruder ist so groß wie ich. Ama daha büyük derken -er ile her zaman als gelir!",
+      "startMs": 56498,
+      "endMs": 68179,
+      "startFrame": 1695,
+      "endFrame": 2045
+    },
+    {
+      "index": 6,
+      "sahneId": "als_wie_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Berlin, Hamburg'dan daha büyük.' Hangisi doğru? Berlin ist größer wie Hamburg mı, yoksa Berlin ist größer als Hamburg mı? Düşün!",
+      "startMs": 68399,
+      "endMs": 82142,
+      "startFrame": 2052,
+      "endFrame": 2464
+    },
+    {
+      "index": 7,
+      "sahneId": "als_wie_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Berlin ist größer als Hamburg! -er eki varsa her zaman als; größer wie standart Almancada yanlıştır!",
+      "startMs": 83692,
+      "endMs": 94171,
+      "startFrame": 2511,
+      "endFrame": 2825
+    },
+    {
+      "index": 8,
+      "sahneId": "weil_kopru",
+      "lang": "tr",
+      "text": "Sebep anlatırken weil yan cümle başlatır ve o cümledeki çekimli fiili en sona fırlatır: Ich bleibe zu Hause, weil es kalt ist!",
+      "startMs": 94531,
+      "endMs": 105279,
+      "startFrame": 2836,
+      "endFrame": 3158
+    },
+    {
+      "index": 9,
+      "sahneId": "weil_kopru",
+      "lang": "tr",
+      "text": "Ayrılabilir fiil de weil sonunda tekrar birleşir: weil der Zug um zehn Uhr abfährt! Buna karşılık denn normal sırayı bozmaz: denn es ist kalt.",
+      "startMs": 105519,
+      "endMs": 119238,
+      "startFrame": 3166,
+      "endFrame": 3577
+    },
+    {
+      "index": 10,
+      "sahneId": "hava_ozet",
+      "lang": "tr",
+      "text": "En soğuk veya en iyi derken am …sten kullan: Im Januar ist es am kältesten; Ich mag den Frühling am liebsten.",
+      "startMs": 119598,
+      "endMs": 129539,
+      "startFrame": 3588,
+      "endFrame": 3886
+    },
+    {
+      "index": 11,
+      "sahneId": "hava_ozet",
+      "lang": "tr",
+      "text": "Özet: Havada özne es, karşılaştırmada -er artı als, eşitlikte so artı wie, weil yan cümlesinde çekimli fiil hep en sonda!",
+      "startMs": 129779,
+      "endMs": 142411,
+      "startFrame": 3893,
+      "endFrame": 4272
+    }
+  ]
+}

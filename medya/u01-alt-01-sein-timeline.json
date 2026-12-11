@@ -1,0 +1,189 @@
+{
+  "id": "u01-alt-01-sein",
+  "unite": "unite-01",
+  "baslik": "Kişi Zamirleri ve sein Fiili (Meslekte Artikel Yok)",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 64410,
+  "durationInFrames": 1933,
+  "sahneler": [
+    {
+      "id": "sein_tablo",
+      "baslik": "1. sein Çekimi",
+      "altyaziBaslik": "ich bin · du bist · er/sie/es ist · wir/sie/Sie sind · ihr seid",
+      "ornekDe": "Ich bin Lehrer.",
+      "startMs": 220,
+      "endMs": 19704,
+      "startFrame": 7,
+      "endFrame": 591,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "sein_tablo",
+          "lang": "tr",
+          "text": "Almanca cümlede zamir ve sein fiili ayrı yazılır: ich bin, du bist, er veya sie ist!",
+          "startMs": 220,
+          "endMs": 10818,
+          "startFrame": 7,
+          "endFrame": 325
+        },
+        {
+          "index": 2,
+          "sahneId": "sein_tablo",
+          "lang": "tr",
+          "text": "Çoğulda ise wir sind, ihr seid ve onlar ya da resmî Siz için sie sind olur.",
+          "startMs": 11058,
+          "endMs": 19344,
+          "startFrame": 332,
+          "endFrame": 580
+        }
+      ]
+    },
+    {
+      "id": "meslek_tahmin",
+      "baslik": "2. Meslek Tuzağı",
+      "altyaziBaslik": "Meslekte Artikel Kullanılmaz: Ich bin Lehrer.",
+      "ornekDe": "Sie ist Ärztin.",
+      "startMs": 19704,
+      "endMs": 45747,
+      "startFrame": 591,
+      "endFrame": 1372,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "meslek_tahmin",
+          "lang": "tr",
+          "text": "Türkçede 'Ben bir öğretmenim' deriz ama Almancada meslek söylerken araya artikel konmaz.",
+          "startMs": 19704,
+          "endMs": 26387,
+          "startFrame": 591,
+          "endFrame": 792
+        },
+        {
+          "index": 4,
+          "sahneId": "meslek_tahmin",
+          "lang": "tr",
+          "text": "Tahmin et: 'Ben öğretmenim' nasıl söylenir? Ich bin Lehrer mi, Ich bin ein Lehrer mi? Düşün!",
+          "startMs": 26607,
+          "endMs": 35166,
+          "startFrame": 798,
+          "endFrame": 1055
+        },
+        {
+          "index": 5,
+          "sahneId": "meslek_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Ich bin Lehrer! Meslek ve kimlik bildirirken artikel kullanılmaz; kadın için Lehrerin denir.",
+          "startMs": 36716,
+          "endMs": 45387,
+          "startFrame": 1101,
+          "endFrame": 1362
+        }
+      ]
+    },
+    {
+      "id": "sie_ozet",
+      "baslik": "3. Sie vs sie & Özet",
+      "altyaziBaslik": "Büyük Sie (Resmî) · Küçük sie (o kadın / onlar)",
+      "ornekDe": "Sind Sie verheiratet?",
+      "startMs": 45747,
+      "endMs": 64410,
+      "startFrame": 1372,
+      "endFrame": 1933,
+      "segmentler": [
+        {
+          "index": 6,
+          "sahneId": "sie_ozet",
+          "lang": "tr",
+          "text": "Büyük harfli Sie her zaman resmî Siz demektir ve sind alır: Sind Sie verheiratet?",
+          "startMs": 45747,
+          "endMs": 54815,
+          "startFrame": 1372,
+          "endFrame": 1644
+        },
+        {
+          "index": 7,
+          "sahneId": "sie_ozet",
+          "lang": "tr",
+          "text": "Küçük sie ise fiilden anlaşılır: sie ist kadın, sie sind onlar! Meslekte artikel yok, unutma!",
+          "startMs": 55055,
+          "endMs": 64010,
+          "startFrame": 1652,
+          "endFrame": 1920
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "sein_tablo",
+      "lang": "tr",
+      "text": "Almanca cümlede zamir ve sein fiili ayrı yazılır: ich bin, du bist, er veya sie ist!",
+      "startMs": 220,
+      "endMs": 10818,
+      "startFrame": 7,
+      "endFrame": 325
+    },
+    {
+      "index": 2,
+      "sahneId": "sein_tablo",
+      "lang": "tr",
+      "text": "Çoğulda ise wir sind, ihr seid ve onlar ya da resmî Siz için sie sind olur.",
+      "startMs": 11058,
+      "endMs": 19344,
+      "startFrame": 332,
+      "endFrame": 580
+    },
+    {
+      "index": 3,
+      "sahneId": "meslek_tahmin",
+      "lang": "tr",
+      "text": "Türkçede 'Ben bir öğretmenim' deriz ama Almancada meslek söylerken araya artikel konmaz.",
+      "startMs": 19704,
+      "endMs": 26387,
+      "startFrame": 591,
+      "endFrame": 792
+    },
+    {
+      "index": 4,
+      "sahneId": "meslek_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Ben öğretmenim' nasıl söylenir? Ich bin Lehrer mi, Ich bin ein Lehrer mi? Düşün!",
+      "startMs": 26607,
+      "endMs": 35166,
+      "startFrame": 798,
+      "endFrame": 1055
+    },
+    {
+      "index": 5,
+      "sahneId": "meslek_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich bin Lehrer! Meslek ve kimlik bildirirken artikel kullanılmaz; kadın için Lehrerin denir.",
+      "startMs": 36716,
+      "endMs": 45387,
+      "startFrame": 1101,
+      "endFrame": 1362
+    },
+    {
+      "index": 6,
+      "sahneId": "sie_ozet",
+      "lang": "tr",
+      "text": "Büyük harfli Sie her zaman resmî Siz demektir ve sind alır: Sind Sie verheiratet?",
+      "startMs": 45747,
+      "endMs": 54815,
+      "startFrame": 1372,
+      "endFrame": 1644
+    },
+    {
+      "index": 7,
+      "sahneId": "sie_ozet",
+      "lang": "tr",
+      "text": "Küçük sie ise fiilden anlaşılır: sie ist kadın, sie sind onlar! Meslekte artikel yok, unutma!",
+      "startMs": 55055,
+      "endMs": 64010,
+      "startFrame": 1652,
+      "endFrame": 1920
+    }
+  ]
+}

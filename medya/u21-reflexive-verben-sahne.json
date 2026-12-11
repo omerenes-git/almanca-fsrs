@@ -1,0 +1,640 @@
+{
+  "surum": 3,
+  "id": "u21-reflexive-verben",
+  "unite": "unite-21",
+  "sahneler": [
+    {
+      "id": "refleksif_donusum",
+      "baslik": "1. mich → mir",
+      "altyaziBaslik": "Yalın Eylemde Akkusativ (mich), Başka Nesne Gelince Dativ (mir)",
+      "ornekDe": "Ich wasche mir die Hände.",
+      "startMs": 220,
+      "endMs": 21014,
+      "sablon": "donusum",
+      "veri": {
+        "ustBaslik": "Başka Akkusativ Nesne Gelirse mich → mir Olur!",
+        "durumlar": [
+          {
+            "ms": 220,
+            "etiket": "Tek Nesne → Akkusativ (mich)",
+            "aciklama": "Cümlede başka hiçbir nesne yoksa doğrudan dönüşlü zamir Akkusativ olur.",
+            "parcalar": [
+              {
+                "id": "ozne",
+                "metin": "Ich",
+                "alt": "1 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "fiil",
+                "metin": "wasche",
+                "alt": "2 · Fiil",
+                "rol": "acc"
+              },
+              {
+                "id": "refl",
+                "metin": "mich.",
+                "alt": "Akkusativ!",
+                "rol": "ok"
+              }
+            ]
+          },
+          {
+            "ms": 8709,
+            "etiket": "Başka Nesne Geldi → Dativ (mir)!",
+            "aciklama": "die Hände gerçek Akkusativ nesne olduğu an dönüşlü zamir Dativ'e (mir) döner!",
+            "parcalar": [
+              {
+                "id": "ozne",
+                "metin": "Ich",
+                "alt": "1 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "fiil",
+                "metin": "wasche",
+                "alt": "2 · Fiil",
+                "rol": "acc"
+              },
+              {
+                "id": "refl",
+                "metin": "mir",
+                "alt": "Dativ oldu!",
+                "rol": "warn"
+              },
+              {
+                "id": "nesne",
+                "metin": "die Hände.",
+                "alt": "Gerçek Akk Nesne",
+                "rol": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "refleksif_tablo",
+      "baslik": "2. Zamir Tablosu",
+      "altyaziBaslik": "Yalnız ich (mich/mir) ve du (dich/dir) Fark Yapar!",
+      "ornekDe": "Du beeilst dich jeden Morgen.",
+      "startMs": 21014,
+      "endMs": 49430,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Refleksif Zamirler: Yalnız ich & du Değişir!",
+        "etiket": "mich/mir · dich/dir · sich",
+        "sutunlar": [
+          "Kişi",
+          "Akkusativ (Yalın)",
+          "Dativ (+ Başka Nesne)"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 21500,
+            "odakBasMs": 25000,
+            "odakBitMs": 35800,
+            "rol": "warn",
+            "hucreler": [
+              "ich / du (FARKLI!)",
+              {
+                "metin": "mich · dich",
+                "rol": "acc"
+              },
+              {
+                "metin": "mir · dir",
+                "rol": "warn"
+              }
+            ]
+          },
+          {
+            "gosterMs": 36008,
+            "odakBasMs": 37000,
+            "odakBitMs": 43500,
+            "rol": "ok",
+            "hucreler": [
+              "er / sie / es / Sie",
+              {
+                "metin": "sich",
+                "rol": "ok"
+              },
+              {
+                "metin": "sich (hep aynı!)",
+                "rol": "ok"
+              }
+            ]
+          },
+          {
+            "gosterMs": 42000,
+            "odakBasMs": 43500,
+            "odakBitMs": 49000,
+            "rol": "acc",
+            "hucreler": [
+              "wir / ihr",
+              "uns · euch",
+              "uns · euch (aynı kalır)"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 39000,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "Trik: ",
+              "rol": "notr"
+            },
+            {
+              "metin": "mich/mir & dich/dir",
+              "rol": "warn"
+            },
+            {
+              "metin": " dışında diğer tüm kişiler Akk & Dat aynı kalır!",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "freuen_tuzak_tahmin",
+      "baslik": "3. freuen auf/über",
+      "altyaziBaslik": "sich freuen auf (Gelecek) vs über (Şimdi/Geçmiş) Tahmini",
+      "ornekDe": "Ich freue mich auf den Urlaub.",
+      "startMs": 49430,
+      "endMs": 88861,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "sich freuen auf + Akk → GELECEK",
+            "rol": "acc",
+            "gosterMs": 50000,
+            "parcalar": [
+              {
+                "metin": "Ich freue mich ",
+                "rol": "notr"
+              },
+              {
+                "metin": "auf",
+                "rol": "acc",
+                "altCizgi": true
+              },
+              {
+                "metin": " das Wochenende.",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "sich freuen über + Akk → ŞİMDİ / GEÇMİŞ",
+            "rol": "warn",
+            "gosterMs": 56000,
+            "parcalar": [
+              {
+                "metin": "Ich freue mich ",
+                "rol": "notr"
+              },
+              {
+                "metin": "über",
+                "rol": "warn",
+                "altCizgi": true
+              },
+              {
+                "metin": " das Geschenk.",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Gelecek tatile seviniyorum / sabırsızlanıyorum“",
+          "secenekler": [
+            {
+              "id": "dogru",
+              "metin": "Ich freue mich auf den Urlaub."
+            },
+            {
+              "id": "yanlis",
+              "metin": "Ich freue mich über den Urlaub."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Henüz gelmemiş gelecek olaylar için sich freuen auf + Akkusativ kullanılır!",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! über şimdiki veya geçmiş olay içindir (hediye gibi); gelecek tatil için auf gelir!",
+          "kilitDurum": "Cevap: auf den Urlaub",
+          "kilitMesaj": "Doğru cevap: Ich freue mich auf den Urlaub. (gelecek → auf + Akk)",
+          "soruBasMs": 62842,
+          "geriSayimBasMs": 74349,
+          "geriSayimBitMs": 75899,
+          "cevapBasMs": 75899
+        }
+      }
+    },
+    {
+      "id": "konum_kopru",
+      "baslik": "4. Konum & vorstellen",
+      "altyaziBaslik": "Cümlede Refleksif Zamirin Yeri ve Çift Anlamlı vorstellen",
+      "ornekDe": "Ich stelle mir das Haus vor.",
+      "startMs": 88861,
+      "endMs": 115370,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "Refleksif Konumu & sich vorstellen (2 Anlam!)",
+        "etiket": "Tanıtmak (Akk) vs Hayal (Dat)",
+        "trParca": "Evi hayal",
+        "trFiil": "ediyorum",
+        "slotlar": [
+          {
+            "metin": "Ich freue mich.",
+            "alt": "Düz: Fiilden sonra",
+            "rol": "acc",
+            "gosterMs": 89300,
+            "odakBitMs": 95000
+          },
+          {
+            "metin": "weil ich mich freue",
+            "alt": "Yan: Özneden sonra",
+            "rol": "notr",
+            "gosterMs": 94500,
+            "odakBitMs": 101200
+          },
+          {
+            "metin": "Ich stelle mich vor.",
+            "alt": "Akk: Kendimi tanıtırım",
+            "rol": "ok",
+            "gosterMs": 101291,
+            "odakBitMs": 108000
+          },
+          {
+            "metin": "Ich stelle mir das vor.",
+            "alt": "Dat: Hayal ederim!",
+            "rol": "warn",
+            "gosterMs": 107500,
+            "odakBitMs": 115000
+          }
+        ],
+        "parantezBaslik": "Aynı fiil iki hâl: sich (Akk) = tanıtmak · sich (Dat) + nesne = hayal etmek!",
+        "parantezBasMs": 101800,
+        "parantezBitMs": 113500
+      }
+    },
+    {
+      "id": "edatli_ozet",
+      "baslik": "5. Edatlı Özet",
+      "altyaziBaslik": "En Sık Edatlı Dönüşlü Fiiller ve Altın Özet",
+      "ornekDe": "Sie interessiert sich für Kunst.",
+      "startMs": 115370,
+      "endMs": 143168,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Edatlı Refleksifler (+ Akkusativ)",
+            "rol": "acc",
+            "gosterMs": 115800,
+            "parcalar": [
+              {
+                "metin": "interessieren für",
+                "rol": "acc"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "erinnern an",
+                "rol": "acc"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "kümmern um · ärgern über",
+                "rol": "ok"
+              }
+            ]
+          },
+          {
+            "baslik": "Dikkat: Dativ İsteyen Refleksif",
+            "rol": "warn",
+            "gosterMs": 124500,
+            "parcalar": [
+              {
+                "metin": "sich verabschieden ",
+                "rol": "notr"
+              },
+              {
+                "metin": "von + Dat",
+                "rol": "warn"
+              },
+              {
+                "metin": " (Ich verabschiede mich von dir.)",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 129974,
+        "ozetParcalar": [
+          {
+            "metin": "Yalnız ",
+            "rol": "notr"
+          },
+          {
+            "metin": "ich/du",
+            "rol": "acc"
+          },
+          {
+            "metin": " değişir · Başka Akk nesne varsa ",
+            "rol": "notr"
+          },
+          {
+            "metin": "mir/dir",
+            "rol": "warn"
+          },
+          {
+            "metin": " · Gelecek heyecanında ",
+            "rol": "notr"
+          },
+          {
+            "metin": "freuen auf!",
+            "rol": "ok"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "refleksif_donusum",
+      "lang": "tr",
+      "text": "Çoğu dönüşlü fiil Akkusativ zamiri alır: Ich wasche mich — kendimi yıkıyorum! Burada başka hiçbir nesne yoktur.",
+      "startMs": 220,
+      "endMs": 8469,
+      "startFrame": 7,
+      "endFrame": 254
+    },
+    {
+      "index": 2,
+      "sahneId": "refleksif_donusum",
+      "lang": "tr",
+      "text": "Ama cümleye vücut bölümü gibi başka bir Akkusativ nesne girerse dönüşlü zamir hemen Dativ'e kayar: Ich wasche mir die Hände! Çünkü artık gerçek nesne ellerdir.",
+      "startMs": 8709,
+      "endMs": 20654,
+      "startFrame": 261,
+      "endFrame": 620
+    },
+    {
+      "index": 3,
+      "sahneId": "refleksif_tablo",
+      "lang": "tr",
+      "text": "Büyük kolaylık: tüm dönüşlü zamir tablosunda Akkusativ ve Dativ ayrımı yapan sadece iki kişi vardır! ich için mich ve mir, du için dich ve dir.",
+      "startMs": 21014,
+      "endMs": 35768,
+      "startFrame": 630,
+      "endFrame": 1073
+    },
+    {
+      "index": 4,
+      "sahneId": "refleksif_tablo",
+      "lang": "tr",
+      "text": "Diğer kişilerde hiç düşünme: er, sie, es, Sie ve onlar daima sich; wir hep uns, ihr ise hep euch olur.",
+      "startMs": 36008,
+      "endMs": 49070,
+      "startFrame": 1080,
+      "endFrame": 1472
+    },
+    {
+      "index": 5,
+      "sahneId": "freuen_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Edatlı dönüşlü fiillerde en ünlü tuzak sich freuen fiilidir! Şu anki ya da geçmişteki bir hediyeye seviniyorsan über, henüz gelmemiş gelecek bir şeye seviniyorsan auf seçilir!",
+      "startMs": 49430,
+      "endMs": 62622,
+      "startFrame": 1483,
+      "endFrame": 1879
+    },
+    {
+      "index": 6,
+      "sahneId": "freuen_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Hadi seç: 'Gelecek tatile seviniyorum, sabırsızlanıyorum' derken hangisi doğru? Ich freue mich auf den Urlaub mı, yoksa über den Urlaub mı? Düşün!",
+      "startMs": 62842,
+      "endMs": 74349,
+      "startFrame": 1885,
+      "endFrame": 2230
+    },
+    {
+      "index": 7,
+      "sahneId": "freuen_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich freue mich auf den Urlaub! Gelecek beklentide auf + Akkusativ, şu anki Geschenk gibi durumlarda ise über + Akkusativ gelir.",
+      "startMs": 75899,
+      "endMs": 88501,
+      "startFrame": 2277,
+      "endFrame": 2655
+    },
+    {
+      "index": 8,
+      "sahneId": "konum_kopru",
+      "lang": "tr",
+      "text": "Düz cümlede dönüşlü zamir çekimli fiilin hemen peşinde durur: Ich freue mich. Yan cümlede ise özne zamirinin hemen arkasındadır: weil ich mich freue.",
+      "startMs": 88861,
+      "endMs": 101051,
+      "startFrame": 2666,
+      "endFrame": 3032
+    },
+    {
+      "index": 9,
+      "sahneId": "konum_kopru",
+      "lang": "tr",
+      "text": "Bir de sich vorstellen harikasına bak: Akkusativ'le Ich stelle mich vor kendimi tanıtıyorum, Dativ ve nesneyle Ich stelle mir das Haus vor ise evi hayal ediyorum demektir!",
+      "startMs": 101291,
+      "endMs": 115010,
+      "startFrame": 3039,
+      "endFrame": 3450
+    },
+    {
+      "index": 10,
+      "sahneId": "edatli_ozet",
+      "lang": "tr",
+      "text": "Edatları fiille üçlü ezberle: sich interessieren für, sich erinnern an, sich kümmern um, sich ärgern über ve Dativ isteyen sich verabschieden von!",
+      "startMs": 115370,
+      "endMs": 129754,
+      "startFrame": 3461,
+      "endFrame": 3893
+    },
+    {
+      "index": 11,
+      "sahneId": "edatli_ozet",
+      "lang": "tr",
+      "text": "Özet: yalnız ich/du değişir; cümlede başka Akkusativ nesne varsa mir/dir seç; gelecek heyecanında sich freuen auf unutma!",
+      "startMs": 129974,
+      "endMs": 142768,
+      "startFrame": 3899,
+      "endFrame": 4283
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "Refleksif Zamir (Akkusativ ↔ Dativ) Laboratuvarı",
+    "aciklama": "Özne ve cümle durumunu değiştir; mich/mir ile dich/dir farkının nerede çıktığını test et; sonra Cümle Kur ile pekiştir.",
+    "gruplar": [
+      {
+        "etiket": "Özne",
+        "secenekler": [
+          {
+            "id": "ich",
+            "etiket": "ich"
+          },
+          {
+            "id": "du",
+            "etiket": "du"
+          },
+          {
+            "id": "er",
+            "etiket": "er / sie"
+          },
+          {
+            "id": "wir",
+            "etiket": "wir"
+          }
+        ]
+      },
+      {
+        "etiket": "Durum",
+        "secenekler": [
+          {
+            "id": "akk",
+            "etiket": "Akk (Tek Nesne)"
+          },
+          {
+            "id": "dat",
+            "etiket": "Dat (+ Vücut/Nesne)"
+          },
+          {
+            "id": "edat",
+            "etiket": "Edatlı (freuen auf)"
+          }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "ich|akk": {
+        "de": "Ich wasche mich.",
+        "vurgu": "mich",
+        "tr": "Yıkanıyorum.",
+        "kural": "Başka nesne yok → mich (Akk)."
+      },
+      "ich|dat": {
+        "de": "Ich wasche mir die Hände.",
+        "vurgu": "mir",
+        "tr": "Ellerimi yıkıyorum.",
+        "kural": "die Hände Akk nesne olunca ich → mir (Dat)!"
+      },
+      "ich|edat": {
+        "de": "Ich freue mich auf den Urlaub.",
+        "vurgu": "auf",
+        "tr": "Tatile seviniyorum.",
+        "kural": "Gelecek beklenti → mich + auf + Akk."
+      },
+      "du|akk": {
+        "de": "Du wäschst dich.",
+        "vurgu": "dich",
+        "tr": "Yıkanıyorsun.",
+        "kural": "Başka nesne yok → dich (Akk)."
+      },
+      "du|dat": {
+        "de": "Du wäschst dir die Hände.",
+        "vurgu": "dir",
+        "tr": "Ellerini yıkıyorsun.",
+        "kural": "die Hände Akk nesne olunca du → dir (Dat)!"
+      },
+      "du|edat": {
+        "de": "Du freust dich auf den Urlaub.",
+        "vurgu": "auf",
+        "tr": "Tatile seviniyorsun.",
+        "kural": "sich freuen auf + Akkusativ."
+      },
+      "er|akk": {
+        "de": "Er wäscht sich.",
+        "vurgu": "sich",
+        "tr": "Yıkanıyor.",
+        "kural": "3. şahısta hep sich!"
+      },
+      "er|dat": {
+        "de": "Er wäscht sich die Hände.",
+        "vurgu": "sich",
+        "tr": "Ellerini yıkıyor.",
+        "kural": "3. şahısta Dativ de sich olarak kalır!"
+      },
+      "er|edat": {
+        "de": "Er freut sich auf den Urlaub.",
+        "vurgu": "sich",
+        "tr": "Tatile seviniyor.",
+        "kural": "er/sie/es/Sie hep sich alır."
+      },
+      "wir|akk": {
+        "de": "Wir beeilen uns.",
+        "vurgu": "uns",
+        "tr": "Acele ediyoruz.",
+        "kural": "wir için hep uns!"
+      },
+      "wir|dat": {
+        "de": "Wir putzen uns die Zähne.",
+        "vurgu": "uns",
+        "tr": "Dişlerimizi fırçalıyoruz.",
+        "kural": "wir için Akk da Dat da uns kalır."
+      },
+      "wir|edat": {
+        "de": "Wir freuen uns auf das Wochenende.",
+        "vurgu": "auf",
+        "tr": "Hafta sonunu iple çekiyoruz.",
+        "kural": "Gelecek hafta sonu → auf!"
+      }
+    },
+    "cumleKur": [
+      {
+        "tr": "Ellerimi yıkıyorum.",
+        "kelimeler": [
+          "Ich",
+          "wasche",
+          "mir",
+          "die",
+          "Hände."
+        ],
+        "kural": "Başka Akkusativ nesne (die Hände) olduğu için mich değil mir gelir!"
+      },
+      {
+        "tr": "Hafta sonunu sabırsızlıkla bekliyorum.",
+        "kelimeler": [
+          "Ich",
+          "freue",
+          "mich",
+          "auf",
+          "das",
+          "Wochenende."
+        ],
+        "kural": "Gelecek olay için seviniyorsak sich freuen + auf + Akkusativ!"
+      },
+      {
+        "tr": "Sanata ilgi duyuyor. (kadın)",
+        "kelimeler": [
+          "Sie",
+          "interessiert",
+          "sich",
+          "für",
+          "Kunst."
+        ],
+        "kural": "sich interessieren + für + Akkusativ."
+      }
+    ]
+  }
+}

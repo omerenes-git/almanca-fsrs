@@ -1,0 +1,689 @@
+{
+  "surum": 3,
+  "id": "u23-genitiv-dass-ob",
+  "unite": "unite-23",
+  "sahneler": [
+    {
+      "id": "baglac_donusum",
+      "baslik": "1. denn / deshalb / dass",
+      "altyaziBaslik": "Pozisyon 0 (denn), Pozisyon 1 (deshalb/trotzdem) ve Fiil Sonda (dass/ob)",
+      "ornekDe": "Ich bin müde, deshalb bleibe ich hier.",
+      "startMs": 220,
+      "endMs": 20230,
+      "sablon": "donusum",
+      "veri": {
+        "ustBaslik": "Bağlaca Göre Sözcük Sırası (Pos 0 ↔ Pos 1 ↔ Fiil Sonda)",
+        "durumlar": [
+          {
+            "ms": 220,
+            "etiket": "denn (Pos 0 · Sıra Değişmez)",
+            "aciklama": "denn sıfırıncı konumdadır: özne ve çekimli fiil normal sırada kalır.",
+            "parcalar": [
+              {
+                "id": "bag",
+                "metin": "… denn",
+                "alt": "0 · Bağlaç",
+                "rol": "acc"
+              },
+              {
+                "id": "ozne",
+                "metin": "ich",
+                "alt": "1 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "fiil",
+                "metin": "bin",
+                "alt": "2 · Fiil",
+                "rol": "warn"
+              },
+              {
+                "id": "son",
+                "metin": "müde.",
+                "alt": "Sıfat",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "ms": 10042,
+            "etiket": "deshalb / trotzdem (Pos 1 · Devrik!)",
+            "aciklama": "deshalb 1. sırayı aldığı için çekimli fiil hemen 2. sıraya geçer!",
+            "parcalar": [
+              {
+                "id": "bag",
+                "metin": "… deshalb",
+                "alt": "1 · Bağlaç",
+                "rol": "acc"
+              },
+              {
+                "id": "fiil",
+                "metin": "bleibe",
+                "alt": "2 · Fiil ÖNDE!",
+                "rol": "warn"
+              },
+              {
+                "id": "ozne",
+                "metin": "ich",
+                "alt": "3 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "son",
+                "metin": "hier.",
+                "alt": "Yer",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "ms": 14500,
+            "etiket": "dass / ob (Yan Cümle · Fiil SONDA!)",
+            "aciklama": "dass ve ob yan cümle başlatır; çekimli fiil cümlenin EN SONUNA uçar!",
+            "parcalar": [
+              {
+                "id": "bag",
+                "metin": "… dass",
+                "alt": "Yan Bağlaç",
+                "rol": "acc"
+              },
+              {
+                "id": "ozne",
+                "metin": "du",
+                "alt": "Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "son",
+                "metin": "müde",
+                "alt": "Sıfat",
+                "rol": "notr"
+              },
+              {
+                "id": "fiil",
+                "metin": "bist.",
+                "alt": "SON · Fiil!",
+                "rol": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "genitiv_tablo",
+      "baslik": "2. Genitiv & Edatlar",
+      "altyaziBaslik": "des Mannes / der Frau, Özel İsim (Annas Buch) ve wegen / trotz",
+      "ornekDe": "Wegen des Regens bleiben wir zu Hause.",
+      "startMs": 20230,
+      "endMs": 49169,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Genitiv (İlgi Hâli) ve 4 Genitiv Edatı",
+        "etiket": "des -s/-es · der eksiz",
+        "sutunlar": [
+          "Cinsiyet / Tür",
+          "Genitiv Biçimi",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 20700,
+            "odakBasMs": 23500,
+            "odakBitMs": 31000,
+            "rol": "warn",
+            "hucreler": [
+              "Eril / Nötr (der/das → des)",
+              {
+                "metin": "des + isim-(e)s",
+                "rol": "warn"
+              },
+              "das Auto des Vaters · der Name des Kindes"
+            ]
+          },
+          {
+            "gosterMs": 29500,
+            "odakBasMs": 31000,
+            "odakBitMs": 35500,
+            "rol": "acc",
+            "hucreler": [
+              "Dişil / Çoğul (die → der)",
+              {
+                "metin": "der + isim (eksiz!)",
+                "rol": "acc"
+              },
+              "die Tür der Schule · die Bücher der Kinder"
+            ]
+          },
+          {
+            "gosterMs": 35533,
+            "odakBasMs": 36500,
+            "odakBitMs": 48500,
+            "rol": "ok",
+            "hucreler": [
+              "Özel İsim & Genitiv Edatı",
+              {
+                "metin": "Annas Buch (kesme YOK) · wegen / trotz / während / statt",
+                "rol": "ok"
+              },
+              "Wegen des Regens bleiben wir hier."
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 39500,
+          "rol": "acc",
+          "parcalar": [
+            {
+              "metin": "Konuşmada → ",
+              "rol": "notr"
+            },
+            {
+              "metin": "von + Dativ",
+              "rol": "acc"
+            },
+            {
+              "metin": " (das Auto vom Vater) sıkça kullanılır.",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dass_ob_tahmin",
+      "baslik": "3. dass vs ob Tuzağı",
+      "altyaziBaslik": "Kesin Bilgi (dass) mı Şüphe / mı-mu Sorusu (ob) mı?",
+      "ornekDe": "Ich weiß nicht, ob er kommt.",
+      "startMs": 49169,
+      "endMs": 83124,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "dass → Kesin / Bilinen Bilgi (… -dığını)",
+            "rol": "acc",
+            "gosterMs": 49600,
+            "parcalar": [
+              {
+                "metin": "Ich glaube, ",
+                "rol": "notr"
+              },
+              {
+                "metin": "dass",
+                "rol": "acc",
+                "altCizgi": true
+              },
+              {
+                "metin": " es regnet.",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "ob → Belirsiz / „mı, mu?“ Sorusu",
+            "rol": "warn",
+            "gosterMs": 55500,
+            "parcalar": [
+              {
+                "metin": "Ich frage mich, ",
+                "rol": "notr"
+              },
+              {
+                "metin": "ob",
+                "rol": "warn",
+                "altCizgi": true
+              },
+              {
+                "metin": " ich Zeit habe.",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Onun gelip gelmeyeceğini bilmiyorum“",
+          "secenekler": [
+            {
+              "id": "dogru",
+              "metin": "Ich weiß nicht, ob er kommt."
+            },
+            {
+              "id": "yanlis",
+              "metin": "Ich weiß nicht, dass er kommt."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Gelip gelmeyeceği belirsiz olduğu için (evet/hayır) ob kullanılır!",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! dass kesin bilinen bilgi içindir; belirsizlik / mı-mu anlamında ob gelir.",
+          "kilitDurum": "Cevap: ob er kommt",
+          "kilitMesaj": "Doğru cevap: Ich weiß nicht, ob er kommt.",
+          "soruBasMs": 62436,
+          "geriSayimBasMs": 71377,
+          "geriSayimBitMs": 72927,
+          "cevapBasMs": 72927
+        }
+      }
+    },
+    {
+      "id": "dolayli_kopru",
+      "baslik": "4. Dolaylı W-Soruları",
+      "altyaziBaslik": "wann / wo / was ile Dolaylı Soru ve Wer/Wen/Wem/Wessen",
+      "ornekDe": "Weißt du, wann der Zug kommt?",
+      "startMs": 83124,
+      "endMs": 105666,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "Dolaylı W-Sorusu & Wer/Wen/Wem/Wessen",
+        "etiket": "W-Soru → Fiil Sonda!",
+        "trParca": "Trenin ne zaman geldiğini",
+        "trFiil": "biliyor musun",
+        "slotlar": [
+          {
+            "metin": "Weißt du,",
+            "alt": "Ana soru",
+            "rol": "notr",
+            "gosterMs": 83600,
+            "odakBitMs": 88000
+          },
+          {
+            "metin": "wann",
+            "alt": "W-Bağlaç",
+            "rol": "acc",
+            "gosterMs": 87500,
+            "odakBitMs": 91000
+          },
+          {
+            "metin": "der Zug",
+            "alt": "Özne",
+            "rol": "notr",
+            "gosterMs": 90000,
+            "odakBitMs": 94500
+          },
+          {
+            "metin": "kommt?",
+            "alt": "SON · Fiil!",
+            "rol": "warn",
+            "gosterMs": 92500,
+            "odakBitMs": 104500
+          }
+        ],
+        "parantezBaslik": "Kişi sorusu: Wer (Nom) · Wen (Akk) · Wem (Dat) · Wessen (Genitiv: kimin?)",
+        "parantezBasMs": 94633,
+        "parantezBitMs": 104000
+      }
+    },
+    {
+      "id": "genitiv_ozet",
+      "baslik": "5. Altın Özet",
+      "altyaziBaslik": "Genitiv, dass / ob, denn / deshalb ve Dolaylı Soru Özeti",
+      "ornekDe": "Ich denke, dass alles gut geht.",
+      "startMs": 105666,
+      "endMs": 127266,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Genitiv & Edatlar",
+            "rol": "acc",
+            "gosterMs": 106200,
+            "parcalar": [
+              {
+                "metin": "des Mannes / des Kindes",
+                "rol": "warn"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "wegen · trotz · während · statt",
+                "rol": "acc"
+              }
+            ]
+          },
+          {
+            "baslik": "Bağlaç Sıra Haritası",
+            "rol": "ok",
+            "gosterMs": 116695,
+            "parcalar": [
+              {
+                "metin": "denn (Pos 0)",
+                "rol": "notr"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "deshalb/trotzdem (Fiil 2)",
+                "rol": "warn"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "dass/ob/wann (Fiil SON)",
+                "rol": "ok"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 119000,
+        "ozetParcalar": [
+          {
+            "metin": "Kesin → ",
+            "rol": "notr"
+          },
+          {
+            "metin": "dass",
+            "rol": "acc"
+          },
+          {
+            "metin": " · Belirsiz („mı?“) → ",
+            "rol": "notr"
+          },
+          {
+            "metin": "ob",
+            "rol": "warn"
+          },
+          {
+            "metin": " · Yan cümlede fiil daima ",
+            "rol": "notr"
+          },
+          {
+            "metin": "EN SONDA!",
+            "rol": "ok"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "baglac_donusum",
+      "lang": "tr",
+      "text": "İki cümleyi bağlarken sözcük sırası bağlaca göre değişir! denn sıfırıncı sıradadır ve sırayı hiç bozmaz: Ich bleibe hier, denn ich bin müde.",
+      "startMs": 220,
+      "endMs": 9802,
+      "startFrame": 7,
+      "endFrame": 294
+    },
+    {
+      "index": 2,
+      "sahneId": "baglac_donusum",
+      "lang": "tr",
+      "text": "deshalb ve trotzdem birinci sıradadır, hemen arkasına fiil gelir! dass ve ob ise yan cümle kurup çekimli fiili en sona atar: Ich weiß, dass du müde bist!",
+      "startMs": 10042,
+      "endMs": 19870,
+      "startFrame": 301,
+      "endFrame": 596
+    },
+    {
+      "index": 3,
+      "sahneId": "genitiv_tablo",
+      "lang": "tr",
+      "text": "Genitiv Türkçedeki '-in' ilgi ekidir! Eril ve nötr isimde artikel des olur ve isme -s ya da -es eklenir: das Auto des Vaters, der Name des Kindes. Dişil ve çoğulda ise artikel der olur, isim ek almaz.",
+      "startMs": 20230,
+      "endMs": 35293,
+      "startFrame": 607,
+      "endFrame": 1059
+    },
+    {
+      "index": 4,
+      "sahneId": "genitiv_tablo",
+      "lang": "tr",
+      "text": "Özel isimde kesme işareti yok: Annas Buch! Konuşmada von + Dativ duyulur; yazılıda ise wegen, trotz, während ve statt edatları Genitiv alır: Wegen des Regens.",
+      "startMs": 35533,
+      "endMs": 48809,
+      "startFrame": 1066,
+      "endFrame": 1464
+    },
+    {
+      "index": 5,
+      "sahneId": "dass_ob_tahmin",
+      "lang": "tr",
+      "text": "dass ve ob yan cümlelerinin ikisi de fiili en sona atar ama anlamları tamamen farklıdır! Bildiğin, inandığın kesin bir durum varsa dass; ortada bir 'mı, mu' sorusu ve belirsizlik varsa ob gelir!",
+      "startMs": 49169,
+      "endMs": 62216,
+      "startFrame": 1475,
+      "endFrame": 1866
+    },
+    {
+      "index": 6,
+      "sahneId": "dass_ob_tahmin",
+      "lang": "tr",
+      "text": "Hadi seç: 'Onun gelip gelmeyeceğini bilmiyorum' hangisi doğru? Ich weiß nicht, ob er kommt mu, yoksa Ich weiß nicht, dass er kommt mı? Düşün!",
+      "startMs": 62436,
+      "endMs": 71377,
+      "startFrame": 1873,
+      "endFrame": 2141
+    },
+    {
+      "index": 7,
+      "sahneId": "dass_ob_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich weiß nicht, ob er kommt! Gelip gelmeyeceği belirsiz olduğu için ob seçilir; gelecek olduğunu biliyorsak Ich weiß, dass er kommt deriz.",
+      "startMs": 72927,
+      "endMs": 82764,
+      "startFrame": 2188,
+      "endFrame": 2483
+    },
+    {
+      "index": 8,
+      "sahneId": "dolayli_kopru",
+      "lang": "tr",
+      "text": "Bir W-sorusunu kibarca başka bir cümleye bağlarsan soru kelimesi yan cümle başlatır ve fiil en sona gider: Wann kommt der Zug → Weißt du, wann der Zug kommt?",
+      "startMs": 83124,
+      "endMs": 94393,
+      "startFrame": 2494,
+      "endFrame": 2832
+    },
+    {
+      "index": 9,
+      "sahneId": "dolayli_kopru",
+      "lang": "tr",
+      "text": "Kişi sorarken hâli fiil belirler: özne wer, Akkusativ wen, Dativ wem, sahiplik sorusu ise wessen! Wessen Tasche ist das?",
+      "startMs": 94633,
+      "endMs": 105306,
+      "startFrame": 2839,
+      "endFrame": 3159
+    },
+    {
+      "index": 10,
+      "sahneId": "genitiv_ozet",
+      "lang": "tr",
+      "text": "Dört kuralı tek nefeste hatırla: eril ve nötr Genitiv'de des + s/es; kesin düşüncede dass, mı/mu belirsizliğinde ob kullan ve fiili sona gönder!",
+      "startMs": 105666,
+      "endMs": 116475,
+      "startFrame": 3170,
+      "endFrame": 3494
+    },
+    {
+      "index": 11,
+      "sahneId": "genitiv_ozet",
+      "lang": "tr",
+      "text": "denn sıfır, deshalb ve trotzdem birinci sıradan fiili yanına çeker; wegen des Regens ile sebep verir, Weißt du, wo… ile kibar sorarsın!",
+      "startMs": 116695,
+      "endMs": 126866,
+      "startFrame": 3501,
+      "endFrame": 3806
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "denn / deshalb / dass / ob Söz Dizimi Laboratuvarı",
+    "aciklama": "Aynı düşüncede bağlaca göre fiilin 2. sırada mı, 1. konumda mı yoksa EN SONDA mı durduğunu canlı gör; sonra Cümle Kur ile pekiştir.",
+    "durumlar": [
+      {
+        "id": "denn",
+        "etiket": "1. denn (Pos 0)",
+        "kural": "denn sıfırıncı pozisyondadır: özne (er) 1., fiil (ist) 2. sırada kalır.",
+        "parcalar": [
+          {
+            "id": "bag",
+            "metin": "… denn",
+            "alt": "0 · Bağlaç",
+            "rol": "acc"
+          },
+          {
+            "id": "ozne",
+            "metin": "er",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "ist",
+            "alt": "2 · Fiil",
+            "rol": "warn"
+          },
+          {
+            "id": "son",
+            "metin": "müde.",
+            "alt": "Sıfat",
+            "rol": "notr"
+          }
+        ]
+      },
+      {
+        "id": "deshalb",
+        "etiket": "2. deshalb (Pos 1)",
+        "kural": "deshalb 1. sırayı aldığı için çekimli fiil (bleibt) hemen yanına gelir!",
+        "parcalar": [
+          {
+            "id": "bag",
+            "metin": "… deshalb",
+            "alt": "1 · Bağlaç",
+            "rol": "acc"
+          },
+          {
+            "id": "fiil",
+            "metin": "bleibt",
+            "alt": "2 · Fiil ÖNDE!",
+            "rol": "warn"
+          },
+          {
+            "id": "ozne",
+            "metin": "er",
+            "alt": "3 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "son",
+            "metin": "zu Hause.",
+            "alt": "Yer",
+            "rol": "notr"
+          }
+        ]
+      },
+      {
+        "id": "dass",
+        "etiket": "3. dass (Fiil Sonda)",
+        "kural": "dass kesin bilgi bildirir ve yan cümlede çekimli fiili (ist) en sona atar.",
+        "parcalar": [
+          {
+            "id": "bag",
+            "metin": "Ich weiß, dass",
+            "alt": "Kesin + dass",
+            "rol": "acc"
+          },
+          {
+            "id": "ozne",
+            "metin": "er",
+            "alt": "Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "son",
+            "metin": "müde",
+            "alt": "Sıfat",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "ist.",
+            "alt": "SON · Fiil!",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "ob",
+        "etiket": "4. ob (Belirsiz · Sonda)",
+        "kural": "ob ('… olup olmadığını') belirsizlik taşır ve çekimli fiili en sona gönderir.",
+        "parcalar": [
+          {
+            "id": "bag",
+            "metin": "Ich frage, ob",
+            "alt": "Belirsiz + ob",
+            "rol": "warn"
+          },
+          {
+            "id": "ozne",
+            "metin": "er",
+            "alt": "Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "son",
+            "metin": "heute",
+            "alt": "Zaman",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "kommt.",
+            "alt": "SON · Fiil!",
+            "rol": "ok"
+          }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "Gelip gelmeyeceğini bilmiyorum.",
+        "kelimeler": [
+          "Ich",
+          "weiß",
+          "nicht,",
+          "ob",
+          "er",
+          "kommt."
+        ],
+        "kural": "Belirsiz 'mı/mu' durumu → ob + fiil sonda (kommt)."
+      },
+      {
+        "tr": "Yağmur yüzünden evde kalıyoruz.",
+        "kelimeler": [
+          "Wegen",
+          "des",
+          "Regens",
+          "bleiben",
+          "wir",
+          "zu",
+          "Hause."
+        ],
+        "kural": "wegen + Genitiv (des Regens) 1. sırada, fiil bleiben 2. sırada!"
+      },
+      {
+        "tr": "Trenin ne zaman geldiğini biliyor musun?",
+        "kelimeler": [
+          "Weißt",
+          "du,",
+          "wann",
+          "der",
+          "Zug",
+          "kommt?"
+        ],
+        "kural": "Dolaylı W-sorusunda wann bağlaç olur, çekimli fiil kommt en sona gider."
+      }
+    ]
+  }
+}

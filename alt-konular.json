@@ -1,0 +1,262 @@
+{
+  "surum": 1,
+  "uniteler": {
+    "unite-01": [
+      {
+        "id": "u01-alt-01-sein",
+        "unite": "unite-01",
+        "sira": 1,
+        "kisaBaslik": "1. sein & Zamirler",
+        "baslik": "Kişi Zamirleri ve sein Fiili (Meslekte Artikel Yok)",
+        "altBaslik": "ich bin / du bist / er ist · Sie vs sie · meslek tuzağı",
+        "sureMs": 64410,
+        "mp3": "./medya/u01-alt-01-sein.mp3",
+        "timelineUrl": "./medya/u01-alt-01-sein-timeline.json",
+        "veriUrl": "./medya/u01-alt-01-sein-sahne.json",
+        "mp3Bayt": 515756,
+        "konuBaslikEs": ["kişi zamirleri", "sein"],
+        "kuralEs": [],
+        "kuralYedekEs": [],
+        "ogeOncelik": 0,
+        "ogeDesen": "\\b(bin|bist|ist|sind|seid|lehrer|lehrerin|student|studenten|ärztin|müde|verheiratet|ledig)\\b",
+        "bolumler": [
+          { "id": "sein_tablo", "baslik": "1. sein Çekimi", "startMs": 220, "endMs": 19704, "ornekDe": "Ich bin Lehrer." },
+          { "id": "meslek_tahmin", "baslik": "2. Meslek Tuzağı", "startMs": 19704, "endMs": 45747, "ornekDe": "Sie ist Ärztin." },
+          { "id": "sie_ozet", "baslik": "3. Sie vs sie & Özet", "startMs": 45747, "endMs": 64410, "ornekDe": "Sind Sie verheiratet?" }
+        ]
+      },
+      {
+        "id": "u01-alt-02-duzenli-fiiller",
+        "unite": "unite-01",
+        "sira": 2,
+        "kisaBaslik": "2. Düzenli Fiiller",
+        "baslik": "Düzenli Fiiller: heißen, kommen, wohnen",
+        "altBaslik": "kök + -e/-st/-t/-en · du heißt (-ß tuzağı) · in vs aus",
+        "sureMs": 69510,
+        "mp3": "./medya/u01-alt-02-duzenli-fiiller.mp3",
+        "timelineUrl": "./medya/u01-alt-02-duzenli-fiiller-timeline.json",
+        "veriUrl": "./medya/u01-alt-02-duzenli-fiiller-sahne.json",
+        "mp3Bayt": 556652,
+        "konuBaslikEs": ["düzenli fiiller", "heißen"],
+        "kuralEs": [],
+        "kuralYedekEs": ["dönüşüm"],
+        "ogeOncelik": 1,
+        "ogeDesen": "(heiß|komm|wohn)",
+        "bolumler": [
+          { "id": "cekim_sandvic", "baslik": "1. Gövde + Ek", "startMs": 220, "endMs": 18132, "ornekDe": "Ich wohne in Berlin." },
+          { "id": "heissen_tahmin", "baslik": "2. -ß Tuzağı", "startMs": 18132, "endMs": 47235, "ornekDe": "Wie heißt du?" },
+          { "id": "in_aus_ozet", "baslik": "3. in vs aus", "startMs": 47235, "endMs": 69510, "ornekDe": "Ich komme aus der Türkei." }
+        ]
+      },
+      {
+        "id": "u01-alt-03-w-sorulari",
+        "unite": "unite-01",
+        "sira": 3,
+        "kisaBaslik": "3. W-Soruları",
+        "baslik": "W-Soruları: Wie, Woher, Wo, Wer",
+        "altBaslik": "Soru Kelimesi + Fiil + Özne · Wie heißt du? · sıra tuzağı",
+        "sureMs": 64947,
+        "mp3": "./medya/u01-alt-03-w-sorulari.mp3",
+        "timelineUrl": "./medya/u01-alt-03-w-sorulari-timeline.json",
+        "veriUrl": "./medya/u01-alt-03-w-sorulari-sahne.json",
+        "mp3Bayt": 520172,
+        "konuBaslikEs": ["w-soruları"],
+        "kuralEs": [],
+        "kuralYedekEs": ["diyalog tamamlama"],
+        "ogeOncelik": 2,
+        "ogeDesen": "\\b(wie|woher|wo|wer)\\b",
+        "bolumler": [
+          { "id": "w_kopru", "baslik": "1. W-Soru Köprüsü", "startMs": 220, "endMs": 18680, "ornekDe": "Wie heißt du?" },
+          { "id": "w_donusum", "baslik": "2. 4 Soru Kelimesi", "startMs": 18680, "endMs": 37872, "ornekDe": "Woher kommst du?" },
+          { "id": "w_tahmin", "baslik": "3. Sıra Tuzağı", "startMs": 37872, "endMs": 64947, "ornekDe": "Wo wohnst du?" }
+        ]
+      },
+      {
+        "id": "u01-alt-04-du-sie",
+        "unite": "unite-01",
+        "sira": 4,
+        "kisaBaslik": "4. du / Sie Ayrımı",
+        "baslik": "du / Sie Ayrımı: Kime Ne Dersin?",
+        "altBaslik": "samimi du vs resmî Sie · dir/Ihnen · Du kannst mich duzen.",
+        "sureMs": 64601,
+        "mp3": "./medya/u01-alt-04-du-sie.mp3",
+        "timelineUrl": "./medya/u01-alt-04-du-sie-timeline.json",
+        "veriUrl": "./medya/u01-alt-04-du-sie-sahne.json",
+        "mp3Bayt": 517292,
+        "konuBaslikEs": ["du / sie"],
+        "kuralEs": [],
+        "kuralYedekEs": [],
+        "ogeOncelik": 4,
+        "ogeDesen": "(samimi|resmî|resmi|ihnen|wie geht|duzen|\\bdir\\b)",
+        "bolumler": [
+          { "id": "du_sie_tablo", "baslik": "1. du vs Sie", "startMs": 220, "endMs": 21274, "ornekDe": "Wie geht es Ihnen?" },
+          { "id": "du_sie_tahmin", "baslik": "2. Hitap Seçimi", "startMs": 21274, "endMs": 46421, "ornekDe": "Wie heißen Sie?" },
+          { "id": "duzen_ozet", "baslik": "3. du'ya Geçiş", "startMs": 46421, "endMs": 64601, "ornekDe": "Du kannst mich duzen." }
+        ]
+      },
+      {
+        "id": "u01-alt-05-fiil-2-konum",
+        "unite": "unite-01",
+        "sira": 5,
+        "kisaBaslik": "5. Fiil 2. Konum",
+        "baslik": "Cümle Dizimi: Fiil 2. Konumda (V2)",
+        "altBaslik": "V2 bildirme · In Berlin wohne ich · V1 soru · tek çekimli fiil",
+        "sureMs": 62976,
+        "mp3": "./medya/u01-alt-05-fiil-2-konum.mp3",
+        "timelineUrl": "./medya/u01-alt-05-fiil-2-konum-timeline.json",
+        "veriUrl": "./medya/u01-alt-05-fiil-2-konum-sahne.json",
+        "mp3Bayt": 504236,
+        "konuBaslikEs": ["cümle dizimi", "fiil 2. konum"],
+        "kuralEs": [],
+        "kuralYedekEs": ["hata düzeltme"],
+        "ogeOncelik": 3,
+        "ogeDesen": "(iki fiil|iki çekimli|yan yana|birlikte çekilmez|heute\\b.*\\bbin|in berlin wohne|fiil 2\\. konumda(?!.*soru))",
+        "bolumler": [
+          { "id": "v2_donusum", "baslik": "1. Fiil Çivili", "startMs": 220, "endMs": 18943, "ornekDe": "In Berlin wohne ich." },
+          { "id": "v2_tahmin", "baslik": "2. Zaman Başta Tuzağı", "startMs": 18943, "endMs": 46505, "ornekDe": "Heute bin ich müde." },
+          { "id": "v2_ozet", "baslik": "3. Tek Çekimli Fiil", "startMs": 46505, "endMs": 62976, "ornekDe": "Mein Name ist Murat." }
+        ]
+      }
+    ],
+    "unite-22": [
+      {
+        "id": "u22-alt-01-ikili-nesne",
+        "unite": "unite-22",
+        "sira": 1,
+        "kisaBaslik": "1. İkili Nesne",
+        "baslik": "İkili Nesne (Akk + Dat): Üç Altın Kural",
+        "altBaslik": "2 isim (Dat → Akk) · zamir önce · 2 zamir (es ihm)",
+        "sureMs": 66384,
+        "mp3": "./medya/u22-alt-01-ikili-nesne.mp3",
+        "timelineUrl": "./medya/u22-alt-01-ikili-nesne-timeline.json",
+        "veriUrl": "./medya/u22-alt-01-ikili-nesne-sahne.json",
+        "mp3Bayt": 531500,
+        "konuBaslikEs": ["ikili nesne"],
+        "kuralEs": ["ikili nesne"],
+        "kuralYedekEs": [],
+        "ogeOncelik": 2,
+        "ogeDesen": "(es dir|es mir|es ihm|es ihr|\\bihm\\b|\\bihr\\b|schenk|zeig|gibst|gebe|schicke)",
+        "bolumler": [
+          { "id": "ikili_donusum", "baslik": "1. Üç Sıra FLIP", "startMs": 220, "endMs": 21446, "ornekDe": "Ich gebe dem Mann das Buch." },
+          { "id": "ikili_tahmin", "baslik": "2. İki Zamir Tuzağı", "startMs": 21446, "endMs": 49168, "ornekDe": "Ich gebe es ihm." },
+          { "id": "ikili_ozet", "baslik": "3. Günlük Örnekler", "startMs": 49168, "endMs": 66384, "ornekDe": "Kannst du mir das Foto zeigen?" }
+        ]
+      },
+      {
+        "id": "u22-alt-02-wechsel",
+        "unite": "unite-22",
+        "sira": 2,
+        "kisaBaslik": "2. 9 Wechselpräposition",
+        "baslik": "9 Wechselpräposition: Wo? vs Wohin?",
+        "altBaslik": "9 edat · im/am vs ins/ans/aufs · Wo? Dativ vs Wohin? Akkusativ",
+        "sureMs": 73246,
+        "mp3": "./medya/u22-alt-02-wechsel.mp3",
+        "timelineUrl": "./medya/u22-alt-02-wechsel-timeline.json",
+        "veriUrl": "./medya/u22-alt-02-wechsel-sahne.json",
+        "mp3Bayt": 586412,
+        "konuBaslikEs": ["wechselpräposition"],
+        "kuralEs": ["wechselpräposition", "\"wo?\" veya \"wohin?\""],
+        "kuralYedekEs": [],
+        "ogeOncelik": 1,
+        "ogeDesen": "(an der|an die|auf dem|auf den|in die|in der|unter dem|vor dem|neben|wohin)",
+        "bolumler": [
+          { "id": "dokuz_edat", "baslik": "1. 9 Edat & Kısaltma", "startMs": 220, "endMs": 27046, "ornekDe": "Wir wohnen in der Stadt." },
+          { "id": "wo_wohin_kopru", "baslik": "2. Wo? vs Wohin?", "startMs": 27046, "endMs": 45735, "ornekDe": "Ich gehe in den Garten." },
+          { "id": "wechsel_tahmin", "baslik": "3. Duvar Tuzağı", "startMs": 45735, "endMs": 73246, "ornekDe": "Das Bild hängt an der Wand." }
+        ]
+      },
+      {
+        "id": "u22-alt-03-fiil-ciftleri",
+        "unite": "unite-22",
+        "sira": 3,
+        "kisaBaslik": "3. 4 Fiil Çifti",
+        "baslik": "4 Fiil Çifti: stellen/stehen · legen/liegen · hängen · setzen/sitzen",
+        "altBaslik": "dik/yatay koyma (Akk) vs durma (Dat) · legen vs liegen tuzağı",
+        "sureMs": 70513,
+        "mp3": "./medya/u22-alt-03-fiil-ciftleri.mp3",
+        "timelineUrl": "./medya/u22-alt-03-fiil-ciftleri-timeline.json",
+        "veriUrl": "./medya/u22-alt-03-fiil-ciftleri-sahne.json",
+        "mp3Bayt": 564716,
+        "konuBaslikEs": ["stellen / legen"],
+        "kuralEs": ["stellen / legen / hängen / setzen"],
+        "kuralYedekEs": [],
+        "ogeOncelik": 2,
+        "ogeDesen": "(stell|leg|häng|setz|steh|lieg|sitz)",
+        "bolumler": [
+          { "id": "cift_tablo", "baslik": "1. 4 Koyma & Durma Çifti", "startMs": 220, "endMs": 21244, "ornekDe": "Die Vase steht auf dem Tisch." },
+          { "id": "cift_donusum", "baslik": "2. Koyma → Durma FLIP", "startMs": 21244, "endMs": 38413, "ornekDe": "Ich stelle die Vase auf den Tisch." },
+          { "id": "cift_tahmin", "baslik": "3. legen vs liegen Tuzağı", "startMs": 38413, "endMs": 70513, "ornekDe": "Ich lege das Buch auf den Tisch." }
+        ]
+      },
+      {
+        "id": "u22-alt-04-tekamolo",
+        "unite": "unite-22",
+        "sira": 4,
+        "kisaBaslik": "4. Te-Ka-Mo-Lo",
+        "baslik": "Cümle Düzeni (Te-Ka-Mo-Lo): Zaman → Sebep → Tarz → Yer",
+        "altBaslik": "Temporal · Kausal · Modal · Lokal · zamir nesne önde",
+        "sureMs": 65195,
+        "mp3": "./medya/u22-alt-04-tekamolo.mp3",
+        "timelineUrl": "./medya/u22-alt-04-tekamolo-timeline.json",
+        "veriUrl": "./medya/u22-alt-04-tekamolo-sahne.json",
+        "mp3Bayt": 522092,
+        "konuBaslikEs": ["cümle düzeni"],
+        "kuralEs": [],
+        "kuralYedekEs": ["türkçeden almancaya"],
+        "ogeOncelik": 3,
+        "ogeDesen": "(morgen|heute|gerne|wegen|te-ka-mo-lo)",
+        "bolumler": [
+          { "id": "tekamolo_kopru", "baslik": "1. Te-Ka-Mo-Lo Şeması", "startMs": 220, "endMs": 18455, "ornekDe": "Ich fahre morgen wegen der Arbeit nach Berlin." },
+          { "id": "tekamolo_donusum", "baslik": "2. Zamir + Te-Ka-Mo-Lo", "startMs": 18455, "endMs": 35492, "ornekDe": "Ich gebe dir morgen gerne in der Schule ein Geschenk." },
+          { "id": "tekamolo_tahmin", "baslik": "3. Sıra Tuzağı", "startMs": 35492, "endMs": 65195, "ornekDe": "Ich fahre morgen gerne nach Berlin." }
+        ]
+      },
+      {
+        "id": "u22-alt-05-dativ-edatlari",
+        "unite": "unite-22",
+        "sira": 5,
+        "kisaBaslik": "5. 7 Dativ Edatı",
+        "baslik": "Her Zaman Dativ: aus, bei, mit, nach, seit, von, zu",
+        "altBaslik": "beim/vom/zum/zur · seit + Präsens · Dativ çoğul -n",
+        "sureMs": 72331,
+        "mp3": "./medya/u22-alt-05-dativ-edatlari.mp3",
+        "timelineUrl": "./medya/u22-alt-05-dativ-edatlari-timeline.json",
+        "veriUrl": "./medya/u22-alt-05-dativ-edatlari-sahne.json",
+        "mp3Bayt": 579116,
+        "konuBaslikEs": ["her zaman dativ"],
+        "kuralEs": ["dativ edatları"],
+        "kuralYedekEs": [],
+        "ogeOncelik": 2,
+        "ogeDesen": "\\b(aus|bei|beim|mit|nach|von|vom|zum|zur)\\b",
+        "bolumler": [
+          { "id": "yedi_dativ_tablo", "baslik": "1. 7 Sabit Dativ Edatı", "startMs": 220, "endMs": 25260, "ornekDe": "Er fährt mit dem Fahrrad zur Arbeit." },
+          { "id": "seit_tahmin", "baslik": "2. seit + Präsens & -n", "startMs": 25260, "endMs": 56896, "ornekDe": "Ich lerne seit zwei Jahren Deutsch." },
+          { "id": "dativ_ozet", "baslik": "3. Artikel Özeti", "startMs": 56896, "endMs": 72331, "ornekDe": "Ich wohne bei meinen Eltern." }
+        ]
+      },
+      {
+        "id": "u22-alt-06-seit-bis",
+        "unite": "unite-22",
+        "sira": 6,
+        "kisaBaslik": "6. seit & bis",
+        "baslik": "seit ve bis: Başlangıç ile Son Sınır",
+        "altBaslik": "seit + Dativ · von … bis · bis + Akk · bis zu + Dativ (bis zum/zur)",
+        "sureMs": 64721,
+        "mp3": "./medya/u22-alt-06-seit-bis.mp3",
+        "timelineUrl": "./medya/u22-alt-06-seit-bis-timeline.json",
+        "veriUrl": "./medya/u22-alt-06-seit-bis-sahne.json",
+        "mp3Bayt": 518252,
+        "konuBaslikEs": ["bis —", "seit ile karşılaştır"],
+        "kuralEs": ["seit ve bis"],
+        "kuralYedekEs": [],
+        "ogeOncelik": 3,
+        "ogeDesen": "\\b(seit|bis)\\b",
+        "bolumler": [
+          { "id": "seit_bis_zaman", "baslik": "1. Başlangıç vs Bitiş", "startMs": 220, "endMs": 20972, "ornekDe": "Ich arbeite von Montag bis Freitag." },
+          { "id": "bis_sandvic", "baslik": "2. bis'in 3 Biçimi", "startMs": 20972, "endMs": 37410, "ornekDe": "Gehen Sie geradeaus bis zur Ampel." },
+          { "id": "bis_tahmin", "baslik": "3. bis zu Tuzağı", "startMs": 37410, "endMs": 64721, "ornekDe": "Wir bleiben bis zum Wochenende." }
+        ]
+      }
+    ]
+  }
+}

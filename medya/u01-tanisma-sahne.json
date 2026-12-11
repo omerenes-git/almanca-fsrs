@@ -1,0 +1,670 @@
+{
+  "surum": 3,
+  "id": "u01-tanisma",
+  "unite": "unite-01",
+  "sahneler": [
+    {
+      "id": "sein_matris",
+      "baslik": "1. sein",
+      "altyaziBaslik": "Kişi Zamirleri, sein Fiili ve Meslekte Artikel Yok",
+      "ornekDe": "Ich bin Lehrer.",
+      "startMs": 220,
+      "endMs": 21398,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Kişi Zamirleri + sein Fiili",
+        "etiket": "Ünite 1 · Tanışma",
+        "sutunlar": [
+          "Kişi",
+          "sein",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 800,
+            "odakBasMs": 2200,
+            "odakBitMs": 8000,
+            "rol": "acc",
+            "hucreler": [
+              "ich · du",
+              {
+                "metin": "bin · bist",
+                "rol": "acc"
+              },
+              {
+                "parcalar": [
+                  {
+                    "metin": "Ich ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "bin",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": " Murat. · Du ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "bist",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": " nett.",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 5200,
+            "odakBasMs": 5200,
+            "odakBitMs": 8100,
+            "rol": "acc",
+            "hucreler": [
+              "er / sie / es",
+              {
+                "metin": "ist",
+                "rol": "acc"
+              },
+              {
+                "parcalar": [
+                  {
+                    "metin": "Sie ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "ist",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": " Lehrerin.",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 8205,
+            "odakBasMs": 8205,
+            "odakBitMs": 13200,
+            "rol": "ok",
+            "hucreler": [
+              "wir · sie · Sie (resmî)",
+              {
+                "metin": "sind",
+                "rol": "ok"
+              },
+              {
+                "parcalar": [
+                  {
+                    "metin": "Wir ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "sind",
+                    "rol": "ok"
+                  },
+                  {
+                    "metin": " hier. · ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "ihr seid",
+                    "rol": "warn"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 13400,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "Meslekte artikel YOK: ",
+              "rol": "warn"
+            },
+            {
+              "metin": "Ich bin Lehrer.",
+              "rol": "ok"
+            },
+            {
+              "metin": " (ein Lehrer ✗)",
+              "rol": "bad"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "duzenli_fiiller",
+      "baslik": "2. Çekim",
+      "altyaziBaslik": "Düzenli Fiil Çekimi (-e, -st, -t, -en) ve heißen",
+      "ornekDe": "Ich wohne in Berlin.",
+      "startMs": 21398,
+      "endMs": 45714,
+      "sablon": "formul_sandvic",
+      "veri": {
+        "ustBaslik": "Düzenli Fiil Çekimi (kommen / wohnen)",
+        "etiket": "Gövde + Ek",
+        "parcalar": [
+          {
+            "metin": "wohn",
+            "alt": "gövde",
+            "rol": "notr",
+            "gosterMs": 22200
+          },
+          {
+            "metin": "-e / -st / -t",
+            "alt": "ich · du · er",
+            "rol": "acc",
+            "gosterMs": 25600
+          },
+          {
+            "metin": "-en / -t / -en",
+            "alt": "wir · ihr · sie/Sie",
+            "rol": "ok",
+            "gosterMs": 29200
+          }
+        ],
+        "sonuc": {
+          "metin": "ich wohne",
+          "alt": "1. tekil",
+          "gosterMs": 32400
+        },
+        "ornekler": [
+          {
+            "on": "du ",
+            "vurgulu": "wohnst",
+            "gosterMs": 33600
+          },
+          {
+            "on": "wir ",
+            "vurgulu": "kommen",
+            "gosterMs": 35000
+          }
+        ],
+        "istisna": {
+          "kural": "-ß / -s / -z:",
+          "aciklama": " du formunda ekstra s yok → ",
+          "ornekler": "du heißt · er heißt",
+          "gosterMs": 36691
+        }
+      }
+    },
+    {
+      "id": "du_sie_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "du / Sie Ayrımı ve Meslek Tuzağı (Aktif Tahmin)",
+      "ornekDe": "Ich bin Lehrer.",
+      "startMs": 45714,
+      "endMs": 73186,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Sie (Resmî) vs du (Samimi)",
+            "rol": "acc",
+            "gosterMs": 46100,
+            "parcalar": [
+              {
+                "metin": "Wie heißen ",
+                "rol": "notr"
+              },
+              {
+                "metin": "Sie",
+                "rol": "acc",
+                "altCizgi": true
+              },
+              {
+                "metin": "? · Wie heißt ",
+                "rol": "notr"
+              },
+              {
+                "metin": "du",
+                "rol": "warn"
+              },
+              {
+                "metin": "?",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Meslek Kuralı (Artikel YOK)",
+            "rol": "warn",
+            "gosterMs": 51500,
+            "parcalar": [
+              {
+                "metin": "Ich bin ",
+                "rol": "notr"
+              },
+              {
+                "metin": "Lehrer / Lehrerin",
+                "rol": "ok"
+              },
+              {
+                "metin": ".",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Ben öğretmenim“",
+          "secenekler": [
+            {
+              "id": "yanlis",
+              "metin": "Ich bin ein Lehrer."
+            },
+            {
+              "id": "dogru",
+              "metin": "Ich bin Lehrer."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun ya da geri sayımı bekle.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Almancada meslek söylerken ein artikeli kullanılmaz.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! Mesleklerde artikel konmaz: Ich bin Lehrer.",
+          "kilitDurum": "Cevap: Ich bin Lehrer.",
+          "kilitMesaj": "Doğru cevap: Ich bin Lehrer. (ein yok!).",
+          "soruBasMs": 56298,
+          "geriSayimBasMs": 64288,
+          "geriSayimBitMs": 65838,
+          "cevapBasMs": 65838
+        }
+      }
+    },
+    {
+      "id": "fiil_iki_kopru",
+      "baslik": "4. Fiil 2.",
+      "altyaziBaslik": "Cümle Dizimi: Çekimli Fiil Daima 2. Konumda",
+      "ornekDe": "Heute bin ich müde.",
+      "startMs": 73186,
+      "endMs": 89679,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "Altın Kural: Düz Cümlede Çekimli Fiil Hep 2. Sırada",
+        "etiket": "Ünite 1 · V2 Kuralı",
+        "trParca": "Bugün",
+        "trFiil": "yorgunum",
+        "slotlar": [
+          {
+            "metin": "Heute",
+            "alt": "1. Zaman (vurgu)",
+            "rol": "warn",
+            "gosterMs": 80662,
+            "odakBitMs": 83800
+          },
+          {
+            "metin": "bin",
+            "alt": "2. Çekimli fiil",
+            "rol": "acc",
+            "gosterMs": 82200,
+            "odakBitMs": 89200
+          },
+          {
+            "metin": "ich",
+            "alt": "3. Özne",
+            "rol": "notr",
+            "gosterMs": 83800
+          },
+          {
+            "metin": "müde.",
+            "alt": "SON · Yüklem",
+            "rol": "ok",
+            "gosterMs": 85200
+          }
+        ],
+        "parantezBaslik": "In Berlin wohne ich. (Fiil yine 2. sırada!)",
+        "parantezBasMs": 84800,
+        "parantezBitMs": 88200
+      }
+    },
+    {
+      "id": "w_soru_ozet",
+      "baslik": "5. Sorular",
+      "altyaziBaslik": "W-Soruları, Evet/Hayır Sorusu ve Altın Özet",
+      "ornekDe": "Woher kommst du?",
+      "startMs": 89679,
+      "endMs": 112165,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "W-Sorusu (Fiil 2. Sırada)",
+            "rol": "acc",
+            "gosterMs": 90100,
+            "parcalar": [
+              {
+                "metin": "Wie ",
+                "rol": "warn"
+              },
+              {
+                "metin": "heißt",
+                "rol": "acc",
+                "altCizgi": true
+              },
+              {
+                "metin": " du? · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "Woher ",
+                "rol": "warn"
+              },
+              {
+                "metin": "kommst",
+                "rol": "acc"
+              },
+              {
+                "metin": " du?",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Evet / Hayır Sorusu (Pos 1)",
+            "rol": "ok",
+            "gosterMs": 98000,
+            "parcalar": [
+              {
+                "metin": "Bist",
+                "rol": "acc",
+                "altCizgi": true
+              },
+              {
+                "metin": " du müde? · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "Sprechen Sie",
+                "rol": "acc"
+              },
+              {
+                "metin": " Deutsch?",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 103188,
+        "ozetParcalar": [
+          {
+            "metin": "sein ",
+            "rol": "acc"
+          },
+          {
+            "metin": "çekimini bil · meslekte ",
+            "rol": "notr"
+          },
+          {
+            "metin": "artikel yok",
+            "rol": "warn"
+          },
+          {
+            "metin": " · düz cümlede fiil hep ",
+            "rol": "notr"
+          },
+          {
+            "metin": "2. sırada",
+            "rol": "ok"
+          },
+          {
+            "metin": "!",
+            "rol": "notr"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "sein_matris",
+      "lang": "tr",
+      "text": "Almanca cümlenin iskeleti kişi zamiri artı sein fiilidir: ich bin, du bist, er sie es ist.",
+      "startMs": 220,
+      "endMs": 7965
+    },
+    {
+      "index": 2,
+      "sahneId": "sein_matris",
+      "lang": "tr",
+      "text": "Çoğulda wir, sie ve resmî Sie sind; samimi ihr seid olur. Altın kural: meslekte artikel yok! Ich bin Lehrer, sakın ein Lehrer deme!",
+      "startMs": 8205,
+      "endMs": 21038
+    },
+    {
+      "index": 3,
+      "sahneId": "duzenli_fiiller",
+      "lang": "tr",
+      "text": "Düzenli fiiller tek kalıpla çekilir: gövdeye ich -e, du -st, er -t, wir ve Sie -en, ihr -t eklenir: ich wohne, du wohnst, wir kommen.",
+      "startMs": 21398,
+      "endMs": 36451
+    },
+    {
+      "index": 4,
+      "sahneId": "duzenli_fiiller",
+      "lang": "tr",
+      "text": "Küçük bir ipucu: heißen zaten ß ile bittiği için du formunda ekstra s gelmez: du heißt, er heißt!",
+      "startMs": 36691,
+      "endMs": 45354
+    },
+    {
+      "index": 5,
+      "sahneId": "du_sie_tahmin",
+      "lang": "tr",
+      "text": "İlk tanışmada yabancılara büyük harfle resmî Sie, arkadaş ve aileye samimi du denir: Wie heißen Sie? veya Wie heißt du?",
+      "startMs": 45714,
+      "endMs": 56078
+    },
+    {
+      "index": 6,
+      "sahneId": "du_sie_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Ben öğretmenim' derken hangisi doğru? Ich bin ein Lehrer mı, yoksa Ich bin Lehrer mı? Düşün!",
+      "startMs": 56298,
+      "endMs": 64288
+    },
+    {
+      "index": 7,
+      "sahneId": "du_sie_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich bin Lehrer! Almancada meslek söylerken ein artikeli kullanılmaz.",
+      "startMs": 65838,
+      "endMs": 72826
+    },
+    {
+      "index": 8,
+      "sahneId": "fiil_iki_kopru",
+      "lang": "tr",
+      "text": "Almancanın altın kuralı: düz cümlede çekimli fiil her zaman ikinci sıradadır! Ich wohne in Berlin.",
+      "startMs": 73186,
+      "endMs": 80422
+    },
+    {
+      "index": 9,
+      "sahneId": "fiil_iki_kopru",
+      "lang": "tr",
+      "text": "Başa zaman veya yer gelse bile fiil ikinci sırada kalır, özne arkaya geçer: Heute bin ich müde; In Berlin wohne ich.",
+      "startMs": 80662,
+      "endMs": 89319
+    },
+    {
+      "index": 10,
+      "sahneId": "w_soru_ozet",
+      "lang": "tr",
+      "text": "W-sorularında soru kelimesi başta, fiil yine ikinci sırada: Wie heißt du? Woher kommst du? Evet/hayır sorusunda ise fiil birinci sıraya geçer: Bist du müde?",
+      "startMs": 89679,
+      "endMs": 102948
+    },
+    {
+      "index": 11,
+      "sahneId": "w_soru_ozet",
+      "lang": "tr",
+      "text": "Özet: sein çekimini bil, meslekte artikel kullanma, düz cümlede çekimli fiili hep ikinci sırada tut!",
+      "startMs": 103188,
+      "endMs": 111765
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "V2 Kuralı Laboratuvarı",
+    "aciklama": "Baştaki öğeyi değiştir; çekimli fiilin (bin / bist) nasıl 2. sırada çivili kaldığını gör.",
+    "durumlar": [
+      {
+        "id": "duz",
+        "etiket": "Düz cümle",
+        "kural": "Standart V2: 1. sırada özne (Ich), 2. sırada çekimli fiil (bin).",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "bin",
+            "alt": "2 · Çekimli fiil",
+            "rol": "acc"
+          },
+          {
+            "id": "zaman",
+            "metin": "heute",
+            "alt": "Zaman",
+            "rol": "warn"
+          },
+          {
+            "id": "yer",
+            "metin": "in Berlin.",
+            "alt": "Yer",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "zaman",
+        "etiket": "Zaman başta",
+        "kural": "Zaman (Heute) 1. sıraya gelince fiil yine 2. sırada kalır, özne 3. sıraya kayar!",
+        "parcalar": [
+          {
+            "id": "zaman",
+            "metin": "Heute",
+            "alt": "1 · Zaman (vurgu)",
+            "rol": "warn"
+          },
+          {
+            "id": "fiil",
+            "metin": "bin",
+            "alt": "2 · Çekimli fiil",
+            "rol": "acc"
+          },
+          {
+            "id": "ozne",
+            "metin": "ich",
+            "alt": "3 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "yer",
+            "metin": "in Berlin.",
+            "alt": "Yer",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "yer",
+        "etiket": "Yer başta",
+        "kural": "Yer (In Berlin) 1. sıraya geçse de çekimli fiil (bin) yerinden kıpırdamaz: hep 2. sıra!",
+        "parcalar": [
+          {
+            "id": "yer",
+            "metin": "In Berlin",
+            "alt": "1 · Yer (vurgu)",
+            "rol": "ok"
+          },
+          {
+            "id": "fiil",
+            "metin": "bin",
+            "alt": "2 · Çekimli fiil",
+            "rol": "acc"
+          },
+          {
+            "id": "ozne",
+            "metin": "ich",
+            "alt": "3 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "zaman",
+            "metin": "heute.",
+            "alt": "Zaman",
+            "rol": "warn"
+          }
+        ]
+      },
+      {
+        "id": "soru",
+        "etiket": "Evet/Hayır sorusu",
+        "kural": "Evet/Hayır sorusunda çekimli fiil 1. sıraya zıplar: Bist du heute in Berlin?",
+        "parcalar": [
+          {
+            "id": "fiil",
+            "metin": "Bist",
+            "alt": "1 · Fiil başa",
+            "rol": "acc"
+          },
+          {
+            "id": "ozne",
+            "metin": "du",
+            "alt": "2 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "zaman",
+            "metin": "heute",
+            "alt": "Zaman",
+            "rol": "warn"
+          },
+          {
+            "id": "yer",
+            "metin": "in Berlin?",
+            "alt": "Yer",
+            "rol": "ok"
+          }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "Bugün yorgunum. (Zaman başta)",
+        "kelimeler": [
+          "Heute",
+          "bin",
+          "ich",
+          "müde."
+        ],
+        "kural": "Zaman (Heute) başta olunca çekimli fiil (bin) yine 2. sırada kalır!"
+      },
+      {
+        "tr": "Nereden geliyorsun?",
+        "kelimeler": [
+          "Woher",
+          "kommst",
+          "du?"
+        ],
+        "kural": "W-sorusunda soru kelimesi (Woher) başta, çekimli fiil (kommst) 2. sıradadır."
+      }
+    ]
+  }
+}

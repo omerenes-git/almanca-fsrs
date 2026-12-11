@@ -1,0 +1,390 @@
+{
+  "surum": 3,
+  "id": "u16-prateritum",
+  "unite": "unite-16",
+  "sahneler": [
+    {
+      "id": "zaman_haritasi",
+      "baslik": "1. Zaman Haritası",
+      "altyaziBaslik": "Konuşmada Perfekt, Yazıda ve 3 Özel Grupta Präteritum",
+      "ornekDe": "Gestern war ich müde, aber ich habe viel gelernt.",
+      "startMs": 220,
+      "endMs": 17200,
+      "sablon": "zaman_cizgisi",
+      "veri": {
+        "ustBaslik": "Almancada Geçmiş Zaman Haritası",
+        "etiket": "Perfekt vs Präteritum",
+        "noktalar": [
+          {
+            "etiket": "Präteritum · Yazı & 3 Grup",
+            "ornekDe": "Ich war müde.",
+            "konumYuzde": 18,
+            "rol": "warn",
+            "gosterMs": 8310
+          },
+          {
+            "etiket": "Perfekt · Günlük Konuşma",
+            "ornekDe": "Ich habe gelernt.",
+            "konumYuzde": 50,
+            "rol": "ok",
+            "gosterMs": 1800
+          },
+          {
+            "etiket": "Präsens · Şimdi",
+            "ornekDe": "Ich lerne heute.",
+            "konumYuzde": 82,
+            "rol": "acc",
+            "gosterMs": 400
+          }
+        ]
+      }
+    },
+    {
+      "id": "konusma_uc",
+      "baslik": "2. war, hatte, modal",
+      "altyaziBaslik": "Konuşmada Altın Üçlü: war, hatte ve Modal Präteritum",
+      "ornekDe": "Ich hatte gestern keine Zeit.",
+      "startMs": 17200,
+      "endMs": 47614,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Konuşmada Präteritum Kalan 3 Grup (ich = er/sie/es eksiz!)",
+        "etiket": "Altın Üçlü",
+        "sutunlar": ["Fiil", "ich / er / sie / es", "Örnek"],
+        "satirlar": [
+          {
+            "gosterMs": 17600,
+            "odakBasMs": 19000,
+            "odakBitMs": 24000,
+            "rol": "warn",
+            "hucreler": ["sein", { "metin": "war", "rol": "warn" }, "Ich war gestern krank."]
+          },
+          {
+            "gosterMs": 23500,
+            "odakBasMs": 24000,
+            "odakBitMs": 29500,
+            "rol": "acc",
+            "hucreler": ["haben", { "metin": "hatte", "rol": "acc" }, "Wir hatten viel zu tun."]
+          },
+          {
+            "gosterMs": 29000,
+            "odakBasMs": 29500,
+            "odakBitMs": 42000,
+            "rol": "ok",
+            "hucreler": [
+              "6 Modal",
+              { "metin": "konnte · musste · durfte · wollte · sollte · mochte", "rol": "ok" },
+              "Er konnte nicht kommen."
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 38471,
+          "rol": "acc",
+          "parcalar": [
+            { "metin": "Kısacık konuşma kalıbı: ", "rol": "notr" },
+            { "metin": "Ich war · hatte · konnte", "rol": "ok" },
+            { "metin": " (bin gewesen yerine!)", "rol": "notr" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "modal_tuzak_tahmin",
+      "baslik": "3. Modal Tuzağı",
+      "altyaziBaslik": "Modal Geçmişi: Präteritum vs Çift Mastar Tahmini",
+      "ornekDe": "Ich konnte gestern nicht kommen.",
+      "startMs": 47614,
+      "endMs": 91392,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Doğal Konuşma → Präteritum",
+            "rol": "ok",
+            "gosterMs": 48100,
+            "parcalar": [
+              { "metin": "Ich ", "rol": "notr" },
+              { "metin": "konnte", "rol": "ok", "altCizgi": true },
+              { "metin": " nicht kommen.", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "Perfekt Olursa Çift Mastar (gekonnt YOK!)",
+            "rol": "warn",
+            "gosterMs": 55500,
+            "parcalar": [
+              { "metin": "Ich habe arbeiten ", "rol": "notr" },
+              { "metin": "müssen", "rol": "warn", "altCizgi": true },
+              { "metin": ".", "rol": "notr" }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Dün gelemedim“ (können)",
+          "secenekler": [
+            { "id": "dogru", "metin": "Ich konnte gestern nicht kommen." },
+            { "id": "yanlis", "metin": "Ich habe gestern nicht gekonnt kommen." }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Modal fiilin geçmişinde konnte + Infinitiv en doğal yoldur (gekonnt kommen yanlıştır!).",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! Başka fiille birlikte gekonnt denmez; konuşmada konnte, Perfekt'te ise çift mastar (hat kommen können) gelir.",
+          "kilitDurum": "Cevap: konnte … kommen",
+          "kilitMesaj": "Doğru cevap: Ich konnte gestern nicht kommen.",
+          "soruBasMs": 66172,
+          "geriSayimBasMs": 78712,
+          "geriSayimBitMs": 80262,
+          "cevapBasMs": 80262
+        }
+      }
+    },
+    {
+      "id": "duzenli_sandvic",
+      "baslik": "4. -te / -ete",
+      "altyaziBaslik": "Yazılı Dilde Düzenli Präteritum: kök + -te / -ete",
+      "ornekDe": "Er arbeitete den ganzen Tag.",
+      "startMs": 91392,
+      "endMs": 118611,
+      "sablon": "formul_sandvic",
+      "veri": {
+        "ustBaslik": "Düzenli Präteritum Formülü",
+        "etiket": "ich = er/sie/es",
+        "parcalar": [
+          { "metin": "mach-", "alt": "Fiil kökü", "rol": "acc", "gosterMs": 91800 },
+          { "metin": "-te", "alt": "Präteritum eki", "rol": "warn", "gosterMs": 95200 }
+        ],
+        "sonuc": { "metin": "machte", "alt": "ich / er machte", "gosterMs": 98800 },
+        "ornekler": [
+          { "on": "kaufen → ", "vurgulu": "kaufte", "gosterMs": 100500 },
+          { "on": "telefonieren → ", "vurgulu": "telefonierte", "gosterMs": 102200 }
+        ],
+        "istisna": {
+          "kural": "-t / -d Gövdede -ete!",
+          "aciklama": " Okunabilsin diye araya -e- girer: ",
+          "ornekler": "arbeiten → arbeitete · warten → wartete · öffnen → öffnete",
+          "gosterMs": 104681
+        }
+      }
+    },
+    {
+      "id": "duzensiz_ozet",
+      "baslik": "5. Düzensiz & Özet",
+      "altyaziBaslik": "Yazılı Dilde 20 Sık Düzensiz Präteritum ve Altın Özet",
+      "ornekDe": "Er ging nach Hause und las ein Buch.",
+      "startMs": 118611,
+      "endMs": 159859,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Çok Sık Düzensiz Kökler (Yazılı)",
+            "rol": "acc",
+            "gosterMs": 119200,
+            "parcalar": [
+              { "metin": "ging · kam · fuhr · sah · las", "rol": "acc" },
+              { "metin": " · ", "rol": "notr" },
+              { "metin": "gab · blieb · wurde · wusste", "rol": "ok" }
+            ]
+          },
+          {
+            "baslik": "Çekim Kuralı: ich = er/sie/es",
+            "rol": "warn",
+            "gosterMs": 133000,
+            "parcalar": [
+              { "metin": "ich ging = er ging", "rol": "warn" },
+              { "metin": " (ek almaz) · ", "rol": "notr" },
+              { "metin": "du gingst · wir gingen", "rol": "notr" }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 144055,
+        "ozetParcalar": [
+          { "metin": "Konuşmada ", "rol": "notr" },
+          { "metin": "war · hatte · konnte/musste", "rol": "warn" },
+          { "metin": " · Düzenli yazıda ", "rol": "notr" },
+          { "metin": "-te / -ete", "rol": "ok" },
+          { "metin": " · ich ve er/sie/es hep aynı!", "rol": "notr" }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "zaman_haritasi",
+      "lang": "tr",
+      "text": "Almancada iki geçmiş zaman yarışır: günlük konuşmada eylemler için Perfekt kullanırız — Gestern habe ich viel gelernt.",
+      "startMs": 220,
+      "endMs": 8070,
+      "startFrame": 7,
+      "endFrame": 242
+    },
+    {
+      "index": 2,
+      "sahneId": "zaman_haritasi",
+      "lang": "tr",
+      "text": "Ancak roman ve haber dili için bir de tek kelimelik Präteritum vardır! Konuşurken ise yalnızca üç şeyi Präteritum'da söyleriz.",
+      "startMs": 8310,
+      "endMs": 16840,
+      "startFrame": 249,
+      "endFrame": 505
+    },
+    {
+      "index": 3,
+      "sahneId": "konusma_uc",
+      "lang": "tr",
+      "text": "Konuşmada Präteritum kalan altın üçlü: sein için war, haben için hatte ve altı modal fiil — konnte, musste, durfte, wollte, sollte, mochte! Üstelik ich ve er biçimi eksiz ve aynıdır.",
+      "startMs": 17200,
+      "endMs": 38231,
+      "startFrame": 516,
+      "endFrame": 1147
+    },
+    {
+      "index": 4,
+      "sahneId": "konusma_uc",
+      "lang": "tr",
+      "text": "Söylemesi Perfekt'ten kat kat kısadır: Ich war krank, wir hatten viel zu tun, er konnte leider nicht kommen!",
+      "startMs": 38471,
+      "endMs": 47254,
+      "startFrame": 1154,
+      "endFrame": 1418
+    },
+    {
+      "index": 5,
+      "sahneId": "modal_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Modal fiillerin geçmişinde öğrencilerin en sık yaptığı hata, Perfekt'te gekonnt + kommen yazmaktır. Gerçekte Perfekt kurulsa bile çift mastar gelir: Ich habe arbeiten müssen. Konuşmada ise tek parça Präteritum seçilir!",
+      "startMs": 47614,
+      "endMs": 65952,
+      "startFrame": 1428,
+      "endFrame": 1979
+    },
+    {
+      "index": 6,
+      "sahneId": "modal_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Hadi seç: 'Dün gelemedim' derken hangisi doğal ve doğrudur? Ich konnte gestern nicht kommen mı, yoksa Ich habe gestern nicht gekonnt kommen mı? Düşün!",
+      "startMs": 66172,
+      "endMs": 78712,
+      "startFrame": 1985,
+      "endFrame": 2361
+    },
+    {
+      "index": 7,
+      "sahneId": "modal_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich konnte gestern nicht kommen! Hem Präteritum'dur hem gekonnt kommen hatasına düşmez; asıl fiil mastar olarak en sonda kalır.",
+      "startMs": 80262,
+      "endMs": 91032,
+      "startFrame": 2408,
+      "endFrame": 2731
+    },
+    {
+      "index": 8,
+      "sahneId": "duzenli_sandvic",
+      "lang": "tr",
+      "text": "Yazılı metinlerde düzenli fiillerin Präteritum'u köke -te eki eklenerek yapılır: machen → ich machte, er machte; telefonieren → telefonierte.",
+      "startMs": 91392,
+      "endMs": 104441,
+      "startFrame": 2742,
+      "endFrame": 3133
+    },
+    {
+      "index": 9,
+      "sahneId": "duzenli_sandvic",
+      "lang": "tr",
+      "text": "Kök -t ya da -d ile bitiyorsa okunuş rahatlasın diye araya bir e girer ve -ete olur: arbeiten → Er arbeitete den ganzen Tag.",
+      "startMs": 104681,
+      "endMs": 118251,
+      "startFrame": 3140,
+      "endFrame": 3548
+    },
+    {
+      "index": 10,
+      "sahneId": "duzensiz_ozet",
+      "lang": "tr",
+      "text": "Metin okurken sık karşılaşacağın düzensiz Präteritum köklerini tanı: gehen → ging, kommen → kam, fahren → fuhr, sehen → sah, lesen → las, geben → gab, bleiben → blieb, wissen → wusste!",
+      "startMs": 118611,
+      "endMs": 143815,
+      "startFrame": 3558,
+      "endFrame": 4314
+    },
+    {
+      "index": 11,
+      "sahneId": "duzensiz_ozet",
+      "lang": "tr",
+      "text": "Özet: konuşurken war, hatte ve konnte/musste üçlüsünü kullan; düzenli yazılı fiilde -te/-ete ekle; ich ve er/sie/es biçiminin her zaman eksiz ve aynı kaldığını unutma!",
+      "startMs": 144055,
+      "endMs": 159459,
+      "startFrame": 4322,
+      "endFrame": 4784
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "Präteritum ↔ Präsens ↔ Perfekt Dönüştürücüsü",
+    "aciklama": "Konuşma altın üçlüsünü ve yazılı fiilleri üç zamanda karşılaştır; sonra Cümle Kur ile pekiştir.",
+    "gruplar": [
+      {
+        "etiket": "Fiil",
+        "secenekler": [
+          { "id": "sein", "etiket": "sein" },
+          { "id": "haben", "etiket": "haben" },
+          { "id": "koennen", "etiket": "können" },
+          { "id": "muessen", "etiket": "müssen" },
+          { "id": "arbeiten", "etiket": "arbeiten" },
+          { "id": "gehen", "etiket": "gehen" }
+        ]
+      },
+      {
+        "etiket": "Zaman",
+        "secenekler": [
+          { "id": "prasens", "etiket": "Präsens" },
+          { "id": "prateritum", "etiket": "Präteritum" },
+          { "id": "perfekt", "etiket": "Perfekt" }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "sein|prasens": { "de": "Ich bin heute müde.", "vurgu": "bin", "tr": "Bugün yorgunum.", "kural": "Şimdiki zaman: ich bin / er ist." },
+      "sein|prateritum": { "de": "Ich war gestern müde.", "vurgu": "war", "tr": "Dün yorgundum.", "kural": "Konuşmada sein için HEP war kullanılır!" },
+      "sein|perfekt": { "de": "Ich bin dort gewesen.", "vurgu": "gewesen", "tr": "Orada bulundum.", "kural": "Gramerce doğru ama konuşmada neredeyse hep war tercih edilir." },
+      "haben|prasens": { "de": "Ich habe keine Zeit.", "vurgu": "habe", "tr": "Vaktim yok.", "kural": "Şimdiki zaman: ich habe / du hast / er hat." },
+      "haben|prateritum": { "de": "Ich hatte keine Zeit.", "vurgu": "hatte", "tr": "Vaktim yoktu.", "kural": "Konuşmada haben için HEP hatte kullanılır!" },
+      "haben|perfekt": { "de": "Ich habe Glück gehabt.", "vurgu": "gehabt", "tr": "Şansım yaver gitti.", "kural": "Sahip olma durumunda konuşmada genelde hatte seçilir." },
+      "koennen|prasens": { "de": "Ich kann heute kommen.", "vurgu": "kann", "tr": "Bugün gelebilirim.", "kural": "Modal 2. sırada, asıl fiil mastar sonda." },
+      "koennen|prateritum": { "de": "Ich konnte nicht kommen.", "vurgu": "konnte", "tr": "Gelemedim.", "kural": "Modal fiillerde konuşma + yazı tek standart: konnte!" },
+      "koennen|perfekt": { "de": "Er hat nicht kommen können.", "vurgu": "können", "tr": "Gelemedi.", "kural": "Başka fiille Perfekt olursa çift mastar gelir (gekonnt YOK)." },
+      "muessen|prasens": { "de": "Wir müssen lange warten.", "vurgu": "müssen", "tr": "Uzun beklemeliyiz.", "kural": "Şimdiki zorunluluk: müssen + Infinitiv." },
+      "muessen|prateritum": { "de": "Wir mussten lange warten.", "vurgu": "mussten", "tr": "Uzun beklemek zorunda kaldık.", "kural": "Umlaut düşer: müssen → musste!" },
+      "muessen|perfekt": { "de": "Ich habe gestern arbeiten müssen.", "vurgu": "müssen", "tr": "Dün çalışmak zorunda kaldım.", "kural": "Perfekt'te çift mastar + daima haben yardımcısı." },
+      "arbeiten|prasens": { "de": "Er arbeitet im Büro.", "vurgu": "arbeitet", "tr": "Ofiste çalışıyor.", "kural": "-t gövde nedeniyle du arbeitest / er arbeitet." },
+      "arbeiten|prateritum": { "de": "Er arbeitete den ganzen Tag.", "vurgu": "arbeitete", "tr": "Bütün gün çalıştı.", "kural": "Yazılı dilde -t/-d gövde → -ete ekini alır." },
+      "arbeiten|perfekt": { "de": "Er hat im Büro gearbeitet.", "vurgu": "gearbeitet", "tr": "Ofiste çalıştı.", "kural": "Konuşmada eylemler için Perfekt tercih edilir." },
+      "gehen|prasens": { "de": "Er geht nach Hause.", "vurgu": "geht", "tr": "Eve gidiyor.", "kural": "Şimdiki zaman eylem." },
+      "gehen|prateritum": { "de": "Er ging nach Hause.", "vurgu": "ging", "tr": "Eve gitti.", "kural": "Yazılı metinde düzensiz Präteritum: ich/er ging (eksiz)." },
+      "gehen|perfekt": { "de": "Er ist nach Hause gegangen.", "vurgu": "gegangen", "tr": "Eve gitti.", "kural": "Konuşmada hareket fiili → ist + gegangen." }
+    },
+    "cumleKur": [
+      {
+        "tr": "Dün yorgundum ve vaktim yoktu.",
+        "kelimeler": ["Gestern", "war", "ich", "müde", "und", "hatte", "keine", "Zeit."],
+        "kural": "Konuşmada sein → war, haben → hatte."
+      },
+      {
+        "tr": "Hasta olduğum için gelemedim.",
+        "kelimeler": ["Ich", "konnte", "nicht", "kommen,", "weil", "ich", "krank", "war."],
+        "kural": "konnte 2. sırada; weil yan cümlesinde war en sonda."
+      },
+      {
+        "tr": "Bütün gün ofiste çalıştı. (Präteritum)",
+        "kelimeler": ["Er", "arbeitete", "den", "ganzen", "Tag", "im", "Büro."],
+        "kural": "arbeiten → arbeitete (-t gövde + -ete), er formu eksiz."
+      }
+    ]
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "id": "u09-ulasim-yon",
+  "unite": "unite-09",
+  "baslik": "Ulaşım ve Yön Tarifi: Wo/Wohin, zu/nach/in, mit ve müssen",
+  "fps": 30,
+  "motor": "gemini-2.5-flash-preview-tts/Zephyr",
+  "totalMs": 123692,
+  "durationInFrames": 3711,
+  "sahneler": [
+    {
+      "id": "wo_wohin",
+      "baslik": "1. Wo / Wohin",
+      "altyaziBaslik": "Wo? (Dativ Konum) vs Wohin? (Akkusativ Yön)",
+      "ornekDe": "Der Bus fährt in die Stadt.",
+      "startMs": 220,
+      "endMs": 20719,
+      "startFrame": 7,
+      "endFrame": 622,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "wo_wohin",
+          "lang": "tr",
+          "text": "Almanca konum ile yönü ayırır. Wo? sorusu Dativ ister: Der Bus ist an der Haltestelle; am Bahnhof.",
+          "startMs": 220,
+          "endMs": 8670,
+          "startFrame": 7,
+          "endFrame": 260
+        },
+        {
+          "index": 2,
+          "sahneId": "wo_wohin",
+          "lang": "tr",
+          "text": "Wohin? sorusu ise Akkusativ ister: Der Bus fährt in die Stadt; Ich gehe ins Kino. Birleşimler: im, am, ins!",
+          "startMs": 8910,
+          "endMs": 20359,
+          "startFrame": 267,
+          "endFrame": 611
+        }
+      ]
+    },
+    {
+      "id": "mit_dativ",
+      "baslik": "2. mit + Dativ",
+      "altyaziBaslik": "Ulaşım Araçları (mit + Dativ) ve zu Fuß İstisnası",
+      "ornekDe": "Ich fahre mit dem Bus.",
+      "startMs": 20719,
+      "endMs": 40689,
+      "startFrame": 622,
+      "endFrame": 1221,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "mit_dativ",
+          "lang": "tr",
+          "text": "Ulaşım aracı her zaman mit + Dativ alır! der ve das → dem: mit dem Bus, mit dem Auto; die → der: mit der U-Bahn.",
+          "startMs": 20719,
+          "endMs": 31373,
+          "startFrame": 622,
+          "endFrame": 941
+        },
+        {
+          "index": 4,
+          "sahneId": "mit_dativ",
+          "lang": "tr",
+          "text": "Tek istisna: 'yürüyerek' için mit Fuß değil, sabit deyim kullanılır: Ich gehe zu Fuß.",
+          "startMs": 31613,
+          "endMs": 40329,
+          "startFrame": 948,
+          "endFrame": 1210
+        }
+      ]
+    },
+    {
+      "id": "yon_edat_tahmin",
+      "baslik": "3. zu/nach/in",
+      "altyaziBaslik": "Yön Edatları (zu / nach / in) ve Aktif Tahmin",
+      "ornekDe": "Wir fliegen in die Türkei.",
+      "startMs": 40689,
+      "endMs": 76496,
+      "startFrame": 1221,
+      "endFrame": 2295,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "yon_edat_tahmin",
+          "lang": "tr",
+          "text": "Üç yön edatı: artikelsiz şehir, ülke ve Hause → nach; kişi veya yer yanına → zu + Dativ (zum Bahnhof, zur Arbeit); içine veya artikelli ülke → in + Akkusativ!",
+          "startMs": 40689,
+          "endMs": 56369,
+          "startFrame": 1221,
+          "endFrame": 1691
+        },
+        {
+          "index": 6,
+          "sahneId": "yon_edat_tahmin",
+          "lang": "tr",
+          "text": "Test edelim: 'Türkiye'ye uçuyoruz' derken hangisi doğru? nach Türkei mı, yoksa in die Türkei mı? Düşün!",
+          "startMs": 56589,
+          "endMs": 65843,
+          "startFrame": 1698,
+          "endFrame": 1975
+        },
+        {
+          "index": 7,
+          "sahneId": "yon_edat_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: in die Türkei! Wir fliegen in die Türkei. Artikelli ülkeler hep in + Akkusativ alır!",
+          "startMs": 67393,
+          "endMs": 76136,
+          "startFrame": 2022,
+          "endFrame": 2284
+        }
+      ]
+    },
+    {
+      "id": "mussen_kopru",
+      "baslik": "4. müssen",
+      "altyaziBaslik": "Modal Fiil müssen: Zorunluluk ve Cümle Çerçevesi",
+      "ornekDe": "Du musst hier umsteigen.",
+      "startMs": 76496,
+      "endMs": 96078,
+      "startFrame": 2295,
+      "endFrame": 2882,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "mussen_kopru",
+          "lang": "tr",
+          "text": "Zorunluluk için müssen kullanılır: ich ve er muss, du musst; wir ve Sie müssen, ihr müsst.",
+          "startMs": 76496,
+          "endMs": 86113,
+          "startFrame": 2295,
+          "endFrame": 2583
+        },
+        {
+          "index": 9,
+          "sahneId": "mussen_kopru",
+          "lang": "tr",
+          "text": "Çekimli müssen ikinci sırada, asıl fiil en sonda: Du musst hier umsteigen. Unutma: müssen nicht yasak değil!",
+          "startMs": 86353,
+          "endMs": 95718,
+          "startFrame": 2591,
+          "endFrame": 2872
+        }
+      ]
+    },
+    {
+      "id": "tarif_ozet",
+      "baslik": "5. Tarif & Özet",
+      "altyaziBaslik": "Sie-Imperativ, d-f-g-o-u Edatları ve Altın Özet",
+      "ornekDe": "Biegen Sie an der Ampel rechts ab.",
+      "startMs": 96078,
+      "endMs": 123692,
+      "startFrame": 2882,
+      "endFrame": 3711,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "tarif_ozet",
+          "lang": "tr",
+          "text": "Yön tarifinde fiil başa, Sie arkaya gelir: Gehen Sie geradeaus; Biegen Sie rechts ab! Ayrıca durch, für, gegen, ohne, um hep Akkusativ'dir.",
+          "startMs": 96078,
+          "endMs": 111833,
+          "startFrame": 2882,
+          "endFrame": 3355
+        },
+        {
+          "index": 11,
+          "sahneId": "tarif_ozet",
+          "lang": "tr",
+          "text": "Özet: Wo + Dativ, Wohin + Akkusativ veya zu ve nach, araçta mit + Dativ, müssen ile mastar sonda!",
+          "startMs": 112073,
+          "endMs": 123292,
+          "startFrame": 3362,
+          "endFrame": 3699
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "wo_wohin",
+      "lang": "tr",
+      "text": "Almanca konum ile yönü ayırır. Wo? sorusu Dativ ister: Der Bus ist an der Haltestelle; am Bahnhof.",
+      "startMs": 220,
+      "endMs": 8670,
+      "startFrame": 7,
+      "endFrame": 260
+    },
+    {
+      "index": 2,
+      "sahneId": "wo_wohin",
+      "lang": "tr",
+      "text": "Wohin? sorusu ise Akkusativ ister: Der Bus fährt in die Stadt; Ich gehe ins Kino. Birleşimler: im, am, ins!",
+      "startMs": 8910,
+      "endMs": 20359,
+      "startFrame": 267,
+      "endFrame": 611
+    },
+    {
+      "index": 3,
+      "sahneId": "mit_dativ",
+      "lang": "tr",
+      "text": "Ulaşım aracı her zaman mit + Dativ alır! der ve das → dem: mit dem Bus, mit dem Auto; die → der: mit der U-Bahn.",
+      "startMs": 20719,
+      "endMs": 31373,
+      "startFrame": 622,
+      "endFrame": 941
+    },
+    {
+      "index": 4,
+      "sahneId": "mit_dativ",
+      "lang": "tr",
+      "text": "Tek istisna: 'yürüyerek' için mit Fuß değil, sabit deyim kullanılır: Ich gehe zu Fuß.",
+      "startMs": 31613,
+      "endMs": 40329,
+      "startFrame": 948,
+      "endFrame": 1210
+    },
+    {
+      "index": 5,
+      "sahneId": "yon_edat_tahmin",
+      "lang": "tr",
+      "text": "Üç yön edatı: artikelsiz şehir, ülke ve Hause → nach; kişi veya yer yanına → zu + Dativ (zum Bahnhof, zur Arbeit); içine veya artikelli ülke → in + Akkusativ!",
+      "startMs": 40689,
+      "endMs": 56369,
+      "startFrame": 1221,
+      "endFrame": 1691
+    },
+    {
+      "index": 6,
+      "sahneId": "yon_edat_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Türkiye'ye uçuyoruz' derken hangisi doğru? nach Türkei mı, yoksa in die Türkei mı? Düşün!",
+      "startMs": 56589,
+      "endMs": 65843,
+      "startFrame": 1698,
+      "endFrame": 1975
+    },
+    {
+      "index": 7,
+      "sahneId": "yon_edat_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: in die Türkei! Wir fliegen in die Türkei. Artikelli ülkeler hep in + Akkusativ alır!",
+      "startMs": 67393,
+      "endMs": 76136,
+      "startFrame": 2022,
+      "endFrame": 2284
+    },
+    {
+      "index": 8,
+      "sahneId": "mussen_kopru",
+      "lang": "tr",
+      "text": "Zorunluluk için müssen kullanılır: ich ve er muss, du musst; wir ve Sie müssen, ihr müsst.",
+      "startMs": 76496,
+      "endMs": 86113,
+      "startFrame": 2295,
+      "endFrame": 2583
+    },
+    {
+      "index": 9,
+      "sahneId": "mussen_kopru",
+      "lang": "tr",
+      "text": "Çekimli müssen ikinci sırada, asıl fiil en sonda: Du musst hier umsteigen. Unutma: müssen nicht yasak değil!",
+      "startMs": 86353,
+      "endMs": 95718,
+      "startFrame": 2591,
+      "endFrame": 2872
+    },
+    {
+      "index": 10,
+      "sahneId": "tarif_ozet",
+      "lang": "tr",
+      "text": "Yön tarifinde fiil başa, Sie arkaya gelir: Gehen Sie geradeaus; Biegen Sie rechts ab! Ayrıca durch, für, gegen, ohne, um hep Akkusativ'dir.",
+      "startMs": 96078,
+      "endMs": 111833,
+      "startFrame": 2882,
+      "endFrame": 3355
+    },
+    {
+      "index": 11,
+      "sahneId": "tarif_ozet",
+      "lang": "tr",
+      "text": "Özet: Wo + Dativ, Wohin + Akkusativ veya zu ve nach, araçta mit + Dativ, müssen ile mastar sonda!",
+      "startMs": 112073,
+      "endMs": 123292,
+      "startFrame": 3362,
+      "endFrame": 3699
+    }
+  ]
+}

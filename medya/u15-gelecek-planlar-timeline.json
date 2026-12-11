@@ -1,0 +1,293 @@
+{
+  "id": "u15-gelecek-planlar",
+  "unite": "unite-15",
+  "baslik": "Gelecek Planları: werden, vorhaben ve Zaman Bağlaçları",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 138281,
+  "durationInFrames": 4149,
+  "sahneler": [
+    {
+      "id": "werden_donusum",
+      "baslik": "1. Präsens & werden",
+      "altyaziBaslik": "Günlük Gelecekte Präsens, Söz ve Tahminde werden + Infinitiv",
+      "ornekDe": "Ich werde morgen nach Berlin fahren.",
+      "startMs": 220,
+      "endMs": 24500,
+      "startFrame": 7,
+      "endFrame": 735,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "werden_donusum",
+          "lang": "tr",
+          "text": "Almancada gelecek kurmanın iki yolu var: kesin ve yakın planda şimdiki zaman yeter — Morgen fahre ich nach Berlin.",
+          "startMs": 220,
+          "endMs": 9479,
+          "startFrame": 7,
+          "endFrame": 284
+        },
+        {
+          "index": 2,
+          "sahneId": "werden_donusum",
+          "lang": "tr",
+          "text": "Söz, niyet ya da tahminde ise werden ikinci sıraya gelir, mastar fiil en sona gider: Ich werde morgen nach Berlin fahren! İsim ya da sıfatla gelirse 'olmak' demektir: Ich werde Lehrer.",
+          "startMs": 9719,
+          "endMs": 24140,
+          "startFrame": 292,
+          "endFrame": 724
+        }
+      ]
+    },
+    {
+      "id": "vorhaben_sikis",
+      "baslik": "2. vorhaben + zu",
+      "altyaziBaslik": "Plan İfadesi ve Ayrılabilir Fiilde Araya Sıkışan zu",
+      "ornekDe": "Ich habe vor, bald umzuziehen.",
+      "startMs": 24500,
+      "endMs": 45712,
+      "startFrame": 735,
+      "endFrame": 1371,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "vorhaben_sikis",
+          "lang": "tr",
+          "text": "Bir niyetini anlatırken Almanlar vorhaben + zu kalıbını çok sever: Ich habe vor, im Sommer zu heiraten.",
+          "startMs": 24500,
+          "endMs": 33338,
+          "startFrame": 735,
+          "endFrame": 1000
+        },
+        {
+          "index": 4,
+          "sahneId": "vorhaben_sikis",
+          "lang": "tr",
+          "text": "Ayrılabilir fiilde dikkat: zu, ön ek ile gövdenin tam ortasına sıkışır ve tek kelime yazılır! um + zu + ziehen → umzuziehen: Ich habe vor, bald umzuziehen.",
+          "startMs": 33578,
+          "endMs": 45352,
+          "startFrame": 1007,
+          "endFrame": 1361
+        }
+      ]
+    },
+    {
+      "id": "als_wenn_tahmin",
+      "baslik": "3. als vs wenn",
+      "altyaziBaslik": "Geçmişte Tek Olay (als) mı Tekrar/Şart (wenn) mı?",
+      "ornekDe": "Als ich klein war, wohnte ich in Izmir.",
+      "startMs": 45712,
+      "endMs": 87680,
+      "startFrame": 1371,
+      "endFrame": 2630,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "als_wenn_tahmin",
+          "lang": "tr",
+          "text": "Zaman bağlaçlarında en büyük tuzak wenn ve als ayrımıdır: şu an, gelecek ve geçmişteki alışkanlıklarda wenn; geçmişte BİR KEZ olan tek bir dönemde veya olayda ise als kullanılır!",
+          "startMs": 45712,
+          "endMs": 63513,
+          "startFrame": 1371,
+          "endFrame": 1905
+        },
+        {
+          "index": 6,
+          "sahneId": "als_wenn_tahmin",
+          "lang": "tr",
+          "text": "Hadi test edelim: 'Küçükken İzmir'de yaşardım' cümlesinde hangisi doğru? Als ich klein war, wohnte ich in Izmir mi, yoksa Wenn ich klein war mı? Düşün!",
+          "startMs": 63733,
+          "endMs": 75443,
+          "startFrame": 1912,
+          "endFrame": 2263
+        },
+        {
+          "index": 7,
+          "sahneId": "als_wenn_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Als ich klein war! Çünkü çocukluk geçmişte yaşanmış tek bir dönemdir; 'Her yağmur yağdığında' gibi tekrarlarda ise wenn deriz.",
+          "startMs": 76993,
+          "endMs": 87320,
+          "startFrame": 2310,
+          "endFrame": 2620
+        }
+      ]
+    },
+    {
+      "id": "baglac_kopru",
+      "baslik": "4. Zaman Bağlaçları",
+      "altyaziBaslik": "wenn / als / bevor / nachdem Yan Cümlesinde Fiil Sonda",
+      "ornekDe": "Nachdem ich gegessen habe, gehe ich spazieren.",
+      "startMs": 87680,
+      "endMs": 111697,
+      "startFrame": 2630,
+      "endFrame": 3351,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "baglac_kopru",
+          "lang": "tr",
+          "text": "wenn, als, bevor ve nachdem bağlaçlarının dördü de yan cümle başlatır ve çekimli fiili en sona atar: Bevor ich schlafe, lese ich ein Buch.",
+          "startMs": 87680,
+          "endMs": 101883,
+          "startFrame": 2630,
+          "endFrame": 3056
+        },
+        {
+          "index": 9,
+          "sahneId": "baglac_kopru",
+          "lang": "tr",
+          "text": "Yan cümle başa gelirse virgülden hemen sonra ana cümlenin fiili başlar! Nachdem ich gegessen habe, gehe ich spazieren.",
+          "startMs": 102123,
+          "endMs": 111337,
+          "startFrame": 3064,
+          "endFrame": 3340
+        }
+      ]
+    },
+    {
+      "id": "plan_ozet",
+      "baslik": "5. um … zu & Özet",
+      "altyaziBaslik": "werden Çekimi ve Amaç Cümlesi Önizlemesi (um … zu)",
+      "ornekDe": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
+      "startMs": 111697,
+      "endMs": 138281,
+      "startFrame": 3351,
+      "endFrame": 4149,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "plan_ozet",
+          "lang": "tr",
+          "text": "Amaç anlatırken um … zu + Infinitiv kalıbını da tanıyalım: Ich lerne Deutsch, um in Deutschland zu arbeiten.",
+          "startMs": 111697,
+          "endMs": 120561,
+          "startFrame": 3351,
+          "endFrame": 3617
+        },
+        {
+          "index": 11,
+          "sahneId": "plan_ozet",
+          "lang": "tr",
+          "text": "Özet: günlük gelecek için Präsens, söz ve tahminde werden + mastar sonda; vorhaben ile ayrılabilir fiilde zu ortada; geçmişte tek olayda als ve yan cümlede fiil daima sonda!",
+          "startMs": 120781,
+          "endMs": 137881,
+          "startFrame": 3623,
+          "endFrame": 4136
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "werden_donusum",
+      "lang": "tr",
+      "text": "Almancada gelecek kurmanın iki yolu var: kesin ve yakın planda şimdiki zaman yeter — Morgen fahre ich nach Berlin.",
+      "startMs": 220,
+      "endMs": 9479,
+      "startFrame": 7,
+      "endFrame": 284
+    },
+    {
+      "index": 2,
+      "sahneId": "werden_donusum",
+      "lang": "tr",
+      "text": "Söz, niyet ya da tahminde ise werden ikinci sıraya gelir, mastar fiil en sona gider: Ich werde morgen nach Berlin fahren! İsim ya da sıfatla gelirse 'olmak' demektir: Ich werde Lehrer.",
+      "startMs": 9719,
+      "endMs": 24140,
+      "startFrame": 292,
+      "endFrame": 724
+    },
+    {
+      "index": 3,
+      "sahneId": "vorhaben_sikis",
+      "lang": "tr",
+      "text": "Bir niyetini anlatırken Almanlar vorhaben + zu kalıbını çok sever: Ich habe vor, im Sommer zu heiraten.",
+      "startMs": 24500,
+      "endMs": 33338,
+      "startFrame": 735,
+      "endFrame": 1000
+    },
+    {
+      "index": 4,
+      "sahneId": "vorhaben_sikis",
+      "lang": "tr",
+      "text": "Ayrılabilir fiilde dikkat: zu, ön ek ile gövdenin tam ortasına sıkışır ve tek kelime yazılır! um + zu + ziehen → umzuziehen: Ich habe vor, bald umzuziehen.",
+      "startMs": 33578,
+      "endMs": 45352,
+      "startFrame": 1007,
+      "endFrame": 1361
+    },
+    {
+      "index": 5,
+      "sahneId": "als_wenn_tahmin",
+      "lang": "tr",
+      "text": "Zaman bağlaçlarında en büyük tuzak wenn ve als ayrımıdır: şu an, gelecek ve geçmişteki alışkanlıklarda wenn; geçmişte BİR KEZ olan tek bir dönemde veya olayda ise als kullanılır!",
+      "startMs": 45712,
+      "endMs": 63513,
+      "startFrame": 1371,
+      "endFrame": 1905
+    },
+    {
+      "index": 6,
+      "sahneId": "als_wenn_tahmin",
+      "lang": "tr",
+      "text": "Hadi test edelim: 'Küçükken İzmir'de yaşardım' cümlesinde hangisi doğru? Als ich klein war, wohnte ich in Izmir mi, yoksa Wenn ich klein war mı? Düşün!",
+      "startMs": 63733,
+      "endMs": 75443,
+      "startFrame": 1912,
+      "endFrame": 2263
+    },
+    {
+      "index": 7,
+      "sahneId": "als_wenn_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Als ich klein war! Çünkü çocukluk geçmişte yaşanmış tek bir dönemdir; 'Her yağmur yağdığında' gibi tekrarlarda ise wenn deriz.",
+      "startMs": 76993,
+      "endMs": 87320,
+      "startFrame": 2310,
+      "endFrame": 2620
+    },
+    {
+      "index": 8,
+      "sahneId": "baglac_kopru",
+      "lang": "tr",
+      "text": "wenn, als, bevor ve nachdem bağlaçlarının dördü de yan cümle başlatır ve çekimli fiili en sona atar: Bevor ich schlafe, lese ich ein Buch.",
+      "startMs": 87680,
+      "endMs": 101883,
+      "startFrame": 2630,
+      "endFrame": 3056
+    },
+    {
+      "index": 9,
+      "sahneId": "baglac_kopru",
+      "lang": "tr",
+      "text": "Yan cümle başa gelirse virgülden hemen sonra ana cümlenin fiili başlar! Nachdem ich gegessen habe, gehe ich spazieren.",
+      "startMs": 102123,
+      "endMs": 111337,
+      "startFrame": 3064,
+      "endFrame": 3340
+    },
+    {
+      "index": 10,
+      "sahneId": "plan_ozet",
+      "lang": "tr",
+      "text": "Amaç anlatırken um … zu + Infinitiv kalıbını da tanıyalım: Ich lerne Deutsch, um in Deutschland zu arbeiten.",
+      "startMs": 111697,
+      "endMs": 120561,
+      "startFrame": 3351,
+      "endFrame": 3617
+    },
+    {
+      "index": 11,
+      "sahneId": "plan_ozet",
+      "lang": "tr",
+      "text": "Özet: günlük gelecek için Präsens, söz ve tahminde werden + mastar sonda; vorhaben ile ayrılabilir fiilde zu ortada; geçmişte tek olayda als ve yan cümlede fiil daima sonda!",
+      "startMs": 120781,
+      "endMs": 137881,
+      "startFrame": 3623,
+      "endFrame": 4136
+    }
+  ]
+}

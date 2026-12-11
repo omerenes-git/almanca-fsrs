@@ -1,0 +1,293 @@
+{
+  "id": "u21-reflexive-verben",
+  "unite": "unite-21",
+  "baslik": "Dönüşlü Fiiller (Reflexive Verben): mich vs mir",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 143168,
+  "durationInFrames": 4296,
+  "sahneler": [
+    {
+      "id": "refleksif_donusum",
+      "baslik": "1. mich → mir",
+      "altyaziBaslik": "Yalın Eylemde Akkusativ (mich), Başka Nesne Gelince Dativ (mir)",
+      "ornekDe": "Ich wasche mir die Hände.",
+      "startMs": 220,
+      "endMs": 21014,
+      "startFrame": 7,
+      "endFrame": 630,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "refleksif_donusum",
+          "lang": "tr",
+          "text": "Çoğu dönüşlü fiil Akkusativ zamiri alır: Ich wasche mich — kendimi yıkıyorum! Burada başka hiçbir nesne yoktur.",
+          "startMs": 220,
+          "endMs": 8469,
+          "startFrame": 7,
+          "endFrame": 254
+        },
+        {
+          "index": 2,
+          "sahneId": "refleksif_donusum",
+          "lang": "tr",
+          "text": "Ama cümleye vücut bölümü gibi başka bir Akkusativ nesne girerse dönüşlü zamir hemen Dativ'e kayar: Ich wasche mir die Hände! Çünkü artık gerçek nesne ellerdir.",
+          "startMs": 8709,
+          "endMs": 20654,
+          "startFrame": 261,
+          "endFrame": 620
+        }
+      ]
+    },
+    {
+      "id": "refleksif_tablo",
+      "baslik": "2. Zamir Tablosu",
+      "altyaziBaslik": "Yalnız ich (mich/mir) ve du (dich/dir) Fark Yapar!",
+      "ornekDe": "Du beeilst dich jeden Morgen.",
+      "startMs": 21014,
+      "endMs": 49430,
+      "startFrame": 630,
+      "endFrame": 1483,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "refleksif_tablo",
+          "lang": "tr",
+          "text": "Büyük kolaylık: tüm dönüşlü zamir tablosunda Akkusativ ve Dativ ayrımı yapan sadece iki kişi vardır! ich için mich ve mir, du için dich ve dir.",
+          "startMs": 21014,
+          "endMs": 35768,
+          "startFrame": 630,
+          "endFrame": 1073
+        },
+        {
+          "index": 4,
+          "sahneId": "refleksif_tablo",
+          "lang": "tr",
+          "text": "Diğer kişilerde hiç düşünme: er, sie, es, Sie ve onlar daima sich; wir hep uns, ihr ise hep euch olur.",
+          "startMs": 36008,
+          "endMs": 49070,
+          "startFrame": 1080,
+          "endFrame": 1472
+        }
+      ]
+    },
+    {
+      "id": "freuen_tuzak_tahmin",
+      "baslik": "3. freuen auf/über",
+      "altyaziBaslik": "sich freuen auf (Gelecek) vs über (Şimdi/Geçmiş) Tahmini",
+      "ornekDe": "Ich freue mich auf den Urlaub.",
+      "startMs": 49430,
+      "endMs": 88861,
+      "startFrame": 1483,
+      "endFrame": 2666,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "freuen_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Edatlı dönüşlü fiillerde en ünlü tuzak sich freuen fiilidir! Şu anki ya da geçmişteki bir hediyeye seviniyorsan über, henüz gelmemiş gelecek bir şeye seviniyorsan auf seçilir!",
+          "startMs": 49430,
+          "endMs": 62622,
+          "startFrame": 1483,
+          "endFrame": 1879
+        },
+        {
+          "index": 6,
+          "sahneId": "freuen_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Hadi seç: 'Gelecek tatile seviniyorum, sabırsızlanıyorum' derken hangisi doğru? Ich freue mich auf den Urlaub mı, yoksa über den Urlaub mı? Düşün!",
+          "startMs": 62842,
+          "endMs": 74349,
+          "startFrame": 1885,
+          "endFrame": 2230
+        },
+        {
+          "index": 7,
+          "sahneId": "freuen_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Ich freue mich auf den Urlaub! Gelecek beklentide auf + Akkusativ, şu anki Geschenk gibi durumlarda ise über + Akkusativ gelir.",
+          "startMs": 75899,
+          "endMs": 88501,
+          "startFrame": 2277,
+          "endFrame": 2655
+        }
+      ]
+    },
+    {
+      "id": "konum_kopru",
+      "baslik": "4. Konum & vorstellen",
+      "altyaziBaslik": "Cümlede Refleksif Zamirin Yeri ve Çift Anlamlı vorstellen",
+      "ornekDe": "Ich stelle mir das Haus vor.",
+      "startMs": 88861,
+      "endMs": 115370,
+      "startFrame": 2666,
+      "endFrame": 3461,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "konum_kopru",
+          "lang": "tr",
+          "text": "Düz cümlede dönüşlü zamir çekimli fiilin hemen peşinde durur: Ich freue mich. Yan cümlede ise özne zamirinin hemen arkasındadır: weil ich mich freue.",
+          "startMs": 88861,
+          "endMs": 101051,
+          "startFrame": 2666,
+          "endFrame": 3032
+        },
+        {
+          "index": 9,
+          "sahneId": "konum_kopru",
+          "lang": "tr",
+          "text": "Bir de sich vorstellen harikasına bak: Akkusativ'le Ich stelle mich vor kendimi tanıtıyorum, Dativ ve nesneyle Ich stelle mir das Haus vor ise evi hayal ediyorum demektir!",
+          "startMs": 101291,
+          "endMs": 115010,
+          "startFrame": 3039,
+          "endFrame": 3450
+        }
+      ]
+    },
+    {
+      "id": "edatli_ozet",
+      "baslik": "5. Edatlı Özet",
+      "altyaziBaslik": "En Sık Edatlı Dönüşlü Fiiller ve Altın Özet",
+      "ornekDe": "Sie interessiert sich für Kunst.",
+      "startMs": 115370,
+      "endMs": 143168,
+      "startFrame": 3461,
+      "endFrame": 4296,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "edatli_ozet",
+          "lang": "tr",
+          "text": "Edatları fiille üçlü ezberle: sich interessieren für, sich erinnern an, sich kümmern um, sich ärgern über ve Dativ isteyen sich verabschieden von!",
+          "startMs": 115370,
+          "endMs": 129754,
+          "startFrame": 3461,
+          "endFrame": 3893
+        },
+        {
+          "index": 11,
+          "sahneId": "edatli_ozet",
+          "lang": "tr",
+          "text": "Özet: yalnız ich/du değişir; cümlede başka Akkusativ nesne varsa mir/dir seç; gelecek heyecanında sich freuen auf unutma!",
+          "startMs": 129974,
+          "endMs": 142768,
+          "startFrame": 3899,
+          "endFrame": 4283
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "refleksif_donusum",
+      "lang": "tr",
+      "text": "Çoğu dönüşlü fiil Akkusativ zamiri alır: Ich wasche mich — kendimi yıkıyorum! Burada başka hiçbir nesne yoktur.",
+      "startMs": 220,
+      "endMs": 8469,
+      "startFrame": 7,
+      "endFrame": 254
+    },
+    {
+      "index": 2,
+      "sahneId": "refleksif_donusum",
+      "lang": "tr",
+      "text": "Ama cümleye vücut bölümü gibi başka bir Akkusativ nesne girerse dönüşlü zamir hemen Dativ'e kayar: Ich wasche mir die Hände! Çünkü artık gerçek nesne ellerdir.",
+      "startMs": 8709,
+      "endMs": 20654,
+      "startFrame": 261,
+      "endFrame": 620
+    },
+    {
+      "index": 3,
+      "sahneId": "refleksif_tablo",
+      "lang": "tr",
+      "text": "Büyük kolaylık: tüm dönüşlü zamir tablosunda Akkusativ ve Dativ ayrımı yapan sadece iki kişi vardır! ich için mich ve mir, du için dich ve dir.",
+      "startMs": 21014,
+      "endMs": 35768,
+      "startFrame": 630,
+      "endFrame": 1073
+    },
+    {
+      "index": 4,
+      "sahneId": "refleksif_tablo",
+      "lang": "tr",
+      "text": "Diğer kişilerde hiç düşünme: er, sie, es, Sie ve onlar daima sich; wir hep uns, ihr ise hep euch olur.",
+      "startMs": 36008,
+      "endMs": 49070,
+      "startFrame": 1080,
+      "endFrame": 1472
+    },
+    {
+      "index": 5,
+      "sahneId": "freuen_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Edatlı dönüşlü fiillerde en ünlü tuzak sich freuen fiilidir! Şu anki ya da geçmişteki bir hediyeye seviniyorsan über, henüz gelmemiş gelecek bir şeye seviniyorsan auf seçilir!",
+      "startMs": 49430,
+      "endMs": 62622,
+      "startFrame": 1483,
+      "endFrame": 1879
+    },
+    {
+      "index": 6,
+      "sahneId": "freuen_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Hadi seç: 'Gelecek tatile seviniyorum, sabırsızlanıyorum' derken hangisi doğru? Ich freue mich auf den Urlaub mı, yoksa über den Urlaub mı? Düşün!",
+      "startMs": 62842,
+      "endMs": 74349,
+      "startFrame": 1885,
+      "endFrame": 2230
+    },
+    {
+      "index": 7,
+      "sahneId": "freuen_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich freue mich auf den Urlaub! Gelecek beklentide auf + Akkusativ, şu anki Geschenk gibi durumlarda ise über + Akkusativ gelir.",
+      "startMs": 75899,
+      "endMs": 88501,
+      "startFrame": 2277,
+      "endFrame": 2655
+    },
+    {
+      "index": 8,
+      "sahneId": "konum_kopru",
+      "lang": "tr",
+      "text": "Düz cümlede dönüşlü zamir çekimli fiilin hemen peşinde durur: Ich freue mich. Yan cümlede ise özne zamirinin hemen arkasındadır: weil ich mich freue.",
+      "startMs": 88861,
+      "endMs": 101051,
+      "startFrame": 2666,
+      "endFrame": 3032
+    },
+    {
+      "index": 9,
+      "sahneId": "konum_kopru",
+      "lang": "tr",
+      "text": "Bir de sich vorstellen harikasına bak: Akkusativ'le Ich stelle mich vor kendimi tanıtıyorum, Dativ ve nesneyle Ich stelle mir das Haus vor ise evi hayal ediyorum demektir!",
+      "startMs": 101291,
+      "endMs": 115010,
+      "startFrame": 3039,
+      "endFrame": 3450
+    },
+    {
+      "index": 10,
+      "sahneId": "edatli_ozet",
+      "lang": "tr",
+      "text": "Edatları fiille üçlü ezberle: sich interessieren für, sich erinnern an, sich kümmern um, sich ärgern über ve Dativ isteyen sich verabschieden von!",
+      "startMs": 115370,
+      "endMs": 129754,
+      "startFrame": 3461,
+      "endFrame": 3893
+    },
+    {
+      "index": 11,
+      "sahneId": "edatli_ozet",
+      "lang": "tr",
+      "text": "Özet: yalnız ich/du değişir; cümlede başka Akkusativ nesne varsa mir/dir seç; gelecek heyecanında sich freuen auf unutma!",
+      "startMs": 129974,
+      "endMs": 142768,
+      "startFrame": 3899,
+      "endFrame": 4283
+    }
+  ]
+}

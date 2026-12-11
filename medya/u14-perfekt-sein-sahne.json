@@ -1,0 +1,419 @@
+{
+  "surum": 3,
+  "id": "u14-perfekt-sein",
+  "unite": "unite-14",
+  "sahneler": [
+    {
+      "id": "sein_donusum",
+      "baslik": "1. sein vs haben",
+      "altyaziBaslik": "Hareket ve Durum Değişiminde Yardımcı sein Olur",
+      "ornekDe": "Ich bin in die Schule gegangen.",
+      "startMs": 220,
+      "endMs": 21848,
+      "sablon": "donusum",
+      "veri": {
+        "ustBaslik": "Perfekt II: Yardımcı Fiil Seçimi (haben → sein)",
+        "durumlar": [
+          {
+            "ms": 220,
+            "etiket": "Eylem → haben",
+            "aciklama": "Hareket veya durum değişimi yoksa yardımcı haben kullanılır.",
+            "parcalar": [
+              { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+              { "id": "yard", "metin": "habe", "alt": "2 · haben", "rol": "acc" },
+              { "id": "orta", "metin": "einen Apfel", "alt": "Nesne", "rol": "notr" },
+              { "id": "p2", "metin": "gegessen.", "alt": "SON · -en", "rol": "ok" }
+            ]
+          },
+          {
+            "ms": 9179,
+            "etiket": "Hareket (A→B) → sein",
+            "aciklama": "Bir yerden bir yere hareket varsa yardımcı sein olur!",
+            "parcalar": [
+              { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+              { "id": "yard", "metin": "bin", "alt": "2 · sein!", "rol": "warn" },
+              { "id": "orta", "metin": "in die Schule", "alt": "Yön (A→B)", "rol": "notr" },
+              { "id": "p2", "metin": "gegangen.", "alt": "SON · -en", "rol": "ok" }
+            ]
+          },
+          {
+            "ms": 17000,
+            "etiket": "Soru → sein 1. sırada",
+            "aciklama": "Soruda çekimli sein (Bist) 1. sıraya uçar, Partizip II yine sonda!",
+            "parcalar": [
+              { "id": "yard", "metin": "Bist", "alt": "1 · sein başa", "rol": "warn" },
+              { "id": "ozne", "metin": "du", "alt": "2 · Özne", "rol": "notr" },
+              { "id": "orta", "metin": "früh", "alt": "Zaman", "rol": "notr" },
+              { "id": "p2", "metin": "aufgestanden?", "alt": "SON · auf+ge+standen", "rol": "ok" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "duzensiz_desenler",
+      "baslik": "2. -en & Ablaut",
+      "altyaziBaslik": "Düzensiz Partizip II (-en) ve Karışık Fiiller",
+      "ornekDe": "Er hat viel Wasser getrunken.",
+      "startMs": 21848,
+      "endMs": 56351,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Düzensiz Partizip II: 3 Ana Desen (ge-…-en)",
+        "etiket": "Ünite 14 · Ablaut",
+        "sutunlar": ["Desen", "Kök Değişimi", "Örnekler"],
+        "satirlar": [
+          {
+            "gosterMs": 22400,
+            "odakBasMs": 25500,
+            "odakBitMs": 31500,
+            "rol": "ok",
+            "hucreler": [
+              "ge- + kök + -en",
+              "Kök değişmez",
+              "lesen → gelesen · sehen → gesehen · gegessen"
+            ]
+          },
+          {
+            "gosterMs": 31200,
+            "odakBasMs": 31500,
+            "odakBitMs": 37500,
+            "rol": "acc",
+            "hucreler": [
+              "ge- + Ablaut + -en",
+              { "metin": "Ünlü değişir", "rol": "acc" },
+              "trinken → getrunken · finden → gefunden"
+            ]
+          },
+          {
+            "gosterMs": 37200,
+            "odakBasMs": 37500,
+            "odakBitMs": 43200,
+            "rol": "warn",
+            "hucreler": [
+              "Tam değişim (-en)",
+              { "metin": "Ünlü + ünsüz", "rol": "warn" },
+              "gehen → gegangen · nehmen → genommen"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 43400,
+          "rol": "warn",
+          "parcalar": [
+            { "metin": "6 Karışık Fiil (-t + değişim): ", "rol": "notr" },
+            { "metin": "gebracht · gedacht · gewusst · gekannt · genannt · gerannt", "rol": "warn" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sein_tuzak_tahmin",
+      "baslik": "3. sein Tuzağı",
+      "altyaziBaslik": "sein Kuralları, İstisnalar (bleiben / sein) ve Tahmin",
+      "ornekDe": "Ich bin zu Hause geblieben.",
+      "startMs": 56351,
+      "endMs": 100129,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Hareket & Durum Değişimi → sein",
+            "rol": "acc",
+            "gosterMs": 56800,
+            "parcalar": [
+              { "metin": "gehen · fahren · fliegen", "rol": "acc" },
+              { "metin": " · ", "rol": "notr" },
+              { "metin": "einschlafen · werden", "rol": "ok" }
+            ]
+          },
+          {
+            "baslik": "2 Altın İstisna (Hareket YOK ama sein!)",
+            "rol": "warn",
+            "gosterMs": 65500,
+            "parcalar": [
+              { "metin": "bleiben → ", "rol": "notr" },
+              { "metin": "ist geblieben", "rol": "warn", "altCizgi": true },
+              { "metin": " · sein → ", "rol": "notr" },
+              { "metin": "ist gewesen", "rol": "warn", "altCizgi": true }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Dün evde kaldım“ (bleiben)",
+          "secenekler": [
+            { "id": "yanlis", "metin": "Ich habe zu Hause geblieben." },
+            { "id": "dogru", "metin": "Ich bin zu Hause geblieben." }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! bleiben hareket içermese de her zaman sein ile kurulur: bin geblieben!",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! bleiben istisna fiildir; haben değil sein alır: Ich bin zu Hause geblieben.",
+          "kilitDurum": "Cevap: bin geblieben",
+          "kilitMesaj": "Doğru cevap: Ich bin zu Hause geblieben. (bleiben & sein → daima sein!)",
+          "soruBasMs": 72519,
+          "geriSayimBasMs": 85047,
+          "geriSayimBitMs": 86597,
+          "cevapBasMs": 86597
+        }
+      }
+    },
+    {
+      "id": "ayrilabilir_duzensiz",
+      "baslik": "4. Ayrılabilir",
+      "altyaziBaslik": "Ayrılabilir Düzensiz Fiilde ge- Ortada ve -en Sonda",
+      "ornekDe": "Ich bin heute spät aufgestanden.",
+      "startMs": 100129,
+      "endMs": 127479,
+      "sablon": "araya_sikis",
+      "veri": {
+        "ustBaslik": "Ayrılabilir Düzensiz: ",
+        "ustOnEk": "auf",
+        "ustGovde": "stehen",
+        "etiket": "ge- ortada + -en sonda!",
+        "onEk": { "metin": "auf", "alt": "ön ek" },
+        "ortaEk": { "metin": "+ ge +", "alt": "ortaya!" },
+        "govdeEk": { "metin": "standen", "alt": "düzensiz + en" },
+        "ayrilmaMs": 104500,
+        "sonuc": "aufgestanden",
+        "ornekler": [
+          { "bas": "an", "orta": "ge", "son": "rufen" },
+          { "bas": "mit", "orta": "ge", "son": "nommen" },
+          { "bas": "ein", "orta": "ge", "son": "schlafen" }
+        ],
+        "ornekGosterMs": 109500,
+        "cumleGosterMs": 117090,
+        "cumleParcalari": [
+          { "metin": "Ich ", "rol": "notr" },
+          { "metin": "bin", "rol": "warn" },
+          { "metin": " heute spät ", "rol": "notr" },
+          { "metin": "aufgestanden", "rol": "ok" },
+          { "metin": ".", "rol": "notr" }
+        ]
+      }
+    },
+    {
+      "id": "ayrilmaz_ozet",
+      "baslik": "5. ge- Yok & Özet",
+      "altyaziBaslik": "Ayrılmaz Önekler (ge- Yok) ve Altın Özet",
+      "ornekDe": "Ich habe meinen Schlüssel vergessen.",
+      "startMs": 127479,
+      "endMs": 159788,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Ayrılmaz Önekler (ge- YOK!)",
+            "rol": "warn",
+            "gosterMs": 128000,
+            "parcalar": [
+              { "metin": "vergessen → ", "rol": "notr" },
+              { "metin": "hat vergessen", "rol": "warn" },
+              { "metin": " · verstehen → ", "rol": "notr" },
+              { "metin": "hat verstanden", "rol": "warn" },
+              { "metin": " · ", "rol": "notr" },
+              { "metin": "hat bekommen", "rol": "acc" }
+            ]
+          },
+          {
+            "baslik": "Sık Kalıplar (haben / sein)",
+            "rol": "acc",
+            "gosterMs": 136500,
+            "parcalar": [
+              { "metin": "Ich habe meinen Schlüssel ", "rol": "notr" },
+              { "metin": "vergessen", "rol": "ok" },
+              { "metin": ". · Was ist ", "rol": "notr" },
+              { "metin": "passiert", "rol": "warn" },
+              { "metin": "?", "rol": "notr" }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 144276,
+        "ozetParcalar": [
+          { "metin": "Hareket, durum değişimi, ", "rol": "notr" },
+          { "metin": "bleiben & sein → sein", "rol": "warn" },
+          { "metin": " · düzensiz Partizip II ", "rol": "notr" },
+          { "metin": "ge-…-en", "rol": "ok" },
+          { "metin": " olarak EN SONDA!", "rol": "notr" }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "sein_donusum",
+      "lang": "tr",
+      "text": "Ünite 13'te düzenli Perfekt'i haben ile kurduk: Ich habe einen Apfel gegessen. Peki her geçmiş zaman haben mı alır?",
+      "startMs": 220,
+      "endMs": 8919
+    },
+    {
+      "index": 2,
+      "sahneId": "sein_donusum",
+      "lang": "tr",
+      "text": "Hayır! İşin içinde bir yerden bir yere hareket ya da durum değişimi varsa yardımcı fiil sein olur: Ich bin in die Schule gegangen! Soruda yine başa geçer: Bist du früh aufgestanden?",
+      "startMs": 9179,
+      "endMs": 21468
+    },
+    {
+      "index": 3,
+      "sahneId": "duzensiz_desenler",
+      "lang": "tr",
+      "text": "Düzensiz fiillerin Partizip II hâli -t değil -en ile biter. Kimi kök değiştirmez: lesen → gelesen, sehen → gesehen, essen → gegessen. Kimi ünlü değiştirir: trinken → getrunken, finden → gefunden; bazıları ise tamamen değişir: gehen → gegangen, nehmen → genommen.",
+      "startMs": 21848,
+      "endMs": 43140
+    },
+    {
+      "index": 4,
+      "sahneId": "duzensiz_desenler",
+      "lang": "tr",
+      "text": "Küçük ama çok sık geçen altı karışık fiil hem gövde değiştirir hem -t alır: bringen → gebracht, denken → gedacht, wissen → gewusst, kennen → gekannt!",
+      "startMs": 43400,
+      "endMs": 55971
+    },
+    {
+      "index": 5,
+      "sahneId": "sein_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Ne zaman sein kullanırız? İki net kural: hareket ve yer değiştirme — gehen, fahren, fliegen — ve durum değişimi — einschlafen, aufwachen, werden. Bir de hareket olmadığı hâlde sein alan iki altın istisna var: bleiben ve sein!",
+      "startMs": 56351,
+      "endMs": 72299
+    },
+    {
+      "index": 6,
+      "sahneId": "sein_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Hadi test edelim: 'Dün evde kaldım' derken bleiben fiiliyle hangisi doğru? Ich habe zu Hause geblieben mı, yoksa Ich bin zu Hause geblieben mı? Düşün!",
+      "startMs": 72519,
+      "endMs": 85047
+    },
+    {
+      "index": 7,
+      "sahneId": "sein_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich bin zu Hause geblieben! Çünkü bleiben hareket içermese de her zaman sein yardımcısıyla kurulur; aynı şekilde sein fiilinin Perfekt hâli de bin gewesen olur!",
+      "startMs": 86597,
+      "endMs": 99749
+    },
+    {
+      "index": 8,
+      "sahneId": "ayrilabilir_duzensiz",
+      "lang": "tr",
+      "text": "Ayrılabilir düzensiz fiillerde ge- yine ön ek ile gövdenin tam ortasına sıkışır ve sonu -en ile biter: aufstehen → auf-ge-standen, anrufen → an-ge-rufen, mitnehmen → mit-ge-nommen, einschlafen → ein-ge-schlafen!",
+      "startMs": 100129,
+      "endMs": 116850
+    },
+    {
+      "index": 9,
+      "sahneId": "ayrilabilir_duzensiz",
+      "lang": "tr",
+      "text": "Cümlede hareket varsa sein, yoksa haben seçilir: Ich bin heute spät aufgestanden; Er hat mich gestern angerufen.",
+      "startMs": 117090,
+      "endMs": 127099
+    },
+    {
+      "index": 10,
+      "sahneId": "ayrilmaz_ozet",
+      "lang": "tr",
+      "text": "be-, ver- gibi ayrılmaz önekli düzensiz fiillerde ge- hiç gelmez: vergessen → hat vergessen, verstehen → hat verstanden, bekommen → hat bekommen! Örnek: Ich habe meinen Schlüssel vergessen.",
+      "startMs": 127479,
+      "endMs": 144036
+    },
+    {
+      "index": 11,
+      "sahneId": "ayrilmaz_ozet",
+      "lang": "tr",
+      "text": "Özet tek cümle: hareket, durum değişimi, bleiben ve sein için yardımcı sein; düzensiz Partizip II ge-…-en olarak her zaman en sonda!",
+      "startMs": 144276,
+      "endMs": 159368
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "sein vs haben & Düzensiz Perfekt FLIP Laboratuvarı",
+    "aciklama": "Durumlar arasında geçiş yap; yardımcı fiilin (habe → bin) değişmesini ve soruda nasıl başa uçtuğunu canlı izle.",
+    "durumlar": [
+      {
+        "id": "eylem",
+        "etiket": "Eylem: haben",
+        "kural": "Yemek, içmek, okumak gibi hareket içermeyen eylemlerde yardımcı haben kullanılır (gegessen).",
+        "parcalar": [
+          { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+          { "id": "yard", "metin": "habe", "alt": "2 · haben", "rol": "acc" },
+          { "id": "zaman", "metin": "gestern", "alt": "Zaman", "rol": "notr" },
+          { "id": "orta", "metin": "einen Apfel", "alt": "Nesne", "rol": "notr" },
+          { "id": "p2", "metin": "gegessen.", "alt": "SON · -en", "rol": "ok" }
+        ]
+      },
+      {
+        "id": "hareket",
+        "etiket": "Hareket: sein",
+        "kural": "A noktasından B noktasına hareket (gehen, fahren, fliegen) varsa yardımcı sein olur: bin gegangen!",
+        "parcalar": [
+          { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+          { "id": "yard", "metin": "bin", "alt": "2 · sein!", "rol": "warn" },
+          { "id": "zaman", "metin": "gestern", "alt": "Zaman", "rol": "notr" },
+          { "id": "orta", "metin": "in die Schule", "alt": "Yön (A→B)", "rol": "notr" },
+          { "id": "p2", "metin": "gegangen.", "alt": "SON · -en", "rol": "ok" }
+        ]
+      },
+      {
+        "id": "istisna",
+        "etiket": "İstisna: bleiben!",
+        "kural": "Altın istisna: bleiben (kalmak) hareket içermese de daima sein ile kurulur: bin geblieben!",
+        "parcalar": [
+          { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+          { "id": "yard", "metin": "bin", "alt": "2 · sein (istisna!)", "rol": "warn" },
+          { "id": "zaman", "metin": "gestern", "alt": "Zaman", "rol": "notr" },
+          { "id": "orta", "metin": "zu Hause", "alt": "Yer", "rol": "notr" },
+          { "id": "p2", "metin": "geblieben.", "alt": "SON · -en", "rol": "ok" }
+        ]
+      },
+      {
+        "id": "ayrilir",
+        "etiket": "Ayrılabilir: aufstehen",
+        "kural": "aufstehen durum/konum değişimi olduğu için sein alır ve ge- ortaya sıkışır: aufgestanden!",
+        "parcalar": [
+          { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+          { "id": "yard", "metin": "bin", "alt": "2 · sein!", "rol": "warn" },
+          { "id": "zaman", "metin": "heute", "alt": "Zaman", "rol": "notr" },
+          { "id": "orta", "metin": "spät", "alt": "Zarf", "rol": "notr" },
+          { "id": "p2", "metin": "aufgestanden.", "alt": "SON · auf+ge+standen", "rol": "ok" }
+        ]
+      },
+      {
+        "id": "soru",
+        "etiket": "Soru: Bist du…?",
+        "kural": "Soruda çekimli sein (Bist) 1. sıraya uçar, özne (du) 2. sıraya kayar; Partizip II en sonda kalır!",
+        "parcalar": [
+          { "id": "yard", "metin": "Bist", "alt": "1 · sein başa", "rol": "warn" },
+          { "id": "ozne", "metin": "du", "alt": "2 · Özne", "rol": "notr" },
+          { "id": "zaman", "metin": "heute", "alt": "Zaman", "rol": "notr" },
+          { "id": "orta", "metin": "früh", "alt": "Zarf", "rol": "notr" },
+          { "id": "p2", "metin": "aufgestanden?", "alt": "SON · auf+ge+standen", "rol": "ok" }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "Dün okula gittim. (gehen — hareket)",
+        "kelimeler": ["Ich", "bin", "gestern", "in", "die", "Schule", "gegangen."],
+        "kural": "gehen hareket bildirdiği için yardımcı sein (bin) 2. sırada, gegangen en sondadır."
+      },
+      {
+        "tr": "Dün evde kaldık. (bleiben — istisna!)",
+        "kelimeler": ["Wir", "sind", "gestern", "zu", "Hause", "geblieben."],
+        "kural": "bleiben hareket etmese de sein isteyen istisna fiildir: Wir sind … geblieben."
+      },
+      {
+        "tr": "Anahtarımı unuttum. (vergessen — ge- yok!)",
+        "kelimeler": ["Ich", "habe", "meinen", "Schlüssel", "vergessen."],
+        "kural": "ver- ayrılmaz önek olduğu için Partizip II ge- almaz: vergessen."
+      }
+    ]
+  }
+}

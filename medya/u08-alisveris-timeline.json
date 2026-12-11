@@ -1,0 +1,293 @@
+{
+  "id": "u08-alisveris",
+  "unite": "unite-08",
+  "baslik": "Alışveriş: Dativ Zamirleri, dieser ve können",
+  "fps": 30,
+  "motor": "gemini-2.5-flash-preview-tts/Zephyr",
+  "totalMs": 115147,
+  "durationInFrames": 3455,
+  "sahneler": [
+    {
+      "id": "dativ_zamirler",
+      "baslik": "1. Dativ",
+      "altyaziBaslik": "Dativ Şahıs Zamirleri ve Mağaza Fiilleri",
+      "ornekDe": "Kann ich Ihnen helfen?",
+      "startMs": 220,
+      "endMs": 26594,
+      "startFrame": 7,
+      "endFrame": 798,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "dativ_zamirler",
+          "lang": "tr",
+          "text": "Alışverişte 'bana yakıştı' veya 'size yardım edebilir miyim' derken Dativ zamirleri kullanılır: mir, dir, ihm, ihr.",
+          "startMs": 220,
+          "endMs": 10272,
+          "startFrame": 7,
+          "endFrame": 308
+        },
+        {
+          "index": 2,
+          "sahneId": "dativ_zamirler",
+          "lang": "tr",
+          "text": "Çoğulda uns, euch, ihnen ve resmî Ihnen! Beş fiil hep Dativ ister: gefallen, passen, stehen, helfen, geben. Das gefällt mir!",
+          "startMs": 10512,
+          "endMs": 26234,
+          "startFrame": 315,
+          "endFrame": 787
+        }
+      ]
+    },
+    {
+      "id": "dieser_matris",
+      "baslik": "2. dieser",
+      "altyaziBaslik": "İşaret Sıfatları: dieser / diese / dieses → diesen",
+      "ornekDe": "Ich nehme diesen Rock.",
+      "startMs": 26594,
+      "endMs": 48800,
+      "startFrame": 798,
+      "endFrame": 1464,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "dieser_matris",
+          "lang": "tr",
+          "text": "'Bu etek, bu pantolon' demek için dieser artikelin sonunu alır: dieser Rock, diese Hose, dieses Hemd, diese Schuhe.",
+          "startMs": 26594,
+          "endMs": 37842,
+          "startFrame": 798,
+          "endFrame": 1135
+        },
+        {
+          "index": 4,
+          "sahneId": "dieser_matris",
+          "lang": "tr",
+          "text": "Dikkat: Akkusativ'de yalnızca eril değişir! Dieser Rock gefällt mir, ama Ich nehme diesen Rock. Diğer üçü aynı kalır!",
+          "startMs": 38082,
+          "endMs": 48440,
+          "startFrame": 1142,
+          "endFrame": 1453
+        }
+      ]
+    },
+    {
+      "id": "dat_akk_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "Akkusativ vs Dativ Zamirleri ve Aktif Tahmin",
+      "ornekDe": "Kann ich dir helfen?",
+      "startMs": 48800,
+      "endMs": 78752,
+      "startFrame": 1464,
+      "endFrame": 2363,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "dat_akk_tahmin",
+          "lang": "tr",
+          "text": "Akkusativ'de 'onu' artikele bakar: der → ihn, die → sie, das → es. Kimi Akkusativ, kime Dativ'dir: Ich sehe dich, Ich helfe dir.",
+          "startMs": 48800,
+          "endMs": 61952,
+          "startFrame": 1464,
+          "endFrame": 1859
+        },
+        {
+          "index": 6,
+          "sahneId": "dat_akk_tahmin",
+          "lang": "tr",
+          "text": "Test edelim: 'Sana yardım edebilir miyim?' Kann ich dich helfen mı, yoksa Kann ich dir helfen mı? Düşün!",
+          "startMs": 62172,
+          "endMs": 69034,
+          "startFrame": 1865,
+          "endFrame": 2071
+        },
+        {
+          "index": 7,
+          "sahneId": "dat_akk_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Kann ich dir helfen! Çünkü helfen her zaman Dativ ister: du → dir.",
+          "startMs": 70584,
+          "endMs": 78392,
+          "startFrame": 2118,
+          "endFrame": 2352
+        }
+      ]
+    },
+    {
+      "id": "konnen_kopru",
+      "baslik": "4. können",
+      "altyaziBaslik": "Modal Fiil können: Çekim ve Cümle Çerçevesi",
+      "ornekDe": "Ich kann die Hose anprobieren.",
+      "startMs": 78752,
+      "endMs": 97091,
+      "startFrame": 2363,
+      "endFrame": 2913,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "konnen_kopru",
+          "lang": "tr",
+          "text": "Mağazada kibar rica için können kullanılır: ich ve er kann, du kannst; wir ve Sie können, ihr könnt.",
+          "startMs": 78752,
+          "endMs": 88350,
+          "startFrame": 2363,
+          "endFrame": 2650
+        },
+        {
+          "index": 9,
+          "sahneId": "konnen_kopru",
+          "lang": "tr",
+          "text": "Cümlede çekimli kann ikinci sıraya, asıl fiil mastar olarak en sona gider: Ich kann die Hose anprobieren.",
+          "startMs": 88590,
+          "endMs": 96731,
+          "startFrame": 2658,
+          "endFrame": 2902
+        }
+      ]
+    },
+    {
+      "id": "magaza_soru_ozet",
+      "baslik": "5. Özet",
+      "altyaziBaslik": "Mağazada Soru, Fiyat, İade ve Altın Özet",
+      "ornekDe": "Kann ich mit Karte bezahlen?",
+      "startMs": 97091,
+      "endMs": 115147,
+      "startFrame": 2913,
+      "endFrame": 3455,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "magaza_soru_ozet",
+          "lang": "tr",
+          "text": "Soruda können başa geçer: Kann ich mit Karte bezahlen? Fiyat için: Was kostet dieses Hemd?",
+          "startMs": 97091,
+          "endMs": 105016,
+          "startFrame": 2913,
+          "endFrame": 3150
+        },
+        {
+          "index": 11,
+          "sahneId": "magaza_soru_ozet",
+          "lang": "tr",
+          "text": "Özet: Mağaza fiilleriyle Dativ, eril Akkusativ'de diesen, können başta veya 2. sırada, asıl fiil en sonda!",
+          "startMs": 105256,
+          "endMs": 114747,
+          "startFrame": 3158,
+          "endFrame": 3442
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "dativ_zamirler",
+      "lang": "tr",
+      "text": "Alışverişte 'bana yakıştı' veya 'size yardım edebilir miyim' derken Dativ zamirleri kullanılır: mir, dir, ihm, ihr.",
+      "startMs": 220,
+      "endMs": 10272,
+      "startFrame": 7,
+      "endFrame": 308
+    },
+    {
+      "index": 2,
+      "sahneId": "dativ_zamirler",
+      "lang": "tr",
+      "text": "Çoğulda uns, euch, ihnen ve resmî Ihnen! Beş fiil hep Dativ ister: gefallen, passen, stehen, helfen, geben. Das gefällt mir!",
+      "startMs": 10512,
+      "endMs": 26234,
+      "startFrame": 315,
+      "endFrame": 787
+    },
+    {
+      "index": 3,
+      "sahneId": "dieser_matris",
+      "lang": "tr",
+      "text": "'Bu etek, bu pantolon' demek için dieser artikelin sonunu alır: dieser Rock, diese Hose, dieses Hemd, diese Schuhe.",
+      "startMs": 26594,
+      "endMs": 37842,
+      "startFrame": 798,
+      "endFrame": 1135
+    },
+    {
+      "index": 4,
+      "sahneId": "dieser_matris",
+      "lang": "tr",
+      "text": "Dikkat: Akkusativ'de yalnızca eril değişir! Dieser Rock gefällt mir, ama Ich nehme diesen Rock. Diğer üçü aynı kalır!",
+      "startMs": 38082,
+      "endMs": 48440,
+      "startFrame": 1142,
+      "endFrame": 1453
+    },
+    {
+      "index": 5,
+      "sahneId": "dat_akk_tahmin",
+      "lang": "tr",
+      "text": "Akkusativ'de 'onu' artikele bakar: der → ihn, die → sie, das → es. Kimi Akkusativ, kime Dativ'dir: Ich sehe dich, Ich helfe dir.",
+      "startMs": 48800,
+      "endMs": 61952,
+      "startFrame": 1464,
+      "endFrame": 1859
+    },
+    {
+      "index": 6,
+      "sahneId": "dat_akk_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Sana yardım edebilir miyim?' Kann ich dich helfen mı, yoksa Kann ich dir helfen mı? Düşün!",
+      "startMs": 62172,
+      "endMs": 69034,
+      "startFrame": 1865,
+      "endFrame": 2071
+    },
+    {
+      "index": 7,
+      "sahneId": "dat_akk_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Kann ich dir helfen! Çünkü helfen her zaman Dativ ister: du → dir.",
+      "startMs": 70584,
+      "endMs": 78392,
+      "startFrame": 2118,
+      "endFrame": 2352
+    },
+    {
+      "index": 8,
+      "sahneId": "konnen_kopru",
+      "lang": "tr",
+      "text": "Mağazada kibar rica için können kullanılır: ich ve er kann, du kannst; wir ve Sie können, ihr könnt.",
+      "startMs": 78752,
+      "endMs": 88350,
+      "startFrame": 2363,
+      "endFrame": 2650
+    },
+    {
+      "index": 9,
+      "sahneId": "konnen_kopru",
+      "lang": "tr",
+      "text": "Cümlede çekimli kann ikinci sıraya, asıl fiil mastar olarak en sona gider: Ich kann die Hose anprobieren.",
+      "startMs": 88590,
+      "endMs": 96731,
+      "startFrame": 2658,
+      "endFrame": 2902
+    },
+    {
+      "index": 10,
+      "sahneId": "magaza_soru_ozet",
+      "lang": "tr",
+      "text": "Soruda können başa geçer: Kann ich mit Karte bezahlen? Fiyat için: Was kostet dieses Hemd?",
+      "startMs": 97091,
+      "endMs": 105016,
+      "startFrame": 2913,
+      "endFrame": 3150
+    },
+    {
+      "index": 11,
+      "sahneId": "magaza_soru_ozet",
+      "lang": "tr",
+      "text": "Özet: Mağaza fiilleriyle Dativ, eril Akkusativ'de diesen, können başta veya 2. sırada, asıl fiil en sonda!",
+      "startMs": 105256,
+      "endMs": 114747,
+      "startFrame": 3158,
+      "endFrame": 3442
+    }
+  ]
+}

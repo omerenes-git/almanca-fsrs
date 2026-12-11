@@ -1,0 +1,293 @@
+{
+  "id": "u24-a2-finali",
+  "unite": "unite-24",
+  "baslik": "A2 Finali (Ünite 19–23): Büyük Tekrar",
+  "fps": 30,
+  "motor": "gemini-3.8-flash-tts/Zephyr",
+  "totalMs": 129969,
+  "durationInFrames": 3900,
+  "sahneler": [
+    {
+      "id": "sifat_tek_tablo",
+      "baslik": "1. Sıfat Tek Tablo",
+      "altyaziBaslik": "Belirli (4 -e) vs Belirsiz (3 Yıldız -er/-es) Tek Bakışta",
+      "ornekDe": "Ich suche eine ruhige Wohnung in der schönen Stadt.",
+      "startMs": 220,
+      "endMs": 25042,
+      "startFrame": 7,
+      "endFrame": 751,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "sifat_tek_tablo",
+          "lang": "tr",
+          "text": "Ünite 19'dan 23'e A2'nin en ince gramer tuğlalarını tamamladık! Şimdi beş direği tek finalde birleştiriyoruz. İlk direk: sıfat çekimi!",
+          "startMs": 220,
+          "endMs": 10907,
+          "startFrame": 7,
+          "endFrame": 327
+        },
+        {
+          "index": 2,
+          "sahneId": "sifat_tek_tablo",
+          "lang": "tr",
+          "text": "der/die/das ile yalnız dört tekil kutu -e, kalan on iki kutu -en! ein/kein ile ise üç yıldızlı yer — ein guter Mann, ein gutes Kind — cinsiyeti üstlenir, kalanı yine -en olur.",
+          "startMs": 11147,
+          "endMs": 24682,
+          "startFrame": 334,
+          "endFrame": 740
+        }
+      ]
+    },
+    {
+      "id": "final_donusum",
+      "baslik": "2. Nesne + ob FLIP",
+      "altyaziBaslik": "İkili Nesnede Zamir Sırası ve ob ile Fiilin Sona Uçuşu",
+      "ornekDe": "Weißt du, ob er es ihm gibt?",
+      "startMs": 25042,
+      "endMs": 46743,
+      "startFrame": 751,
+      "endFrame": 1402,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "final_donusum",
+          "lang": "tr",
+          "text": "İkinci direk, ikili nesne sırası: Ich gebe ihm das Buch cümlesinde zamir isimden önce durur; iki nesne de zamir olunca Akkusativ öne oturur ve Ich gebe es ihm olur!",
+          "startMs": 25042,
+          "endMs": 36190,
+          "startFrame": 751,
+          "endFrame": 1086
+        },
+        {
+          "index": 4,
+          "sahneId": "final_donusum",
+          "lang": "tr",
+          "text": "Bu cümleyi ob yan cümlesine koyduğumuzda çekimli gibt fiili en sona uçar: Weißt du, ob er es ihm gibt? Tüm zamirler önde kalır!",
+          "startMs": 36430,
+          "endMs": 46383,
+          "startFrame": 1093,
+          "endFrame": 1391
+        }
+      ]
+    },
+    {
+      "id": "a2_final_tahmin",
+      "baslik": "3. A2 Final Tuzağı",
+      "altyaziBaslik": "stellen/stehen ve Wohin (+ Akk) vs Wo (+ Dat) Kontrolü",
+      "ornekDe": "Ich stelle die Flasche auf den Tisch.",
+      "startMs": 46743,
+      "endMs": 83773,
+      "startFrame": 1402,
+      "endFrame": 2513,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "a2_final_tahmin",
+          "lang": "tr",
+          "text": "Üçüncü direk: dokuz Wechselpräposition ve duruş-koyuş fiilleri! Dik koyma eylemi stellen hedef sorusu Wohin'e yanıt verir, dik durmak stehen ise sabit yer bildirir.",
+          "startMs": 46743,
+          "endMs": 59172,
+          "startFrame": 1402,
+          "endFrame": 1775
+        },
+        {
+          "index": 6,
+          "sahneId": "a2_final_tahmin",
+          "lang": "tr",
+          "text": "A2 final testi: 'Şişeyi masanın üstüne koyuyorum' hangisi doğru? Ich stelle die Flasche auf den Tisch mi, yoksa Ich stehe die Flasche auf den Tisch mi? Düşün!",
+          "startMs": 59392,
+          "endMs": 71370,
+          "startFrame": 1782,
+          "endFrame": 2141
+        },
+        {
+          "index": 7,
+          "sahneId": "a2_final_tahmin",
+          "lang": "tr",
+          "text": "Kusursuz! Doğru cevap: Ich stelle die Flasche auf den Tisch! Koyma eylemi stellen ve yönelme Wohin olduğu için auf den Tisch seçilir.",
+          "startMs": 72920,
+          "endMs": 83413,
+          "startFrame": 2188,
+          "endFrame": 2502
+        }
+      ]
+    },
+    {
+      "id": "a2_kopru",
+      "baslik": "4. Refleksif & Genitiv",
+      "altyaziBaslik": "mich/mir Ayrımı + Genitiv (wegen des) + trotzdem Bağlantısı",
+      "ornekDe": "Ich freue mich trotz des Regens auf den Kurs.",
+      "startMs": 83773,
+      "endMs": 107441,
+      "startFrame": 2513,
+      "endFrame": 3223,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "a2_kopru",
+          "lang": "tr",
+          "text": "Dördüncü direk, dönüşlü zamirler: başka Akkusativ nesne yoksa mich, elimi yıkıyorum gibi başka nesne varsa mir seçilir!",
+          "startMs": 83773,
+          "endMs": 94329,
+          "startFrame": 2513,
+          "endFrame": 2830
+        },
+        {
+          "index": 9,
+          "sahneId": "a2_kopru",
+          "lang": "tr",
+          "text": "Beşinci direk ise Genitiv ve bağlaçlar: wegen des Regens, trotz der Kälte; sonra trotzdem ile fiili ikinci sıraya al: Trotz des Regens freue ich mich auf den Kurs!",
+          "startMs": 94569,
+          "endMs": 107081,
+          "startFrame": 2837,
+          "endFrame": 3212
+        }
+      ]
+    },
+    {
+      "id": "a2_final_ozet",
+      "baslik": "5. B1'e Hazırsın!",
+      "altyaziBaslik": "A2 Büyük Kapanış ve B1 Geçiş Kontrol Listesi",
+      "ornekDe": "Ich weiß, dass ich jetzt bereit für B1 bin.",
+      "startMs": 107441,
+      "endMs": 129969,
+      "startFrame": 3223,
+      "endFrame": 3900,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "a2_final_ozet",
+          "lang": "tr",
+          "text": "Tebrikler! A2 seviyesinin bütün temel yapılarını tamamladın: Perfekt ve Präteritum, Konjunktiv II, sıfat çekimi, dönüşlü fiiller, ikili nesne, dokuz edat, Genitiv ve dass/ob artık elinde!",
+          "startMs": 107441,
+          "endMs": 120301,
+          "startFrame": 3223,
+          "endFrame": 3609
+        },
+        {
+          "index": 11,
+          "sahneId": "a2_final_ozet",
+          "lang": "tr",
+          "text": "Şimdi 'Kendin Dene' laboratuvarında tüm A2 direklerini test et ve B1 yolculuğuna gönül rahatlığıyla adım at: Ich weiß, dass ich bereit für B1 bin!",
+          "startMs": 120541,
+          "endMs": 129549,
+          "startFrame": 3616,
+          "endFrame": 3886
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "sifat_tek_tablo",
+      "lang": "tr",
+      "text": "Ünite 19'dan 23'e A2'nin en ince gramer tuğlalarını tamamladık! Şimdi beş direği tek finalde birleştiriyoruz. İlk direk: sıfat çekimi!",
+      "startMs": 220,
+      "endMs": 10907,
+      "startFrame": 7,
+      "endFrame": 327
+    },
+    {
+      "index": 2,
+      "sahneId": "sifat_tek_tablo",
+      "lang": "tr",
+      "text": "der/die/das ile yalnız dört tekil kutu -e, kalan on iki kutu -en! ein/kein ile ise üç yıldızlı yer — ein guter Mann, ein gutes Kind — cinsiyeti üstlenir, kalanı yine -en olur.",
+      "startMs": 11147,
+      "endMs": 24682,
+      "startFrame": 334,
+      "endFrame": 740
+    },
+    {
+      "index": 3,
+      "sahneId": "final_donusum",
+      "lang": "tr",
+      "text": "İkinci direk, ikili nesne sırası: Ich gebe ihm das Buch cümlesinde zamir isimden önce durur; iki nesne de zamir olunca Akkusativ öne oturur ve Ich gebe es ihm olur!",
+      "startMs": 25042,
+      "endMs": 36190,
+      "startFrame": 751,
+      "endFrame": 1086
+    },
+    {
+      "index": 4,
+      "sahneId": "final_donusum",
+      "lang": "tr",
+      "text": "Bu cümleyi ob yan cümlesine koyduğumuzda çekimli gibt fiili en sona uçar: Weißt du, ob er es ihm gibt? Tüm zamirler önde kalır!",
+      "startMs": 36430,
+      "endMs": 46383,
+      "startFrame": 1093,
+      "endFrame": 1391
+    },
+    {
+      "index": 5,
+      "sahneId": "a2_final_tahmin",
+      "lang": "tr",
+      "text": "Üçüncü direk: dokuz Wechselpräposition ve duruş-koyuş fiilleri! Dik koyma eylemi stellen hedef sorusu Wohin'e yanıt verir, dik durmak stehen ise sabit yer bildirir.",
+      "startMs": 46743,
+      "endMs": 59172,
+      "startFrame": 1402,
+      "endFrame": 1775
+    },
+    {
+      "index": 6,
+      "sahneId": "a2_final_tahmin",
+      "lang": "tr",
+      "text": "A2 final testi: 'Şişeyi masanın üstüne koyuyorum' hangisi doğru? Ich stelle die Flasche auf den Tisch mi, yoksa Ich stehe die Flasche auf den Tisch mi? Düşün!",
+      "startMs": 59392,
+      "endMs": 71370,
+      "startFrame": 1782,
+      "endFrame": 2141
+    },
+    {
+      "index": 7,
+      "sahneId": "a2_final_tahmin",
+      "lang": "tr",
+      "text": "Kusursuz! Doğru cevap: Ich stelle die Flasche auf den Tisch! Koyma eylemi stellen ve yönelme Wohin olduğu için auf den Tisch seçilir.",
+      "startMs": 72920,
+      "endMs": 83413,
+      "startFrame": 2188,
+      "endFrame": 2502
+    },
+    {
+      "index": 8,
+      "sahneId": "a2_kopru",
+      "lang": "tr",
+      "text": "Dördüncü direk, dönüşlü zamirler: başka Akkusativ nesne yoksa mich, elimi yıkıyorum gibi başka nesne varsa mir seçilir!",
+      "startMs": 83773,
+      "endMs": 94329,
+      "startFrame": 2513,
+      "endFrame": 2830
+    },
+    {
+      "index": 9,
+      "sahneId": "a2_kopru",
+      "lang": "tr",
+      "text": "Beşinci direk ise Genitiv ve bağlaçlar: wegen des Regens, trotz der Kälte; sonra trotzdem ile fiili ikinci sıraya al: Trotz des Regens freue ich mich auf den Kurs!",
+      "startMs": 94569,
+      "endMs": 107081,
+      "startFrame": 2837,
+      "endFrame": 3212
+    },
+    {
+      "index": 10,
+      "sahneId": "a2_final_ozet",
+      "lang": "tr",
+      "text": "Tebrikler! A2 seviyesinin bütün temel yapılarını tamamladın: Perfekt ve Präteritum, Konjunktiv II, sıfat çekimi, dönüşlü fiiller, ikili nesne, dokuz edat, Genitiv ve dass/ob artık elinde!",
+      "startMs": 107441,
+      "endMs": 120301,
+      "startFrame": 3223,
+      "endFrame": 3609
+    },
+    {
+      "index": 11,
+      "sahneId": "a2_final_ozet",
+      "lang": "tr",
+      "text": "Şimdi 'Kendin Dene' laboratuvarında tüm A2 direklerini test et ve B1 yolculuğuna gönül rahatlığıyla adım at: Ich weiß, dass ich bereit für B1 bin!",
+      "startMs": 120541,
+      "endMs": 129549,
+      "startFrame": 3616,
+      "endFrame": 3886
+    }
+  ]
+}

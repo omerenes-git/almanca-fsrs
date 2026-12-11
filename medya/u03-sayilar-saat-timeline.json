@@ -1,0 +1,293 @@
+{
+  "id": "u03-sayilar-saat",
+  "unite": "unite-03",
+  "baslik": "Sayılar, Tarihler ve Saatler: halb Tuzağı ve um / am / im",
+  "fps": 30,
+  "motor": "gemini-2.5-pro-preview-tts/Zephyr",
+  "totalMs": 128411,
+  "durationInFrames": 3853,
+  "sahneler": [
+    {
+      "id": "sayi_sandvic",
+      "baslik": "1. Sayılar",
+      "altyaziBaslik": "21–99 Tersten Dizilim ve Yazım Tuzakları",
+      "ornekDe": "Ich bin vierundzwanzig Jahre alt.",
+      "startMs": 220,
+      "endMs": 24325,
+      "startFrame": 7,
+      "endFrame": 730,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "sayi_sandvic",
+          "lang": "tr",
+          "text": "Almancada yirmi birden doksan dokuza sayılar tersten okunur: önce birler, sonra und, sonra onlar! 24 demek için vier-und-zwanzig, 45 için fünfundvierzig.",
+          "startMs": 220,
+          "endMs": 13415,
+          "startFrame": 7,
+          "endFrame": 402
+        },
+        {
+          "index": 2,
+          "sahneId": "sayi_sandvic",
+          "lang": "tr",
+          "text": "Üç yazım tuzağını unutma: 16 sechzehn, 17 siebzehn ve 30 iki s değil ß ile dreißig yazılır!",
+          "startMs": 13655,
+          "endMs": 23965,
+          "startFrame": 410,
+          "endFrame": 719
+        }
+      ]
+    },
+    {
+      "id": "saat_matris",
+      "baslik": "2. Saatler",
+      "altyaziBaslik": "Günlük Konuşma (Viertel / halb) vs Resmî Saat",
+      "ornekDe": "Es ist Viertel nach acht.",
+      "startMs": 24325,
+      "endMs": 50278,
+      "startFrame": 730,
+      "endFrame": 1508,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "saat_matris",
+          "lang": "tr",
+          "text": "Resmî saat dijital okunur: acht Uhr fünfzehn. Günlük dilde ise nach geçe, vor kala demektir: 08:15 Viertel nach acht, 08:45 Viertel vor neun!",
+          "startMs": 24325,
+          "endMs": 38824,
+          "startFrame": 730,
+          "endFrame": 1165
+        },
+        {
+          "index": 4,
+          "sahneId": "saat_matris",
+          "lang": "tr",
+          "text": "En büyük tuzak buçukta: Almanca bir sonraki tam saate bakar! 08:30 halb acht değil, dokuza yarım yani halb neun demektir!",
+          "startMs": 39064,
+          "endMs": 49918,
+          "startFrame": 1172,
+          "endFrame": 1498
+        }
+      ]
+    },
+    {
+      "id": "halb_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "halb Tuzağı ve Aktif Tahmin",
+      "ornekDe": "Es ist halb zehn.",
+      "startMs": 50278,
+      "endMs": 79008,
+      "startFrame": 1508,
+      "endFrame": 2370,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "halb_tahmin",
+          "lang": "tr",
+          "text": "Buçuk söylerken her zaman bir sonraki saati söyle: 08:30 halb neun, 11:30 halb zwölf olur.",
+          "startMs": 50278,
+          "endMs": 59085,
+          "startFrame": 1508,
+          "endFrame": 1773
+        },
+        {
+          "index": 6,
+          "sahneId": "halb_tahmin",
+          "lang": "tr",
+          "text": "Test edelim: Saat dokuz buçuk, yani 09:30! Hangisi doğru? Es ist halb neun mı, yoksa Es ist halb zehn mı? Düşün!",
+          "startMs": 59305,
+          "endMs": 70364,
+          "startFrame": 1779,
+          "endFrame": 2111
+        },
+        {
+          "index": 7,
+          "sahneId": "halb_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Es ist halb zehn! Çünkü ona doğru yarım, yani dokuz buçuk demektir.",
+          "startMs": 71914,
+          "endMs": 78648,
+          "startFrame": 2157,
+          "endFrame": 2359
+        }
+      ]
+    },
+    {
+      "id": "zaman_edatlari",
+      "baslik": "4. um/am/im",
+      "altyaziBaslik": "Zaman Edatları (um / am / im) ve Sıra Sayıları",
+      "ornekDe": "Mein Geburtstag ist am dritten Mai.",
+      "startMs": 79008,
+      "endMs": 106578,
+      "startFrame": 2370,
+      "endFrame": 3197,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "zaman_edatlari",
+          "lang": "tr",
+          "text": "Üç zaman edatını sabitle: saatte um (um acht Uhr), gün ve tarihte am (am Montag, am Wochenende), ay ve mevsimde im (im Januar, im Sommer)!",
+          "startMs": 79008,
+          "endMs": 92765,
+          "startFrame": 2370,
+          "endFrame": 2783
+        },
+        {
+          "index": 9,
+          "sahneId": "zaman_edatlari",
+          "lang": "tr",
+          "text": "Sadece yılda edat yoktur: 1990! Tarihte ise sıra sayısı söylenir: am ersten Mai, am dritten März; 20 ve üstünde -sten: am zwanzigsten.",
+          "startMs": 93005,
+          "endMs": 106218,
+          "startFrame": 2790,
+          "endFrame": 3187
+        }
+      ]
+    },
+    {
+      "id": "tarih_ozet",
+      "baslik": "5. Özet",
+      "altyaziBaslik": "Saat/Tarih Soruları ve Altın Özet",
+      "ornekDe": "Wann hast du Geburtstag?",
+      "startMs": 106578,
+      "endMs": 128411,
+      "startFrame": 3197,
+      "endFrame": 3853,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "tarih_ozet",
+          "lang": "tr",
+          "text": "Saat ve tarih sorarken Wie spät ist es?, Um wie viel Uhr? ve Wann hast du Geburtstag? kalıplarını kullan.",
+          "startMs": 106578,
+          "endMs": 115626,
+          "startFrame": 3197,
+          "endFrame": 3469
+        },
+        {
+          "index": 11,
+          "sahneId": "tarih_ozet",
+          "lang": "tr",
+          "text": "Özet: Sayıda önce birler sonra onlar, buçukta bir sonraki saat, saatte um, gün ve tarihte am, ayda im!",
+          "startMs": 115866,
+          "endMs": 128011,
+          "startFrame": 3476,
+          "endFrame": 3840
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "sayi_sandvic",
+      "lang": "tr",
+      "text": "Almancada yirmi birden doksan dokuza sayılar tersten okunur: önce birler, sonra und, sonra onlar! 24 demek için vier-und-zwanzig, 45 için fünfundvierzig.",
+      "startMs": 220,
+      "endMs": 13415,
+      "startFrame": 7,
+      "endFrame": 402
+    },
+    {
+      "index": 2,
+      "sahneId": "sayi_sandvic",
+      "lang": "tr",
+      "text": "Üç yazım tuzağını unutma: 16 sechzehn, 17 siebzehn ve 30 iki s değil ß ile dreißig yazılır!",
+      "startMs": 13655,
+      "endMs": 23965,
+      "startFrame": 410,
+      "endFrame": 719
+    },
+    {
+      "index": 3,
+      "sahneId": "saat_matris",
+      "lang": "tr",
+      "text": "Resmî saat dijital okunur: acht Uhr fünfzehn. Günlük dilde ise nach geçe, vor kala demektir: 08:15 Viertel nach acht, 08:45 Viertel vor neun!",
+      "startMs": 24325,
+      "endMs": 38824,
+      "startFrame": 730,
+      "endFrame": 1165
+    },
+    {
+      "index": 4,
+      "sahneId": "saat_matris",
+      "lang": "tr",
+      "text": "En büyük tuzak buçukta: Almanca bir sonraki tam saate bakar! 08:30 halb acht değil, dokuza yarım yani halb neun demektir!",
+      "startMs": 39064,
+      "endMs": 49918,
+      "startFrame": 1172,
+      "endFrame": 1498
+    },
+    {
+      "index": 5,
+      "sahneId": "halb_tahmin",
+      "lang": "tr",
+      "text": "Buçuk söylerken her zaman bir sonraki saati söyle: 08:30 halb neun, 11:30 halb zwölf olur.",
+      "startMs": 50278,
+      "endMs": 59085,
+      "startFrame": 1508,
+      "endFrame": 1773
+    },
+    {
+      "index": 6,
+      "sahneId": "halb_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: Saat dokuz buçuk, yani 09:30! Hangisi doğru? Es ist halb neun mı, yoksa Es ist halb zehn mı? Düşün!",
+      "startMs": 59305,
+      "endMs": 70364,
+      "startFrame": 1779,
+      "endFrame": 2111
+    },
+    {
+      "index": 7,
+      "sahneId": "halb_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Es ist halb zehn! Çünkü ona doğru yarım, yani dokuz buçuk demektir.",
+      "startMs": 71914,
+      "endMs": 78648,
+      "startFrame": 2157,
+      "endFrame": 2359
+    },
+    {
+      "index": 8,
+      "sahneId": "zaman_edatlari",
+      "lang": "tr",
+      "text": "Üç zaman edatını sabitle: saatte um (um acht Uhr), gün ve tarihte am (am Montag, am Wochenende), ay ve mevsimde im (im Januar, im Sommer)!",
+      "startMs": 79008,
+      "endMs": 92765,
+      "startFrame": 2370,
+      "endFrame": 2783
+    },
+    {
+      "index": 9,
+      "sahneId": "zaman_edatlari",
+      "lang": "tr",
+      "text": "Sadece yılda edat yoktur: 1990! Tarihte ise sıra sayısı söylenir: am ersten Mai, am dritten März; 20 ve üstünde -sten: am zwanzigsten.",
+      "startMs": 93005,
+      "endMs": 106218,
+      "startFrame": 2790,
+      "endFrame": 3187
+    },
+    {
+      "index": 10,
+      "sahneId": "tarih_ozet",
+      "lang": "tr",
+      "text": "Saat ve tarih sorarken Wie spät ist es?, Um wie viel Uhr? ve Wann hast du Geburtstag? kalıplarını kullan.",
+      "startMs": 106578,
+      "endMs": 115626,
+      "startFrame": 3197,
+      "endFrame": 3469
+    },
+    {
+      "index": 11,
+      "sahneId": "tarih_ozet",
+      "lang": "tr",
+      "text": "Özet: Sayıda önce birler sonra onlar, buçukta bir sonraki saat, saatte um, gün ve tarihte am, ayda im!",
+      "startMs": 115866,
+      "endMs": 128011,
+      "startFrame": 3476,
+      "endFrame": 3840
+    }
+  ]
+}

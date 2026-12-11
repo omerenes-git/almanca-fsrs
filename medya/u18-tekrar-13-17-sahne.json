@@ -1,0 +1,620 @@
+{
+  "surum": 3,
+  "id": "u18-tekrar-13-17",
+  "unite": "unite-18",
+  "sahneler": [
+    {
+      "id": "a2_zaman_cizgisi",
+      "baslik": "1. Zaman Haritası",
+      "altyaziBaslik": "A2'nin 3 Zamanı: Geçmiş, Şimdi/Kibar Kip ve Gelecek",
+      "ornekDe": "Gestern habe ich gelernt, morgen werde ich reisen.",
+      "startMs": 220,
+      "endMs": 24575,
+      "sablon": "zaman_cizgisi",
+      "veri": {
+        "ustBaslik": "Ünite 13–17: A2 Zaman ve Kip Ekseni",
+        "etiket": "Geçmiş · Şimdi · Gelecek",
+        "noktalar": [
+          {
+            "etiket": "Geçmiş (Perfekt / war·hatte)",
+            "ornekDe": "Ich habe gelernt. · Ich war müde.",
+            "konumYuzde": 18,
+            "rol": "warn",
+            "gosterMs": 5500
+          },
+          {
+            "etiket": "Şimdi & Hayal (Konj. II)",
+            "ornekDe": "Ich würde gern kommen.",
+            "konumYuzde": 50,
+            "rol": "acc",
+            "gosterMs": 13374
+          },
+          {
+            "etiket": "Gelecek (Präsens / werden)",
+            "ornekDe": "Ich werde fahren.",
+            "konumYuzde": 82,
+            "rol": "ok",
+            "gosterMs": 18200
+          }
+        ]
+      }
+    },
+    {
+      "id": "gecmis_tablo",
+      "baslik": "2. Geçmiş Özeti",
+      "altyaziBaslik": "Perfekt (haben/sein) ve Konuşma Präteritum Kontrolleri",
+      "ornekDe": "Ich bin nach Berlin gefahren, weil ich dort einen Termin hatte.",
+      "startMs": 24575,
+      "endMs": 51941,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Perfekt & Konuşma Präteritum Hızlı Haritası",
+        "etiket": "Ü13 · Ü14 · Ü16",
+        "sutunlar": [
+          "Yapı / Kural",
+          "Ne zaman?",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 25000,
+            "odakBasMs": 26500,
+            "odakBitMs": 33000,
+            "rol": "acc",
+            "hucreler": [
+              "Perfekt (haben / sein)",
+              "Olağan eylem → haben · Hareket/bleiben → sein",
+              "Ich bin nach Berlin gefahren."
+            ]
+          },
+          {
+            "gosterMs": 32500,
+            "odakBasMs": 33000,
+            "odakBitMs": 39500,
+            "rol": "warn",
+            "hucreler": [
+              "Partizip II (ge- yok)",
+              {
+                "metin": "be-/ver-/-ieren → ge- almaz!",
+                "rol": "warn"
+              },
+              "besucht · vergessen · telefoniert"
+            ]
+          },
+          {
+            "gosterMs": 39477,
+            "odakBasMs": 40000,
+            "odakBitMs": 51000,
+            "rol": "ok",
+            "hucreler": [
+              "Konuşma Präteritum",
+              {
+                "metin": "Sadece war · hatte · modal",
+                "rol": "ok"
+              },
+              "Ich konnte nicht kommen."
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 43000,
+          "rol": "ok",
+          "parcalar": [
+            {
+              "metin": "Kısa konuş: ",
+              "rol": "notr"
+            },
+            {
+              "metin": "Ich war müde · Ich hatte Fieber · Ich konnte nicht",
+              "rol": "ok"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tekrar_tuzak_tahmin",
+      "baslik": "3. Karma Tuzak",
+      "altyaziBaslik": "als vs wenn + bleiben Yardımcı Fiili Çifte Tahmini",
+      "ornekDe": "Als ich Kind war, bin ich in Istanbul geblieben.",
+      "startMs": 51941,
+      "endMs": 90052,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "İpucu 1: Geçmişte Tek Dönem → als",
+            "rol": "acc",
+            "gosterMs": 52500,
+            "parcalar": [
+              {
+                "metin": "Als ich Kind war, …",
+                "rol": "acc",
+                "altCizgi": true
+              }
+            ]
+          },
+          {
+            "baslik": "İpucu 2: bleiben İstisnası → sein",
+            "rol": "warn",
+            "gosterMs": 57500,
+            "parcalar": [
+              {
+                "metin": "ich ",
+                "rol": "notr"
+              },
+              {
+                "metin": "bin",
+                "rol": "warn",
+                "altCizgi": true
+              },
+              {
+                "metin": " geblieben",
+                "rol": "ok"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Karma Test: „Çocukken İstanbul'da kaldım“",
+          "secenekler": [
+            {
+              "id": "dogru",
+              "metin": "Als ich Kind war, bin ich in Istanbul geblieben."
+            },
+            {
+              "id": "yanlis",
+              "metin": "Wenn ich Kind war, habe ich in Istanbul geblieben."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Mükemmel!",
+          "dogruMesaj": "✓ Çifte doğru! Geçmişteki tek dönem için als, bleiben fiilinin Perfekt'inde de bin geblieben kullanılır!",
+          "yanlisDurum": "Çifte Tuzak!",
+          "yanlisMesaj": "✗ Çifte tuzak! Çocukluk tek dönem olduğu için als, bleiben ise daima sein yardımcısı alır.",
+          "kilitDurum": "Cevap: Als … bin geblieben",
+          "kilitMesaj": "Doğru cevap: Als ich Kind war, bin ich in Istanbul geblieben.",
+          "soruBasMs": 63288,
+          "geriSayimBasMs": 74534,
+          "geriSayimBitMs": 76084,
+          "cevapBasMs": 76084
+        }
+      }
+    },
+    {
+      "id": "kip_donusum",
+      "baslik": "4. Kip Dönüşümü",
+      "altyaziBaslik": "Aynı Cümleyi Şimdiki, Geçmiş ve İrreal Kiplere Çevirme",
+      "ornekDe": "Ich würde gern nach Berlin reisen.",
+      "startMs": 90052,
+      "endMs": 109875,
+      "sablon": "donusum",
+      "veri": {
+        "ustBaslik": "Tek Fikir → 3 Kip (Präsens → Perfekt → Konjunktiv II)",
+        "durumlar": [
+          {
+            "ms": 90052,
+            "etiket": "Präsens (Şimdi / Yakın Plan)",
+            "aciklama": "Yakın planlarda çekimli fiil 2. sıradadır.",
+            "parcalar": [
+              {
+                "id": "ozne",
+                "metin": "Ich",
+                "alt": "1 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "fiil",
+                "metin": "reise",
+                "alt": "2 · Präsens",
+                "rol": "acc"
+              },
+              {
+                "id": "yer",
+                "metin": "nach Berlin.",
+                "alt": "Yön",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "ms": 95500,
+            "etiket": "Perfekt (Hareket → sein + -t)",
+            "aciklama": "reisen hareket fiili olduğu için sein + gereist olarak tamamlanır.",
+            "parcalar": [
+              {
+                "id": "ozne",
+                "metin": "Ich",
+                "alt": "1 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "yard",
+                "metin": "bin",
+                "alt": "2 · sein",
+                "rol": "warn"
+              },
+              {
+                "id": "yer",
+                "metin": "nach Berlin",
+                "alt": "Yön",
+                "rol": "notr"
+              },
+              {
+                "id": "fiil",
+                "metin": "gereist.",
+                "alt": "SON · Partizip II",
+                "rol": "ok"
+              }
+            ]
+          },
+          {
+            "ms": 100790,
+            "etiket": "Konjunktiv II (Hayal / Kibar İstek)",
+            "aciklama": "würde 2. sıraya oturur, asıl fiil mastar olarak yeniden en sona uçar!",
+            "parcalar": [
+              {
+                "id": "ozne",
+                "metin": "Ich",
+                "alt": "1 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "yard",
+                "metin": "würde",
+                "alt": "2 · würde",
+                "rol": "acc"
+              },
+              {
+                "id": "yer",
+                "metin": "gern nach Berlin",
+                "alt": "Zarf + Yön",
+                "rol": "notr"
+              },
+              {
+                "id": "fiil",
+                "metin": "reisen.",
+                "alt": "SON · Infinitiv",
+                "rol": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tekrar_ozet",
+      "baslik": "5. Büyük Kontrol",
+      "altyaziBaslik": "Ünite 13–17 İçin 4 Altın Kontrol Sorusu",
+      "ornekDe": "Wenn ich Zeit hätte, würde ich dich besuchen.",
+      "startMs": 109875,
+      "endMs": 136979,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "1 & 2: Yardımcı & Präteritum",
+            "rol": "acc",
+            "gosterMs": 110500,
+            "parcalar": [
+              {
+                "metin": "Hareket/bleiben → ",
+                "rol": "notr"
+              },
+              {
+                "metin": "sein",
+                "rol": "warn"
+              },
+              {
+                "metin": " · Konuşmada ",
+                "rol": "notr"
+              },
+              {
+                "metin": "war/hatte/konnte",
+                "rol": "ok"
+              }
+            ]
+          },
+          {
+            "baslik": "3 & 4: Yan Cümle & Konjunktiv II",
+            "rol": "warn",
+            "gosterMs": 120000,
+            "parcalar": [
+              {
+                "metin": "wenn/als/weil → ",
+                "rol": "notr"
+              },
+              {
+                "metin": "fiil sonda",
+                "rol": "acc"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "Wenn + hätte, würde",
+                "rol": "warn"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "Ü13–17 ALTIN ÖZET",
+        "ozetGosterMs": 124809,
+        "ozetParcalar": [
+          {
+            "metin": "Zamanlar, yan cümleler ve kibar kip tamamlandı — ",
+            "rol": "notr"
+          },
+          {
+            "metin": "A2'nin ilk yarısı cepte!",
+            "rol": "ok"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "a2_zaman_cizgisi",
+      "lang": "tr",
+      "text": "Ünite 13'ten 17'ye kadar Almancanın üç büyük zaman ve kip eksenini kurduk! Geçmişte eylem anlatırken Perfekt, war, hatte ve modal fiillerde Präteritum seçtik.",
+      "startMs": 220,
+      "endMs": 13134,
+      "startFrame": 7,
+      "endFrame": 394
+    },
+    {
+      "index": 2,
+      "sahneId": "a2_zaman_cizgisi",
+      "lang": "tr",
+      "text": "Şimdi ve hayal dünyasında Konjunktiv II ile kibarlaştık; gelecek planlarında ise Präsens veya werden + mastarla yönümüzü çizdik.",
+      "startMs": 13374,
+      "endMs": 24215,
+      "startFrame": 401,
+      "endFrame": 726
+    },
+    {
+      "index": 3,
+      "sahneId": "gecmis_tablo",
+      "lang": "tr",
+      "text": "Perfekt'te hız testi: sıradan eylemlerde haben, hareket, durum değişimi, bleiben ve sein'da ise sein gelir! be-, ver- ve -ieren fiillerinde ge- olmadığını hatırla.",
+      "startMs": 24575,
+      "endMs": 39237,
+      "startFrame": 737,
+      "endFrame": 1177
+    },
+    {
+      "index": 4,
+      "sahneId": "gecmis_tablo",
+      "lang": "tr",
+      "text": "Konuşurken bin gewesen ya da habe gekonnt demek yerine hemen kısa Präteritum kullan: Ich war müde, ich hatte Fieber, ich konnte nicht kommen!",
+      "startMs": 39477,
+      "endMs": 51581,
+      "startFrame": 1184,
+      "endFrame": 1547
+    },
+    {
+      "index": 5,
+      "sahneId": "tekrar_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Şimdi Ünite 14 ve 15'i tek soruda birleştirelim! Hem geçmişteki tek bir dönem için doğru bağlacı seç, hem bleiben fiilinin doğru yardımcısını bul.",
+      "startMs": 51941,
+      "endMs": 63068,
+      "startFrame": 1558,
+      "endFrame": 1892
+    },
+    {
+      "index": 6,
+      "sahneId": "tekrar_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Soru: 'Çocukken İstanbul'da kaldım' hangisi? Als ich Kind war, bin ich in Istanbul geblieben mı, yoksa Wenn ich Kind war, habe ich geblieben mı? Düşün!",
+      "startMs": 63288,
+      "endMs": 74534,
+      "startFrame": 1899,
+      "endFrame": 2236
+    },
+    {
+      "index": 7,
+      "sahneId": "tekrar_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Harika! Doğru cevap: Als ich Kind war, bin ich in Istanbul geblieben! Geçmişte tek dönem olduğu için als, bleiben her zaman sein istediği için de bin geblieben seçilir.",
+      "startMs": 76084,
+      "endMs": 89692,
+      "startFrame": 2283,
+      "endFrame": 2691
+    },
+    {
+      "index": 8,
+      "sahneId": "kip_donusum",
+      "lang": "tr",
+      "text": "Tek bir fikri üç kipte görelim! Şimdiki/yakın plan: Ich reise nach Berlin. Tamamlanmış hareket: Ich bin nach Berlin gereist.",
+      "startMs": 90052,
+      "endMs": 100550,
+      "startFrame": 2702,
+      "endFrame": 3016
+    },
+    {
+      "index": 9,
+      "sahneId": "kip_donusum",
+      "lang": "tr",
+      "text": "Hayal ya da kibar istek olunca ise: Ich würde gern nach Berlin reisen! Ana fiil mastar olarak yeniden en sona uçtu.",
+      "startMs": 100790,
+      "endMs": 109515,
+      "startFrame": 3024,
+      "endFrame": 3285
+    },
+    {
+      "index": 10,
+      "sahneId": "tekrar_ozet",
+      "lang": "tr",
+      "text": "Konuşurken kendine şu dört soruyu sor: Hareket veya bleiben varsa sein seçtim mi? war/hatte/konnte kullandım mı? Yan cümlede fiili en sona attım mı?",
+      "startMs": 109875,
+      "endMs": 124569,
+      "startFrame": 3296,
+      "endFrame": 3737
+    },
+    {
+      "index": 11,
+      "sahneId": "tekrar_ozet",
+      "lang": "tr",
+      "text": "Son kontrol: kibar ricada Könnten/Hätten, hayalde Wenn + hätte/wäre + würde kurdun mu, A2'nin ilk yarısı cebinde demektir!",
+      "startMs": 124809,
+      "endMs": 136579,
+      "startFrame": 3744,
+      "endFrame": 4097
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "Ünite 13–17 Hızlı Zaman & Kip Kontrolü",
+    "aciklama": "Beş üniteden her birinin doğru kalıbını ve tuzak uyarısını karşılaştır; sonra Cümle Kur ile pekiştir.",
+    "gruplar": [
+      {
+        "etiket": "Ünite / Konu",
+        "secenekler": [
+          {
+            "id": "perf_h",
+            "etiket": "Ü13 Perfekt haben"
+          },
+          {
+            "id": "perf_s",
+            "etiket": "Ü14 Perfekt sein"
+          },
+          {
+            "id": "prat",
+            "etiket": "Ü16 Präteritum"
+          },
+          {
+            "id": "bag",
+            "etiket": "Ü15 Zaman Bağlacı"
+          },
+          {
+            "id": "konj",
+            "etiket": "Ü17 Konjunktiv II"
+          }
+        ]
+      },
+      {
+        "etiket": "Örnek Türü",
+        "secenekler": [
+          {
+            "id": "olumlu",
+            "etiket": "Doğru Kalıp"
+          },
+          {
+            "id": "tuzak",
+            "etiket": "Tuzağa Dikkat"
+          }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "perf_h|olumlu": {
+        "de": "Ich habe gestern viel gearbeitet.",
+        "vurgu": "gearbeitet",
+        "tr": "Dün çok çalıştım.",
+        "kural": "-t gövde: ge- + çalış + -et."
+      },
+      "perf_h|tuzak": {
+        "de": "Wir haben Berlin besucht.",
+        "vurgu": "besucht",
+        "tr": "Berlin'i ziyaret ettik.",
+        "kural": "be-/ver-/-ieren fiillerinde ge- YOK!"
+      },
+      "perf_s|olumlu": {
+        "de": "Ich bin früh aufgestanden.",
+        "vurgu": "aufgestanden",
+        "tr": "Erken kalktım.",
+        "kural": "Hareket/uyanma → sein + auf-ge-standen."
+      },
+      "perf_s|tuzak": {
+        "de": "Ich bin zu Hause geblieben.",
+        "vurgu": "bin",
+        "tr": "Evde kaldım.",
+        "kural": "bleiben ve sein hareket olmadan da sein alır!"
+      },
+      "prat|olumlu": {
+        "de": "Ich konnte gestern nicht kommen.",
+        "vurgu": "konnte",
+        "tr": "Dün gelemedim.",
+        "kural": "Konuşmada war, hatte ve modal Präteritum kullanılır."
+      },
+      "prat|tuzak": {
+        "de": "Ich habe arbeiten müssen.",
+        "vurgu": "müssen",
+        "tr": "Çalışmak zorunda kaldım.",
+        "kural": "Perfekt'te çift mastar gelir (gemusst YOK)."
+      },
+      "bag|olumlu": {
+        "de": "Als ich klein war, wohnte ich in Bursa.",
+        "vurgu": "Als",
+        "tr": "Küçükken Bursa'da yaşardım.",
+        "kural": "Geçmişte tek olay/dönem → als + fiil sonda."
+      },
+      "bag|tuzak": {
+        "de": "Ich habe vor, bald umzuziehen.",
+        "vurgu": "umzuziehen",
+        "tr": "Yakında taşınmayı planlıyorum.",
+        "kural": "Ayrılabilir fiilde zu ortada birleşik yazılır."
+      },
+      "konj|olumlu": {
+        "de": "Könnten Sie mir bitte helfen?",
+        "vurgu": "Könnten",
+        "tr": "Bana yardım edebilir misiniz?",
+        "kural": "Kibar rica için können yerine könnten kullanılır."
+      },
+      "konj|tuzak": {
+        "de": "Wenn ich Zeit hätte, würde ich reisen.",
+        "vurgu": "hätte",
+        "tr": "Vaktim olsa seyahat ederdim.",
+        "kural": "haben/sein/modal'da würde eklenmez (würde haben YANLIŞ)."
+      }
+    },
+    "cumleKur": [
+      {
+        "tr": "Çocukken İzmir'de yaşardım.",
+        "kelimeler": [
+          "Als",
+          "ich",
+          "klein",
+          "war,",
+          "wohnte",
+          "ich",
+          "in",
+          "Izmir."
+        ],
+        "kural": "Geçmişte tek dönem → als + fiil sonda (war)."
+      },
+      {
+        "tr": "Dün evde kaldım. (Perfekt)",
+        "kelimeler": [
+          "Gestern",
+          "bin",
+          "ich",
+          "zu",
+          "Hause",
+          "geblieben."
+        ],
+        "kural": "bleiben fiili her zaman sein yardımcısıyla kurulur."
+      },
+      {
+        "tr": "Vaktim olsa Berlin'e giderdim.",
+        "kelimeler": [
+          "Wenn",
+          "ich",
+          "Zeit",
+          "hätte,",
+          "würde",
+          "ich",
+          "nach",
+          "Berlin",
+          "fahren."
+        ],
+        "kural": "Wenn + hätte sonda; virgülden sonra würde hemen başa gelir."
+      }
+    ]
+  }
+}

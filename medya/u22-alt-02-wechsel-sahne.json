@@ -1,0 +1,256 @@
+{
+  "surum": 3,
+  "id": "u22-alt-02-wechsel",
+  "unite": "unite-22",
+  "sahneler": [
+    {
+      "id": "dokuz_edat",
+      "baslik": "1. 9 Edat & Kısaltma",
+      "altyaziBaslik": "in · an · auf · vor · hinter · neben · über · unter · zwischen",
+      "ornekDe": "Wir wohnen in der Stadt.",
+      "startMs": 220,
+      "endMs": 27046,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "9 İki Yönlü Edat (Wechselpräpositionen)",
+        "etiket": "Wo? Dat · Wohin? Akk",
+        "sutunlar": ["Edat Grubu", "Wo? (Dativ)", "Wohin? (Akkusativ)"],
+        "satirlar": [
+          {
+            "gosterMs": 600,
+            "odakBasMs": 1200,
+            "odakBitMs": 8500,
+            "rol": "acc",
+            "hucreler": [
+              "in · an · auf",
+              { "metin": "in der Stadt · am Tisch", "rol": "acc" },
+              { "metin": "in die Stadt · ans Fenster", "rol": "warn" }
+            ]
+          },
+          {
+            "gosterMs": 5000,
+            "odakBasMs": 8500,
+            "odakBitMs": 15648,
+            "rol": "warn",
+            "hucreler": [
+              "vor · hinter · neben",
+              "vor dem Haus · neben dem Stuhl",
+              "vor das Haus · neben den Stuhl"
+            ]
+          },
+          {
+            "gosterMs": 9500,
+            "odakBasMs": 15888,
+            "odakBitMs": 26686,
+            "rol": "ok",
+            "hucreler": [
+              "über · unter · zwischen",
+              "unter dem Bett · zwischen den Stühlen",
+              "über das Bett · zwischen die Stühle"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 15888,
+          "rol": "ok",
+          "parcalar": [
+            { "metin": "Bitişikler: ", "rol": "notr" },
+            { "metin": "im (in dem) · am (an dem)", "rol": "acc" },
+            { "metin": " · ", "rol": "notr" },
+            { "metin": "ins (in das) · ans · aufs", "rol": "warn" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wo_wohin_kopru",
+      "baslik": "2. Wo? vs Wohin?",
+      "altyaziBaslik": "Wo? (Sabit Konum → Dativ) · Wohin? (Hareket → Akkusativ)",
+      "ornekDe": "Ich gehe in den Garten.",
+      "startMs": 27046,
+      "endMs": 45735,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "Tek Karar Anahtarı: Sabit Konum vs Hareket",
+        "etiket": "Wo? vs Wohin?",
+        "trParca": "Bahçenin",
+        "trFiil": "içinde mi? / içine doğru mu?",
+        "slotlar": [
+          { "metin": "Wo? → Dativ", "alt": "Sabit konum", "rol": "acc", "gosterMs": 27500, "odakBitMs": 33500 },
+          { "metin": "im Garten", "alt": "in + dem (eril)", "rol": "acc", "gosterMs": 32500, "odakBitMs": 36700 },
+          { "metin": "Wohin? → Akk", "alt": "Yön / hareket", "rol": "warn", "gosterMs": 36940, "odakBitMs": 41500 },
+          { "metin": "in den Garten", "alt": "in + den (eril)", "rol": "ok", "gosterMs": 41000, "odakBitMs": 45375 }
+        ],
+        "parantezBaslik": "Wo? = Dativ (dem/der/den+-n) · Wohin? = Akkusativ (den/die/das)",
+        "parantezBasMs": 39000,
+        "parantezBitMs": 45000
+      }
+    },
+    {
+      "id": "wechsel_tahmin",
+      "baslik": "3. Duvar Tuzağı",
+      "altyaziBaslik": "Asılı Durmak = Wo? (an der Wand) · Asmak = Wohin? (an die Wand)",
+      "ornekDe": "Das Bild hängt an der Wand.",
+      "startMs": 45735,
+      "endMs": 73246,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Wo? (Asılı Duruyor → Dativ)",
+            "rol": "acc",
+            "gosterMs": 46100,
+            "parcalar": [
+              { "metin": "Das Bild hängt an ", "rol": "notr" },
+              { "metin": "der", "rol": "acc", "altCizgi": true },
+              { "metin": " Wand.", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "Wohin? (Duvardan Duvara Asma → Akk)",
+            "rol": "warn",
+            "gosterMs": 49500,
+            "parcalar": [
+              { "metin": "Ich hänge das Bild an ", "rol": "notr" },
+              { "metin": "die", "rol": "warn", "altCizgi": true },
+              { "metin": " Wand.", "rol": "notr" }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Resim duvarda asılı duruyor“ (die Wand)",
+          "secenekler": [
+            { "id": "dogru", "metin": "Das Bild hängt an der Wand." },
+            { "id": "yanlis", "metin": "Das Bild hängt an die Wand." }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Resim duvarda sabit durduğu (Wo?) için die Wand Dativ'de der Wand olur.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! an die Wand yalnız asma hareketi (Wohin?) içindir; dururken an der Wand.",
+          "kilitDurum": "Cevap: an der Wand",
+          "kilitMesaj": "Doğru cevap: Das Bild hängt an der Wand. (Wo? → Dativ)",
+          "soruBasMs": 53328,
+          "geriSayimBasMs": 62680,
+          "geriSayimBitMs": 64230,
+          "cevapBasMs": 64230
+        }
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "dokuz_edat",
+      "lang": "tr",
+      "text": "in, an, auf, vor, hinter, neben, über, unter, zwischen — bu dokuz edat hem Dativ hem Akkusativ alır.",
+      "startMs": 220,
+      "endMs": 15648,
+      "startFrame": 7,
+      "endFrame": 469
+    },
+    {
+      "index": 2,
+      "sahneId": "dokuz_edat",
+      "lang": "tr",
+      "text": "Sık görülen bitişik formlar: Dativ'de im ve am; Akkusativ'de ise ins, ans ve aufs kullanılır.",
+      "startMs": 15888,
+      "endMs": 26686,
+      "startFrame": 477,
+      "endFrame": 801
+    },
+    {
+      "index": 3,
+      "sahneId": "wo_wohin_kopru",
+      "lang": "tr",
+      "text": "Hâl seçiminin tek anahtarı vardır: yer sabitse Wo? sorusunu sor ve Dativ kullan: im Garten, vor dem Haus.",
+      "startMs": 27046,
+      "endMs": 36700,
+      "startFrame": 811,
+      "endFrame": 1101
+    },
+    {
+      "index": 4,
+      "sahneId": "wo_wohin_kopru",
+      "lang": "tr",
+      "text": "Bir yere yönelme veya hareket varsa Wohin? sor ve Akkusativ seç: in den Garten, vor das Haus!",
+      "startMs": 36940,
+      "endMs": 45375,
+      "startFrame": 1108,
+      "endFrame": 1361
+    },
+    {
+      "index": 5,
+      "sahneId": "wechsel_tahmin",
+      "lang": "tr",
+      "text": "Şimdi iki durumu ayırt edelim: resim duvara doğru asılmıyor, zaten duvarda sabit duruyor!",
+      "startMs": 45735,
+      "endMs": 53108,
+      "startFrame": 1372,
+      "endFrame": 1593
+    },
+    {
+      "index": 6,
+      "sahneId": "wechsel_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Resim duvarda asılı duruyor' hangisi doğru? Das Bild hängt an der Wand mı, an die Wand mı? Düşün!",
+      "startMs": 53328,
+      "endMs": 62680,
+      "startFrame": 1600,
+      "endFrame": 1880
+    },
+    {
+      "index": 7,
+      "sahneId": "wechsel_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: an der Wand! Sabit konum Wo? olduğu için die Wand Dativ'de der Wand olur.",
+      "startMs": 64230,
+      "endMs": 72846,
+      "startFrame": 1927,
+      "endFrame": 2185
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "Wechselpräposition Wo? (Dativ) ↔ Wohin? (Akkusativ) Dönüştürücü",
+    "aciklama": "Soru yönünü (Wo? / Wohin?) ve nesneyi seç; artikelin ve bitişik formun nasıl değiştiğini izle.",
+    "gruplar": [
+      {
+        "etiket": "Soru",
+        "secenekler": [
+          { "id": "wo", "etiket": "Wo? (Konum · Dativ)" },
+          { "id": "wohin", "etiket": "Wohin? (Hareket · Akk)" }
+        ]
+      },
+      {
+        "etiket": "Yer",
+        "secenekler": [
+          { "id": "tisch", "etiket": "auf + der Tisch (eril)" },
+          { "id": "wand", "etiket": "an + die Wand (dişil)" },
+          { "id": "sofa", "etiket": "vor + das Sofa (nötr)" }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "wo|tisch": { "art": "der", "de": "Die Katze sitzt auf dem Tisch.", "vurgu": "auf dem", "tr": "Kedi masanın üstünde oturuyor.", "kural": "Wo? → Dativ eril: der Tisch → dem Tisch." },
+      "wohin|tisch": { "art": "der", "de": "Die Katze springt auf den Tisch.", "vurgu": "auf den", "tr": "Kedi masanın üstüne sıçrıyor.", "kural": "Wohin? → Akkusativ eril: der Tisch → den Tisch." },
+      "wo|wand": { "art": "die", "de": "Das Bild hängt an der Wand.", "vurgu": "an der", "tr": "Resim duvarda asılı duruyor.", "kural": "Wo? → Dativ dişil: die Wand → der Wand." },
+      "wohin|wand": { "art": "die", "de": "Ich hänge das Bild an die Wand.", "vurgu": "an die", "tr": "Resmi duvara asıyorum.", "kural": "Wohin? → Akkusativ dişil: die Wand → die Wand." },
+      "wo|sofa": { "art": "das", "de": "Der Teppich liegt vor dem Sofa.", "vurgu": "vor dem", "tr": "Halı kanepenin önünde duruyor.", "kural": "Wo? → Dativ nötr: das Sofa → dem Sofa." },
+      "wohin|sofa": { "art": "das", "de": "Leg den Teppich vor das Sofa!", "vurgu": "vor das", "tr": "Halıyı kanepenin önüne ser!", "kural": "Wohin? → Akkusativ nötr: das Sofa → das Sofa." }
+    },
+    "cumleKur": [
+      {
+        "tr": "Resim duvarda asılı duruyor.",
+        "kelimeler": ["Das", "Bild", "hängt", "an", "der", "Wand."],
+        "kural": "Sabit konum (Wo?) → an + Dativ: der Wand."
+      },
+      {
+        "tr": "Bahçeye gidiyorum.",
+        "kelimeler": ["Ich", "gehe", "in", "den", "Garten."],
+        "kural": "Hareket (Wohin?) → in + Akkusativ eril: den Garten."
+      }
+    ]
+  }
+}

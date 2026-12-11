@@ -1,0 +1,293 @@
+{
+  "id": "u05-ev-yasam",
+  "unite": "unite-05",
+  "baslik": "Ev ve Yaşam Alanı: es gibt, Akkusativ ve Konum + Dativ",
+  "fps": 30,
+  "motor": "gemini-2.5-pro-preview-tts/Zephyr",
+  "totalMs": 115538,
+  "durationInFrames": 3467,
+  "sahneler": [
+    {
+      "id": "akkusativ_matris",
+      "baslik": "1. Akkusativ",
+      "altyaziBaslik": "Akkusativ (-i Hâli): Yalnızca Eril Değişir",
+      "ornekDe": "Ich habe einen Tisch.",
+      "startMs": 220,
+      "endMs": 20797,
+      "startFrame": 7,
+      "endFrame": 624,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "akkusativ_matris",
+          "lang": "tr",
+          "text": "Almancada fiilin doğrudan etkilediği nesne Akkusativ olur. İyi haber: dört cinsiyetten yalnızca eril değişir!",
+          "startMs": 220,
+          "endMs": 9103,
+          "startFrame": 7,
+          "endFrame": 273
+        },
+        {
+          "index": 2,
+          "sahneId": "akkusativ_matris",
+          "lang": "tr",
+          "text": "Eril der → den, ein → einen, kein → keinen olur: Ich habe einen Tisch. Dişil die, nötr das ve çoğul hiç değişmez: eine Lampe, ein Bett!",
+          "startMs": 9343,
+          "endMs": 20437,
+          "startFrame": 280,
+          "endFrame": 613
+        }
+      ]
+    },
+    {
+      "id": "es_gibt_sandvic",
+      "baslik": "2. es gibt",
+      "altyaziBaslik": "es gibt + Akkusativ ve Soru Formu",
+      "ornekDe": "Es gibt einen Balkon.",
+      "startMs": 20797,
+      "endMs": 40905,
+      "startFrame": 624,
+      "endFrame": 1227,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "es_gibt_sandvic",
+          "lang": "tr",
+          "text": "Türkçedeki 'var' için ev anlatırken es gibt kullanılır ve ardından her zaman Akkusativ gelir: Es gibt einen Tisch, eine Küche, ein Bad!",
+          "startMs": 20797,
+          "endMs": 30986,
+          "startFrame": 624,
+          "endFrame": 930
+        },
+        {
+          "index": 4,
+          "sahneId": "es_gibt_sandvic",
+          "lang": "tr",
+          "text": "Olumsuzda keinen: Es gibt keinen Balkon. Soruda ise fiil başa geçer: Gibt es einen Aufzug?",
+          "startMs": 31226,
+          "endMs": 40545,
+          "startFrame": 937,
+          "endFrame": 1216
+        }
+      ]
+    },
+    {
+      "id": "akk_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "Eril Akkusativ Tuzağı ve Aktif Tahmin",
+      "ornekDe": "Es gibt einen Balkon.",
+      "startMs": 40905,
+      "endMs": 69892,
+      "startFrame": 1227,
+      "endFrame": 2097,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "akk_tahmin",
+          "lang": "tr",
+          "text": "En sık yapılan hata, eril nesnede der veya ein demeye devam etmektir. haben ve es gibt her zaman Akkusativ ister!",
+          "startMs": 40905,
+          "endMs": 49020,
+          "startFrame": 1227,
+          "endFrame": 1471
+        },
+        {
+          "index": 6,
+          "sahneId": "akk_tahmin",
+          "lang": "tr",
+          "text": "Test edelim: der Balkon eril bir isimdir. 'Bir balkon var' derken hangisi doğru? Es gibt ein Balkon mı, yoksa Es gibt einen Balkon mı? Düşün!",
+          "startMs": 49240,
+          "endMs": 60197,
+          "startFrame": 1477,
+          "endFrame": 1806
+        },
+        {
+          "index": 7,
+          "sahneId": "akk_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Es gibt einen Balkon! Eril isim Akkusativ'de her zaman -en alır: einen Balkon!",
+          "startMs": 61747,
+          "endMs": 69532,
+          "startFrame": 1852,
+          "endFrame": 2086
+        }
+      ]
+    },
+    {
+      "id": "konum_dativ",
+      "baslik": "4. Wo + Dativ",
+      "altyaziBaslik": "Konum Edatları + Dativ (auf dem / an der / zwischen den)",
+      "ornekDe": "Die Vase ist auf dem Tisch.",
+      "startMs": 69892,
+      "endMs": 94271,
+      "startFrame": 2097,
+      "endFrame": 2828,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "konum_dativ",
+          "lang": "tr",
+          "text": "Eşyaların yerini söylerken Wo? sorusuna Dativ ile cevap verilir: der ve das dem olur — auf dem Tisch, unter dem Bett, im Schrank.",
+          "startMs": 69892,
+          "endMs": 82061,
+          "startFrame": 2097,
+          "endFrame": 2462
+        },
+        {
+          "index": 9,
+          "sahneId": "konum_dativ",
+          "lang": "tr",
+          "text": "Dişil die, der olur: an der Wand, neben der Tür! Çoğulda ise den gelir ve isme -n eklenir: zwischen den Stühlen!",
+          "startMs": 82301,
+          "endMs": 93911,
+          "startFrame": 2469,
+          "endFrame": 2817
+        }
+      ]
+    },
+    {
+      "id": "ev_sifat_ozet",
+      "baslik": "5. Sıfat & Özet",
+      "altyaziBaslik": "Yüklem Sıfatları (Değişmez) ve Altın Özet",
+      "ornekDe": "Die Wohnung ist groß und hell.",
+      "startMs": 94271,
+      "endMs": 115538,
+      "startFrame": 2828,
+      "endFrame": 3467,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "ev_sifat_ozet",
+          "lang": "tr",
+          "text": "Evi tarif ederken yüklem sonundaki sıfat hiç çekilmez: Die Wohnung ist groß und hell; Die Miete ist günstig!",
+          "startMs": 94271,
+          "endMs": 104126,
+          "startFrame": 2828,
+          "endFrame": 3124
+        },
+        {
+          "index": 11,
+          "sahneId": "ev_sifat_ozet",
+          "lang": "tr",
+          "text": "Özet: es gibt ve haben ile eril Akkusativ einen olur, konum edatları Dativ alır, yüklemdeki sıfat hiç değişmez!",
+          "startMs": 104366,
+          "endMs": 115138,
+          "startFrame": 3131,
+          "endFrame": 3454
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "akkusativ_matris",
+      "lang": "tr",
+      "text": "Almancada fiilin doğrudan etkilediği nesne Akkusativ olur. İyi haber: dört cinsiyetten yalnızca eril değişir!",
+      "startMs": 220,
+      "endMs": 9103,
+      "startFrame": 7,
+      "endFrame": 273
+    },
+    {
+      "index": 2,
+      "sahneId": "akkusativ_matris",
+      "lang": "tr",
+      "text": "Eril der → den, ein → einen, kein → keinen olur: Ich habe einen Tisch. Dişil die, nötr das ve çoğul hiç değişmez: eine Lampe, ein Bett!",
+      "startMs": 9343,
+      "endMs": 20437,
+      "startFrame": 280,
+      "endFrame": 613
+    },
+    {
+      "index": 3,
+      "sahneId": "es_gibt_sandvic",
+      "lang": "tr",
+      "text": "Türkçedeki 'var' için ev anlatırken es gibt kullanılır ve ardından her zaman Akkusativ gelir: Es gibt einen Tisch, eine Küche, ein Bad!",
+      "startMs": 20797,
+      "endMs": 30986,
+      "startFrame": 624,
+      "endFrame": 930
+    },
+    {
+      "index": 4,
+      "sahneId": "es_gibt_sandvic",
+      "lang": "tr",
+      "text": "Olumsuzda keinen: Es gibt keinen Balkon. Soruda ise fiil başa geçer: Gibt es einen Aufzug?",
+      "startMs": 31226,
+      "endMs": 40545,
+      "startFrame": 937,
+      "endFrame": 1216
+    },
+    {
+      "index": 5,
+      "sahneId": "akk_tahmin",
+      "lang": "tr",
+      "text": "En sık yapılan hata, eril nesnede der veya ein demeye devam etmektir. haben ve es gibt her zaman Akkusativ ister!",
+      "startMs": 40905,
+      "endMs": 49020,
+      "startFrame": 1227,
+      "endFrame": 1471
+    },
+    {
+      "index": 6,
+      "sahneId": "akk_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: der Balkon eril bir isimdir. 'Bir balkon var' derken hangisi doğru? Es gibt ein Balkon mı, yoksa Es gibt einen Balkon mı? Düşün!",
+      "startMs": 49240,
+      "endMs": 60197,
+      "startFrame": 1477,
+      "endFrame": 1806
+    },
+    {
+      "index": 7,
+      "sahneId": "akk_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Es gibt einen Balkon! Eril isim Akkusativ'de her zaman -en alır: einen Balkon!",
+      "startMs": 61747,
+      "endMs": 69532,
+      "startFrame": 1852,
+      "endFrame": 2086
+    },
+    {
+      "index": 8,
+      "sahneId": "konum_dativ",
+      "lang": "tr",
+      "text": "Eşyaların yerini söylerken Wo? sorusuna Dativ ile cevap verilir: der ve das dem olur — auf dem Tisch, unter dem Bett, im Schrank.",
+      "startMs": 69892,
+      "endMs": 82061,
+      "startFrame": 2097,
+      "endFrame": 2462
+    },
+    {
+      "index": 9,
+      "sahneId": "konum_dativ",
+      "lang": "tr",
+      "text": "Dişil die, der olur: an der Wand, neben der Tür! Çoğulda ise den gelir ve isme -n eklenir: zwischen den Stühlen!",
+      "startMs": 82301,
+      "endMs": 93911,
+      "startFrame": 2469,
+      "endFrame": 2817
+    },
+    {
+      "index": 10,
+      "sahneId": "ev_sifat_ozet",
+      "lang": "tr",
+      "text": "Evi tarif ederken yüklem sonundaki sıfat hiç çekilmez: Die Wohnung ist groß und hell; Die Miete ist günstig!",
+      "startMs": 94271,
+      "endMs": 104126,
+      "startFrame": 2828,
+      "endFrame": 3124
+    },
+    {
+      "index": 11,
+      "sahneId": "ev_sifat_ozet",
+      "lang": "tr",
+      "text": "Özet: es gibt ve haben ile eril Akkusativ einen olur, konum edatları Dativ alır, yüklemdeki sıfat hiç değişmez!",
+      "startMs": 104366,
+      "endMs": 115138,
+      "startFrame": 3131,
+      "endFrame": 3454
+    }
+  ]
+}

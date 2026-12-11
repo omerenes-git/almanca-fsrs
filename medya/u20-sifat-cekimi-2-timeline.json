@@ -1,0 +1,293 @@
+{
+  "id": "u20-sifat-cekimi-2",
+  "unite": "unite-20",
+  "baslik": "Sıfat Çekimi II: ein / kein / mein ve Artikelsiz",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 147069,
+  "durationInFrames": 4413,
+  "sahneler": [
+    {
+      "id": "uc_yildiz_kopru",
+      "baslik": "1. 3 Yıldızlı Nokta",
+      "altyaziBaslik": "ein Eksiz Kalınca Sıfat Cinsiyet Görevini Devralır (-er / -es)",
+      "ornekDe": "Ein netter Mann hilft uns.",
+      "startMs": 220,
+      "endMs": 25859,
+      "startFrame": 7,
+      "endFrame": 776,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "uc_yildiz_kopru",
+          "lang": "tr",
+          "text": "Belirsiz artikel ein, eril ve nötrde aynı görünür ve cinsiyeti belli etmez. Bu yüzden Almanca bu üç zayıf noktada cinsiyet ekini sıfata yükler!",
+          "startMs": 220,
+          "endMs": 11212,
+          "startFrame": 7,
+          "endFrame": 336
+        },
+        {
+          "index": 2,
+          "sahneId": "uc_yildiz_kopru",
+          "lang": "tr",
+          "text": "Eril Nominativ'de sıfat der'in sonundan -er alır: ein netter Mann! Nötr Nominativ ve Akkusativ'de ise das'ın -s'sini taşır ve -es olur: ein kleines Kind.",
+          "startMs": 11452,
+          "endMs": 25499,
+          "startFrame": 344,
+          "endFrame": 765
+        }
+      ]
+    },
+    {
+      "id": "ein_tablo",
+      "baslik": "2. ein / kein Tablosu",
+      "altyaziBaslik": "ein, kein ve İyeliklerde Karma Çekim (3 Yıldız vs -en)",
+      "ornekDe": "Ich habe einen netten Kollegen.",
+      "startMs": 25859,
+      "endMs": 58104,
+      "startFrame": 776,
+      "endFrame": 1743,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "ein_tablo",
+          "lang": "tr",
+          "text": "ein, kein ve mein aynı gruptadır! Tabloda yalnız üç yıldızlı nokta -er ve -es alır, dişil Nominativ ve Akkusativ yine -e kalır: eine nette Frau.",
+          "startMs": 25859,
+          "endMs": 41574,
+          "startFrame": 776,
+          "endFrame": 1247
+        },
+        {
+          "index": 4,
+          "sahneId": "ein_tablo",
+          "lang": "tr",
+          "text": "Diğer tüm yerler — eril Akkusativ einen, tüm Dativ'ler ve keine ile meine çoğulları — istisnasız -en olur: in einem alten Haus, meine alten Freunde.",
+          "startMs": 41814,
+          "endMs": 57744,
+          "startFrame": 1254,
+          "endFrame": 1732
+        }
+      ]
+    },
+    {
+      "id": "ein_tuzak_tahmin",
+      "baslik": "3. Nötr Akk Tuzağı",
+      "altyaziBaslik": "ein + nötr Akkusativ: -e değil -es! (ein kleines Kind)",
+      "ornekDe": "Ich sehe ein kleines Kind.",
+      "startMs": 58104,
+      "endMs": 93790,
+      "startFrame": 1743,
+      "endFrame": 2814,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "ein_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Belirli artikelde das kleine Kind derken ek -e idi. Ama ein cinsiyeti göstermediği için ein ile aynı ek kullanılmaz!",
+          "startMs": 58104,
+          "endMs": 69455,
+          "startFrame": 1743,
+          "endFrame": 2084
+        },
+        {
+          "index": 6,
+          "sahneId": "ein_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Hadi seç: 'Küçük bir çocuk görüyorum' derken hangisi doğru? Ich sehe ein kleines Kind mı, yoksa Ich sehe ein kleine Kind mı? Düşün!",
+          "startMs": 69675,
+          "endMs": 81026,
+          "startFrame": 2090,
+          "endFrame": 2431
+        },
+        {
+          "index": 7,
+          "sahneId": "ein_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Ich sehe ein kleines Kind! Nötr Akkusativ'de ein eksiz olduğu için sıfat -es ekiyle das işaretini sırtlanır.",
+          "startMs": 82576,
+          "endMs": 93430,
+          "startFrame": 2477,
+          "endFrame": 2803
+        }
+      ]
+    },
+    {
+      "id": "komparativ_sandvic",
+      "baslik": "4. Komparativ Önü",
+      "altyaziBaslik": "İsim Önünde Komparativ ve Superlativ Çekim Eki Alır",
+      "ornekDe": "Das ist der beste Weg zum Bahnhof.",
+      "startMs": 93790,
+      "endMs": 118207,
+      "startFrame": 2814,
+      "endFrame": 3546,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "komparativ_sandvic",
+          "lang": "tr",
+          "text": "Komparativ ve Superlativ bir ismin önüne geldiğinde ikili ek alır: önce derece eki, sonra hâl eki! größer + e → eine größere Wohnung.",
+          "startMs": 93790,
+          "endMs": 106286,
+          "startFrame": 2814,
+          "endFrame": 3189
+        },
+        {
+          "index": 9,
+          "sahneId": "komparativ_sandvic",
+          "lang": "tr",
+          "text": "Superlativ'de de am besten yalnız isimsizdir; isim önünde normal çekim eki gelir: Das ist der beste Weg zum Bahnhof, ein günstigeres Angebot!",
+          "startMs": 106526,
+          "endMs": 117847,
+          "startFrame": 3196,
+          "endFrame": 3535
+        }
+      ]
+    },
+    {
+      "id": "sifat2_ozet",
+      "baslik": "5. Artikelsiz & Özet",
+      "altyaziBaslik": "Artikelsiz Güçlü Çekim, welcher / was für ein ve Gösterme Zamiri",
+      "ornekDe": "Ich esse Suppe mit frischem Brot.",
+      "startMs": 118207,
+      "endMs": 147069,
+      "startFrame": 3546,
+      "endFrame": 4413,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "sifat2_ozet",
+          "lang": "tr",
+          "text": "Önde hiç artikel yoksa sıfat artikellerin ekini birebir taşır: frische Milch, kalten Tee, mit frischem Brot! Ayrıca hangi anlamında welcher, nasıl bir anlamında was für ein sorarız.",
+          "startMs": 118207,
+          "endMs": 133644,
+          "startFrame": 3546,
+          "endFrame": 4009
+        },
+        {
+          "index": 11,
+          "sahneId": "sifat2_ozet",
+          "lang": "tr",
+          "text": "Özet: ein grubunda üç yıldızlı -er/-es/-es ve dişil -e dışında kalan her yer -en! Çoğul Dativ zamirinin mit denen olduğunu da unutma.",
+          "startMs": 133884,
+          "endMs": 146669,
+          "startFrame": 4017,
+          "endFrame": 4400
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "uc_yildiz_kopru",
+      "lang": "tr",
+      "text": "Belirsiz artikel ein, eril ve nötrde aynı görünür ve cinsiyeti belli etmez. Bu yüzden Almanca bu üç zayıf noktada cinsiyet ekini sıfata yükler!",
+      "startMs": 220,
+      "endMs": 11212,
+      "startFrame": 7,
+      "endFrame": 336
+    },
+    {
+      "index": 2,
+      "sahneId": "uc_yildiz_kopru",
+      "lang": "tr",
+      "text": "Eril Nominativ'de sıfat der'in sonundan -er alır: ein netter Mann! Nötr Nominativ ve Akkusativ'de ise das'ın -s'sini taşır ve -es olur: ein kleines Kind.",
+      "startMs": 11452,
+      "endMs": 25499,
+      "startFrame": 344,
+      "endFrame": 765
+    },
+    {
+      "index": 3,
+      "sahneId": "ein_tablo",
+      "lang": "tr",
+      "text": "ein, kein ve mein aynı gruptadır! Tabloda yalnız üç yıldızlı nokta -er ve -es alır, dişil Nominativ ve Akkusativ yine -e kalır: eine nette Frau.",
+      "startMs": 25859,
+      "endMs": 41574,
+      "startFrame": 776,
+      "endFrame": 1247
+    },
+    {
+      "index": 4,
+      "sahneId": "ein_tablo",
+      "lang": "tr",
+      "text": "Diğer tüm yerler — eril Akkusativ einen, tüm Dativ'ler ve keine ile meine çoğulları — istisnasız -en olur: in einem alten Haus, meine alten Freunde.",
+      "startMs": 41814,
+      "endMs": 57744,
+      "startFrame": 1254,
+      "endFrame": 1732
+    },
+    {
+      "index": 5,
+      "sahneId": "ein_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Belirli artikelde das kleine Kind derken ek -e idi. Ama ein cinsiyeti göstermediği için ein ile aynı ek kullanılmaz!",
+      "startMs": 58104,
+      "endMs": 69455,
+      "startFrame": 1743,
+      "endFrame": 2084
+    },
+    {
+      "index": 6,
+      "sahneId": "ein_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Hadi seç: 'Küçük bir çocuk görüyorum' derken hangisi doğru? Ich sehe ein kleines Kind mı, yoksa Ich sehe ein kleine Kind mı? Düşün!",
+      "startMs": 69675,
+      "endMs": 81026,
+      "startFrame": 2090,
+      "endFrame": 2431
+    },
+    {
+      "index": 7,
+      "sahneId": "ein_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich sehe ein kleines Kind! Nötr Akkusativ'de ein eksiz olduğu için sıfat -es ekiyle das işaretini sırtlanır.",
+      "startMs": 82576,
+      "endMs": 93430,
+      "startFrame": 2477,
+      "endFrame": 2803
+    },
+    {
+      "index": 8,
+      "sahneId": "komparativ_sandvic",
+      "lang": "tr",
+      "text": "Komparativ ve Superlativ bir ismin önüne geldiğinde ikili ek alır: önce derece eki, sonra hâl eki! größer + e → eine größere Wohnung.",
+      "startMs": 93790,
+      "endMs": 106286,
+      "startFrame": 2814,
+      "endFrame": 3189
+    },
+    {
+      "index": 9,
+      "sahneId": "komparativ_sandvic",
+      "lang": "tr",
+      "text": "Superlativ'de de am besten yalnız isimsizdir; isim önünde normal çekim eki gelir: Das ist der beste Weg zum Bahnhof, ein günstigeres Angebot!",
+      "startMs": 106526,
+      "endMs": 117847,
+      "startFrame": 3196,
+      "endFrame": 3535
+    },
+    {
+      "index": 10,
+      "sahneId": "sifat2_ozet",
+      "lang": "tr",
+      "text": "Önde hiç artikel yoksa sıfat artikellerin ekini birebir taşır: frische Milch, kalten Tee, mit frischem Brot! Ayrıca hangi anlamında welcher, nasıl bir anlamında was für ein sorarız.",
+      "startMs": 118207,
+      "endMs": 133644,
+      "startFrame": 3546,
+      "endFrame": 4009
+    },
+    {
+      "index": 11,
+      "sahneId": "sifat2_ozet",
+      "lang": "tr",
+      "text": "Özet: ein grubunda üç yıldızlı -er/-es/-es ve dişil -e dışında kalan her yer -en! Çoğul Dativ zamirinin mit denen olduğunu da unutma.",
+      "startMs": 133884,
+      "endMs": 146669,
+      "startFrame": 4017,
+      "endFrame": 4400
+    }
+  ]
+}

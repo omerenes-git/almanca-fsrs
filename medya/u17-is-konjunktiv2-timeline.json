@@ -1,0 +1,293 @@
+{
+  "id": "u17-is-konjunktiv2",
+  "unite": "unite-17",
+  "baslik": "İş Hayatı & Konjunktiv II: Kibar Rica ve Hayaller",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 154340,
+  "durationInFrames": 4631,
+  "sahneler": [
+    {
+      "id": "kibar_donusum",
+      "baslik": "1. Kibar Rica",
+      "altyaziBaslik": "Düz İstekten Kibar Konjunktiv II Ricasına Geçiş",
+      "ornekDe": "Könnten Sie mir bitte helfen?",
+      "startMs": 220,
+      "endMs": 25024,
+      "startFrame": 7,
+      "endFrame": 751,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "kibar_donusum",
+          "lang": "tr",
+          "text": "İş hayatında ve günlük yaşamda 'Kannst du' ya da 'Können Sie' biraz sert kalabilir. Almancada kibarlık anahtarı Konjunktiv II kipidir!",
+          "startMs": 220,
+          "endMs": 10819,
+          "startFrame": 7,
+          "endFrame": 325
+        },
+        {
+          "index": 2,
+          "sahneId": "kibar_donusum",
+          "lang": "tr",
+          "text": "Können yerine Könnten Sie mir bitte helfen? ya da Hätten Sie kurz Zeit? dediğinde cümle anında nazikleşir. Kafede ise altın kalıp: Ich hätte gern einen Kaffee, bitte.",
+          "startMs": 11059,
+          "endMs": 24664,
+          "startFrame": 332,
+          "endFrame": 740
+        }
+      ]
+    },
+    {
+      "id": "kritik_altili",
+      "baslik": "2. 6 Kritik Form",
+      "altyaziBaslik": "Ezberlenecek 6 Çekirdek Konjunktiv II Fiili",
+      "ornekDe": "Ich würde gern in Berlin arbeiten.",
+      "startMs": 25024,
+      "endMs": 52535,
+      "startFrame": 751,
+      "endFrame": 1576,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "kritik_altili",
+          "lang": "tr",
+          "text": "A2'de tüm Konjunktiv II kuralları şu altı altın formun etrafında döner: würde, hätte, wäre, könnte, müsste ve sollte!",
+          "startMs": 25024,
+          "endMs": 37039,
+          "startFrame": 751,
+          "endFrame": 1111
+        },
+        {
+          "index": 4,
+          "sahneId": "kritik_altili",
+          "lang": "tr",
+          "text": "Dikkat edersen çoğu Präteritum'a Umlaut eklenerek üretilir: hatte → hätte, war → wäre, konnte → könnte; lediglich sollte ve würde ayrı durur.",
+          "startMs": 37279,
+          "endMs": 52175,
+          "startFrame": 1118,
+          "endFrame": 1565
+        }
+      ]
+    },
+    {
+      "id": "wurde_tuzak_tahmin",
+      "baslik": "3. würde Tuzağı",
+      "altyaziBaslik": "haben / sein / modal Fiillerinde würde Kullanılmaz!",
+      "ornekDe": "Wenn ich mehr Zeit hätte, würde ich reisen.",
+      "startMs": 52535,
+      "endMs": 98614,
+      "startFrame": 1576,
+      "endFrame": 2958,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "wurde_tuzak_tahmin",
+          "lang": "tr",
+          "text": "İrreal şart cümlelerinde diğer fiillerde würde + mastar kullanırız. Ama altın bir kural var: haben, sein ve modal fiillerde asla würde eklenmez, doğrudan hätte, wäre ve könnte seçilir!",
+          "startMs": 52535,
+          "endMs": 68879,
+          "startFrame": 1576,
+          "endFrame": 2066
+        },
+        {
+          "index": 6,
+          "sahneId": "wurde_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Hadi tahmin et: 'Daha fazla vaktim olsa seyahat ederdim' derken hangisi doğru? Wenn ich mehr Zeit hätte, würde ich reisen mi, yoksa Wenn ich mehr Zeit haben würde mü? Düşün!",
+          "startMs": 69099,
+          "endMs": 83403,
+          "startFrame": 2073,
+          "endFrame": 2502
+        },
+        {
+          "index": 7,
+          "sahneId": "wurde_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Wenn ich mehr Zeit hätte, würde ich reisen! haben fiilinde würde haben denmez, doğrudan hätte konur ve yan cümlede en sona gider.",
+          "startMs": 84953,
+          "endMs": 98254,
+          "startFrame": 2549,
+          "endFrame": 2948
+        }
+      ]
+    },
+    {
+      "id": "irreal_kopru",
+      "baslik": "4. Wenn & Öneri",
+      "altyaziBaslik": "İrreal Şart Yapısı (Wenn …, würde …) ve solltest Önerisi",
+      "ornekDe": "Wenn ich du wäre, würde ich den Job nehmen.",
+      "startMs": 98614,
+      "endMs": 121307,
+      "startFrame": 2958,
+      "endFrame": 3639,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "irreal_kopru",
+          "lang": "tr",
+          "text": "Hayali bir durum kurarken kalıp nettir: Wenn ich du wäre, würde ich den Job nehmen! Virgülden sonra ana cümle hemen würde fiiliyle başlar.",
+          "startMs": 98614,
+          "endMs": 110181,
+          "startFrame": 2958,
+          "endFrame": 3305
+        },
+        {
+          "index": 9,
+          "sahneId": "irreal_kopru",
+          "lang": "tr",
+          "text": "Birine yumuşak tavsiye verirken ise solltest ve könntest parlar: Du solltest mehr schlafen ya da Du könntest mit dem Bus fahren.",
+          "startMs": 110421,
+          "endMs": 120947,
+          "startFrame": 3313,
+          "endFrame": 3628
+        }
+      ]
+    },
+    {
+      "id": "eposta_ozet",
+      "baslik": "5. E-posta & Özet",
+      "altyaziBaslik": "Resmî E-posta İskeleti ve Randevu Erteleme Kalıpları",
+      "ornekDe": "Könnten wir den Termin auf Freitag verschieben?",
+      "startMs": 121307,
+      "endMs": 154340,
+      "startFrame": 3639,
+      "endFrame": 4631,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "eposta_ozet",
+          "lang": "tr",
+          "text": "Resmî e-postada düzen hep aynıdır: Sehr geehrte Frau Müller hitabıyla başla, ricanı Konjunktiv II ile yaz ve Mit freundlichen Grüßen ile kapat. Randevu ertelerken verschieben + auf kullanılır: Könnten wir den Termin auf Freitag verschieben?",
+          "startMs": 121307,
+          "endMs": 140579,
+          "startFrame": 3639,
+          "endFrame": 4217
+        },
+        {
+          "index": 11,
+          "sahneId": "eposta_ozet",
+          "lang": "tr",
+          "text": "Özet: kibar ricada Könnten/Hätten, hayalde Wenn + hätte/wäre + würde, tavsiyede solltest kullan!",
+          "startMs": 140819,
+          "endMs": 153940,
+          "startFrame": 4225,
+          "endFrame": 4618
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "kibar_donusum",
+      "lang": "tr",
+      "text": "İş hayatında ve günlük yaşamda 'Kannst du' ya da 'Können Sie' biraz sert kalabilir. Almancada kibarlık anahtarı Konjunktiv II kipidir!",
+      "startMs": 220,
+      "endMs": 10819,
+      "startFrame": 7,
+      "endFrame": 325
+    },
+    {
+      "index": 2,
+      "sahneId": "kibar_donusum",
+      "lang": "tr",
+      "text": "Können yerine Könnten Sie mir bitte helfen? ya da Hätten Sie kurz Zeit? dediğinde cümle anında nazikleşir. Kafede ise altın kalıp: Ich hätte gern einen Kaffee, bitte.",
+      "startMs": 11059,
+      "endMs": 24664,
+      "startFrame": 332,
+      "endFrame": 740
+    },
+    {
+      "index": 3,
+      "sahneId": "kritik_altili",
+      "lang": "tr",
+      "text": "A2'de tüm Konjunktiv II kuralları şu altı altın formun etrafında döner: würde, hätte, wäre, könnte, müsste ve sollte!",
+      "startMs": 25024,
+      "endMs": 37039,
+      "startFrame": 751,
+      "endFrame": 1111
+    },
+    {
+      "index": 4,
+      "sahneId": "kritik_altili",
+      "lang": "tr",
+      "text": "Dikkat edersen çoğu Präteritum'a Umlaut eklenerek üretilir: hatte → hätte, war → wäre, konnte → könnte; lediglich sollte ve würde ayrı durur.",
+      "startMs": 37279,
+      "endMs": 52175,
+      "startFrame": 1118,
+      "endFrame": 1565
+    },
+    {
+      "index": 5,
+      "sahneId": "wurde_tuzak_tahmin",
+      "lang": "tr",
+      "text": "İrreal şart cümlelerinde diğer fiillerde würde + mastar kullanırız. Ama altın bir kural var: haben, sein ve modal fiillerde asla würde eklenmez, doğrudan hätte, wäre ve könnte seçilir!",
+      "startMs": 52535,
+      "endMs": 68879,
+      "startFrame": 1576,
+      "endFrame": 2066
+    },
+    {
+      "index": 6,
+      "sahneId": "wurde_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Hadi tahmin et: 'Daha fazla vaktim olsa seyahat ederdim' derken hangisi doğru? Wenn ich mehr Zeit hätte, würde ich reisen mi, yoksa Wenn ich mehr Zeit haben würde mü? Düşün!",
+      "startMs": 69099,
+      "endMs": 83403,
+      "startFrame": 2073,
+      "endFrame": 2502
+    },
+    {
+      "index": 7,
+      "sahneId": "wurde_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Wenn ich mehr Zeit hätte, würde ich reisen! haben fiilinde würde haben denmez, doğrudan hätte konur ve yan cümlede en sona gider.",
+      "startMs": 84953,
+      "endMs": 98254,
+      "startFrame": 2549,
+      "endFrame": 2948
+    },
+    {
+      "index": 8,
+      "sahneId": "irreal_kopru",
+      "lang": "tr",
+      "text": "Hayali bir durum kurarken kalıp nettir: Wenn ich du wäre, würde ich den Job nehmen! Virgülden sonra ana cümle hemen würde fiiliyle başlar.",
+      "startMs": 98614,
+      "endMs": 110181,
+      "startFrame": 2958,
+      "endFrame": 3305
+    },
+    {
+      "index": 9,
+      "sahneId": "irreal_kopru",
+      "lang": "tr",
+      "text": "Birine yumuşak tavsiye verirken ise solltest ve könntest parlar: Du solltest mehr schlafen ya da Du könntest mit dem Bus fahren.",
+      "startMs": 110421,
+      "endMs": 120947,
+      "startFrame": 3313,
+      "endFrame": 3628
+    },
+    {
+      "index": 10,
+      "sahneId": "eposta_ozet",
+      "lang": "tr",
+      "text": "Resmî e-postada düzen hep aynıdır: Sehr geehrte Frau Müller hitabıyla başla, ricanı Konjunktiv II ile yaz ve Mit freundlichen Grüßen ile kapat. Randevu ertelerken verschieben + auf kullanılır: Könnten wir den Termin auf Freitag verschieben?",
+      "startMs": 121307,
+      "endMs": 140579,
+      "startFrame": 3639,
+      "endFrame": 4217
+    },
+    {
+      "index": 11,
+      "sahneId": "eposta_ozet",
+      "lang": "tr",
+      "text": "Özet: kibar ricada Könnten/Hätten, hayalde Wenn + hätte/wäre + würde, tavsiyede solltest kullan!",
+      "startMs": 140819,
+      "endMs": 153940,
+      "startFrame": 4225,
+      "endFrame": 4618
+    }
+  ]
+}

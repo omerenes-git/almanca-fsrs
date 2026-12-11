@@ -1,0 +1,701 @@
+{
+  "surum": 3,
+  "id": "u11-hava-mevsim",
+  "unite": "unite-11",
+  "sahneler": [
+    {
+      "id": "hava_matris",
+      "baslik": "1. Hava & Es",
+      "altyaziBaslik": "Hava Kalıpları (Es + Fiil) ve Dativ Hisler",
+      "ornekDe": "Es regnet und mir ist kalt.",
+      "startMs": 220,
+      "endMs": 23989,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Hava Durumu: Yapısal Özne Es & Dativ His",
+        "etiket": "Ünite 11 · Hava",
+        "sutunlar": [
+          "Yapı",
+          "Kalıp",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 800,
+            "odakBasMs": 3200,
+            "odakBitMs": 11300,
+            "rol": "acc",
+            "hucreler": [
+              {
+                "metin": "Es + fiil / sıfat",
+                "rol": "acc"
+              },
+              "regnet · schneit · ist sonnig",
+              "Es regnet. · Es sind 25 Grad."
+            ]
+          },
+          {
+            "gosterMs": 11455,
+            "odakBasMs": 12500,
+            "odakBitMs": 18500,
+            "rol": "warn",
+            "hucreler": [
+              {
+                "metin": "Dativ Hisler",
+                "rol": "warn"
+              },
+              "Mir ist … (özne yok!)",
+              "Mir ist kalt. · Mir ist heiß."
+            ]
+          },
+          {
+            "gosterMs": 18200,
+            "odakBasMs": 18500,
+            "odakBitMs": 23700,
+            "rol": "ok",
+            "hucreler": [
+              {
+                "metin": "Mevsimler (im)",
+                "rol": "ok"
+              },
+              "in + dem = im",
+              "im Frühling · im Sommer · im Winter"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 18800,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "Die Sonne ",
+              "rol": "notr"
+            },
+            {
+              "metin": "scheint",
+              "rol": "acc"
+            },
+            {
+              "metin": " · ",
+              "rol": "notr"
+            },
+            {
+              "metin": "Mir",
+              "rol": "warn"
+            },
+            {
+              "metin": " ist kalt.",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "karsilastirma_matris",
+      "baslik": "2. Karşılaştırma",
+      "altyaziBaslik": "Comparative (-er), Superlative (am …sten) ve Düzensizler",
+      "ornekDe": "Heute ist es kälter als gestern.",
+      "startMs": 23989,
+      "endMs": 56498,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Karşılaştırma: -er (als) · am …sten",
+        "etiket": "Düzenli & Düzensiz",
+        "sutunlar": [
+          "Sıfat",
+          "Comparative (-er)",
+          "Superlative"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 24600,
+            "odakBasMs": 27000,
+            "odakBitMs": 39800,
+            "rol": "acc",
+            "hucreler": [
+              "schön · kalt · groß",
+              {
+                "metin": "schöner · kälter · größer",
+                "rol": "acc"
+              },
+              "am schönsten · am kältesten"
+            ]
+          },
+          {
+            "gosterMs": 39937,
+            "odakBasMs": 42000,
+            "odakBitMs": 48000,
+            "rol": "warn",
+            "hucreler": [
+              {
+                "metin": "gut · gern (⚡)",
+                "rol": "warn"
+              },
+              {
+                "metin": "besser · lieber",
+                "rol": "warn"
+              },
+              "am besten · am liebsten"
+            ]
+          },
+          {
+            "gosterMs": 47800,
+            "odakBasMs": 48000,
+            "odakBitMs": 56200,
+            "rol": "ok",
+            "hucreler": [
+              {
+                "metin": "viel · hoch (⚡)",
+                "rol": "ok"
+              },
+              {
+                "metin": "mehr · höher",
+                "rol": "ok"
+              },
+              "am meisten · am höchsten"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 50500,
+          "rol": "ok",
+          "parcalar": [
+            {
+              "metin": "Yüklemde Superlative: ",
+              "rol": "notr"
+            },
+            {
+              "metin": "am",
+              "rol": "ok"
+            },
+            {
+              "metin": " heiß",
+              "rol": "notr"
+            },
+            {
+              "metin": "esten",
+              "rol": "ok"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "als_wie_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "als vs wie Tuzağı ve Aktif Tahmin",
+      "ornekDe": "Berlin ist größer als Hamburg.",
+      "startMs": 56498,
+      "endMs": 94531,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Eşitlik: so … wie (Yalın Sıfat)",
+            "rol": "acc",
+            "gosterMs": 56900,
+            "parcalar": [
+              {
+                "metin": "so",
+                "rol": "acc"
+              },
+              {
+                "metin": " groß ",
+                "rol": "notr"
+              },
+              {
+                "metin": "wie",
+                "rol": "acc",
+                "altCizgi": true
+              },
+              {
+                "metin": " ich · genauso kalt ",
+                "rol": "notr"
+              },
+              {
+                "metin": "wie",
+                "rol": "acc"
+              }
+            ]
+          },
+          {
+            "baslik": "Üstünlük: -er … als",
+            "rol": "warn",
+            "gosterMs": 62500,
+            "parcalar": [
+              {
+                "metin": "größ",
+                "rol": "notr"
+              },
+              {
+                "metin": "er",
+                "rol": "warn"
+              },
+              {
+                "metin": " ",
+                "rol": "notr"
+              },
+              {
+                "metin": "als",
+                "rol": "warn",
+                "altCizgi": true
+              },
+              {
+                "metin": " · (größer wie ✗)",
+                "rol": "bad"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Berlin, Hamburg’dan daha büyük“",
+          "secenekler": [
+            {
+              "id": "yanlis",
+              "metin": "Berlin ist größer wie Hamburg."
+            },
+            {
+              "id": "dogru",
+              "metin": "Berlin ist größer als Hamburg."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun ya da geri sayımı bekle.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! -er karşılaştırmasında her zaman als kullanılır.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! wie yalnız eşitlikte (so … wie); -er ile als gelir.",
+          "kilitDurum": "Cevap: größer als",
+          "kilitMesaj": "Doğru cevap: Berlin ist größer als Hamburg.",
+          "soruBasMs": 68399,
+          "geriSayimBasMs": 82142,
+          "geriSayimBitMs": 83692,
+          "cevapBasMs": 83692
+        }
+      }
+    },
+    {
+      "id": "weil_kopru",
+      "baslik": "4. weil (Fiil SON)",
+      "altyaziBaslik": "weil Yan Cümlesi: Çekimli Fiil Sonda (+ denn Farkı)",
+      "ornekDe": "Ich bleibe zu Hause, weil es kalt ist.",
+      "startMs": 94531,
+      "endMs": 119598,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "weil → Yan Cümlede Çekimli Fiil EN SONA Uçar!",
+        "etiket": "Ünite 11 · weil",
+        "trParca": "Evde kalıyorum çünkü hava",
+        "trFiil": "soğuk",
+        "slotlar": [
+          {
+            "metin": "Ich bleibe zu Hause,",
+            "alt": "Ana cümle",
+            "rol": "notr",
+            "gosterMs": 97000
+          },
+          {
+            "metin": "weil",
+            "alt": "Yan cümle bağlacı",
+            "rol": "warn",
+            "gosterMs": 99200,
+            "odakBitMs": 103000
+          },
+          {
+            "metin": "es kalt",
+            "alt": "Özne · Orta",
+            "rol": "notr",
+            "gosterMs": 101000
+          },
+          {
+            "metin": "ist.",
+            "alt": "SON · Çekimli fiil",
+            "rol": "ok",
+            "gosterMs": 102400,
+            "odakBitMs": 119000
+          }
+        ],
+        "parantezBaslik": "Ayrılabilir fiil birleşir: abfährt! · denn sırayı bozmaz",
+        "parantezBasMs": 105519,
+        "parantezBitMs": 115000
+      }
+    },
+    {
+      "id": "hava_ozet",
+      "baslik": "5. Özet",
+      "altyaziBaslik": "Superlative Kalıpları ve Altın Özet",
+      "ornekDe": "Im Juli ist es am heißesten.",
+      "startMs": 119598,
+      "endMs": 142811,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Superlative & Tercih",
+            "rol": "ok",
+            "gosterMs": 120000,
+            "parcalar": [
+              {
+                "metin": "Im Januar ist es ",
+                "rol": "notr"
+              },
+              {
+                "metin": "am kältesten",
+                "rol": "ok"
+              },
+              {
+                "metin": ". · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "am liebsten",
+                "rol": "warn"
+              }
+            ]
+          },
+          {
+            "baslik": "weil (SONDA) vs denn (NORMAL)",
+            "rol": "acc",
+            "gosterMs": 125200,
+            "parcalar": [
+              {
+                "metin": "weil ich müde ",
+                "rol": "notr"
+              },
+              {
+                "metin": "bin",
+                "rol": "ok",
+                "altCizgi": true
+              },
+              {
+                "metin": ". · denn ich ",
+                "rol": "notr"
+              },
+              {
+                "metin": "bin",
+                "rol": "acc"
+              },
+              {
+                "metin": " müde.",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 129779,
+        "ozetParcalar": [
+          {
+            "metin": "Havada ",
+            "rol": "notr"
+          },
+          {
+            "metin": "es",
+            "rol": "acc"
+          },
+          {
+            "metin": " · -er + ",
+            "rol": "notr"
+          },
+          {
+            "metin": "als",
+            "rol": "warn"
+          },
+          {
+            "metin": " · so + ",
+            "rol": "notr"
+          },
+          {
+            "metin": "wie",
+            "rol": "acc"
+          },
+          {
+            "metin": " · ",
+            "rol": "notr"
+          },
+          {
+            "metin": "weil",
+            "rol": "warn"
+          },
+          {
+            "metin": " ile çekimli fiil ",
+            "rol": "notr"
+          },
+          {
+            "metin": "EN SONDA",
+            "rol": "ok"
+          },
+          {
+            "metin": "!",
+            "rol": "notr"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "hava_matris",
+      "lang": "tr",
+      "text": "Almancada havayı anlatırken yapısal özne es şarttır: Es regnet, Es schneit, Es ist sonnig veya Es sind fünfundzwanzig Grad!",
+      "startMs": 220,
+      "endMs": 11215
+    },
+    {
+      "index": 2,
+      "sahneId": "hava_matris",
+      "lang": "tr",
+      "text": "Üşüdüm ya da sıcakladım derken kişi Dativ olur: Mir ist kalt, Mir ist heiß! Mevsimler ise im ile gelir: im Sommer, im Winter.",
+      "startMs": 11455,
+      "endMs": 23629
+    },
+    {
+      "index": 3,
+      "sahneId": "karsilastirma_matris",
+      "lang": "tr",
+      "text": "Karşılaştırmada sıfatın sonuna -er gelir ve als ile bağlanır: schöner als; kısa sıfatlarda umlaut eklenir: kalt → kälter, warm → wärmer, groß → größer!",
+      "startMs": 23989,
+      "endMs": 39697
+    },
+    {
+      "index": 4,
+      "sahneId": "karsilastirma_matris",
+      "lang": "tr",
+      "text": "Üç düzensizi mutlaka ezberle: gut → besser → am besten, gern → lieber → am liebsten, viel → mehr → am meisten! En üstünlükte am …sten kullanılır.",
+      "startMs": 39937,
+      "endMs": 56138
+    },
+    {
+      "index": 5,
+      "sahneId": "als_wie_tahmin",
+      "lang": "tr",
+      "text": "Eşitlikte sıfat yalın kalır ve wie kullanılır: Mein Bruder ist so groß wie ich. Ama daha büyük derken -er ile her zaman als gelir!",
+      "startMs": 56498,
+      "endMs": 68179
+    },
+    {
+      "index": 6,
+      "sahneId": "als_wie_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Berlin, Hamburg'dan daha büyük.' Hangisi doğru? Berlin ist größer wie Hamburg mı, yoksa Berlin ist größer als Hamburg mı? Düşün!",
+      "startMs": 68399,
+      "endMs": 82142
+    },
+    {
+      "index": 7,
+      "sahneId": "als_wie_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Berlin ist größer als Hamburg! -er eki varsa her zaman als; größer wie standart Almancada yanlıştır!",
+      "startMs": 83692,
+      "endMs": 94171
+    },
+    {
+      "index": 8,
+      "sahneId": "weil_kopru",
+      "lang": "tr",
+      "text": "Sebep anlatırken weil yan cümle başlatır ve o cümledeki çekimli fiili en sona fırlatır: Ich bleibe zu Hause, weil es kalt ist!",
+      "startMs": 94531,
+      "endMs": 105279
+    },
+    {
+      "index": 9,
+      "sahneId": "weil_kopru",
+      "lang": "tr",
+      "text": "Ayrılabilir fiil de weil sonunda tekrar birleşir: weil der Zug um zehn Uhr abfährt! Buna karşılık denn normal sırayı bozmaz: denn es ist kalt.",
+      "startMs": 105519,
+      "endMs": 119238
+    },
+    {
+      "index": 10,
+      "sahneId": "hava_ozet",
+      "lang": "tr",
+      "text": "En soğuk veya en iyi derken am …sten kullan: Im Januar ist es am kältesten; Ich mag den Frühling am liebsten.",
+      "startMs": 119598,
+      "endMs": 129539
+    },
+    {
+      "index": 11,
+      "sahneId": "hava_ozet",
+      "lang": "tr",
+      "text": "Özet: Havada özne es, karşılaştırmada -er artı als, eşitlikte so artı wie, weil yan cümlesinde çekimli fiil hep en sonda!",
+      "startMs": 129779,
+      "endMs": 142411
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "denn (V2) vs weil (Fiil Sonda!) FLIP Laboratuvarı",
+    "aciklama": "denn ile weil arasında geçiş yap; çekimli fiilin (ist / scheint / bin) yan cümlede nasıl EN SONA uçtuğunu gör!",
+    "durumlar": [
+      {
+        "id": "denn",
+        "etiket": "denn (V2 kalır)",
+        "kural": "denn cümle sırasını bozmaz: çekimli fiil (ist) yine 2. sırada kalır!",
+        "parcalar": [
+          {
+            "id": "ana",
+            "metin": "Ich bleibe hier,",
+            "alt": "Ana cümle",
+            "rol": "notr"
+          },
+          {
+            "id": "baglac",
+            "metin": "denn",
+            "alt": "0 · Bağlaç",
+            "rol": "warn"
+          },
+          {
+            "id": "ozne",
+            "metin": "das Wetter",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "ist",
+            "alt": "2 · Çekimli fiil",
+            "rol": "acc"
+          },
+          {
+            "id": "sifat",
+            "metin": "schlecht.",
+            "alt": "SON · Sıfat",
+            "rol": "notr"
+          }
+        ]
+      },
+      {
+        "id": "weil",
+        "etiket": "weil (Fiil EN SONDA!)",
+        "kural": "weil yan cümle bağlacıdır: çekimli fiil (ist) sıfattan atlayıp EN SONA uçar!",
+        "parcalar": [
+          {
+            "id": "ana",
+            "metin": "Ich bleibe hier,",
+            "alt": "Ana cümle",
+            "rol": "notr"
+          },
+          {
+            "id": "baglac",
+            "metin": "weil",
+            "alt": "Yan cümle",
+            "rol": "warn"
+          },
+          {
+            "id": "ozne",
+            "metin": "das Wetter",
+            "alt": "Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "sifat",
+            "metin": "schlecht",
+            "alt": "Sıfat",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "ist.",
+            "alt": "SON · Fiil!",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "weil_ayrilir",
+        "etiket": "weil + bugün hastayım",
+        "kural": "Virgülden önceki ana cümle V2, weil içindeki çekimli fiil (bin) mutlaka sonda!",
+        "parcalar": [
+          {
+            "id": "ana",
+            "metin": "Ich komme nicht,",
+            "alt": "Ana cümle",
+            "rol": "notr"
+          },
+          {
+            "id": "baglac",
+            "metin": "weil",
+            "alt": "Yan cümle",
+            "rol": "warn"
+          },
+          {
+            "id": "ozne",
+            "metin": "ich",
+            "alt": "Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "sifat",
+            "metin": "heute krank",
+            "alt": "Zaman + sıfat",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "bin.",
+            "alt": "SON · Fiil!",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "als_wie",
+        "etiket": "als vs so…wie",
+        "kural": "Fark varsa komparativ + als (größer als), eşitlik varsa so + yalın sıfat + wie!",
+        "parcalar": [
+          {
+            "id": "ana",
+            "metin": "Berlin",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "ist",
+            "alt": "2 · Fiil",
+            "rol": "acc"
+          },
+          {
+            "id": "sifat",
+            "metin": "größer als",
+            "alt": "Komparativ + als",
+            "rol": "warn"
+          },
+          {
+            "id": "ozne",
+            "metin": "München.",
+            "alt": "Karşılaştırılan",
+            "rol": "ok"
+          }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "Burada kalıyorum çünkü yağmur yağıyor. (weil)",
+        "kelimeler": [
+          "Ich",
+          "bleibe",
+          "hier,",
+          "weil",
+          "es",
+          "regnet."
+        ],
+        "kural": "weil yan cümlesinde çekimli fiil (regnet) cümlenin en sonuna gider."
+      },
+      {
+        "tr": "Berlin Münih’ten daha büyüktür.",
+        "kelimeler": [
+          "Berlin",
+          "ist",
+          "größer",
+          "als",
+          "München."
+        ],
+        "kural": "Karşılaştırmada -er (größer) + als kullanılır (eşitlikte so…wie)."
+      }
+    ]
+  }
+}

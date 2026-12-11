@@ -1,0 +1,189 @@
+{
+  "id": "u22-alt-06-seit-bis",
+  "unite": "unite-22",
+  "baslik": "seit ve bis: Başlangıç ile Son Sınır",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 64721,
+  "durationInFrames": 1942,
+  "sahneler": [
+    {
+      "id": "seit_bis_zaman",
+      "baslik": "1. Başlangıç vs Bitiş",
+      "altyaziBaslik": "seit (…-den beri) · ŞİMDİ · bis (…-e kadar)",
+      "ornekDe": "Ich arbeite von Montag bis Freitag.",
+      "startMs": 220,
+      "endMs": 20972,
+      "startFrame": 7,
+      "endFrame": 629,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "seit_bis_zaman",
+          "lang": "tr",
+          "text": "Zaman çizgisinde seit başlangıcı gösterir ve Dativ alır: seit dem Sommer! bis ise son sınırı verir: bis 20 Uhr!",
+          "startMs": 220,
+          "endMs": 11184,
+          "startFrame": 7,
+          "endFrame": 336
+        },
+        {
+          "index": 2,
+          "sahneId": "seit_bis_zaman",
+          "lang": "tr",
+          "text": "İkisini birleştirmek istersen von … bis … kalıbını kurarsın: Ich arbeite von Montag bis Freitag.",
+          "startMs": 11424,
+          "endMs": 20612,
+          "startFrame": 343,
+          "endFrame": 618
+        }
+      ]
+    },
+    {
+      "id": "bis_sandvic",
+      "baslik": "2. bis'in 3 Biçimi",
+      "altyaziBaslik": "bis 18 Uhr · bis nächsten Freitag (Akk) · bis zum / bis zur (Dat)",
+      "ornekDe": "Gehen Sie geradeaus bis zur Ampel.",
+      "startMs": 20972,
+      "endMs": 37410,
+      "startFrame": 629,
+      "endFrame": 1122,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "bis_sandvic",
+          "lang": "tr",
+          "text": "Saat ve günde bis tek kalır: bis Montag. Sıfatlı artikelsiz zamanda Akkusativ gelir: bis nächsten Freitag!",
+          "startMs": 20972,
+          "endMs": 30623,
+          "startFrame": 629,
+          "endFrame": 919
+        },
+        {
+          "index": 4,
+          "sahneId": "bis_sandvic",
+          "lang": "tr",
+          "text": "Artikelli isim varsa araya zu girer ve Dativ alır: bis zur Ampel!",
+          "startMs": 30863,
+          "endMs": 37050,
+          "startFrame": 926,
+          "endFrame": 1112
+        }
+      ]
+    },
+    {
+      "id": "bis_tahmin",
+      "baslik": "3. bis zu Tuzağı",
+      "altyaziBaslik": "Artikelli İsimle Daima bis zu + Dativ: bis zum Wochenende",
+      "ornekDe": "Wir bleiben bis zum Wochenende.",
+      "startMs": 37410,
+      "endMs": 64721,
+      "startFrame": 1122,
+      "endFrame": 1942,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "bis_tahmin",
+          "lang": "tr",
+          "text": "'Hafta sonuna kadar' derken das Wochenende artikelli bir isimdir; bu yüzden kritik bir kural devreye girer.",
+          "startMs": 37410,
+          "endMs": 44818,
+          "startFrame": 1122,
+          "endFrame": 1345
+        },
+        {
+          "index": 6,
+          "sahneId": "bis_tahmin",
+          "lang": "tr",
+          "text": "Tahmin et: 'Hafta sonuna kadar kalıyoruz' hangisi doğru? Wir bleiben bis zum Wochenende mi, bis das Wochenende mi? Düşün!",
+          "startMs": 45038,
+          "endMs": 54750,
+          "startFrame": 1351,
+          "endFrame": 1642
+        },
+        {
+          "index": 7,
+          "sahneId": "bis_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Wir bleiben bis zum Wochenende! Artikelli isimde bis zu + Dativ kullanılır.",
+          "startMs": 56300,
+          "endMs": 64321,
+          "startFrame": 1689,
+          "endFrame": 1930
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "seit_bis_zaman",
+      "lang": "tr",
+      "text": "Zaman çizgisinde seit başlangıcı gösterir ve Dativ alır: seit dem Sommer! bis ise son sınırı verir: bis 20 Uhr!",
+      "startMs": 220,
+      "endMs": 11184,
+      "startFrame": 7,
+      "endFrame": 336
+    },
+    {
+      "index": 2,
+      "sahneId": "seit_bis_zaman",
+      "lang": "tr",
+      "text": "İkisini birleştirmek istersen von … bis … kalıbını kurarsın: Ich arbeite von Montag bis Freitag.",
+      "startMs": 11424,
+      "endMs": 20612,
+      "startFrame": 343,
+      "endFrame": 618
+    },
+    {
+      "index": 3,
+      "sahneId": "bis_sandvic",
+      "lang": "tr",
+      "text": "Saat ve günde bis tek kalır: bis Montag. Sıfatlı artikelsiz zamanda Akkusativ gelir: bis nächsten Freitag!",
+      "startMs": 20972,
+      "endMs": 30623,
+      "startFrame": 629,
+      "endFrame": 919
+    },
+    {
+      "index": 4,
+      "sahneId": "bis_sandvic",
+      "lang": "tr",
+      "text": "Artikelli isim varsa araya zu girer ve Dativ alır: bis zur Ampel!",
+      "startMs": 30863,
+      "endMs": 37050,
+      "startFrame": 926,
+      "endFrame": 1112
+    },
+    {
+      "index": 5,
+      "sahneId": "bis_tahmin",
+      "lang": "tr",
+      "text": "'Hafta sonuna kadar' derken das Wochenende artikelli bir isimdir; bu yüzden kritik bir kural devreye girer.",
+      "startMs": 37410,
+      "endMs": 44818,
+      "startFrame": 1122,
+      "endFrame": 1345
+    },
+    {
+      "index": 6,
+      "sahneId": "bis_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Hafta sonuna kadar kalıyoruz' hangisi doğru? Wir bleiben bis zum Wochenende mi, bis das Wochenende mi? Düşün!",
+      "startMs": 45038,
+      "endMs": 54750,
+      "startFrame": 1351,
+      "endFrame": 1642
+    },
+    {
+      "index": 7,
+      "sahneId": "bis_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Wir bleiben bis zum Wochenende! Artikelli isimde bis zu + Dativ kullanılır.",
+      "startMs": 56300,
+      "endMs": 64321,
+      "startFrame": 1689,
+      "endFrame": 1930
+    }
+  ]
+}

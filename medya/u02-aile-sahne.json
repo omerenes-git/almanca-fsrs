@@ -1,0 +1,708 @@
+{
+  "surum": 3,
+  "id": "u02-aile",
+  "unite": "unite-02",
+  "sahneler": [
+    {
+      "id": "haben_matris",
+      "baslik": "1. haben",
+      "altyaziBaslik": "haben Fiili (Var / Sahip Olmak)",
+      "ornekDe": "Ich habe zwei Brüder.",
+      "startMs": 220,
+      "endMs": 24130,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "„Var / Sahip Olmak“ → haben Fiili",
+        "etiket": "Ünite 2 · Aile",
+        "sutunlar": [
+          "Kişi",
+          "haben",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 800,
+            "odakBasMs": 3200,
+            "odakBitMs": 11000,
+            "rol": "acc",
+            "hucreler": [
+              "ich · wir · sie · Sie",
+              {
+                "metin": "habe · haben",
+                "rol": "acc"
+              },
+              {
+                "parcalar": [
+                  {
+                    "metin": "Ich ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "habe",
+                    "rol": "acc"
+                  },
+                  {
+                    "metin": " zwei Brüder.",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 6500,
+            "odakBasMs": 7200,
+            "odakBitMs": 11000,
+            "rol": "acc",
+            "hucreler": [
+              "ihr (samimi)",
+              {
+                "metin": "habt",
+                "rol": "acc"
+              },
+              "Habt ihr Geschwister?"
+            ]
+          },
+          {
+            "gosterMs": 11166,
+            "odakBasMs": 11166,
+            "odakBitMs": 23800,
+            "rol": "warn",
+            "hucreler": [
+              "du · er / sie / es",
+              {
+                "metin": "hast · hat (b düşer!)",
+                "rol": "warn"
+              },
+              {
+                "parcalar": [
+                  {
+                    "metin": "Hast",
+                    "rol": "warn"
+                  },
+                  {
+                    "metin": " du Zeit? · Sie ",
+                    "rol": "notr"
+                  },
+                  {
+                    "metin": "hat",
+                    "rol": "warn"
+                  },
+                  {
+                    "metin": " drei Kinder.",
+                    "rol": "notr"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 18500,
+          "rol": "ok",
+          "parcalar": [
+            {
+              "metin": "Türkçede „var“ → Almancada ",
+              "rol": "notr"
+            },
+            {
+              "metin": "haben",
+              "rol": "acc"
+            },
+            {
+              "metin": ": Ich habe eine Schwester.",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "artikel_matris",
+      "baslik": "2. Artikel",
+      "altyaziBaslik": "Belirli (der/die/das), Belirsiz (ein/eine) ve Olumsuz (kein)",
+      "ornekDe": "Ich habe keine Kinder.",
+      "startMs": 24130,
+      "endMs": 49199,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Belirli · Belirsiz · Olumsuz Artikel",
+        "etiket": "der / die / das",
+        "sutunlar": [
+          "Belirli",
+          "Belirsiz",
+          "Olumsuz"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 24800,
+            "rol": "acc",
+            "hucreler": [
+              {
+                "art": "der",
+                "metin": "der Bruder"
+              },
+              "ein Bruder",
+              "kein Bruder"
+            ]
+          },
+          {
+            "gosterMs": 29200,
+            "odakBasMs": 44500,
+            "odakBitMs": 49000,
+            "rol": "bad",
+            "hucreler": [
+              {
+                "art": "die",
+                "metin": "die Schwester"
+              },
+              {
+                "metin": "eine Schwester",
+                "rol": "bad"
+              },
+              {
+                "metin": "keine Schwester",
+                "rol": "bad"
+              }
+            ]
+          },
+          {
+            "gosterMs": 32500,
+            "rol": "ok",
+            "hucreler": [
+              {
+                "art": "das",
+                "metin": "das Kind"
+              },
+              "ein Kind",
+              "kein Kind"
+            ]
+          },
+          {
+            "gosterMs": 39354,
+            "odakBasMs": 39354,
+            "odakBitMs": 49000,
+            "rol": "warn",
+            "hucreler": [
+              {
+                "art": "die",
+                "metin": "die Kinder (pl)"
+              },
+              "— (ein yok!)",
+              {
+                "metin": "keine Kinder",
+                "rol": "warn"
+              }
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 44500,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "Dişil ve çoğul her zaman ",
+              "rol": "notr"
+            },
+            {
+              "metin": "-e",
+              "rol": "warn",
+              "altCizgi": true
+            },
+            {
+              "metin": " alır: eine · keine!",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "iyelik_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "İyelikte Cinsiyet Uyumu ve Aktif Tahmin",
+      "ornekDe": "Das ist meine Mutter.",
+      "startMs": 49199,
+      "endMs": 81548,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Eril / Nötr (Eksiz)",
+            "rol": "acc",
+            "gosterMs": 49600,
+            "parcalar": [
+              {
+                "art": "der",
+                "metin": "mein Vater"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "art": "das",
+                "metin": "mein Kind"
+              }
+            ]
+          },
+          {
+            "baslik": "Dişil / Çoğul (-e Ekli)",
+            "rol": "warn",
+            "gosterMs": 55000,
+            "parcalar": [
+              {
+                "art": "die",
+                "metin": "meine Mutter"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "art": "die",
+                "metin": "meine Eltern"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Bu benim annem“ (die Mutter)",
+          "secenekler": [
+            {
+              "id": "yanlis",
+              "metin": "Das ist mein Mutter."
+            },
+            {
+              "id": "dogru",
+              "metin": "Das ist meine Mutter."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun ya da geri sayımı bekle.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! die Mutter dişildir → meine Mutter (-e eki!).",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! dişil isimlerde mein değil meine kullanılır.",
+          "kilitDurum": "Cevap: meine Mutter",
+          "kilitMesaj": "Doğru cevap: Das ist meine Mutter.",
+          "soruBasMs": 61106,
+          "geriSayimBasMs": 69343,
+          "geriSayimBitMs": 70893,
+          "cevapBasMs": 70893
+        }
+      }
+    },
+    {
+      "id": "iyelik_tablo",
+      "baslik": "4. İyelikler",
+      "altyaziBaslik": "Tüm Kişilerde İyelik Zamirleri (mein..Ihr)",
+      "ornekDe": "Unsere Eltern sind nett.",
+      "startMs": 81548,
+      "endMs": 105688,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "İyelik Zamirleri Tablosu",
+        "etiket": "eril/nötr · dişil/çoğul",
+        "sutunlar": [
+          "Kişi",
+          "Eril / Nötr",
+          "Dişil / Çoğul (-e)"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 82200,
+            "odakBasMs": 84000,
+            "odakBitMs": 91800,
+            "rol": "acc",
+            "hucreler": [
+              "ich · du",
+              "mein · dein",
+              {
+                "metin": "meine · deine",
+                "rol": "acc"
+              }
+            ]
+          },
+          {
+            "gosterMs": 87000,
+            "odakBasMs": 87000,
+            "odakBitMs": 91800,
+            "rol": "acc",
+            "hucreler": [
+              "er/es · sie (o)",
+              "sein · ihr",
+              {
+                "metin": "seine · ihre",
+                "rol": "acc"
+              }
+            ]
+          },
+          {
+            "gosterMs": 91887,
+            "odakBasMs": 93500,
+            "odakBitMs": 100000,
+            "rol": "warn",
+            "hucreler": [
+              "wir · ihr",
+              "unser · euer",
+              {
+                "metin": "unsere · eure (!)",
+                "rol": "warn"
+              }
+            ]
+          },
+          {
+            "gosterMs": 99000,
+            "odakBasMs": 100200,
+            "odakBitMs": 105400,
+            "rol": "ok",
+            "hucreler": [
+              "sie · Sie (resmî)",
+              "ihr · Ihr",
+              {
+                "metin": "ihre · Ihre",
+                "rol": "ok"
+              }
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 94800,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "euer + -e = ",
+              "rol": "notr"
+            },
+            {
+              "metin": "eure",
+              "rol": "warn",
+              "altCizgi": true
+            },
+            {
+              "metin": " · Unsere Eltern sind nett.",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cogul_ozet",
+      "baslik": "5. Çoğul & Özet",
+      "altyaziBaslik": "Çoğul Yolları (die) ve Altın Özet",
+      "ornekDe": "Die Kinder sind zehn Jahre alt.",
+      "startMs": 105688,
+      "endMs": 129162,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "5 Çoğul Yolu (die)",
+            "rol": "warn",
+            "gosterMs": 106100,
+            "parcalar": [
+              {
+                "metin": "Schwestern (-n) · Freunde (-e) · Kinder (-er) · Brüder (¨) · Autos (-s)",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Çoğul Artikeli Hep die",
+            "rol": "acc",
+            "gosterMs": 112500,
+            "parcalar": [
+              {
+                "art": "die",
+                "metin": "die Kinder"
+              },
+              {
+                "metin": " sind 10 Jahre alt.",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 118369,
+        "ozetParcalar": [
+          {
+            "metin": "haben: ",
+            "rol": "notr"
+          },
+          {
+            "metin": "hast / hat",
+            "rol": "warn"
+          },
+          {
+            "metin": " · dişil & çoğulda ",
+            "rol": "notr"
+          },
+          {
+            "metin": "-e",
+            "rol": "acc"
+          },
+          {
+            "metin": " · her ismi ",
+            "rol": "notr"
+          },
+          {
+            "metin": "artikeli + çoğuluyla",
+            "rol": "ok"
+          },
+          {
+            "metin": " öğren!",
+            "rol": "notr"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "haben_matris",
+      "lang": "tr",
+      "text": "Aileni anlatırken 'kardeşim var' demek için sein değil haben kullanılır: ich habe, wir ve Sie haben, ihr habt.",
+      "startMs": 220,
+      "endMs": 10926
+    },
+    {
+      "index": 2,
+      "sahneId": "haben_matris",
+      "lang": "tr",
+      "text": "Dikkat: du ve er/sie/es çekiminde b harfi düşer — du hast, er hat! Örnek: Ich habe zwei Brüder; Hast du Geschwister?",
+      "startMs": 11166,
+      "endMs": 23770
+    },
+    {
+      "index": 3,
+      "sahneId": "artikel_matris",
+      "lang": "tr",
+      "text": "Almancada her ismin artikeli vardır: eril der, dişil die, nötr das, çoğul yine die! Belirsizde ein ve eine, olumsuzda kein ve keine kullanılır.",
+      "startMs": 24130,
+      "endMs": 39114
+    },
+    {
+      "index": 4,
+      "sahneId": "artikel_matris",
+      "lang": "tr",
+      "text": "Çoğulda ein yoktur ama olumsuzda keine vardır: Ich habe keine Kinder. Dişil ve çoğul her zaman -e sonunu alır!",
+      "startMs": 39354,
+      "endMs": 48839
+    },
+    {
+      "index": 5,
+      "sahneId": "iyelik_tahmin",
+      "lang": "tr",
+      "text": "İyelik zamiri arkasındaki ismin cinsiyetine uyar: eril ve nötrde mein Vater, mein Kind; dişil ve çoğulda -e gelir: meine Mutter, meine Eltern!",
+      "startMs": 49199,
+      "endMs": 60886
+    },
+    {
+      "index": 6,
+      "sahneId": "iyelik_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Bu benim annem' derken hangisi doğru? Das ist mein Mutter mı, yoksa Das ist meine Mutter mı? Düşün!",
+      "startMs": 61106,
+      "endMs": 69343
+    },
+    {
+      "index": 7,
+      "sahneId": "iyelik_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Das ist meine Mutter! Çünkü die Mutter dişildir ve iyelik zamiri -e alır. Ayrıca 'annem' derken iyeliği asla unutma!",
+      "startMs": 70893,
+      "endMs": 81188
+    },
+    {
+      "index": 8,
+      "sahneId": "iyelik_tablo",
+      "lang": "tr",
+      "text": "Tüm iyelikler aynı mantıkla çalışır: ich mein, du dein, erkek er için sein, kadın sie için ihr!",
+      "startMs": 81548,
+      "endMs": 91647
+    },
+    {
+      "index": 9,
+      "sahneId": "iyelik_tablo",
+      "lang": "tr",
+      "text": "Çoğulda wir unser, ihr euer — dikkat -e gelince eure olur — onlar ihr, resmî Sie ise büyük harfle Ihr!",
+      "startMs": 91887,
+      "endMs": 105328
+    },
+    {
+      "index": 10,
+      "sahneId": "cogul_ozet",
+      "lang": "tr",
+      "text": "Almancada çoğul tek ekle yapılmaz: Schwestern, Freunde, Kinder, Brüder, Autos gibi beş yol vardır ama çoğulun artikeli her zaman die'dir!",
+      "startMs": 105688,
+      "endMs": 118129
+    },
+    {
+      "index": 11,
+      "sahneId": "cogul_ozet",
+      "lang": "tr",
+      "text": "Özet: haben çekiminde hast ve hat'ı bil, dişil ve çoğulda -e ekini unutma, her ismi artikeli ve çoğuluyla öğren!",
+      "startMs": 118369,
+      "endMs": 128762
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "İyelik & Artikel Dönüştürücü",
+    "aciklama": "İsmin artikelini ve kalıbı seç; dişil ve çoğulda -e ekinin nasıl eklendiğini gör.",
+    "gruplar": [
+      {
+        "id": "isim",
+        "etiket": "İsim / Cinsiyet",
+        "secenekler": [
+          {
+            "id": "eril",
+            "etiket": "der Bruder (eril)"
+          },
+          {
+            "id": "disil",
+            "etiket": "die Mutter (dişil)"
+          },
+          {
+            "id": "notr",
+            "etiket": "das Kind (nötr)"
+          },
+          {
+            "id": "cogul",
+            "etiket": "die Eltern (çoğul)"
+          }
+        ]
+      },
+      {
+        "id": "kalip",
+        "etiket": "Belirleyici",
+        "secenekler": [
+          {
+            "id": "mein",
+            "etiket": "mein / meine"
+          },
+          {
+            "id": "euer",
+            "etiket": "euer / eure"
+          },
+          {
+            "id": "kein",
+            "etiket": "kein / keine"
+          }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "eril|mein": {
+        "de": "Das ist mein Bruder.",
+        "vurgu": "mein",
+        "art": "der",
+        "tr": "Bu benim erkek kardeşim.",
+        "kural": "Eril isimde (der) iyelik zamiri ek almaz: mein."
+      },
+      "eril|euer": {
+        "de": "Das ist euer Bruder.",
+        "vurgu": "euer",
+        "art": "der",
+        "tr": "Bu sizin erkek kardeşiniz.",
+        "kural": "Eril isimde (der) euer eksiz kalır."
+      },
+      "eril|kein": {
+        "de": "Ich habe keinen Bruder.",
+        "vurgu": "keinen",
+        "art": "der",
+        "tr": "Erkek kardeşim yok.",
+        "kural": "Dikkat: haben nesnesi erilse Akkusativ (-en) alır → keinen!"
+      },
+      "disil|mein": {
+        "de": "Das ist meine Mutter.",
+        "vurgu": "meine",
+        "art": "die",
+        "tr": "Bu benim annem.",
+        "kural": "Dişil isimde (die) iyelik -e alır: mein → meine."
+      },
+      "disil|euer": {
+        "de": "Das ist eure Mutter.",
+        "vurgu": "eure",
+        "art": "die",
+        "tr": "Bu sizin anneniz.",
+        "kural": "euer + -e olunca ortadaki e düşer → eure!"
+      },
+      "disil|kein": {
+        "de": "Ich habe keine Schwester.",
+        "vurgu": "keine",
+        "art": "die",
+        "tr": "Kız kardeşim yok.",
+        "kural": "Dişil isimde olumsuz artikel daima -e alır: keine."
+      },
+      "notr|mein": {
+        "de": "Das ist mein Kind.",
+        "vurgu": "mein",
+        "art": "das",
+        "tr": "Bu benim çocuğum.",
+        "kural": "Nötr isimde (das) iyelik zamiri eksizdir: mein."
+      },
+      "notr|euer": {
+        "de": "Das ist euer Kind.",
+        "vurgu": "euer",
+        "art": "das",
+        "tr": "Bu sizin çocuğunuz.",
+        "kural": "Nötr isimde (das) euer eksizdir."
+      },
+      "notr|kein": {
+        "de": "Ich habe kein Kind.",
+        "vurgu": "kein",
+        "art": "das",
+        "tr": "Çocuğum yok.",
+        "kural": "Nötr isimde olumsuz artikel eksizdir: kein."
+      },
+      "cogul|mein": {
+        "de": "Das sind meine Eltern.",
+        "vurgu": "meine",
+        "art": "die",
+        "tr": "Bunlar benim annem ve babam.",
+        "kural": "Çoğulda (die) her zaman -e gelir ve fiil sind olur!"
+      },
+      "cogul|euer": {
+        "de": "Das sind eure Eltern.",
+        "vurgu": "eure",
+        "art": "die",
+        "tr": "Bunlar sizin anne babanız.",
+        "kural": "Çoğulda euer + -e → eure olur; fiil sind!"
+      },
+      "cogul|kein": {
+        "de": "Ich habe keine Kinder.",
+        "vurgu": "keine",
+        "art": "die",
+        "tr": "Çocuğum (çocuklarım) yok.",
+        "kural": "Çoğulda ein yoktur ama olumsuzda keine vardır!"
+      }
+    },
+    "cumleKur": [
+      {
+        "tr": "Bu benim annem.",
+        "kelimeler": [
+          "Das",
+          "ist",
+          "meine",
+          "Mutter."
+        ],
+        "kural": "die Mutter dişildir; bu yüzden mein değil meine kullanılır."
+      },
+      {
+        "tr": "Çocuklarım yok.",
+        "kelimeler": [
+          "Ich",
+          "habe",
+          "keine",
+          "Kinder."
+        ],
+        "kural": "Çoğulda olumsuz artikel -e alır: keine Kinder."
+      }
+    ]
+  }
+}

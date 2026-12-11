@@ -1,0 +1,293 @@
+{
+  "id": "u18-tekrar-13-17",
+  "unite": "unite-18",
+  "baslik": "3. Tekrar (Ünite 13–17): A2 Zaman ve Kip Haritası",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 136979,
+  "durationInFrames": 4110,
+  "sahneler": [
+    {
+      "id": "a2_zaman_cizgisi",
+      "baslik": "1. Zaman Haritası",
+      "altyaziBaslik": "A2'nin 3 Zamanı: Geçmiş, Şimdi/Kibar Kip ve Gelecek",
+      "ornekDe": "Gestern habe ich gelernt, morgen werde ich reisen.",
+      "startMs": 220,
+      "endMs": 24575,
+      "startFrame": 7,
+      "endFrame": 737,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "a2_zaman_cizgisi",
+          "lang": "tr",
+          "text": "Ünite 13'ten 17'ye kadar Almancanın üç büyük zaman ve kip eksenini kurduk! Geçmişte eylem anlatırken Perfekt, war, hatte ve modal fiillerde Präteritum seçtik.",
+          "startMs": 220,
+          "endMs": 13134,
+          "startFrame": 7,
+          "endFrame": 394
+        },
+        {
+          "index": 2,
+          "sahneId": "a2_zaman_cizgisi",
+          "lang": "tr",
+          "text": "Şimdi ve hayal dünyasında Konjunktiv II ile kibarlaştık; gelecek planlarında ise Präsens veya werden + mastarla yönümüzü çizdik.",
+          "startMs": 13374,
+          "endMs": 24215,
+          "startFrame": 401,
+          "endFrame": 726
+        }
+      ]
+    },
+    {
+      "id": "gecmis_tablo",
+      "baslik": "2. Geçmiş Özeti",
+      "altyaziBaslik": "Perfekt (haben/sein) ve Konuşma Präteritum Kontrolleri",
+      "ornekDe": "Ich bin nach Berlin gefahren, weil ich dort einen Termin hatte.",
+      "startMs": 24575,
+      "endMs": 51941,
+      "startFrame": 737,
+      "endFrame": 1558,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "gecmis_tablo",
+          "lang": "tr",
+          "text": "Perfekt'te hız testi: sıradan eylemlerde haben, hareket, durum değişimi, bleiben ve sein'da ise sein gelir! be-, ver- ve -ieren fiillerinde ge- olmadığını hatırla.",
+          "startMs": 24575,
+          "endMs": 39237,
+          "startFrame": 737,
+          "endFrame": 1177
+        },
+        {
+          "index": 4,
+          "sahneId": "gecmis_tablo",
+          "lang": "tr",
+          "text": "Konuşurken bin gewesen ya da habe gekonnt demek yerine hemen kısa Präteritum kullan: Ich war müde, ich hatte Fieber, ich konnte nicht kommen!",
+          "startMs": 39477,
+          "endMs": 51581,
+          "startFrame": 1184,
+          "endFrame": 1547
+        }
+      ]
+    },
+    {
+      "id": "tekrar_tuzak_tahmin",
+      "baslik": "3. Karma Tuzak",
+      "altyaziBaslik": "als vs wenn + bleiben Yardımcı Fiili Çifte Tahmini",
+      "ornekDe": "Als ich Kind war, bin ich in Istanbul geblieben.",
+      "startMs": 51941,
+      "endMs": 90052,
+      "startFrame": 1558,
+      "endFrame": 2702,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "tekrar_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Şimdi Ünite 14 ve 15'i tek soruda birleştirelim! Hem geçmişteki tek bir dönem için doğru bağlacı seç, hem bleiben fiilinin doğru yardımcısını bul.",
+          "startMs": 51941,
+          "endMs": 63068,
+          "startFrame": 1558,
+          "endFrame": 1892
+        },
+        {
+          "index": 6,
+          "sahneId": "tekrar_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Soru: 'Çocukken İstanbul'da kaldım' hangisi? Als ich Kind war, bin ich in Istanbul geblieben mı, yoksa Wenn ich Kind war, habe ich geblieben mı? Düşün!",
+          "startMs": 63288,
+          "endMs": 74534,
+          "startFrame": 1899,
+          "endFrame": 2236
+        },
+        {
+          "index": 7,
+          "sahneId": "tekrar_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Harika! Doğru cevap: Als ich Kind war, bin ich in Istanbul geblieben! Geçmişte tek dönem olduğu için als, bleiben her zaman sein istediği için de bin geblieben seçilir.",
+          "startMs": 76084,
+          "endMs": 89692,
+          "startFrame": 2283,
+          "endFrame": 2691
+        }
+      ]
+    },
+    {
+      "id": "kip_donusum",
+      "baslik": "4. Kip Dönüşümü",
+      "altyaziBaslik": "Aynı Cümleyi Şimdiki, Geçmiş ve İrreal Kiplere Çevirme",
+      "ornekDe": "Ich würde gern nach Berlin reisen.",
+      "startMs": 90052,
+      "endMs": 109875,
+      "startFrame": 2702,
+      "endFrame": 3296,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "kip_donusum",
+          "lang": "tr",
+          "text": "Tek bir fikri üç kipte görelim! Şimdiki/yakın plan: Ich reise nach Berlin. Tamamlanmış hareket: Ich bin nach Berlin gereist.",
+          "startMs": 90052,
+          "endMs": 100550,
+          "startFrame": 2702,
+          "endFrame": 3016
+        },
+        {
+          "index": 9,
+          "sahneId": "kip_donusum",
+          "lang": "tr",
+          "text": "Hayal ya da kibar istek olunca ise: Ich würde gern nach Berlin reisen! Ana fiil mastar olarak yeniden en sona uçtu.",
+          "startMs": 100790,
+          "endMs": 109515,
+          "startFrame": 3024,
+          "endFrame": 3285
+        }
+      ]
+    },
+    {
+      "id": "tekrar_ozet",
+      "baslik": "5. Büyük Kontrol",
+      "altyaziBaslik": "Ünite 13–17 İçin 4 Altın Kontrol Sorusu",
+      "ornekDe": "Wenn ich Zeit hätte, würde ich dich besuchen.",
+      "startMs": 109875,
+      "endMs": 136979,
+      "startFrame": 3296,
+      "endFrame": 4110,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "tekrar_ozet",
+          "lang": "tr",
+          "text": "Konuşurken kendine şu dört soruyu sor: Hareket veya bleiben varsa sein seçtim mi? war/hatte/konnte kullandım mı? Yan cümlede fiili en sona attım mı?",
+          "startMs": 109875,
+          "endMs": 124569,
+          "startFrame": 3296,
+          "endFrame": 3737
+        },
+        {
+          "index": 11,
+          "sahneId": "tekrar_ozet",
+          "lang": "tr",
+          "text": "Son kontrol: kibar ricada Könnten/Hätten, hayalde Wenn + hätte/wäre + würde kurdun mu, A2'nin ilk yarısı cebinde demektir!",
+          "startMs": 124809,
+          "endMs": 136579,
+          "startFrame": 3744,
+          "endFrame": 4097
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "a2_zaman_cizgisi",
+      "lang": "tr",
+      "text": "Ünite 13'ten 17'ye kadar Almancanın üç büyük zaman ve kip eksenini kurduk! Geçmişte eylem anlatırken Perfekt, war, hatte ve modal fiillerde Präteritum seçtik.",
+      "startMs": 220,
+      "endMs": 13134,
+      "startFrame": 7,
+      "endFrame": 394
+    },
+    {
+      "index": 2,
+      "sahneId": "a2_zaman_cizgisi",
+      "lang": "tr",
+      "text": "Şimdi ve hayal dünyasında Konjunktiv II ile kibarlaştık; gelecek planlarında ise Präsens veya werden + mastarla yönümüzü çizdik.",
+      "startMs": 13374,
+      "endMs": 24215,
+      "startFrame": 401,
+      "endFrame": 726
+    },
+    {
+      "index": 3,
+      "sahneId": "gecmis_tablo",
+      "lang": "tr",
+      "text": "Perfekt'te hız testi: sıradan eylemlerde haben, hareket, durum değişimi, bleiben ve sein'da ise sein gelir! be-, ver- ve -ieren fiillerinde ge- olmadığını hatırla.",
+      "startMs": 24575,
+      "endMs": 39237,
+      "startFrame": 737,
+      "endFrame": 1177
+    },
+    {
+      "index": 4,
+      "sahneId": "gecmis_tablo",
+      "lang": "tr",
+      "text": "Konuşurken bin gewesen ya da habe gekonnt demek yerine hemen kısa Präteritum kullan: Ich war müde, ich hatte Fieber, ich konnte nicht kommen!",
+      "startMs": 39477,
+      "endMs": 51581,
+      "startFrame": 1184,
+      "endFrame": 1547
+    },
+    {
+      "index": 5,
+      "sahneId": "tekrar_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Şimdi Ünite 14 ve 15'i tek soruda birleştirelim! Hem geçmişteki tek bir dönem için doğru bağlacı seç, hem bleiben fiilinin doğru yardımcısını bul.",
+      "startMs": 51941,
+      "endMs": 63068,
+      "startFrame": 1558,
+      "endFrame": 1892
+    },
+    {
+      "index": 6,
+      "sahneId": "tekrar_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Soru: 'Çocukken İstanbul'da kaldım' hangisi? Als ich Kind war, bin ich in Istanbul geblieben mı, yoksa Wenn ich Kind war, habe ich geblieben mı? Düşün!",
+      "startMs": 63288,
+      "endMs": 74534,
+      "startFrame": 1899,
+      "endFrame": 2236
+    },
+    {
+      "index": 7,
+      "sahneId": "tekrar_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Harika! Doğru cevap: Als ich Kind war, bin ich in Istanbul geblieben! Geçmişte tek dönem olduğu için als, bleiben her zaman sein istediği için de bin geblieben seçilir.",
+      "startMs": 76084,
+      "endMs": 89692,
+      "startFrame": 2283,
+      "endFrame": 2691
+    },
+    {
+      "index": 8,
+      "sahneId": "kip_donusum",
+      "lang": "tr",
+      "text": "Tek bir fikri üç kipte görelim! Şimdiki/yakın plan: Ich reise nach Berlin. Tamamlanmış hareket: Ich bin nach Berlin gereist.",
+      "startMs": 90052,
+      "endMs": 100550,
+      "startFrame": 2702,
+      "endFrame": 3016
+    },
+    {
+      "index": 9,
+      "sahneId": "kip_donusum",
+      "lang": "tr",
+      "text": "Hayal ya da kibar istek olunca ise: Ich würde gern nach Berlin reisen! Ana fiil mastar olarak yeniden en sona uçtu.",
+      "startMs": 100790,
+      "endMs": 109515,
+      "startFrame": 3024,
+      "endFrame": 3285
+    },
+    {
+      "index": 10,
+      "sahneId": "tekrar_ozet",
+      "lang": "tr",
+      "text": "Konuşurken kendine şu dört soruyu sor: Hareket veya bleiben varsa sein seçtim mi? war/hatte/konnte kullandım mı? Yan cümlede fiili en sona attım mı?",
+      "startMs": 109875,
+      "endMs": 124569,
+      "startFrame": 3296,
+      "endFrame": 3737
+    },
+    {
+      "index": 11,
+      "sahneId": "tekrar_ozet",
+      "lang": "tr",
+      "text": "Son kontrol: kibar ricada Könnten/Hätten, hayalde Wenn + hätte/wäre + würde kurdun mu, A2'nin ilk yarısı cebinde demektir!",
+      "startMs": 124809,
+      "endMs": 136579,
+      "startFrame": 3744,
+      "endFrame": 4097
+    }
+  ]
+}

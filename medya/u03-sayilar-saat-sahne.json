@@ -1,0 +1,643 @@
+{
+  "surum": 3,
+  "id": "u03-sayilar-saat",
+  "unite": "unite-03",
+  "sahneler": [
+    {
+      "id": "sayi_sandvic",
+      "baslik": "1. Sayılar",
+      "altyaziBaslik": "21–99 Tersten Dizilim ve Yazım Tuzakları",
+      "ornekDe": "Ich bin vierundzwanzig Jahre alt.",
+      "startMs": 220,
+      "endMs": 24325,
+      "sablon": "formul_sandvic",
+      "veri": {
+        "ustBaslik": "21–99 Sayı Dizilimi (Ters Sıra!)",
+        "etiket": "Ünite 3 · Sayılar",
+        "parcalar": [
+          {
+            "metin": "vier",
+            "alt": "birler (4)",
+            "rol": "warn",
+            "gosterMs": 3600
+          },
+          {
+            "metin": "und",
+            "alt": "ve",
+            "rol": "notr",
+            "gosterMs": 5200
+          },
+          {
+            "metin": "zwanzig",
+            "alt": "onlar (20)",
+            "rol": "acc",
+            "gosterMs": 6800
+          }
+        ],
+        "sonuc": {
+          "metin": "vierundzwanzig",
+          "alt": "24",
+          "gosterMs": 8200
+        },
+        "ornekler": [
+          {
+            "on": "45 → ",
+            "vurgulu": "fünfundvierzig",
+            "gosterMs": 10600
+          },
+          {
+            "on": "21 → ",
+            "vurgulu": "einundzwanzig",
+            "gosterMs": 12000
+          }
+        ],
+        "istisna": {
+          "kural": "Yazım tuzağı:",
+          "aciklama": " 16, 17, 30 → ",
+          "ornekler": "sechzehn · siebzehn · dreißig (ß)",
+          "gosterMs": 13655
+        }
+      }
+    },
+    {
+      "id": "saat_matris",
+      "baslik": "2. Saatler",
+      "altyaziBaslik": "Günlük Konuşma (Viertel / halb) vs Resmî Saat",
+      "ornekDe": "Es ist Viertel nach acht.",
+      "startMs": 24325,
+      "endMs": 50278,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Saat Söyleme: Günlük vs Resmî",
+        "etiket": "nach (geçe) · vor (kala)",
+        "sutunlar": [
+          "Saat",
+          "Günlük Konuşma",
+          "Resmî (24s)"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 25000,
+            "odakBasMs": 31000,
+            "odakBitMs": 35000,
+            "rol": "acc",
+            "hucreler": [
+              "08:15",
+              {
+                "metin": "Viertel nach acht",
+                "rol": "acc"
+              },
+              "acht Uhr fünfzehn"
+            ]
+          },
+          {
+            "gosterMs": 34500,
+            "odakBasMs": 35000,
+            "odakBitMs": 38900,
+            "rol": "acc",
+            "hucreler": [
+              "08:45",
+              {
+                "metin": "Viertel vor neun",
+                "rol": "acc"
+              },
+              "acht Uhr fünfundvierzig"
+            ]
+          },
+          {
+            "gosterMs": 39064,
+            "odakBasMs": 39064,
+            "odakBitMs": 50000,
+            "rol": "warn",
+            "hucreler": [
+              {
+                "metin": "08:30 (!)",
+                "rol": "warn"
+              },
+              {
+                "metin": "halb neun (dokuza yarım!)",
+                "rol": "warn",
+                "altCizgi": true
+              },
+              "acht Uhr dreißig"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 42500,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "Buçukta BİR SONRAKİ saat: ",
+              "rol": "notr"
+            },
+            {
+              "metin": "08:30 = halb neun",
+              "rol": "warn"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "halb_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "halb Tuzağı ve Aktif Tahmin",
+      "ornekDe": "Es ist halb zehn.",
+      "startMs": 50278,
+      "endMs": 79008,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Buçuk Kuralı (Sonraki Saat)",
+            "rol": "warn",
+            "gosterMs": 50700,
+            "parcalar": [
+              {
+                "metin": "08:30 → ",
+                "rol": "notr"
+              },
+              {
+                "metin": "halb neun",
+                "rol": "warn"
+              },
+              {
+                "metin": " · 11:30 → ",
+                "rol": "notr"
+              },
+              {
+                "metin": "halb zwölf",
+                "rol": "warn"
+              }
+            ]
+          },
+          {
+            "baslik": "Çeyrek: Viertel nach / vor",
+            "rol": "acc",
+            "gosterMs": 55200,
+            "parcalar": [
+              {
+                "metin": "Viertel ",
+                "rol": "notr"
+              },
+              {
+                "metin": "nach",
+                "rol": "ok"
+              },
+              {
+                "metin": " (geçe) · Viertel ",
+                "rol": "notr"
+              },
+              {
+                "metin": "vor",
+                "rol": "acc"
+              },
+              {
+                "metin": " (kala)",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: Saat 09:30 (dokuz buçuk)",
+          "secenekler": [
+            {
+              "id": "yanlis",
+              "metin": "Es ist halb neun."
+            },
+            {
+              "id": "dogru",
+              "metin": "Es ist halb zehn."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun ya da geri sayımı bekle.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! 09:30 = ona doğru yarım → halb zehn.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! halb neun 08:30 demektir; 09:30 = halb zehn.",
+          "kilitDurum": "Cevap: halb zehn",
+          "kilitMesaj": "Doğru cevap: Es ist halb zehn.",
+          "soruBasMs": 59305,
+          "geriSayimBasMs": 70364,
+          "geriSayimBitMs": 71914,
+          "cevapBasMs": 71914
+        }
+      }
+    },
+    {
+      "id": "zaman_edatlari",
+      "baslik": "4. um/am/im",
+      "altyaziBaslik": "Zaman Edatları (um / am / im) ve Sıra Sayıları",
+      "ornekDe": "Mein Geburtstag ist am dritten Mai.",
+      "startMs": 79008,
+      "endMs": 106578,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Zaman Edatları ve Sıra Sayıları",
+        "etiket": "um · am · im",
+        "sutunlar": [
+          "Edat",
+          "Kullanım",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 79600,
+            "odakBasMs": 81500,
+            "odakBitMs": 85500,
+            "rol": "acc",
+            "hucreler": [
+              {
+                "metin": "um",
+                "rol": "acc"
+              },
+              "Saat",
+              "um acht Uhr"
+            ]
+          },
+          {
+            "gosterMs": 84500,
+            "odakBasMs": 85500,
+            "odakBitMs": 89500,
+            "rol": "warn",
+            "hucreler": [
+              {
+                "metin": "am",
+                "rol": "warn"
+              },
+              "Gün / Tarih",
+              "am Montag · am 3. Mai"
+            ]
+          },
+          {
+            "gosterMs": 88500,
+            "odakBasMs": 89500,
+            "odakBitMs": 93000,
+            "rol": "ok",
+            "hucreler": [
+              {
+                "metin": "im",
+                "rol": "ok"
+              },
+              "Ay / Mevsim",
+              "im Januar · im Sommer"
+            ]
+          },
+          {
+            "gosterMs": 93005,
+            "odakBasMs": 95800,
+            "odakBitMs": 106200,
+            "rol": "warn",
+            "hucreler": [
+              "Tarih (1.–19. / 20.+)",
+              "-te / -ste",
+              "am ersten Mai · am zwanzigsten"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 93200,
+          "rol": "acc",
+          "parcalar": [
+            {
+              "metin": "Yalnız yılda edat yok: ",
+              "rol": "notr"
+            },
+            {
+              "metin": "1990",
+              "rol": "acc"
+            },
+            {
+              "metin": " (veya im Jahr 1990)",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tarih_ozet",
+      "baslik": "5. Özet",
+      "altyaziBaslik": "Saat/Tarih Soruları ve Altın Özet",
+      "ornekDe": "Wann hast du Geburtstag?",
+      "startMs": 106578,
+      "endMs": 128411,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Saat Sorma",
+            "rol": "acc",
+            "gosterMs": 107000,
+            "parcalar": [
+              {
+                "metin": "Wie spät ",
+                "rol": "acc"
+              },
+              {
+                "metin": "ist es? · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "Um",
+                "rol": "warn"
+              },
+              {
+                "metin": " wie viel Uhr?",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Doğum Günü",
+            "rol": "ok",
+            "gosterMs": 111200,
+            "parcalar": [
+              {
+                "metin": "Wann hast du Geburtstag? — ",
+                "rol": "notr"
+              },
+              {
+                "metin": "Am dritten Mai.",
+                "rol": "ok"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 115866,
+        "ozetParcalar": [
+          {
+            "metin": "Sayı: ",
+            "rol": "notr"
+          },
+          {
+            "metin": "birler+und+onlar",
+            "rol": "warn"
+          },
+          {
+            "metin": " · buçuk: ",
+            "rol": "notr"
+          },
+          {
+            "metin": "sonraki saat",
+            "rol": "warn"
+          },
+          {
+            "metin": " · ",
+            "rol": "notr"
+          },
+          {
+            "metin": "um",
+            "rol": "acc"
+          },
+          {
+            "metin": " saat · ",
+            "rol": "notr"
+          },
+          {
+            "metin": "am",
+            "rol": "warn"
+          },
+          {
+            "metin": " gün/tarih · ",
+            "rol": "notr"
+          },
+          {
+            "metin": "im",
+            "rol": "ok"
+          },
+          {
+            "metin": " ay!",
+            "rol": "notr"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "sayi_sandvic",
+      "lang": "tr",
+      "text": "Almancada yirmi birden doksan dokuza sayılar tersten okunur: önce birler, sonra und, sonra onlar! 24 demek için vier-und-zwanzig, 45 için fünfundvierzig.",
+      "startMs": 220,
+      "endMs": 13415
+    },
+    {
+      "index": 2,
+      "sahneId": "sayi_sandvic",
+      "lang": "tr",
+      "text": "Üç yazım tuzağını unutma: 16 sechzehn, 17 siebzehn ve 30 iki s değil ß ile dreißig yazılır!",
+      "startMs": 13655,
+      "endMs": 23965
+    },
+    {
+      "index": 3,
+      "sahneId": "saat_matris",
+      "lang": "tr",
+      "text": "Resmî saat dijital okunur: acht Uhr fünfzehn. Günlük dilde ise nach geçe, vor kala demektir: 08:15 Viertel nach acht, 08:45 Viertel vor neun!",
+      "startMs": 24325,
+      "endMs": 38824
+    },
+    {
+      "index": 4,
+      "sahneId": "saat_matris",
+      "lang": "tr",
+      "text": "En büyük tuzak buçukta: Almanca bir sonraki tam saate bakar! 08:30 halb acht değil, dokuza yarım yani halb neun demektir!",
+      "startMs": 39064,
+      "endMs": 49918
+    },
+    {
+      "index": 5,
+      "sahneId": "halb_tahmin",
+      "lang": "tr",
+      "text": "Buçuk söylerken her zaman bir sonraki saati söyle: 08:30 halb neun, 11:30 halb zwölf olur.",
+      "startMs": 50278,
+      "endMs": 59085
+    },
+    {
+      "index": 6,
+      "sahneId": "halb_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: Saat dokuz buçuk, yani 09:30! Hangisi doğru? Es ist halb neun mı, yoksa Es ist halb zehn mı? Düşün!",
+      "startMs": 59305,
+      "endMs": 70364
+    },
+    {
+      "index": 7,
+      "sahneId": "halb_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Es ist halb zehn! Çünkü ona doğru yarım, yani dokuz buçuk demektir.",
+      "startMs": 71914,
+      "endMs": 78648
+    },
+    {
+      "index": 8,
+      "sahneId": "zaman_edatlari",
+      "lang": "tr",
+      "text": "Üç zaman edatını sabitle: saatte um (um acht Uhr), gün ve tarihte am (am Montag, am Wochenende), ay ve mevsimde im (im Januar, im Sommer)!",
+      "startMs": 79008,
+      "endMs": 92765
+    },
+    {
+      "index": 9,
+      "sahneId": "zaman_edatlari",
+      "lang": "tr",
+      "text": "Sadece yılda edat yoktur: 1990! Tarihte ise sıra sayısı söylenir: am ersten Mai, am dritten März; 20 ve üstünde -sten: am zwanzigsten.",
+      "startMs": 93005,
+      "endMs": 106218
+    },
+    {
+      "index": 10,
+      "sahneId": "tarih_ozet",
+      "lang": "tr",
+      "text": "Saat ve tarih sorarken Wie spät ist es?, Um wie viel Uhr? ve Wann hast du Geburtstag? kalıplarını kullan.",
+      "startMs": 106578,
+      "endMs": 115626
+    },
+    {
+      "index": 11,
+      "sahneId": "tarih_ozet",
+      "lang": "tr",
+      "text": "Özet: Sayıda önce birler sonra onlar, buçukta bir sonraki saat, saatte um, gün ve tarihte am, ayda im!",
+      "startMs": 115866,
+      "endMs": 128011
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "Saat, Sayı & Zaman Edatı Dönüştürücü",
+    "aciklama": "Saat veya zaman dilimini seç; günlük konuşma ile resmî kullanım arasındaki farkı gör.",
+    "gruplar": [
+      {
+        "id": "konu",
+        "etiket": "Saat / Sayı / Edat",
+        "secenekler": [
+          {
+            "id": "0815",
+            "etiket": "08:15"
+          },
+          {
+            "id": "0830",
+            "etiket": "08:30 (Tuzak!)"
+          },
+          {
+            "id": "0845",
+            "etiket": "08:45"
+          },
+          {
+            "id": "24",
+            "etiket": "Sayı: 24"
+          },
+          {
+            "id": "edat",
+            "etiket": "am / um / im"
+          }
+        ]
+      },
+      {
+        "id": "bicim",
+        "etiket": "Konuşma Tarzı",
+        "secenekler": [
+          {
+            "id": "gunluk",
+            "etiket": "Günlük / Kural"
+          },
+          {
+            "id": "resmi",
+            "etiket": "Resmî / Örnek"
+          }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "0815|gunluk": {
+        "de": "Es ist Viertel nach acht.",
+        "vurgu": "Viertel nach acht",
+        "tr": "Saat sekizi çeyrek geçiyor.",
+        "kural": "nach = geçe, Viertel = çeyrek (büyük harf)."
+      },
+      "0815|resmi": {
+        "de": "Es ist acht Uhr fünfzehn.",
+        "vurgu": "acht Uhr fünfzehn",
+        "tr": "Saat 08:15.",
+        "kural": "Resmî saatte sırayla saat + Uhr + dakika söylenir."
+      },
+      "0830|gunluk": {
+        "de": "Es ist halb neun.",
+        "vurgu": "halb neun",
+        "tr": "Saat sekiz buçuk.",
+        "kural": "Büyük tuzak! 08:30 = dokuza yarım → halb acht değil, halb neun!"
+      },
+      "0830|resmi": {
+        "de": "Es ist acht Uhr dreißig.",
+        "vurgu": "dreißig",
+        "tr": "Saat 08:30.",
+        "kural": "Resmî saatte 30 sayısı dreißig (ß ile) okunur."
+      },
+      "0845|gunluk": {
+        "de": "Es ist Viertel vor neun.",
+        "vurgu": "Viertel vor neun",
+        "tr": "Saat dokuza çeyrek var.",
+        "kural": "vor = kala / var → bir sonraki saate göre söylenir."
+      },
+      "0845|resmi": {
+        "de": "Es ist acht Uhr fünfundvierzig.",
+        "vurgu": "fünfundvierzig",
+        "tr": "Saat 08:45.",
+        "kural": "45 = beş ve kırk (ters sıra) → fünfundvierzig."
+      },
+      "24|gunluk": {
+        "de": "vierundzwanzig",
+        "vurgu": "vierundzwanzig",
+        "tr": "24 (yirmi dört)",
+        "kural": "21–99 sayıları tersten okunur: önce birler (vier) + und + onlar (zwanzig)."
+      },
+      "24|resmi": {
+        "de": "Ich bin vierundzwanzig Jahre alt.",
+        "vurgu": "vierundzwanzig",
+        "tr": "Ben 24 yaşındayım.",
+        "kural": "Yaş söylerken sein fiili kullanılır: Ich bin … Jahre alt."
+      },
+      "edat|gunluk": {
+        "de": "am Montag · um 8 Uhr · im Mai",
+        "vurgu": "um 8 Uhr",
+        "tr": "Pazartesi günü · saat 8’de · Mayıs’ta",
+        "kural": "Gün/bölüm → am, tam saat → um, ay/mevsim → im."
+      },
+      "edat|resmi": {
+        "de": "Der Kurs beginnt am Montag um 8 Uhr.",
+        "vurgu": "am Montag um 8 Uhr",
+        "tr": "Kurs Pazartesi saat 8’de başlıyor.",
+        "kural": "Tek cümlede gün + saat: önce gün (am), sonra saat (um)."
+      }
+    },
+    "cumleKur": [
+      {
+        "tr": "Saat sekiz buçuk.",
+        "kelimeler": [
+          "Es",
+          "ist",
+          "halb",
+          "neun."
+        ],
+        "kural": "Buçuklarda bir sonraki saat söylenir: 08:30 = halb neun."
+      },
+      {
+        "tr": "Pazartesi günü saat sekizde.",
+        "kelimeler": [
+          "Am",
+          "Montag",
+          "um",
+          "acht",
+          "Uhr."
+        ],
+        "kural": "Günler am ile, tam saatler um ile kullanılır."
+      }
+    ]
+  }
+}

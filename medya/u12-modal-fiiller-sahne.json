@@ -1,0 +1,291 @@
+{
+  "surum": 3,
+  "id": "u12-modal-fiiller",
+  "unite": "unite-12",
+  "sahneler": [
+    {
+      "id": "kopru",
+      "baslik": "1. Köprü",
+      "altyaziBaslik": "Türkçeden Almancaya: Tek Kelime İkiye Bölünür",
+      "ornekDe": "Ich kann Deutsch sprechen.",
+      "startMs": 220,
+      "endMs": 17485
+    },
+    {
+      "id": "hata_ucus",
+      "baslik": "2. Uçuş",
+      "altyaziBaslik": "Hata → Düzeltme ve Cümle Çerçevesi",
+      "ornekDe": "Ich kann Deutsch sprechen.",
+      "startMs": 17485,
+      "endMs": 34009
+    },
+    {
+      "id": "tuzak_tahmin",
+      "baslik": "3. Tuzak",
+      "altyaziBaslik": "Anlam Tuzakları ve Aktif Tahmin",
+      "ornekDe": "Sie dürfen nicht rauchen.",
+      "startMs": 34009,
+      "endMs": 67244
+    },
+    {
+      "id": "ayakkabi",
+      "baslik": "4. Çekim",
+      "altyaziBaslik": "Ayakkabı Kuralı (Schuh-Regel)",
+      "ornekDe": "Ich will Deutsch lernen.",
+      "startMs": 67244,
+      "endMs": 89610
+    },
+    {
+      "id": "soru_birlesme",
+      "baslik": "5. Soru",
+      "altyaziBaslik": "Soru Sırası ve Ayrılabilir Fiil Birleşmesi",
+      "ornekDe": "Willst du mitkommen?",
+      "startMs": 89610,
+      "endMs": 108134
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "kopru",
+      "lang": "tr",
+      "text": "Türkçede 'Almanca konuşabiliyorum' derken, 'konuş' ve '-abil' tek kelimede birleşir.",
+      "startMs": 220,
+      "endMs": 7114
+    },
+    {
+      "index": 2,
+      "sahneId": "kopru",
+      "lang": "tr",
+      "text": "Almancada ise bu tek kelime tam ortadan ikiye bölünür: modal fiil ikinci sıraya, asıl eylem ise cümlenin en sonuna gider.",
+      "startMs": 7374,
+      "endMs": 17105
+    },
+    {
+      "index": 3,
+      "sahneId": "hata_ucus",
+      "lang": "tr",
+      "text": "Türkçeden birebir çevirince sık yapılan hata şudur: Ich kann sprechen Deutsch.",
+      "startMs": 17485,
+      "endMs": 23031
+    },
+    {
+      "index": 4,
+      "sahneId": "hata_ucus",
+      "lang": "tr",
+      "text": "Hayır! Asıl fiil burada kalamaz; sprechen hemen havalanıp Deutsch'un üstünden cümlenin en sonuna uçar: Ich kann Deutsch sprechen.",
+      "startMs": 23251,
+      "endMs": 33629
+    },
+    {
+      "index": 5,
+      "sahneId": "tuzak_tahmin",
+      "lang": "tr",
+      "text": "Anlam tarafında en çok puan kaybettiren tuzak şu ikilidir: müssen zorunluluk, dürfen ise izindir. Ama olumsuz olunca her şey değişir!",
+      "startMs": 34009,
+      "endMs": 45337
+    },
+    {
+      "index": 6,
+      "sahneId": "tuzak_tahmin",
+      "lang": "tr",
+      "text": "Hadi test edelim: 'Burada sigara içmek yasak' derken hangisi doğru? musst nicht mı, yoksa darfst nicht mı? Düşün!",
+      "startMs": 45537,
+      "endMs": 53606
+    },
+    {
+      "index": 7,
+      "sahneId": "tuzak_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: dürfen! Sie dürfen nicht rauchen. Çünkü nicht dürfen yasak demektir; nicht müssen ise sadece zorunda değilsin anlamına gelir.",
+      "startMs": 55156,
+      "endMs": 66864
+    },
+    {
+      "index": 8,
+      "sahneId": "ayakkabi",
+      "lang": "tr",
+      "text": "Çekimleri ezberlemek için Ayakkabı Kuralını hatırla: Tekil sütununda gövde değişir ve birinci ile üçüncü şahıs ek almaz: ich kann, er kann; ich will, er will.",
+      "startMs": 67244,
+      "endMs": 80444
+    },
+    {
+      "index": 9,
+      "sahneId": "ayakkabi",
+      "lang": "tr",
+      "text": "Sakın er wollt deme, doğrusu er will! Sağdaki çoğul sütun ise tamamen düzenlidir ve mastar kökünü korur.",
+      "startMs": 80684,
+      "endMs": 89230
+    },
+    {
+      "index": 10,
+      "sahneId": "soru_birlesme",
+      "lang": "tr",
+      "text": "Soru sorarken modal fiil birinci sıraya zıplar. Ayrılabilir fiil ise cümle sonunda birleşip tek parça mastar olur: Du kommst mit yerine, Willst du mitkommen?",
+      "startMs": 89610,
+      "endMs": 99706
+    },
+    {
+      "index": 11,
+      "sahneId": "soru_birlesme",
+      "lang": "tr",
+      "text": "Özet tek cümle: Çekimli modal başta ya da ikinci sırada, asıl fiil her zaman mastar olarak en sonda!",
+      "startMs": 99946,
+      "endMs": 107714
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "Modal Fiil & Satzklammer FLIP Laboratuvarı",
+    "aciklama": "Düz cümle, soru ve ayrılabilir fiili seç; modal çerçevesinin nasıl çalıştığını canlı gör.",
+    "durumlar": [
+      {
+        "id": "duz",
+        "etiket": "Düz cümle",
+        "kural": "Satzklammer: çekimli modal (kann) 2. sırada, mastar (sprechen) EN SONDA!",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "modal",
+            "metin": "kann",
+            "alt": "2 · Modal",
+            "rol": "warn"
+          },
+          {
+            "id": "nesne",
+            "metin": "gut Deutsch",
+            "alt": "Orta alan",
+            "rol": "notr"
+          },
+          {
+            "id": "mastar",
+            "metin": "sprechen.",
+            "alt": "SON · Mastar",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "soru",
+        "etiket": "Soru (Pos 1)",
+        "kural": "Soruda modal fiil (Kannst) 1. sıraya geçer, özne 2. sıraya kayar; mastar sonda!",
+        "parcalar": [
+          {
+            "id": "modal",
+            "metin": "Kannst",
+            "alt": "1 · Modal başa",
+            "rol": "warn"
+          },
+          {
+            "id": "ozne",
+            "metin": "du",
+            "alt": "2 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "nesne",
+            "metin": "gut Deutsch",
+            "alt": "Orta alan",
+            "rol": "notr"
+          },
+          {
+            "id": "mastar",
+            "metin": "sprechen?",
+            "alt": "SON · Mastar",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "ayrilir",
+        "etiket": "Ayrılabilir + Modal",
+        "kural": "Ayrılabilir fiil modal ile kullanılınca ayrılmaz; sonda birleşik mastar (mitkommen) kalır!",
+        "parcalar": [
+          {
+            "id": "modal",
+            "metin": "Willst",
+            "alt": "1 · Modal başa",
+            "rol": "warn"
+          },
+          {
+            "id": "ozne",
+            "metin": "du",
+            "alt": "2 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "nesne",
+            "metin": "heute",
+            "alt": "Zaman",
+            "rol": "notr"
+          },
+          {
+            "id": "mastar",
+            "metin": "mitkommen?",
+            "alt": "SON · Bitişik mastar",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "yasak",
+        "etiket": "Yasak (dürfen nicht)",
+        "kural": "nicht dürfen = yasak! (nicht müssen ise \"zorunda değilsin\" demektir.)",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Sie",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "modal",
+            "metin": "dürfen",
+            "alt": "2 · Modal",
+            "rol": "bad"
+          },
+          {
+            "id": "nesne",
+            "metin": "hier nicht",
+            "alt": "Yasak",
+            "rol": "bad"
+          },
+          {
+            "id": "mastar",
+            "metin": "rauchen.",
+            "alt": "SON · Mastar",
+            "rol": "ok"
+          }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "İyi Almanca konuşabiliyorum.",
+        "kelimeler": [
+          "Ich",
+          "kann",
+          "gut",
+          "Deutsch",
+          "sprechen."
+        ],
+        "kural": "kann 2. sırada çekilir, sprechen mastar olarak en sona gider."
+      },
+      {
+        "tr": "Bugün benimle gelmek istiyor musun? (mitkommen)",
+        "kelimeler": [
+          "Willst",
+          "du",
+          "heute",
+          "mitkommen?"
+        ],
+        "kural": "Modal fiil başta, ayrılabilir fiil sonda bitişik mastar (mitkommen) olur."
+      }
+    ]
+  }
+}

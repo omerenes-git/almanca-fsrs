@@ -1,0 +1,189 @@
+{
+  "id": "u22-alt-03-fiil-ciftleri",
+  "unite": "unite-22",
+  "baslik": "4 Fiil Çifti: stellen/stehen · legen/liegen · hängen · setzen/sitzen",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 70513,
+  "durationInFrames": 2116,
+  "sahneler": [
+    {
+      "id": "cift_tablo",
+      "baslik": "1. 4 Koyma & Durma Çifti",
+      "altyaziBaslik": "stellen/stehen (dik) · legen/liegen (yatay) · hängen · setzen/sitzen",
+      "ornekDe": "Die Vase steht auf dem Tisch.",
+      "startMs": 220,
+      "endMs": 21244,
+      "startFrame": 7,
+      "endFrame": 637,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "cift_tablo",
+          "lang": "tr",
+          "text": "Türkçede tek bir 'koymak' fiili varken Almanca nesnenin konumuna bakar: dik koymak stellen, yatay koymak legen!",
+          "startMs": 220,
+          "endMs": 9422,
+          "startFrame": 7,
+          "endFrame": 283
+        },
+        {
+          "index": 2,
+          "sahneId": "cift_tablo",
+          "lang": "tr",
+          "text": "Asmak hängen, oturtmak setzen; karşılarındaki durma fiilleri ise stehen, liegen, hängen ve sitzen'dir.",
+          "startMs": 9662,
+          "endMs": 20884,
+          "startFrame": 290,
+          "endFrame": 627
+        }
+      ]
+    },
+    {
+      "id": "cift_donusum",
+      "baslik": "2. Koyma → Durma FLIP",
+      "altyaziBaslik": "Wohin? (stellen → auf den) · Wo? (stehen → auf dem)",
+      "ornekDe": "Ich stelle die Vase auf den Tisch.",
+      "startMs": 21244,
+      "endMs": 38413,
+      "startFrame": 637,
+      "endFrame": 1152,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "cift_donusum",
+          "lang": "tr",
+          "text": "Koyma fiilleri yönelme bildirdiği için Akkusativ ister: Ich stelle die Vase auf den Tisch.",
+          "startMs": 21244,
+          "endMs": 28385,
+          "startFrame": 637,
+          "endFrame": 852
+        },
+        {
+          "index": 4,
+          "sahneId": "cift_donusum",
+          "lang": "tr",
+          "text": "Vazo masanın üstünde durduğunda fiil stehen'e, artikel ise Dativ'e döner: Die Vase steht auf dem Tisch!",
+          "startMs": 28625,
+          "endMs": 38053,
+          "startFrame": 859,
+          "endFrame": 1142
+        }
+      ]
+    },
+    {
+      "id": "cift_tahmin",
+      "baslik": "3. legen vs liegen Tuzağı",
+      "altyaziBaslik": "Kitabı Koymak (legen + Akk) vs Kitabın Durması (liegen + Dat)",
+      "ornekDe": "Ich lege das Buch auf den Tisch.",
+      "startMs": 38413,
+      "endMs": 70513,
+      "startFrame": 1152,
+      "endFrame": 2116,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "cift_tahmin",
+          "lang": "tr",
+          "text": "Öğrencilerin en çok karıştırdığı çift yatay koymak anlamındaki legen ile durmak anlamındaki liegen'dir.",
+          "startMs": 38413,
+          "endMs": 46622,
+          "startFrame": 1152,
+          "endFrame": 1399
+        },
+        {
+          "index": 6,
+          "sahneId": "cift_tahmin",
+          "lang": "tr",
+          "text": "Tahmin et: 'Kitabı masaya koyuyorum' hangisi doğru? Ich lege das Buch auf den Tisch mi, Ich liege das Buch auf dem Tisch mi? Düşün!",
+          "startMs": 46842,
+          "endMs": 58333,
+          "startFrame": 1405,
+          "endFrame": 1750
+        },
+        {
+          "index": 7,
+          "sahneId": "cift_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Ich lege das Buch auf den Tisch! Nesne koyan eylem fiili legen'dir ve Wohin nedeniyle Akkusativ alır.",
+          "startMs": 59883,
+          "endMs": 70113,
+          "startFrame": 1796,
+          "endFrame": 2103
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "cift_tablo",
+      "lang": "tr",
+      "text": "Türkçede tek bir 'koymak' fiili varken Almanca nesnenin konumuna bakar: dik koymak stellen, yatay koymak legen!",
+      "startMs": 220,
+      "endMs": 9422,
+      "startFrame": 7,
+      "endFrame": 283
+    },
+    {
+      "index": 2,
+      "sahneId": "cift_tablo",
+      "lang": "tr",
+      "text": "Asmak hängen, oturtmak setzen; karşılarındaki durma fiilleri ise stehen, liegen, hängen ve sitzen'dir.",
+      "startMs": 9662,
+      "endMs": 20884,
+      "startFrame": 290,
+      "endFrame": 627
+    },
+    {
+      "index": 3,
+      "sahneId": "cift_donusum",
+      "lang": "tr",
+      "text": "Koyma fiilleri yönelme bildirdiği için Akkusativ ister: Ich stelle die Vase auf den Tisch.",
+      "startMs": 21244,
+      "endMs": 28385,
+      "startFrame": 637,
+      "endFrame": 852
+    },
+    {
+      "index": 4,
+      "sahneId": "cift_donusum",
+      "lang": "tr",
+      "text": "Vazo masanın üstünde durduğunda fiil stehen'e, artikel ise Dativ'e döner: Die Vase steht auf dem Tisch!",
+      "startMs": 28625,
+      "endMs": 38053,
+      "startFrame": 859,
+      "endFrame": 1142
+    },
+    {
+      "index": 5,
+      "sahneId": "cift_tahmin",
+      "lang": "tr",
+      "text": "Öğrencilerin en çok karıştırdığı çift yatay koymak anlamındaki legen ile durmak anlamındaki liegen'dir.",
+      "startMs": 38413,
+      "endMs": 46622,
+      "startFrame": 1152,
+      "endFrame": 1399
+    },
+    {
+      "index": 6,
+      "sahneId": "cift_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Kitabı masaya koyuyorum' hangisi doğru? Ich lege das Buch auf den Tisch mi, Ich liege das Buch auf dem Tisch mi? Düşün!",
+      "startMs": 46842,
+      "endMs": 58333,
+      "startFrame": 1405,
+      "endFrame": 1750
+    },
+    {
+      "index": 7,
+      "sahneId": "cift_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich lege das Buch auf den Tisch! Nesne koyan eylem fiili legen'dir ve Wohin nedeniyle Akkusativ alır.",
+      "startMs": 59883,
+      "endMs": 70113,
+      "startFrame": 1796,
+      "endFrame": 2103
+    }
+  ]
+}

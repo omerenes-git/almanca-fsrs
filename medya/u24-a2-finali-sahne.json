@@ -1,0 +1,652 @@
+{
+  "surum": 3,
+  "id": "u24-a2-finali",
+  "unite": "unite-24",
+  "sahneler": [
+    {
+      "id": "sifat_tek_tablo",
+      "baslik": "1. Sıfat Tek Tablo",
+      "altyaziBaslik": "Belirli (4 -e) vs Belirsiz (3 Yıldız -er/-es) Tek Bakışta",
+      "ornekDe": "Ich suche eine ruhige Wohnung in der schönen Stadt.",
+      "startMs": 220,
+      "endMs": 25042,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "A2 Sıfat Çekimi Tek Tabloda (Belirli vs Belirsiz)",
+        "etiket": "Direk 1 · Sıfatlar",
+        "sutunlar": [
+          "Kural",
+          "Belirli (der/die/das)",
+          "Belirsiz (ein/kein/mein)"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 1200,
+            "odakBasMs": 11147,
+            "odakBitMs": 17500,
+            "rol": "acc",
+            "hucreler": [
+              "Özel Yerler",
+              {
+                "metin": "4 kutu -e (Nom tekil + Akk dişi/nötr)",
+                "rol": "acc"
+              },
+              {
+                "metin": "3 yıldız -er / -es / -es (ein Mann, ein Kind)",
+                "rol": "warn"
+              }
+            ]
+          },
+          {
+            "gosterMs": 16500,
+            "odakBasMs": 17500,
+            "odakBitMs": 24600,
+            "rol": "ok",
+            "hucreler": [
+              "Diğer Tüm Yerler",
+              {
+                "metin": "12 kutu -en (den, tüm Dativ, çoğul)",
+                "rol": "ok"
+              },
+              "dişil -e hariç kalan HER YER -en!"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 19500,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "Kısa test: ",
+              "rol": "notr"
+            },
+            {
+              "metin": "den guten Mann · ein guter Mann · ein gutes Kind",
+              "rol": "warn"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "final_donusum",
+      "baslik": "2. Nesne + ob FLIP",
+      "altyaziBaslik": "İkili Nesnede Zamir Sırası ve ob ile Fiilin Sona Uçuşu",
+      "ornekDe": "Weißt du, ob er es ihm gibt?",
+      "startMs": 25042,
+      "endMs": 46743,
+      "sablon": "donusum",
+      "veri": {
+        "ustBaslik": "Direk 2: İkili Nesne + ob Yan Cümlesi FLIP",
+        "durumlar": [
+          {
+            "ms": 25042,
+            "etiket": "Zamir İsimden Önce",
+            "aciklama": "Dativ zamir (ihm) isim olan Akkusativ'den (das Buch) önce gelir.",
+            "parcalar": [
+              {
+                "id": "ozne",
+                "metin": "Ich",
+                "alt": "1 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "fiil",
+                "metin": "gebe",
+                "alt": "2 · Fiil",
+                "rol": "acc"
+              },
+              {
+                "id": "dat",
+                "metin": "ihm",
+                "alt": "Zamir · Dat",
+                "rol": "warn"
+              },
+              {
+                "id": "akk",
+                "metin": "das Buch.",
+                "alt": "İsim · Akk",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "ms": 31500,
+            "etiket": "İki Zamir → Akk (es) + Dat (ihm)",
+            "aciklama": "İkisi de zamir olduğunda Akkusativ (es) öne geçer: Ich gebe es ihm!",
+            "parcalar": [
+              {
+                "id": "ozne",
+                "metin": "Ich",
+                "alt": "1 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "fiil",
+                "metin": "gebe",
+                "alt": "2 · Fiil",
+                "rol": "acc"
+              },
+              {
+                "id": "akk",
+                "metin": "es",
+                "alt": "Akk Zamir",
+                "rol": "ok"
+              },
+              {
+                "id": "dat",
+                "metin": "ihm.",
+                "alt": "Dat Zamir",
+                "rol": "warn"
+              }
+            ]
+          },
+          {
+            "ms": 36430,
+            "etiket": "ob Yan Cümlesi → Fiil EN SONA Uçar!",
+            "aciklama": "ob yan cümlesinde zamirler önde kalır, çekimli fiil (gibt) en sona uçar!",
+            "parcalar": [
+              {
+                "id": "bag",
+                "metin": "Weißt du, ob",
+                "alt": "ob-Sorusu",
+                "rol": "acc"
+              },
+              {
+                "id": "ozne",
+                "metin": "er",
+                "alt": "Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "akk",
+                "metin": "es",
+                "alt": "Akk Zamir",
+                "rol": "ok"
+              },
+              {
+                "id": "dat",
+                "metin": "ihm",
+                "alt": "Dat Zamir",
+                "rol": "warn"
+              },
+              {
+                "id": "fiil",
+                "metin": "gibt?",
+                "alt": "SON · Fiil!",
+                "rol": "acc"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2_final_tahmin",
+      "baslik": "3. A2 Final Tuzağı",
+      "altyaziBaslik": "stellen/stehen ve Wohin (+ Akk) vs Wo (+ Dat) Kontrolü",
+      "ornekDe": "Ich stelle die Flasche auf den Tisch.",
+      "startMs": 46743,
+      "endMs": 83773,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "stellen (Dik Koymak) → Wohin? + Akkusativ",
+            "rol": "warn",
+            "gosterMs": 47200,
+            "parcalar": [
+              {
+                "metin": "stellen / legen / setzen → ",
+                "rol": "notr"
+              },
+              {
+                "metin": "auf den Tisch",
+                "rol": "warn",
+                "altCizgi": true
+              }
+            ]
+          },
+          {
+            "baslik": "stehen (Dik Durmak) → Wo? + Dativ",
+            "rol": "acc",
+            "gosterMs": 53000,
+            "parcalar": [
+              {
+                "metin": "stehen / liegen / sitzen → ",
+                "rol": "notr"
+              },
+              {
+                "metin": "auf dem Tisch",
+                "rol": "acc",
+                "altCizgi": true
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "A2 Final Testi: „Şişeyi masanın üstüne koyuyorum“",
+          "secenekler": [
+            {
+              "id": "dogru",
+              "metin": "Ich stelle die Flasche auf den Tisch."
+            },
+            {
+              "id": "yanlis",
+              "metin": "Ich stehe die Flasche auf den Tisch."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Kusursuz!",
+          "dogruMesaj": "✓ Doğru! Dik koyma eylemi stellen, yönelme (Wohin?) olduğu için de auf den Tisch (Akk) seçilir!",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! stehen nesne alıp 'koymak' anlamına gelmez; eylem için stellen + Akk gerekir!",
+          "kilitDurum": "Cevap: stelle … auf den Tisch",
+          "kilitMesaj": "Doğru cevap: Ich stelle die Flasche auf den Tisch.",
+          "soruBasMs": 59392,
+          "geriSayimBasMs": 71370,
+          "geriSayimBitMs": 72920,
+          "cevapBasMs": 72920
+        }
+      }
+    },
+    {
+      "id": "a2_kopru",
+      "baslik": "4. Refleksif & Genitiv",
+      "altyaziBaslik": "mich/mir Ayrımı + Genitiv (wegen des) + trotzdem Bağlantısı",
+      "ornekDe": "Ich freue mich trotz des Regens auf den Kurs.",
+      "startMs": 83773,
+      "endMs": 107441,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "Direk 4 & 5: Refleksif · Genitiv · trotzdem Köprüsü",
+        "etiket": "Ü21 + Ü23 Birlikte",
+        "trParca": "Yağmura rağmen kursa",
+        "trFiil": "seviniyorum",
+        "slotlar": [
+          {
+            "metin": "Ich wasche mich ↔ mir die Hände",
+            "alt": "Direk 4 · Refleksif",
+            "rol": "acc",
+            "gosterMs": 84500,
+            "odakBitMs": 94500
+          },
+          {
+            "metin": "Trotz des Regens",
+            "alt": "Direk 5 · Genitiv",
+            "rol": "warn",
+            "gosterMs": 94569,
+            "odakBitMs": 100500
+          },
+          {
+            "metin": "freue ich mich",
+            "alt": "Fiil 2 + Refleksif",
+            "rol": "ok",
+            "gosterMs": 99500,
+            "odakBitMs": 104500
+          },
+          {
+            "metin": "auf den Kurs.",
+            "alt": "Gelecek → auf",
+            "rol": "acc",
+            "gosterMs": 103000,
+            "odakBitMs": 107000
+          }
+        ],
+        "parantezBaslik": "trotz/wegen + Genitiv (-s/-es) · freuen auf (gelecek) · trotzdem (Fiil 2)!",
+        "parantezBasMs": 96500,
+        "parantezBitMs": 106500
+      }
+    },
+    {
+      "id": "a2_final_ozet",
+      "baslik": "5. B1'e Hazırsın!",
+      "altyaziBaslik": "A2 Büyük Kapanış ve B1 Geçiş Kontrol Listesi",
+      "ornekDe": "Ich weiß, dass ich jetzt bereit für B1 bin.",
+      "startMs": 107441,
+      "endMs": 129969,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "A2 İlk Yarı (Ü13–18)",
+            "rol": "acc",
+            "gosterMs": 108000,
+            "parcalar": [
+              {
+                "metin": "Perfekt (haben/sein)",
+                "rol": "acc"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "Präteritum (war/hatte/modal)",
+                "rol": "ok"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "Konjunktiv II",
+                "rol": "warn"
+              }
+            ]
+          },
+          {
+            "baslik": "A2 İkinci Yarı (Ü19–23)",
+            "rol": "warn",
+            "gosterMs": 114500,
+            "parcalar": [
+              {
+                "metin": "Sıfat Çekimi",
+                "rol": "acc"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "mich/mir · İkili Nesne · 9 Edat",
+                "rol": "warn"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "Genitiv & dass/ob",
+                "rol": "ok"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "A2 TAMAMLANDI → B1 YOLUN AÇIK!",
+        "ozetGosterMs": 120541,
+        "ozetParcalar": [
+          {
+            "metin": "Ich weiß, ",
+            "rol": "notr"
+          },
+          {
+            "metin": "dass",
+            "rol": "acc"
+          },
+          {
+            "metin": " ich jetzt ",
+            "rol": "notr"
+          },
+          {
+            "metin": "bereit für B1 bin!",
+            "rol": "ok"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "sifat_tek_tablo",
+      "lang": "tr",
+      "text": "Ünite 19'dan 23'e A2'nin en ince gramer tuğlalarını tamamladık! Şimdi beş direği tek finalde birleştiriyoruz. İlk direk: sıfat çekimi!",
+      "startMs": 220,
+      "endMs": 10907,
+      "startFrame": 7,
+      "endFrame": 327
+    },
+    {
+      "index": 2,
+      "sahneId": "sifat_tek_tablo",
+      "lang": "tr",
+      "text": "der/die/das ile yalnız dört tekil kutu -e, kalan on iki kutu -en! ein/kein ile ise üç yıldızlı yer — ein guter Mann, ein gutes Kind — cinsiyeti üstlenir, kalanı yine -en olur.",
+      "startMs": 11147,
+      "endMs": 24682,
+      "startFrame": 334,
+      "endFrame": 740
+    },
+    {
+      "index": 3,
+      "sahneId": "final_donusum",
+      "lang": "tr",
+      "text": "İkinci direk, ikili nesne sırası: Ich gebe ihm das Buch cümlesinde zamir isimden önce durur; iki nesne de zamir olunca Akkusativ öne oturur ve Ich gebe es ihm olur!",
+      "startMs": 25042,
+      "endMs": 36190,
+      "startFrame": 751,
+      "endFrame": 1086
+    },
+    {
+      "index": 4,
+      "sahneId": "final_donusum",
+      "lang": "tr",
+      "text": "Bu cümleyi ob yan cümlesine koyduğumuzda çekimli gibt fiili en sona uçar: Weißt du, ob er es ihm gibt? Tüm zamirler önde kalır!",
+      "startMs": 36430,
+      "endMs": 46383,
+      "startFrame": 1093,
+      "endFrame": 1391
+    },
+    {
+      "index": 5,
+      "sahneId": "a2_final_tahmin",
+      "lang": "tr",
+      "text": "Üçüncü direk: dokuz Wechselpräposition ve duruş-koyuş fiilleri! Dik koyma eylemi stellen hedef sorusu Wohin'e yanıt verir, dik durmak stehen ise sabit yer bildirir.",
+      "startMs": 46743,
+      "endMs": 59172,
+      "startFrame": 1402,
+      "endFrame": 1775
+    },
+    {
+      "index": 6,
+      "sahneId": "a2_final_tahmin",
+      "lang": "tr",
+      "text": "A2 final testi: 'Şişeyi masanın üstüne koyuyorum' hangisi doğru? Ich stelle die Flasche auf den Tisch mi, yoksa Ich stehe die Flasche auf den Tisch mi? Düşün!",
+      "startMs": 59392,
+      "endMs": 71370,
+      "startFrame": 1782,
+      "endFrame": 2141
+    },
+    {
+      "index": 7,
+      "sahneId": "a2_final_tahmin",
+      "lang": "tr",
+      "text": "Kusursuz! Doğru cevap: Ich stelle die Flasche auf den Tisch! Koyma eylemi stellen ve yönelme Wohin olduğu için auf den Tisch seçilir.",
+      "startMs": 72920,
+      "endMs": 83413,
+      "startFrame": 2188,
+      "endFrame": 2502
+    },
+    {
+      "index": 8,
+      "sahneId": "a2_kopru",
+      "lang": "tr",
+      "text": "Dördüncü direk, dönüşlü zamirler: başka Akkusativ nesne yoksa mich, elimi yıkıyorum gibi başka nesne varsa mir seçilir!",
+      "startMs": 83773,
+      "endMs": 94329,
+      "startFrame": 2513,
+      "endFrame": 2830
+    },
+    {
+      "index": 9,
+      "sahneId": "a2_kopru",
+      "lang": "tr",
+      "text": "Beşinci direk ise Genitiv ve bağlaçlar: wegen des Regens, trotz der Kälte; sonra trotzdem ile fiili ikinci sıraya al: Trotz des Regens freue ich mich auf den Kurs!",
+      "startMs": 94569,
+      "endMs": 107081,
+      "startFrame": 2837,
+      "endFrame": 3212
+    },
+    {
+      "index": 10,
+      "sahneId": "a2_final_ozet",
+      "lang": "tr",
+      "text": "Tebrikler! A2 seviyesinin bütün temel yapılarını tamamladın: Perfekt ve Präteritum, Konjunktiv II, sıfat çekimi, dönüşlü fiiller, ikili nesne, dokuz edat, Genitiv ve dass/ob artık elinde!",
+      "startMs": 107441,
+      "endMs": 120301,
+      "startFrame": 3223,
+      "endFrame": 3609
+    },
+    {
+      "index": 11,
+      "sahneId": "a2_final_ozet",
+      "lang": "tr",
+      "text": "Şimdi 'Kendin Dene' laboratuvarında tüm A2 direklerini test et ve B1 yolculuğuna gönül rahatlığıyla adım at: Ich weiß, dass ich bereit für B1 bin!",
+      "startMs": 120541,
+      "endMs": 129549,
+      "startFrame": 3616,
+      "endFrame": 3886
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "A2 Finali 5 Ana Direk Hızlı Kontrol Laboratuvarı",
+    "aciklama": "A2'nin ikinci yarısındaki beş temel direği Doğru Kalıp ve Sık Tuzak açısından karşılaştır; sonra Cümle Kur ile pekiştir.",
+    "gruplar": [
+      {
+        "etiket": "A2 Direği",
+        "secenekler": [
+          {
+            "id": "sifat_der",
+            "etiket": "Sıfat (der)"
+          },
+          {
+            "id": "sifat_ein",
+            "etiket": "Sıfat (ein)"
+          },
+          {
+            "id": "refl",
+            "etiket": "Refleksif"
+          },
+          {
+            "id": "wechsel",
+            "etiket": "Wechselpräp."
+          },
+          {
+            "id": "gen_ob",
+            "etiket": "Genitiv / ob"
+          }
+        ]
+      },
+      {
+        "etiket": "Kontrol",
+        "secenekler": [
+          {
+            "id": "kalip",
+            "etiket": "Doğru Kalıp"
+          },
+          {
+            "id": "tuzak",
+            "etiket": "Sık Tuzak"
+          }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "sifat_der|kalip": {
+        "de": "Der gute Mann kauft das neue Hemd.",
+        "vurgu": "gute",
+        "tr": "İyi adam yeni gömleği satın alıyor.",
+        "kural": "Tekil Nom (der) + Nötr Akk (das) → 4 tane -e kutusu."
+      },
+      "sifat_der|tuzak": {
+        "de": "Ich kenne den guten Mann.",
+        "vurgu": "guten",
+        "tr": "İyi adamı tanıyorum.",
+        "kural": "Eril Akk (den) → 12 tane -en kutusundandır (den gute YANLIŞ!)."
+      },
+      "sifat_ein|kalip": {
+        "de": "Ein guter Mann hat ein kleines Kind.",
+        "vurgu": "kleines",
+        "tr": "İyi bir adamın küçük bir çocuğu var.",
+        "kural": "3 yıldızlı yer (Nom eril -er, Nom/Akk nötr -es)."
+      },
+      "sifat_ein|tuzak": {
+        "de": "Wir suchen eine größere Wohnung.",
+        "vurgu": "größere",
+        "tr": "Daha büyük bir daire arıyoruz.",
+        "kural": "İsim önünde Komparativ + çekim eki (-er + -e)."
+      },
+      "refl|kalip": {
+        "de": "Ich wasche mir die Hände.",
+        "vurgu": "mir",
+        "tr": "Ellerimi yıkıyorum.",
+        "kural": "Başka Akk nesne (die Hände) varsa ich → mir (Dat)."
+      },
+      "refl|tuzak": {
+        "de": "Ich freue mich auf den Urlaub.",
+        "vurgu": "auf",
+        "tr": "Tatile seviniyorum (gelecek!).",
+        "kural": "Gelecek beklenti için über değil auf + Akkusativ!"
+      },
+      "wechsel|kalip": {
+        "de": "Ich stelle die Flasche auf den Tisch.",
+        "vurgu": "stelle",
+        "tr": "Şişeyi masaya koyuyorum.",
+        "kural": "Dik koyma hareketi (Wohin?) → stellen + auf den Tisch (Akk)."
+      },
+      "wechsel|tuzak": {
+        "de": "Ich gebe es ihm.",
+        "vurgu": "es ihm",
+        "tr": "Onu ona veriyorum.",
+        "kural": "İki zamirde Akkusativ öne oturur (es ihm), ikisi isimse Dat→Akk!"
+      },
+      "gen_ob|kalip": {
+        "de": "Wegen des Regens bleibe ich hier.",
+        "vurgu": "des Regens",
+        "tr": "Yağmur yüzünden burada kalıyorum.",
+        "kural": "wegen + Genitiv (des + -(e)s), fiil 2. sırada."
+      },
+      "gen_ob|tuzak": {
+        "de": "Ich weiß nicht, ob er es ihm gibt.",
+        "vurgu": "ob",
+        "tr": "Onu ona verip vermediğini bilmiyorum.",
+        "kural": "Belirsiz 'mı/mu?' sorusu → ob + çekimli fiil SONDA!"
+      }
+    },
+    "cumleKur": [
+      {
+        "tr": "Şişeyi masanın üstüne koyuyorum.",
+        "kelimeler": [
+          "Ich",
+          "stelle",
+          "die",
+          "Flasche",
+          "auf",
+          "den",
+          "Tisch."
+        ],
+        "kural": "Dik koyma = stellen + Wohin → auf den Tisch (Akkusativ)."
+      },
+      {
+        "tr": "Onu ona verip vermediğini bilmiyorum.",
+        "kelimeler": [
+          "Ich",
+          "weiß",
+          "nicht,",
+          "ob",
+          "er",
+          "es",
+          "ihm",
+          "gibt."
+        ],
+        "kural": "ob yan cümlesinde zamirler Akk→Dat (es ihm) sıralanır, fiil gibt en sona gider!"
+      },
+      {
+        "tr": "B1 için hazır olduğumu biliyorum.",
+        "kelimeler": [
+          "Ich",
+          "weiß,",
+          "dass",
+          "ich",
+          "bereit",
+          "für",
+          "B1",
+          "bin."
+        ],
+        "kural": "Kesin bilgi → dass + çekimli fiil bin en sonda!"
+      }
+    ]
+  }
+}

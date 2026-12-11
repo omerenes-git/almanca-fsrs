@@ -1,0 +1,671 @@
+{
+  "surum": 3,
+  "id": "u06-tekrar-1-5",
+  "unite": "unite-06",
+  "sahneler": [
+    {
+      "id": "lego_kopru",
+      "baslik": "1. Lego Sırası",
+      "altyaziBaslik": "Ünite 1–5 Cümle Blokları (Lego Mantığı)",
+      "ornekDe": "Ich kaufe jeden Samstag im Supermarkt Brot ein.",
+      "startMs": 220,
+      "endMs": 22060,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "Lego Mantığı: Özne → Fiil → Zaman → Yer → Nesne → Önek",
+        "etiket": "Ünite 6 · Tekrar 1–5",
+        "trParca": "Her cumartesi süpermarkette ekmek",
+        "trFiil": "alıyorum",
+        "slotlar": [
+          {
+            "metin": "Ich",
+            "alt": "1. Özne",
+            "rol": "notr",
+            "gosterMs": 10294
+          },
+          {
+            "metin": "kaufe",
+            "alt": "2. Çekimli fiil",
+            "rol": "acc",
+            "gosterMs": 11800,
+            "odakBitMs": 15800
+          },
+          {
+            "metin": "jeden Samstag im Supermarkt Brot",
+            "alt": "Zaman · Yer · Nesne",
+            "rol": "notr",
+            "gosterMs": 13500
+          },
+          {
+            "metin": "ein.",
+            "alt": "SON · Önek",
+            "rol": "ok",
+            "gosterMs": 16200,
+            "odakBitMs": 21500
+          }
+        ],
+        "parantezBaslik": "Zaman (TE) Yerden (LO) önce · Önek EN SONDA",
+        "parantezBasMs": 16200,
+        "parantezBitMs": 20500
+      }
+    },
+    {
+      "id": "sein_haben_matris",
+      "baslik": "2. sein / haben",
+      "altyaziBaslik": "Temel Fiiller: sein ve haben Yan Yana",
+      "ornekDe": "Wir sind fünf und haben zwei Zimmer.",
+      "startMs": 22060,
+      "endMs": 44193,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "sein ve haben — Yan Yana Çekim",
+        "etiket": "Temel İskelet",
+        "sutunlar": [
+          "Kişi",
+          "sein (kimlik/durum)",
+          "haben (sahiplik)"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 22600,
+            "odakBasMs": 24500,
+            "odakBitMs": 33200,
+            "rol": "acc",
+            "hucreler": [
+              "ich · du",
+              {
+                "metin": "bin · bist",
+                "rol": "acc"
+              },
+              {
+                "metin": "habe · hast",
+                "rol": "warn"
+              }
+            ]
+          },
+          {
+            "gosterMs": 28000,
+            "odakBasMs": 28000,
+            "odakBitMs": 38000,
+            "rol": "warn",
+            "hucreler": [
+              "er / sie / es",
+              {
+                "metin": "ist",
+                "rol": "acc"
+              },
+              {
+                "metin": "hat",
+                "rol": "warn"
+              }
+            ]
+          },
+          {
+            "gosterMs": 33309,
+            "odakBasMs": 33309,
+            "odakBitMs": 43900,
+            "rol": "ok",
+            "hucreler": [
+              "wir · ihr · sie/Sie",
+              {
+                "metin": "sind · seid · sind",
+                "rol": "ok"
+              },
+              {
+                "metin": "haben · habt · haben",
+                "rol": "ok"
+              }
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 37500,
+          "rol": "acc",
+          "parcalar": [
+            {
+              "metin": "Kimlik/meslek/yaş → ",
+              "rol": "notr"
+            },
+            {
+              "metin": "sein",
+              "rol": "acc"
+            },
+            {
+              "metin": " · Aile/eşya → ",
+              "rol": "notr"
+            },
+            {
+              "metin": "haben",
+              "rol": "warn"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tekrar_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "Tekrar Kontrolü: Eril Akkusativ (Aktif Tahmin)",
+      "ornekDe": "Die Wohnung hat keinen Balkon.",
+      "startMs": 44193,
+      "endMs": 79557,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "haben / es gibt → Akkusativ",
+            "rol": "warn",
+            "gosterMs": 44600,
+            "parcalar": [
+              {
+                "art": "der",
+                "metin": "der Balkon"
+              },
+              {
+                "metin": " → ",
+                "rol": "notr"
+              },
+              {
+                "metin": "einen / keinen",
+                "rol": "warn"
+              }
+            ]
+          },
+          {
+            "baslik": "Wo? Konum → Dativ",
+            "rol": "acc",
+            "gosterMs": 50000,
+            "parcalar": [
+              {
+                "metin": "auf ",
+                "rol": "notr"
+              },
+              {
+                "metin": "dem",
+                "rol": "acc"
+              },
+              {
+                "metin": " Tisch · an ",
+                "rol": "notr"
+              },
+              {
+                "metin": "der",
+                "rol": "acc"
+              },
+              {
+                "metin": " Wand",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Dairede balkon yok“ (der Balkon)",
+          "secenekler": [
+            {
+              "id": "yanlis",
+              "metin": "Die Wohnung hat kein Balkon."
+            },
+            {
+              "id": "dogru",
+              "metin": "Die Wohnung hat keinen Balkon."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun ya da geri sayımı bekle.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! der Balkon eril olduğu için haben sonrası keinen alır.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! haben + eril Akkusativ: kein değil keinen Balkon.",
+          "kilitDurum": "Cevap: keinen Balkon",
+          "kilitMesaj": "Doğru cevap: Die Wohnung hat keinen Balkon.",
+          "soruBasMs": 56409,
+          "geriSayimBasMs": 68749,
+          "geriSayimBitMs": 70299,
+          "cevapBasMs": 70299
+        }
+      }
+    },
+    {
+      "id": "hizli_kontrol",
+      "baslik": "4. Saat & Önek",
+      "altyaziBaslik": "Saat, Zaman Edatı, Dativ ve İyelik Hızlı Kontrol",
+      "ornekDe": "Ich stehe um halb sieben auf.",
+      "startMs": 79557,
+      "endMs": 103850,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Ünite 1–5 Hızlı Kontrol Tablosu",
+        "etiket": "Saat · Konum · İyelik",
+        "sutunlar": [
+          "Alan",
+          "Kural",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 80100,
+            "odakBasMs": 82500,
+            "odakBitMs": 93900,
+            "rol": "warn",
+            "hucreler": [
+              "Saat (06:30) + Önek",
+              "halb + sonraki · um",
+              "Ich stehe um halb sieben auf."
+            ]
+          },
+          {
+            "gosterMs": 94053,
+            "odakBasMs": 94053,
+            "odakBitMs": 98500,
+            "rol": "acc",
+            "hucreler": [
+              "Konum (Wo?)",
+              "Dativ (die → der)",
+              "An der Wand hängt ein Bild."
+            ]
+          },
+          {
+            "gosterMs": 98200,
+            "odakBasMs": 98500,
+            "odakBitMs": 103500,
+            "rol": "ok",
+            "hucreler": [
+              "Dişil İyelik & Sıfat",
+              "-e ekli · sıfat eksiz",
+              "Meine Wohnung ist klein, aber hell."
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 98800,
+          "rol": "acc",
+          "parcalar": [
+            {
+              "metin": "um ",
+              "rol": "acc"
+            },
+            {
+              "metin": "zehn · ",
+              "rol": "notr"
+            },
+            {
+              "metin": "am ",
+              "rol": "warn"
+            },
+            {
+              "metin": "Montag · ",
+              "rol": "notr"
+            },
+            {
+              "metin": "im ",
+              "rol": "ok"
+            },
+            {
+              "metin": "Mai",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tanitim_ozet",
+      "baslik": "5. Özet",
+      "altyaziBaslik": "Kendini Tanıtma ve Ünite 1–5 Altın Özeti",
+      "ornekDe": "Hallo, ich komme aus der Türkei und wohne in Berlin.",
+      "startMs": 103850,
+      "endMs": 130501,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Kendini Tanıtma (Ü1–3)",
+            "rol": "acc",
+            "gosterMs": 104300,
+            "parcalar": [
+              {
+                "metin": "Ich ",
+                "rol": "notr"
+              },
+              {
+                "metin": "komme",
+                "rol": "acc"
+              },
+              {
+                "metin": " aus der Türkei, ",
+                "rol": "notr"
+              },
+              {
+                "metin": "bin",
+                "rol": "acc"
+              },
+              {
+                "metin": " 28 Jahre alt.",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Rutin & Ev (Ü4–5)",
+            "rol": "ok",
+            "gosterMs": 110200,
+            "parcalar": [
+              {
+                "metin": "Ich ",
+                "rol": "notr"
+              },
+              {
+                "metin": "stehe",
+                "rol": "acc"
+              },
+              {
+                "metin": " um 7 ",
+                "rol": "notr"
+              },
+              {
+                "metin": "auf",
+                "rol": "ok"
+              },
+              {
+                "metin": " · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "habe",
+                "rol": "acc"
+              },
+              {
+                "metin": " eine helle Wohnung.",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET (ÜNİTE 1–5)",
+        "ozetGosterMs": 116357,
+        "ozetParcalar": [
+          {
+            "metin": "Fiil ",
+            "rol": "notr"
+          },
+          {
+            "metin": "2. sırada",
+            "rol": "acc"
+          },
+          {
+            "metin": " · zaman yerden önce · eril Akk ",
+            "rol": "notr"
+          },
+          {
+            "metin": "-en",
+            "rol": "warn"
+          },
+          {
+            "metin": " · konum ",
+            "rol": "notr"
+          },
+          {
+            "metin": "Dativ",
+            "rol": "acc"
+          },
+          {
+            "metin": " · önek ",
+            "rol": "notr"
+          },
+          {
+            "metin": "sonda",
+            "rol": "ok"
+          },
+          {
+            "metin": "!",
+            "rol": "notr"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "lego_kopru",
+      "lang": "tr",
+      "text": "İlk beş ünitenin bütün parçalarını artık tek bir Lego cümlesinde birleştirebilirsin: özne, ikinci sırada fiil, zaman, yer ve sonda önek!",
+      "startMs": 220,
+      "endMs": 10054
+    },
+    {
+      "index": 2,
+      "sahneId": "lego_kopru",
+      "lang": "tr",
+      "text": "Örneğe bak: Ich kaufe jeden Samstag im Supermarkt Brot ein. Çekimli fiil ikinci sırada, zaman yerden önce, ayrılabilir önek en sonda!",
+      "startMs": 10294,
+      "endMs": 21700
+    },
+    {
+      "index": 3,
+      "sahneId": "sein_haben_matris",
+      "lang": "tr",
+      "text": "İki temel fiili yan yana hatırla: kimlik, meslek ve yaş için sein — ich bin, du bist, er ist, wir sind, ihr seid.",
+      "startMs": 22060,
+      "endMs": 33069
+    },
+    {
+      "index": 4,
+      "sahneId": "sein_haben_matris",
+      "lang": "tr",
+      "text": "Sahip olma ve aile için haben — ich habe, du hast, er hat, wir haben, ihr habt. İkisini asla karıştırma!",
+      "startMs": 33309,
+      "endMs": 43833
+    },
+    {
+      "index": 5,
+      "sahneId": "tekrar_tahmin",
+      "lang": "tr",
+      "text": "Ünite 1–5 tekrarında iki altın artikel kuralı: haben ve es gibt ile eril Akkusativ -en alır; Wo konumunda ise Dativ dem ve der gelir.",
+      "startMs": 44193,
+      "endMs": 56189
+    },
+    {
+      "index": 6,
+      "sahneId": "tekrar_tahmin",
+      "lang": "tr",
+      "text": "Hadi kendini test et: 'Dairede balkon yok' derken hangisi doğru? Die Wohnung hat kein Balkon mı, yoksa Die Wohnung hat keinen Balkon mı? Düşün!",
+      "startMs": 56409,
+      "endMs": 68749
+    },
+    {
+      "index": 7,
+      "sahneId": "tekrar_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Die Wohnung hat keinen Balkon! Çünkü der Balkon erildir ve haben sonrası Akkusativ alır.",
+      "startMs": 70299,
+      "endMs": 79197
+    },
+    {
+      "index": 8,
+      "sahneId": "hizli_kontrol",
+      "lang": "tr",
+      "text": "Hızlı saat ve edat kontrolü: 06:30 halb sieben, saatte um, günde am, ayda im! Ich stehe um halb sieben auf.",
+      "startMs": 79557,
+      "endMs": 93813
+    },
+    {
+      "index": 9,
+      "sahneId": "hizli_kontrol",
+      "lang": "tr",
+      "text": "Konumda Dativ: An der Wand hängt ein Bild. Dişil iyelikte -e: Meine Wohnung ist klein, aber hell!",
+      "startMs": 94053,
+      "endMs": 103490
+    },
+    {
+      "index": 10,
+      "sahneId": "tanitim_ozet",
+      "lang": "tr",
+      "text": "Artık tek nefeste kendini, aileni, gününü ve evini anlatabilirsin: Ich komme aus der Türkei, stehe um sieben auf und habe eine helle Wohnung!",
+      "startMs": 103850,
+      "endMs": 116117
+    },
+    {
+      "index": 11,
+      "sahneId": "tanitim_ozet",
+      "lang": "tr",
+      "text": "İlk beş ünitenin altın özeti: fiil ikinci sırada, zaman yerden önce, eril Akkusativ -en, konumda Dativ, önek hep en sonda!",
+      "startMs": 116357,
+      "endMs": 130101
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "Lego Cümle Sırası & kein/nicht Laboratuvarı",
+    "aciklama": "Öğe sırasını ve olumsuzluğu değiştir; A1 ilk 5 ünitenin iskeletini canlı test et.",
+    "durumlar": [
+      {
+        "id": "normal",
+        "etiket": "Normal V2",
+        "kural": "Özne başta, çekimli fiil 2. sırada, zaman yerden önce!",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "arbeite",
+            "alt": "2 · Fiil",
+            "rol": "acc"
+          },
+          {
+            "id": "zaman",
+            "metin": "heute",
+            "alt": "Zaman",
+            "rol": "warn"
+          },
+          {
+            "id": "yer",
+            "metin": "zu Hause.",
+            "alt": "Yer",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "zaman_bas",
+        "etiket": "Zaman başta",
+        "kural": "Heute başa geçince arbeite 2. sırada çivili kalır, ich 3. sıraya kayar.",
+        "parcalar": [
+          {
+            "id": "zaman",
+            "metin": "Heute",
+            "alt": "1 · Zaman",
+            "rol": "warn"
+          },
+          {
+            "id": "fiil",
+            "metin": "arbeite",
+            "alt": "2 · Fiil",
+            "rol": "acc"
+          },
+          {
+            "id": "ozne",
+            "metin": "ich",
+            "alt": "3 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "yer",
+            "metin": "zu Hause.",
+            "alt": "Yer",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "nicht",
+        "etiket": "Fiil olumsuz: nicht",
+        "kural": "Fiili/cümlenin tamamını olumsuz yapmak için nicht kullanılır (isim yoksa nicht!).",
+        "parcalar": [
+          {
+            "id": "zaman",
+            "metin": "Heute",
+            "alt": "1 · Zaman",
+            "rol": "warn"
+          },
+          {
+            "id": "fiil",
+            "metin": "arbeite",
+            "alt": "2 · Fiil",
+            "rol": "acc"
+          },
+          {
+            "id": "ozne",
+            "metin": "ich",
+            "alt": "3 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "olum",
+            "metin": "nicht.",
+            "alt": "Olumsuz (fiil)",
+            "rol": "bad"
+          }
+        ]
+      },
+      {
+        "id": "kein",
+        "etiket": "İsim olumsuz: kein",
+        "kural": "İsmin önünde (die Zeit) nicht değil, artikeli değiştiren keine kullanılır!",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil",
+            "metin": "habe",
+            "alt": "2 · Fiil",
+            "rol": "acc"
+          },
+          {
+            "id": "zaman",
+            "metin": "heute",
+            "alt": "Zaman",
+            "rol": "warn"
+          },
+          {
+            "id": "olum",
+            "metin": "keine Zeit.",
+            "alt": "İsim olumsuz",
+            "rol": "bad"
+          }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "Vaktim yok. (die Zeit)",
+        "kelimeler": [
+          "Ich",
+          "habe",
+          "keine",
+          "Zeit."
+        ],
+        "kural": "die Zeit bir isimdir; bu yüzden nicht değil keine Zeit kullanılır."
+      },
+      {
+        "tr": "Bugün çalışmıyorum.",
+        "kelimeler": [
+          "Heute",
+          "arbeite",
+          "ich",
+          "nicht."
+        ],
+        "kural": "Zaman başta → fiil (arbeite) 2. sırada; fiil olumsuzluğu için nicht!"
+      }
+    ]
+  }
+}

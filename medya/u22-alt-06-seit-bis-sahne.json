@@ -1,0 +1,241 @@
+{
+  "surum": 3,
+  "id": "u22-alt-06-seit-bis",
+  "unite": "unite-22",
+  "sahneler": [
+    {
+      "id": "seit_bis_zaman",
+      "baslik": "1. Başlangıç vs Bitiş",
+      "altyaziBaslik": "seit (…-den beri) · ŞİMDİ · bis (…-e kadar)",
+      "ornekDe": "Ich arbeite von Montag bis Freitag.",
+      "startMs": 220,
+      "endMs": 20972,
+      "sablon": "zaman_cizgisi",
+      "veri": {
+        "ustBaslik": "Zaman Çizgisinde Başlangıç (seit) ve Son Sınır (bis)",
+        "etiket": "seit · von … bis",
+        "noktalar": [
+          {
+            "etiket": "BAŞLANGIÇ · seit + Dat",
+            "ornekDe": "seit dem Sommer",
+            "rol": "acc",
+            "konumYuzde": 18,
+            "gosterMs": 1000
+          },
+          {
+            "etiket": "ŞİMDİ · Präsens",
+            "ornekDe": "von Montag bis Freitag",
+            "rol": "ok",
+            "konumYuzde": 50,
+            "gosterMs": 11424
+          },
+          {
+            "etiket": "SON SINIR · bis",
+            "ornekDe": "bis 20 Uhr",
+            "rol": "warn",
+            "konumYuzde": 82,
+            "gosterMs": 6200
+          }
+        ]
+      }
+    },
+    {
+      "id": "bis_sandvic",
+      "baslik": "2. bis'in 3 Biçimi",
+      "altyaziBaslik": "bis 18 Uhr · bis nächsten Freitag (Akk) · bis zum / bis zur (Dat)",
+      "ornekDe": "Gehen Sie geradeaus bis zur Ampel.",
+      "startMs": 20972,
+      "endMs": 37410,
+      "sablon": "formul_sandvic",
+      "veri": {
+        "ustBaslik": "bis Kullanımının 3 Farklı Biçimi",
+        "etiket": "Artikelsiz vs Artikelli",
+        "parcalar": [
+          { "metin": "bis + Saat/Gün", "alt": "tek başına", "rol": "notr", "gosterMs": 21400 },
+          { "metin": "bis + Sıfat (Akk)", "alt": "artikelsiz zaman", "rol": "acc", "gosterMs": 26500 },
+          { "metin": "bis zu + Dativ", "alt": "artikelli isim!", "rol": "warn", "gosterMs": 30863 }
+        ],
+        "sonuc": { "metin": "bis zur Ampel", "alt": "zu + der = zur", "gosterMs": 33500 },
+        "ornekler": [
+          { "on": "", "vurgulu": "bis Montag", "gosterMs": 23500 },
+          { "on": "", "vurgulu": "bis nächsten Freitag", "gosterMs": 28500 }
+        ],
+        "istisna": {
+          "kural": "Artikelli isim kuralı:",
+          "aciklama": " zu + dem = ",
+          "ornekler": "bis zum Wochenende · bis zur Ampel",
+          "gosterMs": 34500
+        }
+      }
+    },
+    {
+      "id": "bis_tahmin",
+      "baslik": "3. bis zu Tuzağı",
+      "altyaziBaslik": "Artikelli İsimle Daima bis zu + Dativ: bis zum Wochenende",
+      "ornekDe": "Wir bleiben bis zum Wochenende.",
+      "startMs": 37410,
+      "endMs": 64721,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Artikelsiz (Yalın / Akk)",
+            "rol": "acc",
+            "gosterMs": 37800,
+            "parcalar": [
+              { "metin": "bis 20 Uhr · bis ", "rol": "notr" },
+              { "metin": "nächsten", "rol": "acc", "altCizgi": true },
+              { "metin": " Freitag", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "Artikelli İsim (bis zu + Dativ!)",
+            "rol": "ok",
+            "gosterMs": 41200,
+            "parcalar": [
+              { "metin": "das Wochenende → bis ", "rol": "notr" },
+              { "metin": "zum", "rol": "ok", "altCizgi": true },
+              { "metin": " Wochenende", "rol": "notr" }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Hafta sonuna kadar kalıyoruz“ (das Wochenende)",
+          "secenekler": [
+            { "id": "dogru", "metin": "Wir bleiben bis zum Wochenende." },
+            { "id": "yanlis", "metin": "Wir bleiben bis das Wochenende." }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! das Wochenende artikelli bir isim olduğu için bis zu + Dativ (bis zum) gerekir.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! Artikelli isimden önce yalnız bis gelmez, araya zu girer: bis zum Wochenende.",
+          "kilitDurum": "Cevap: bis zum Wochenende",
+          "kilitMesaj": "Doğru cevap: Wir bleiben bis zum Wochenende. (zu + dem = zum)",
+          "soruBasMs": 45038,
+          "geriSayimBasMs": 54750,
+          "geriSayimBitMs": 56300,
+          "cevapBasMs": 56300
+        }
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "seit_bis_zaman",
+      "lang": "tr",
+      "text": "Zaman çizgisinde seit başlangıcı gösterir ve Dativ alır: seit dem Sommer! bis ise son sınırı verir: bis 20 Uhr!",
+      "startMs": 220,
+      "endMs": 11184,
+      "startFrame": 7,
+      "endFrame": 336
+    },
+    {
+      "index": 2,
+      "sahneId": "seit_bis_zaman",
+      "lang": "tr",
+      "text": "İkisini birleştirmek istersen von … bis … kalıbını kurarsın: Ich arbeite von Montag bis Freitag.",
+      "startMs": 11424,
+      "endMs": 20612,
+      "startFrame": 343,
+      "endFrame": 618
+    },
+    {
+      "index": 3,
+      "sahneId": "bis_sandvic",
+      "lang": "tr",
+      "text": "Saat ve günde bis tek kalır: bis Montag. Sıfatlı artikelsiz zamanda Akkusativ gelir: bis nächsten Freitag!",
+      "startMs": 20972,
+      "endMs": 30623,
+      "startFrame": 629,
+      "endFrame": 919
+    },
+    {
+      "index": 4,
+      "sahneId": "bis_sandvic",
+      "lang": "tr",
+      "text": "Artikelli isim varsa araya zu girer ve Dativ alır: bis zur Ampel!",
+      "startMs": 30863,
+      "endMs": 37050,
+      "startFrame": 926,
+      "endFrame": 1112
+    },
+    {
+      "index": 5,
+      "sahneId": "bis_tahmin",
+      "lang": "tr",
+      "text": "'Hafta sonuna kadar' derken das Wochenende artikelli bir isimdir; bu yüzden kritik bir kural devreye girer.",
+      "startMs": 37410,
+      "endMs": 44818,
+      "startFrame": 1122,
+      "endFrame": 1345
+    },
+    {
+      "index": 6,
+      "sahneId": "bis_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Hafta sonuna kadar kalıyoruz' hangisi doğru? Wir bleiben bis zum Wochenende mi, bis das Wochenende mi? Düşün!",
+      "startMs": 45038,
+      "endMs": 54750,
+      "startFrame": 1351,
+      "endFrame": 1642
+    },
+    {
+      "index": 7,
+      "sahneId": "bis_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Wir bleiben bis zum Wochenende! Artikelli isimde bis zu + Dativ kullanılır.",
+      "startMs": 56300,
+      "endMs": 64321,
+      "startFrame": 1689,
+      "endFrame": 1930
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "seit ↔ bis / bis zu Zaman & Sınır Seçici",
+    "aciklama": "Başlangıç (seit) ve bitiş (bis / bis zu) yapılarını bağlama göre karşılaştır.",
+    "gruplar": [
+      {
+        "etiket": "Yapı",
+        "secenekler": [
+          { "id": "seit", "etiket": "seit + Dativ" },
+          { "id": "bis_yal", "etiket": "bis (artikelsiz)" },
+          { "id": "bis_akk", "etiket": "bis + Akk (sıfatlı)" },
+          { "id": "bis_zu", "etiket": "bis zu + Dativ" }
+        ]
+      },
+      {
+        "etiket": "Bağlam",
+        "secenekler": [
+          { "id": "zaman", "etiket": "Zaman / Süre" },
+          { "id": "sinir", "etiket": "Günlük / Yön Sınırı" }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "seit|zaman": { "de": "Ich wohne seit dem Sommer in Köln.", "vurgu": "seit dem", "tr": "Yazdan beri Köln'de oturuyorum.", "kural": "Başlangıç noktası: seit + Dativ (der Sommer → dem Sommer) + Präsens." },
+      "seit|sinir": { "de": "Ich warte schon seit einer Stunde.", "vurgu": "einer", "tr": "Bir saattir bekliyorum.", "kural": "die Stunde → Dativ: einer Stunde." },
+      "bis_yal|zaman": { "de": "Das Geschäft ist bis 20 Uhr geöffnet.", "vurgu": "bis 20 Uhr", "tr": "Dükkân saat 20'ye kadar açık.", "kural": "Saat ve artikelsiz gün adlarında tek başına bis." },
+      "bis_yal|sinir": { "de": "Ich arbeite von Montag bis Freitag.", "vurgu": "von Montag bis Freitag", "tr": "Pazartesiden cumaya kadar çalışıyorum.", "kural": "von … bis … ile artikelsiz gün aralığı." },
+      "bis_akk|zaman": { "de": "Der Kurs dauert bis nächsten Freitag.", "vurgu": "nächsten", "tr": "Kurs gelecek cumaya kadar sürüyor.", "kural": "Artikelsiz eril sıfatlı zamanda Akkusativ (-en): nächsten Freitag." },
+      "bis_akk|sinir": { "de": "Bis nächste Woche!", "vurgu": "nächste", "tr": "Gelecek haftaya kadar (görüşürüz)!", "kural": "die Woche Akkusativ sıfat eki: nächste Woche." },
+      "bis_zu|zaman": { "de": "Wir bleiben bis zum Wochenende.", "vurgu": "bis zum", "tr": "Hafta sonuna kadar kalıyoruz.", "kural": "das Wochenende artikelli → bis zu + Dativ (zu dem = zum)." },
+      "bis_zu|sinir": { "de": "Gehen Sie geradeaus bis zur Ampel.", "vurgu": "bis zur", "tr": "Trafik ışığına kadar dümdüz gidin.", "kural": "die Ampel artikelli → bis zu + Dativ (zu der = zur)." }
+    },
+    "cumleKur": [
+      {
+        "tr": "Hafta sonuna kadar burada kalıyoruz.",
+        "kelimeler": ["Wir", "bleiben", "bis", "zum", "Wochenende", "hier."],
+        "kural": "das Wochenende artikelli olduğu için bis zu + Dativ → bis zum."
+      },
+      {
+        "tr": "Trafik ışığına kadar dümdüz gidin. (Sie)",
+        "kelimeler": ["Gehen", "Sie", "geradeaus", "bis", "zur", "Ampel."],
+        "kural": "die Ampel (dişil) → bis zu der = bis zur Ampel."
+      }
+    ]
+  }
+}

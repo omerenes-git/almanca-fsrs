@@ -1,0 +1,189 @@
+{
+  "id": "u01-alt-04-du-sie",
+  "unite": "unite-01",
+  "baslik": "du / Sie Ayrımı: Kime Ne Dersin?",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 64601,
+  "durationInFrames": 1939,
+  "sahneler": [
+    {
+      "id": "du_sie_tablo",
+      "baslik": "1. du vs Sie",
+      "altyaziBaslik": "du (Samimi) · Sie (Resmî) · dir vs Ihnen",
+      "ornekDe": "Wie geht es Ihnen?",
+      "startMs": 220,
+      "endMs": 21274,
+      "startFrame": 7,
+      "endFrame": 638,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "du_sie_tablo",
+          "lang": "tr",
+          "text": "Almancada iki farklı hitap vardır: arkadaş, aile ve çocuklar için samimi du; tanımadığın yetişkinler için resmî Sie!",
+          "startMs": 220,
+          "endMs": 9981,
+          "startFrame": 7,
+          "endFrame": 299
+        },
+        {
+          "index": 2,
+          "sahneId": "du_sie_tablo",
+          "lang": "tr",
+          "text": "Hal hatır sorarken de değişir: samimi Wie geht's ve Und dir?, resmî ise Wie geht es Ihnen ve Und Ihnen?",
+          "startMs": 10221,
+          "endMs": 20914,
+          "startFrame": 307,
+          "endFrame": 627
+        }
+      ]
+    },
+    {
+      "id": "du_sie_tahmin",
+      "baslik": "2. Hitap Seçimi",
+      "altyaziBaslik": "İlk Tanışmada Yetişkine Daima Sie ile Başlanır",
+      "ornekDe": "Wie heißen Sie?",
+      "startMs": 21274,
+      "endMs": 46421,
+      "startFrame": 638,
+      "endFrame": 1393,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "du_sie_tahmin",
+          "lang": "tr",
+          "text": "Bir iş görüşmesinde ya da doktor muayenehanesinde tanımadığın bir yetişkinle ilk kez konuşuyorsun.",
+          "startMs": 21274,
+          "endMs": 27870,
+          "startFrame": 638,
+          "endFrame": 836
+        },
+        {
+          "index": 4,
+          "sahneId": "du_sie_tahmin",
+          "lang": "tr",
+          "text": "Tahmin et: İlk konuşmada hangisi uygun? Wie heißen Sie mi, Wie heißt du mu? Düşün!",
+          "startMs": 28090,
+          "endMs": 35374,
+          "startFrame": 843,
+          "endFrame": 1061
+        },
+        {
+          "index": 5,
+          "sahneId": "du_sie_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Wie heißen Sie! Tanımadığın bir yetişkine yanlışlıkla du demek kabalık sayılabilir, Sie daima güvenlidir.",
+          "startMs": 36924,
+          "endMs": 46061,
+          "startFrame": 1108,
+          "endFrame": 1382
+        }
+      ]
+    },
+    {
+      "id": "duzen_ozet",
+      "baslik": "3. du'ya Geçiş",
+      "altyaziBaslik": "Du kannst mich duzen. · Auf Wiedersehen vs Tschüss",
+      "ornekDe": "Du kannst mich duzen.",
+      "startMs": 46421,
+      "endMs": 64601,
+      "startFrame": 1393,
+      "endFrame": 1939,
+      "segmentler": [
+        {
+          "index": 6,
+          "sahneId": "duzen_ozet",
+          "lang": "tr",
+          "text": "Karşı taraf 'Du kannst mich duzen' yani bana sen diyebilirsin derse samimi du hitabına geçersin.",
+          "startMs": 46421,
+          "endMs": 54846,
+          "startFrame": 1393,
+          "endFrame": 1645
+        },
+        {
+          "index": 7,
+          "sahneId": "duzen_ozet",
+          "lang": "tr",
+          "text": "Vedalarda da aynı: arkadaşa Tschüss, resmî ortamda Auf Wiedersehen! Emin değilsen her zaman Sie seç!",
+          "startMs": 55086,
+          "endMs": 64201,
+          "startFrame": 1653,
+          "endFrame": 1926
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "du_sie_tablo",
+      "lang": "tr",
+      "text": "Almancada iki farklı hitap vardır: arkadaş, aile ve çocuklar için samimi du; tanımadığın yetişkinler için resmî Sie!",
+      "startMs": 220,
+      "endMs": 9981,
+      "startFrame": 7,
+      "endFrame": 299
+    },
+    {
+      "index": 2,
+      "sahneId": "du_sie_tablo",
+      "lang": "tr",
+      "text": "Hal hatır sorarken de değişir: samimi Wie geht's ve Und dir?, resmî ise Wie geht es Ihnen ve Und Ihnen?",
+      "startMs": 10221,
+      "endMs": 20914,
+      "startFrame": 307,
+      "endFrame": 627
+    },
+    {
+      "index": 3,
+      "sahneId": "du_sie_tahmin",
+      "lang": "tr",
+      "text": "Bir iş görüşmesinde ya da doktor muayenehanesinde tanımadığın bir yetişkinle ilk kez konuşuyorsun.",
+      "startMs": 21274,
+      "endMs": 27870,
+      "startFrame": 638,
+      "endFrame": 836
+    },
+    {
+      "index": 4,
+      "sahneId": "du_sie_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: İlk konuşmada hangisi uygun? Wie heißen Sie mi, Wie heißt du mu? Düşün!",
+      "startMs": 28090,
+      "endMs": 35374,
+      "startFrame": 843,
+      "endFrame": 1061
+    },
+    {
+      "index": 5,
+      "sahneId": "du_sie_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Wie heißen Sie! Tanımadığın bir yetişkine yanlışlıkla du demek kabalık sayılabilir, Sie daima güvenlidir.",
+      "startMs": 36924,
+      "endMs": 46061,
+      "startFrame": 1108,
+      "endFrame": 1382
+    },
+    {
+      "index": 6,
+      "sahneId": "duzen_ozet",
+      "lang": "tr",
+      "text": "Karşı taraf 'Du kannst mich duzen' yani bana sen diyebilirsin derse samimi du hitabına geçersin.",
+      "startMs": 46421,
+      "endMs": 54846,
+      "startFrame": 1393,
+      "endFrame": 1645
+    },
+    {
+      "index": 7,
+      "sahneId": "duzen_ozet",
+      "lang": "tr",
+      "text": "Vedalarda da aynı: arkadaşa Tschüss, resmî ortamda Auf Wiedersehen! Emin değilsen her zaman Sie seç!",
+      "startMs": 55086,
+      "endMs": 64201,
+      "startFrame": 1653,
+      "endFrame": 1926
+    }
+  ]
+}

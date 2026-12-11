@@ -1,0 +1,615 @@
+{
+  "surum": 3,
+  "id": "u07-yiyecek-icecek",
+  "unite": "unite-07",
+  "sahneler": [
+    {
+      "id": "mochte_kopru",
+      "baslik": "1. möchte",
+      "altyaziBaslik": "Nezaket Anahtarı möchte ve Cümle Çerçevesi",
+      "ornekDe": "Ich möchte heute Pizza essen.",
+      "startMs": 220,
+      "endMs": 22531,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "Kibar İstek: möchte (ich/er möchte · du möchtest · wir/Sie möchten)",
+        "etiket": "Ünite 7 · Sipariş",
+        "trParca": "Bugün pizza",
+        "trFiil": "yemek istiyorum",
+        "slotlar": [
+          {
+            "metin": "Ich",
+            "alt": "1. Özne",
+            "rol": "notr",
+            "gosterMs": 11994
+          },
+          {
+            "metin": "möchte",
+            "alt": "2. Modal (kibar)",
+            "rol": "acc",
+            "gosterMs": 13600,
+            "odakBitMs": 17800
+          },
+          {
+            "metin": "heute Pizza",
+            "alt": "Zaman · Nesne",
+            "rol": "notr",
+            "gosterMs": 15600
+          },
+          {
+            "metin": "essen.",
+            "alt": "SON · Mastar",
+            "rol": "ok",
+            "gosterMs": 17800,
+            "odakBitMs": 22200
+          }
+        ],
+        "parantezBaslik": "Kafede Ich möchte (Ich will değil!) · Asıl fiil EN SONDA",
+        "parantezBasMs": 17600,
+        "parantezBitMs": 21000
+      }
+    },
+    {
+      "id": "mogen_miktar",
+      "baslik": "2. mögen & Miktar",
+      "altyaziBaslik": "mögen Çekimi ve Miktar İfadeleri (+ Akkusativ)",
+      "ornekDe": "Ich mag Kaffee, aber kein Fleisch.",
+      "startMs": 22531,
+      "endMs": 51415,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "mögen Çekimi ve Sipariş Miktarları",
+        "etiket": "Beğeni & Sipariş",
+        "sutunlar": [
+          "Konu",
+          "Biçim",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 23000,
+            "odakBasMs": 24500,
+            "odakBitMs": 38600,
+            "rol": "acc",
+            "hucreler": [
+              "mögen (beğeni)",
+              "ich/er mag · du magst · wir/Sie mögen",
+              "Ich mag Kaffee · Er mag kein Fleisch."
+            ]
+          },
+          {
+            "gosterMs": 38817,
+            "odakBasMs": 39200,
+            "odakBitMs": 47200,
+            "rol": "ok",
+            "hucreler": [
+              "Miktar (+ Akk)",
+              "eine Tasse · ein Glas · ein Stück · ein Kilo",
+              "Eine Tasse Kaffee · Ein Kilo Tomaten"
+            ]
+          },
+          {
+            "gosterMs": 47000,
+            "odakBasMs": 47400,
+            "odakBitMs": 51100,
+            "rol": "warn",
+            "hucreler": [
+              "Paket (mitnehmen)",
+              "ayrılabilir fiil",
+              "Ich nehme einen Kaffee mit!"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 47400,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "mitnehmen: ",
+              "rol": "warn"
+            },
+            {
+              "metin": "Ich nehme einen Kaffee mit.",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "kein_nicht_tahmin",
+      "baslik": "3. kein / nicht",
+      "altyaziBaslik": "kein vs nicht Ayrımı ve Aktif Tahmin",
+      "ornekDe": "Ich esse kein Fleisch.",
+      "startMs": 51415,
+      "endMs": 83918,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "kein (Artikelsiz / ein İsim)",
+            "rol": "warn",
+            "gosterMs": 51900,
+            "parcalar": [
+              {
+                "metin": "kein",
+                "rol": "warn"
+              },
+              {
+                "metin": " Fleisch · ",
+                "rol": "notr"
+              },
+              {
+                "metin": "keinen",
+                "rol": "warn"
+              },
+              {
+                "metin": " Hunger",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "nicht (Fiil / Sıfat / der·die·das)",
+            "rol": "acc",
+            "gosterMs": 58200,
+            "parcalar": [
+              {
+                "metin": "Ich mag das ",
+                "rol": "notr"
+              },
+              {
+                "metin": "nicht",
+                "rol": "acc"
+              },
+              {
+                "metin": " · den Kuchen ",
+                "rol": "notr"
+              },
+              {
+                "metin": "nicht",
+                "rol": "acc"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Et yemiyorum“ (das Fleisch — artikelsiz)",
+          "secenekler": [
+            {
+              "id": "yanlis",
+              "metin": "Ich esse nicht Fleisch."
+            },
+            {
+              "id": "dogru",
+              "metin": "Ich esse kein Fleisch."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun ya da geri sayımı bekle.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Artikelsiz isimler olumsuzda kein alır.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! Artikelsiz isimde nicht değil kein kullanılır.",
+          "kilitDurum": "Cevap: kein Fleisch",
+          "kilitMesaj": "Doğru cevap: Ich esse kein Fleisch.",
+          "soruBasMs": 64467,
+          "geriSayimBasMs": 74194,
+          "geriSayimBitMs": 75744,
+          "cevapBasMs": 75744
+        }
+      }
+    },
+    {
+      "id": "schmecken_cogul",
+      "baslik": "4. schmecken",
+      "altyaziBaslik": "schmecken + Dativ ve Sofra Çoğulları",
+      "ornekDe": "Mir schmeckt die Pizza.",
+      "startMs": 83918,
+      "endMs": 106376,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "schmecken + Dativ ve Sofra Çoğulları",
+        "etiket": "Ünite 7 · Mutfak",
+        "sutunlar": [
+          "Yapı / Tekil",
+          "Biçim",
+          "Örnek"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 84400,
+            "odakBasMs": 86000,
+            "odakBitMs": 94200,
+            "rol": "warn",
+            "hucreler": [
+              "schmecken + Dativ",
+              "Yemek özne · Kişi Dativ",
+              "Mir schmeckt die Pizza! · Das Essen schmeckt uns."
+            ]
+          },
+          {
+            "gosterMs": 94308,
+            "odakBasMs": 95200,
+            "odakBitMs": 100500,
+            "rol": "acc",
+            "hucreler": [
+              "dişil -n · kısa nötr -er",
+              "die + çoğul",
+              "die Tomaten · die Eier · die Gläser"
+            ]
+          },
+          {
+            "gosterMs": 100200,
+            "odakBasMs": 100500,
+            "odakBitMs": 106000,
+            "rol": "ok",
+            "hucreler": [
+              "Umlaut / -chen (eksiz)",
+              "die + çoğul",
+              "der Apfel → die Äpfel · das Brötchen → die Brötchen"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 96500,
+          "rol": "ok",
+          "parcalar": [
+            {
+              "metin": "Çoğulun artikeli her zaman ",
+              "rol": "notr"
+            },
+            {
+              "art": "die",
+              "metin": "die"
+            },
+            {
+              "metin": "’dir!",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "siparis_ozet",
+      "baslik": "5. Özet",
+      "altyaziBaslik": "Sipariş Kalıpları ve Altın Özet",
+      "ornekDe": "Ich möchte einen Kaffee, bitte.",
+      "startMs": 106376,
+      "endMs": 130654,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Akkusativ Sipariş",
+            "rol": "acc",
+            "gosterMs": 106800,
+            "parcalar": [
+              {
+                "metin": "Ich ",
+                "rol": "notr"
+              },
+              {
+                "metin": "möchte",
+                "rol": "acc"
+              },
+              {
+                "metin": " ",
+                "rol": "notr"
+              },
+              {
+                "metin": "einen",
+                "rol": "warn"
+              },
+              {
+                "metin": " Kaffee, eine Cola und ein Stück Kuchen.",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Acıkma & Susama",
+            "rol": "warn",
+            "gosterMs": 112400,
+            "parcalar": [
+              {
+                "metin": "Ich ",
+                "rol": "notr"
+              },
+              {
+                "metin": "habe",
+                "rol": "acc"
+              },
+              {
+                "metin": " Hunger! · Hast du Durst?",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 117660,
+        "ozetParcalar": [
+          {
+            "metin": "Kibar istek ",
+            "rol": "notr"
+          },
+          {
+            "metin": "möchte + mastar",
+            "rol": "acc"
+          },
+          {
+            "metin": " · artikelsizde ",
+            "rol": "notr"
+          },
+          {
+            "metin": "kein",
+            "rol": "warn"
+          },
+          {
+            "metin": " · fiilde ",
+            "rol": "notr"
+          },
+          {
+            "metin": "nicht",
+            "rol": "acc"
+          },
+          {
+            "metin": " · lezzet: ",
+            "rol": "notr"
+          },
+          {
+            "metin": "Mir schmeckt!",
+            "rol": "ok"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "mochte_kopru",
+      "lang": "tr",
+      "text": "Kafede ve restoranda nezaketin anahtarı möchte'dir: ich ve er möchte, du möchtest, wir ve Sie möchten, ihr möchtet.",
+      "startMs": 220,
+      "endMs": 11754
+    },
+    {
+      "index": 2,
+      "sahneId": "mochte_kopru",
+      "lang": "tr",
+      "text": "Sakın sert gelen Ich will deme! Başka bir fiille kullanılınca asıl fiil en sona gider: Ich möchte heute Pizza essen.",
+      "startMs": 11994,
+      "endMs": 22171
+    },
+    {
+      "index": 3,
+      "sahneId": "mogen_miktar",
+      "lang": "tr",
+      "text": "Beğeni için mögen kullanılır: ich ve er mag, du magst; wir ve Sie mögen, ihr mögt. Ich mag Kaffee, er mag kein Fleisch!",
+      "startMs": 22531,
+      "endMs": 38577
+    },
+    {
+      "index": 4,
+      "sahneId": "mogen_miktar",
+      "lang": "tr",
+      "text": "Siparişte miktar kalıpları Akkusativ'dir: eine Tasse Kaffee, ein Glas Wasser, ein Stück Kuchen, ein Kilo Tomaten. Paket için: Ich nehme einen Kaffee mit!",
+      "startMs": 38817,
+      "endMs": 51055
+    },
+    {
+      "index": 5,
+      "sahneId": "kein_nicht_tahmin",
+      "lang": "tr",
+      "text": "Olumsuzluk kuralı çok net: artikelsiz veya ein alan isimde kein kullanılır! Fiil, sıfat veya der/die/das önünde ise nicht gelir.",
+      "startMs": 51415,
+      "endMs": 64247
+    },
+    {
+      "index": 6,
+      "sahneId": "kein_nicht_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Et yemiyorum' derken hangisi doğru? Ich esse nicht Fleisch mı, yoksa Ich esse kein Fleisch mı? Düşün!",
+      "startMs": 64467,
+      "endMs": 74194
+    },
+    {
+      "index": 7,
+      "sahneId": "kein_nicht_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich esse kein Fleisch! Çünkü Fleisch artikelsiz bir isimdir, olumsuzda kein alır.",
+      "startMs": 75744,
+      "endMs": 83558
+    },
+    {
+      "index": 8,
+      "sahneId": "schmecken_cogul",
+      "lang": "tr",
+      "text": "Bir yemeği beğendiğini schmecken ile söylersin: yemek özne, kişi Dativ olur — Mir schmeckt die Pizza! Das Essen schmeckt uns.",
+      "startMs": 83918,
+      "endMs": 94068
+    },
+    {
+      "index": 9,
+      "sahneId": "schmecken_cogul",
+      "lang": "tr",
+      "text": "Mutfak çoğullarında artikel hep die'dir: die Tomaten, die Eier, die Gläser, die Äpfel ve değişmeyen die Brötchen!",
+      "startMs": 94308,
+      "endMs": 106016
+    },
+    {
+      "index": 10,
+      "sahneId": "siparis_ozet",
+      "lang": "tr",
+      "text": "Siparişte Akkusativ'i koru: Ich möchte einen Kaffee, eine Cola und ein Stück Kuchen. Acıktıysan: Ich habe Hunger!",
+      "startMs": 106376,
+      "endMs": 117420
+    },
+    {
+      "index": 11,
+      "sahneId": "siparis_ozet",
+      "lang": "tr",
+      "text": "Özet: Kibar istekte möchte ve sonda mastar, artikelsiz isimde kein, fiilde nicht, lezzet için Mir schmeckt!",
+      "startMs": 117660,
+      "endMs": 130254
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "möchte Çerçevesi & Sipariş Laboratuvarı",
+    "aciklama": "Sipariş kalıplarını çevir; möchte ile mastarın çerçeveyi nasıl kurduğunu gör.",
+    "durumlar": [
+      {
+        "id": "istek",
+        "etiket": "İstek: möchte",
+        "kural": "Kibar istekte möchte 2. sırada çekilir, asıl fiil (trinken) mastar olarak EN SONDA!",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "mochte",
+            "metin": "möchte",
+            "alt": "2 · İstek",
+            "rol": "acc"
+          },
+          {
+            "id": "nesne",
+            "metin": "einen Kaffee",
+            "alt": "Akkusativ",
+            "rol": "warn"
+          },
+          {
+            "id": "mastar",
+            "metin": "trinken.",
+            "alt": "SON · Mastar",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "soru",
+        "etiket": "Soru: Möchtest…?",
+        "kural": "Soruda çekimli fiil (Möchtest) 1. sıraya zıplar; mastar yine sonda!",
+        "parcalar": [
+          {
+            "id": "mochte",
+            "metin": "Möchtest",
+            "alt": "1 · İstek başa",
+            "rol": "acc"
+          },
+          {
+            "id": "ozne",
+            "metin": "du",
+            "alt": "2 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "nesne",
+            "metin": "einen Tee",
+            "alt": "Akkusativ",
+            "rol": "warn"
+          },
+          {
+            "id": "mastar",
+            "metin": "trinken?",
+            "alt": "SON · Mastar",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "artikelsiz",
+        "etiket": "Artikelsiz genel",
+        "kural": "Sayılabilen tek içecekte einen Kaffee, genel/ölçüsüz ifadede artikelsiz Kaffee!",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Ich",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "mochte",
+            "metin": "trinke",
+            "alt": "2 · Fiil",
+            "rol": "acc"
+          },
+          {
+            "id": "nesne",
+            "metin": "gern Kaffee",
+            "alt": "Artikelsiz",
+            "rol": "ok"
+          },
+          {
+            "id": "olum",
+            "metin": "ohne Zucker.",
+            "alt": "Ek bilgi",
+            "rol": "notr"
+          }
+        ]
+      },
+      {
+        "id": "schmecken",
+        "etiket": "schmecken + Dativ",
+        "kural": "Lezzet söylerken tadılan şey özne, tadan kişi Dativ (mir/dir/Ihnen) olur!",
+        "parcalar": [
+          {
+            "id": "nesne",
+            "metin": "Die Suppe",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "mochte",
+            "metin": "schmeckt",
+            "alt": "2 · Fiil",
+            "rol": "acc"
+          },
+          {
+            "id": "dat",
+            "metin": "mir",
+            "alt": "Dativ (bana)",
+            "rol": "warn"
+          },
+          {
+            "id": "olum",
+            "metin": "sehr gut.",
+            "alt": "Değerlendirme",
+            "rol": "ok"
+          }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "Bir kahve içmek istiyorum. (kibar)",
+        "kelimeler": [
+          "Ich",
+          "möchte",
+          "einen",
+          "Kaffee",
+          "trinken."
+        ],
+        "kural": "möchte 2. sırada, trinken mastarı sonda; der Kaffee Akkusativde einen olur."
+      },
+      {
+        "tr": "Çorba çok hoşuma gitti / tadı bana çok güzel geliyor.",
+        "kelimeler": [
+          "Die",
+          "Suppe",
+          "schmeckt",
+          "mir",
+          "gut."
+        ],
+        "kural": "schmecken fiili Dativ zamiri (mir) ile kullanılır."
+      }
+    ]
+  }
+}

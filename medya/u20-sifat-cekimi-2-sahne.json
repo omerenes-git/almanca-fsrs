@@ -1,0 +1,648 @@
+{
+  "surum": 3,
+  "id": "u20-sifat-cekimi-2",
+  "unite": "unite-20",
+  "sahneler": [
+    {
+      "id": "uc_yildiz_kopru",
+      "baslik": "1. 3 Yıldızlı Nokta",
+      "altyaziBaslik": "ein Eksiz Kalınca Sıfat Cinsiyet Görevini Devralır (-er / -es)",
+      "ornekDe": "Ein netter Mann hilft uns.",
+      "startMs": 220,
+      "endMs": 25859,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "ein'in 3 Zayıf Noktası → Sıfat Cinsiyeti Sırtlanır!",
+        "etiket": "3 Yıldız (-er / -es / -es)",
+        "trParca": "Nazik bir adam bize",
+        "trFiil": "yardım ediyor",
+        "slotlar": [
+          {
+            "metin": "ein",
+            "alt": "Eksiz (Eril/Nötr)",
+            "rol": "notr",
+            "gosterMs": 1200,
+            "odakBitMs": 8500
+          },
+          {
+            "metin": "nett-er",
+            "alt": "Nom Eril → -er!",
+            "rol": "warn",
+            "gosterMs": 11452,
+            "odakBitMs": 17500
+          },
+          {
+            "metin": "Mann",
+            "alt": "İsim (der Mann)",
+            "rol": "acc",
+            "gosterMs": 15500,
+            "odakBitMs": 20000
+          },
+          {
+            "metin": "ein klein-es Kind",
+            "alt": "Nom/Akk Nötr → -es!",
+            "rol": "ok",
+            "gosterMs": 18200,
+            "odakBitMs": 25400
+          }
+        ],
+        "parantezBaslik": "ein cinsiyeti saklayınca sıfat der (-er) ve das (-es) ekini alır!",
+        "parantezBasMs": 11800,
+        "parantezBitMs": 24000
+      }
+    },
+    {
+      "id": "ein_tablo",
+      "baslik": "2. ein / kein Tablosu",
+      "altyaziBaslik": "ein, kein ve İyeliklerde Karma Çekim (3 Yıldız vs -en)",
+      "ornekDe": "Ich habe einen netten Kollegen.",
+      "startMs": 25859,
+      "endMs": 58104,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "ein / kein / mein Karma Çekim Tablosu (Gemischte Deklination)",
+        "etiket": "3 Yıldız + dişil -e + kalanı -en",
+        "sutunlar": [
+          "Hâl",
+          "Eril (ein)",
+          "Dişil · Nötr · Çoğul (kein/mein)"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 26300,
+            "odakBasMs": 29000,
+            "odakBitMs": 41500,
+            "rol": "warn",
+            "hucreler": [
+              "Nominativ",
+              {
+                "metin": "ein nett-er Mann ★",
+                "rol": "warn"
+              },
+              "eine nett-e Frau · ein klein-es Kind ★ · keine nett-en"
+            ]
+          },
+          {
+            "gosterMs": 36000,
+            "odakBasMs": 41814,
+            "odakBitMs": 49500,
+            "rol": "acc",
+            "hucreler": [
+              "Akkusativ",
+              {
+                "metin": "einen nett-en Mann",
+                "rol": "acc"
+              },
+              "eine nett-e Frau · ein klein-es Kind ★ · keine nett-en"
+            ]
+          },
+          {
+            "gosterMs": 42500,
+            "odakBasMs": 49500,
+            "odakBitMs": 57500,
+            "rol": "ok",
+            "hucreler": [
+              "Dativ (Hepsi -en)",
+              {
+                "metin": "einem nett-en Mann",
+                "rol": "ok"
+              },
+              "einer nett-en Frau · einem klein-en Kind · keinen nett-en"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 48000,
+          "rol": "acc",
+          "parcalar": [
+            {
+              "metin": "Altın özet: ",
+              "rol": "notr"
+            },
+            {
+              "metin": "3 yıldızlı yer -er/-es/-es",
+              "rol": "warn"
+            },
+            {
+              "metin": " · Dişil Nom/Akk ",
+              "rol": "notr"
+            },
+            {
+              "metin": "-e",
+              "rol": "acc"
+            },
+            {
+              "metin": " · Kalan HER YER ",
+              "rol": "notr"
+            },
+            {
+              "metin": "-en!",
+              "rol": "ok"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ein_tuzak_tahmin",
+      "baslik": "3. Nötr Akk Tuzağı",
+      "altyaziBaslik": "ein + nötr Akkusativ: -e değil -es! (ein kleines Kind)",
+      "ornekDe": "Ich sehe ein kleines Kind.",
+      "startMs": 58104,
+      "endMs": 93790,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Belirli (das cinsiyeti belli) → -e",
+            "rol": "acc",
+            "gosterMs": 58600,
+            "parcalar": [
+              {
+                "metin": "das klein",
+                "rol": "notr"
+              },
+              {
+                "metin": "e",
+                "rol": "acc",
+                "altCizgi": true
+              },
+              {
+                "metin": " Kind",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "Belirsiz (ein belirsiz!) → -es",
+            "rol": "warn",
+            "gosterMs": 63500,
+            "parcalar": [
+              {
+                "metin": "ein klein",
+                "rol": "notr"
+              },
+              {
+                "metin": "es",
+                "rol": "warn",
+                "altCizgi": true
+              },
+              {
+                "metin": " Kind",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Küçük bir çocuk görüyorum“ (das Kind)",
+          "secenekler": [
+            {
+              "id": "dogru",
+              "metin": "Ich sehe ein kleines Kind."
+            },
+            {
+              "id": "yanlis",
+              "metin": "Ich sehe ein kleine Kind."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! ein cinsiyeti göstermediği için nötr Akkusativ'de sıfat -es ekiyle das işaretini alır!",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! ein kleine denmez; das kleine Kind ama ein kleines Kind!",
+          "kilitDurum": "Cevap: ein kleines Kind",
+          "kilitMesaj": "Doğru cevap: Ich sehe ein kleines Kind. (3 yıldızlı nötr Akk → -es!)",
+          "soruBasMs": 69675,
+          "geriSayimBasMs": 81026,
+          "geriSayimBitMs": 82576,
+          "cevapBasMs": 82576
+        }
+      }
+    },
+    {
+      "id": "komparativ_sandvic",
+      "baslik": "4. Komparativ Önü",
+      "altyaziBaslik": "İsim Önünde Komparativ ve Superlativ Çekim Eki Alır",
+      "ornekDe": "Das ist der beste Weg zum Bahnhof.",
+      "startMs": 93790,
+      "endMs": 118207,
+      "sablon": "formul_sandvic",
+      "veri": {
+        "ustBaslik": "İsim Önünde Komparativ & Superlativ",
+        "etiket": "Derece Eki + Çekim Eki",
+        "parcalar": [
+          {
+            "metin": "eine",
+            "alt": "Artikel",
+            "rol": "acc",
+            "gosterMs": 94200
+          },
+          {
+            "metin": "größ-er",
+            "alt": "Derece (-er)",
+            "rol": "warn",
+            "gosterMs": 97800
+          },
+          {
+            "metin": "-e",
+            "alt": "Hâl eki",
+            "rol": "ok",
+            "gosterMs": 100500
+          }
+        ],
+        "sonuc": {
+          "metin": "eine größere Wohnung",
+          "alt": "Daha büyük bir daire",
+          "gosterMs": 103000
+        },
+        "ornekler": [
+          {
+            "on": "Nötr: ",
+            "vurgulu": "ein günstigeres Angebot",
+            "gosterMs": 108500
+          },
+          {
+            "on": "Superlativ: ",
+            "vurgulu": "der beste Weg zum Bahnhof",
+            "gosterMs": 111000
+          }
+        ],
+        "istisna": {
+          "kural": "am …sten Yalnız İsimsiz!",
+          "aciklama": " İsim yoksa am besten, isim önünde ise: ",
+          "ornekler": "der beste Weg · mein schönster Urlaub · die höchsten Berge",
+          "gosterMs": 106526
+        }
+      }
+    },
+    {
+      "id": "sifat2_ozet",
+      "baslik": "5. Artikelsiz & Özet",
+      "altyaziBaslik": "Artikelsiz Güçlü Çekim, welcher / was für ein ve Gösterme Zamiri",
+      "ornekDe": "Ich esse Suppe mit frischem Brot.",
+      "startMs": 118207,
+      "endMs": 147069,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Artikelsiz Güçlü Çekim (Starke Dekl.)",
+            "rol": "acc",
+            "gosterMs": 118800,
+            "parcalar": [
+              {
+                "metin": "frische Milch · ",
+                "rol": "acc"
+              },
+              {
+                "metin": "kalten Tee",
+                "rol": "warn"
+              },
+              {
+                "metin": " · mit ",
+                "rol": "notr"
+              },
+              {
+                "metin": "frischem Brot",
+                "rol": "ok"
+              }
+            ]
+          },
+          {
+            "baslik": "welcher? · was für ein? · denen",
+            "rol": "warn",
+            "gosterMs": 127500,
+            "parcalar": [
+              {
+                "metin": "Welcher Pullover? · ",
+                "rol": "acc"
+              },
+              {
+                "metin": "Was für ein Auto?",
+                "rol": "ok"
+              },
+              {
+                "metin": " · mit ",
+                "rol": "notr"
+              },
+              {
+                "metin": "denen",
+                "rol": "warn"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 133884,
+        "ozetParcalar": [
+          {
+            "metin": "ein grubu: ",
+            "rol": "notr"
+          },
+          {
+            "metin": "3 yıldız (-er/-es/-es)",
+            "rol": "warn"
+          },
+          {
+            "metin": " + dişil ",
+            "rol": "notr"
+          },
+          {
+            "metin": "-e",
+            "rol": "acc"
+          },
+          {
+            "metin": ", kalan her yer ",
+            "rol": "notr"
+          },
+          {
+            "metin": "-en!",
+            "rol": "ok"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "uc_yildiz_kopru",
+      "lang": "tr",
+      "text": "Belirsiz artikel ein, eril ve nötrde aynı görünür ve cinsiyeti belli etmez. Bu yüzden Almanca bu üç zayıf noktada cinsiyet ekini sıfata yükler!",
+      "startMs": 220,
+      "endMs": 11212,
+      "startFrame": 7,
+      "endFrame": 336
+    },
+    {
+      "index": 2,
+      "sahneId": "uc_yildiz_kopru",
+      "lang": "tr",
+      "text": "Eril Nominativ'de sıfat der'in sonundan -er alır: ein netter Mann! Nötr Nominativ ve Akkusativ'de ise das'ın -s'sini taşır ve -es olur: ein kleines Kind.",
+      "startMs": 11452,
+      "endMs": 25499,
+      "startFrame": 344,
+      "endFrame": 765
+    },
+    {
+      "index": 3,
+      "sahneId": "ein_tablo",
+      "lang": "tr",
+      "text": "ein, kein ve mein aynı gruptadır! Tabloda yalnız üç yıldızlı nokta -er ve -es alır, dişil Nominativ ve Akkusativ yine -e kalır: eine nette Frau.",
+      "startMs": 25859,
+      "endMs": 41574,
+      "startFrame": 776,
+      "endFrame": 1247
+    },
+    {
+      "index": 4,
+      "sahneId": "ein_tablo",
+      "lang": "tr",
+      "text": "Diğer tüm yerler — eril Akkusativ einen, tüm Dativ'ler ve keine ile meine çoğulları — istisnasız -en olur: in einem alten Haus, meine alten Freunde.",
+      "startMs": 41814,
+      "endMs": 57744,
+      "startFrame": 1254,
+      "endFrame": 1732
+    },
+    {
+      "index": 5,
+      "sahneId": "ein_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Belirli artikelde das kleine Kind derken ek -e idi. Ama ein cinsiyeti göstermediği için ein ile aynı ek kullanılmaz!",
+      "startMs": 58104,
+      "endMs": 69455,
+      "startFrame": 1743,
+      "endFrame": 2084
+    },
+    {
+      "index": 6,
+      "sahneId": "ein_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Hadi seç: 'Küçük bir çocuk görüyorum' derken hangisi doğru? Ich sehe ein kleines Kind mı, yoksa Ich sehe ein kleine Kind mı? Düşün!",
+      "startMs": 69675,
+      "endMs": 81026,
+      "startFrame": 2090,
+      "endFrame": 2431
+    },
+    {
+      "index": 7,
+      "sahneId": "ein_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich sehe ein kleines Kind! Nötr Akkusativ'de ein eksiz olduğu için sıfat -es ekiyle das işaretini sırtlanır.",
+      "startMs": 82576,
+      "endMs": 93430,
+      "startFrame": 2477,
+      "endFrame": 2803
+    },
+    {
+      "index": 8,
+      "sahneId": "komparativ_sandvic",
+      "lang": "tr",
+      "text": "Komparativ ve Superlativ bir ismin önüne geldiğinde ikili ek alır: önce derece eki, sonra hâl eki! größer + e → eine größere Wohnung.",
+      "startMs": 93790,
+      "endMs": 106286,
+      "startFrame": 2814,
+      "endFrame": 3189
+    },
+    {
+      "index": 9,
+      "sahneId": "komparativ_sandvic",
+      "lang": "tr",
+      "text": "Superlativ'de de am besten yalnız isimsizdir; isim önünde normal çekim eki gelir: Das ist der beste Weg zum Bahnhof, ein günstigeres Angebot!",
+      "startMs": 106526,
+      "endMs": 117847,
+      "startFrame": 3196,
+      "endFrame": 3535
+    },
+    {
+      "index": 10,
+      "sahneId": "sifat2_ozet",
+      "lang": "tr",
+      "text": "Önde hiç artikel yoksa sıfat artikellerin ekini birebir taşır: frische Milch, kalten Tee, mit frischem Brot! Ayrıca hangi anlamında welcher, nasıl bir anlamında was für ein sorarız.",
+      "startMs": 118207,
+      "endMs": 133644,
+      "startFrame": 3546,
+      "endFrame": 4009
+    },
+    {
+      "index": 11,
+      "sahneId": "sifat2_ozet",
+      "lang": "tr",
+      "text": "Özet: ein grubunda üç yıldızlı -er/-es/-es ve dişil -e dışında kalan her yer -en! Çoğul Dativ zamirinin mit denen olduğunu da unutma.",
+      "startMs": 133884,
+      "endMs": 146669,
+      "startFrame": 4017,
+      "endFrame": 4400
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "ein / kein / mein ve Artikelsiz Sıfat Dönüştürücüsü",
+    "aciklama": "Belirsiz artikel hâlleri ile artikelsiz güçlü çekimi karşılaştır; sonra Cümle Kur ile pekiştir.",
+    "gruplar": [
+      {
+        "etiket": "Yapı / Hâl",
+        "secenekler": [
+          {
+            "id": "ein_nom",
+            "etiket": "ein/kein (Nom)"
+          },
+          {
+            "id": "ein_akk",
+            "etiket": "ein/kein (Akk)"
+          },
+          {
+            "id": "ein_dat",
+            "etiket": "ein/kein (Dat)"
+          },
+          {
+            "id": "artikelsiz",
+            "etiket": "Artikelsiz (Dat)"
+          }
+        ]
+      },
+      {
+        "etiket": "Cinsiyet",
+        "secenekler": [
+          {
+            "id": "m",
+            "etiket": "Eril (der)"
+          },
+          {
+            "id": "f",
+            "etiket": "Dişil (die)"
+          },
+          {
+            "id": "n",
+            "etiket": "Nötr (das)"
+          }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "ein_nom|m": {
+        "art": "der",
+        "de": "ein netter Mann",
+        "vurgu": "netter",
+        "tr": "Nazik bir adam (özne)",
+        "kural": "1. yıldızlı yer: ein cinsiyeti gizlediği için sıfat -er alır!"
+      },
+      "ein_nom|f": {
+        "art": "die",
+        "de": "eine nette Frau",
+        "vurgu": "nette",
+        "tr": "Nazik bir kadın (özne)",
+        "kural": "eine zaten -e taşıdığı için sıfat da -e alır."
+      },
+      "ein_nom|n": {
+        "art": "das",
+        "de": "ein kleines Kind",
+        "vurgu": "kleines",
+        "tr": "Küçük bir çocuk (özne)",
+        "kural": "2. yıldızlı yer: nötr Nominativ → -es!"
+      },
+      "ein_akk|m": {
+        "art": "der",
+        "de": "einen netten Mann",
+        "vurgu": "netten",
+        "tr": "Nazik bir adamı (nesne)",
+        "kural": "einen değiştiği için sıfat -en alır!"
+      },
+      "ein_akk|f": {
+        "art": "die",
+        "de": "eine nette Frau",
+        "vurgu": "nette",
+        "tr": "Nazik bir kadını (nesne)",
+        "kural": "Dişil Akkusativ değişmez → -e!"
+      },
+      "ein_akk|n": {
+        "art": "das",
+        "de": "ein kleines Kind",
+        "vurgu": "kleines",
+        "tr": "Küçük bir çocuğu (nesne)",
+        "kural": "3. yıldızlı yer: nötr Akkusativ → -es!"
+      },
+      "ein_dat|m": {
+        "art": "der",
+        "de": "einem netten Mann",
+        "vurgu": "netten",
+        "tr": "Nazik bir adama / adamla",
+        "kural": "Tüm Dativ kutuları → -en!"
+      },
+      "ein_dat|f": {
+        "art": "die",
+        "de": "einer netten Frau",
+        "vurgu": "netten",
+        "tr": "Nazik bir kadına / kadınla",
+        "kural": "Dişil Dativ einer + -en!"
+      },
+      "ein_dat|n": {
+        "art": "das",
+        "de": "einem kleinen Kind",
+        "vurgu": "kleinen",
+        "tr": "Küçük bir çocuğa / çocukla",
+        "kural": "Nötr Dativ einem + -en!"
+      },
+      "artikelsiz|m": {
+        "art": "der",
+        "de": "mit kaltem Tee",
+        "vurgu": "kaltem",
+        "tr": "Soğuk çayla (eril Dativ)",
+        "kural": "Artikel yoksa sıfata dem'in -em eki gelir!"
+      },
+      "artikelsiz|f": {
+        "art": "die",
+        "de": "mit frischer Milch",
+        "vurgu": "frischer",
+        "tr": "Taze sütle (dişil Dativ)",
+        "kural": "Artikel yoksa sıfata der'in -er eki gelir!"
+      },
+      "artikelsiz|n": {
+        "art": "das",
+        "de": "mit frischem Brot",
+        "vurgu": "frischem",
+        "tr": "Taze ekmekle (nötr Dativ)",
+        "kural": "Artikel yoksa sıfata dem'in -em eki gelir!"
+      }
+    },
+    "cumleKur": [
+      {
+        "tr": "Küçük bir çocuk görüyorum.",
+        "kelimeler": [
+          "Ich",
+          "sehe",
+          "ein",
+          "kleines",
+          "Kind."
+        ],
+        "kural": "Nötr Akkusativ (das Kind) belirsiz artikelle 3 yıldızlı yerdir → -es!"
+      },
+      {
+        "tr": "Daha büyük bir daire arıyoruz.",
+        "kelimeler": [
+          "Wir",
+          "suchen",
+          "eine",
+          "größere",
+          "Wohnung."
+        ],
+        "kural": "İsim önünde Komparativ (-er) + çekim eki (-e) → größere."
+      },
+      {
+        "tr": "Çorbayı taze ekmekle yiyorum.",
+        "kelimeler": [
+          "Ich",
+          "esse",
+          "die",
+          "Suppe",
+          "mit",
+          "frischem",
+          "Brot."
+        ],
+        "kural": "mit + Dativ, artikelsiz nötr isim (das Brot) → frischem (-em)."
+      }
+    ]
+  }
+}

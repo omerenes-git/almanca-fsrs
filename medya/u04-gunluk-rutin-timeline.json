@@ -1,0 +1,293 @@
+{
+  "id": "u04-gunluk-rutin",
+  "unite": "unite-04",
+  "baslik": "Günlük Rutin: Ayrılabilir Fiiller, Sıklık ve Zaman Sırası",
+  "fps": 30,
+  "motor": "gemini-2.5-pro-preview-tts/Zephyr",
+  "totalMs": 126643,
+  "durationInFrames": 3800,
+  "sahneler": [
+    {
+      "id": "ayrilabilir_kopru",
+      "baslik": "1. Ayrılma",
+      "altyaziBaslik": "Ayrılabilir Fiiller: Önek Sona Gider",
+      "ornekDe": "Ich stehe um 7 Uhr auf.",
+      "startMs": 220,
+      "endMs": 19850,
+      "startFrame": 7,
+      "endFrame": 596,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "ayrilabilir_kopru",
+          "lang": "tr",
+          "text": "Almancanın en karakteristik kuralı ayrılabilir fiillerdir: aufstehen, einkaufen, anrufen gibi fiillerde vurgu baştaki önektedir.",
+          "startMs": 220,
+          "endMs": 10056,
+          "startFrame": 7,
+          "endFrame": 302
+        },
+        {
+          "index": 2,
+          "sahneId": "ayrilabilir_kopru",
+          "lang": "tr",
+          "text": "Cümlede bu önek kopup en sona gider, gövde ikinci sırada çekilir: Ich stehe um sieben Uhr auf! Sakın Ich aufstehe deme!",
+          "startMs": 10296,
+          "endMs": 19490,
+          "startFrame": 309,
+          "endFrame": 585
+        }
+      ]
+    },
+    {
+      "id": "ayrilabilir_matris",
+      "baslik": "2. Örnekler",
+      "altyaziBaslik": "Sık Ayrılabilir Fiiller vs Ayrılmaz Önekler",
+      "ornekDe": "Wir kaufen im Supermarkt ein.",
+      "startMs": 19850,
+      "endMs": 44783,
+      "startFrame": 596,
+      "endFrame": 1343,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "ayrilabilir_matris",
+          "lang": "tr",
+          "text": "Günlük rutinde en sık dört ayrılabilir fiil: aufstehen, einkaufen, fernsehen ve anrufen. Hepsinde önek cümle sonuna uçar!",
+          "startMs": 19850,
+          "endMs": 31775,
+          "startFrame": 596,
+          "endFrame": 953
+        },
+        {
+          "index": 4,
+          "sahneId": "ayrilabilir_matris",
+          "lang": "tr",
+          "text": "Örneğin: Wir kaufen im Supermarkt ein; Er sieht abends fern; Rufst du mich heute an? Vurgu kökteyse — bezahlen gibi — ayrılmaz!",
+          "startMs": 32015,
+          "endMs": 44423,
+          "startFrame": 960,
+          "endFrame": 1333
+        }
+      ]
+    },
+    {
+      "id": "ayrilma_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "Önek Sona Gitmezse Hata! (Aktif Tahmin)",
+      "ornekDe": "Die Schule fängt um 8 Uhr an.",
+      "startMs": 44783,
+      "endMs": 77508,
+      "startFrame": 1343,
+      "endFrame": 2325,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "ayrilma_tahmin",
+          "lang": "tr",
+          "text": "Unutma: Ayrılabilir fiili sözlük hâliyle ortada bırakmak en sık hatadır! Önek sona gitmeden cümle Almanca olmaz.",
+          "startMs": 44783,
+          "endMs": 53080,
+          "startFrame": 1343,
+          "endFrame": 1592
+        },
+        {
+          "index": 6,
+          "sahneId": "ayrilma_tahmin",
+          "lang": "tr",
+          "text": "Test edelim: 'Okul saat sekizde başlıyor.' Hangisi doğru? Die Schule anfängt um acht Uhr mı, yoksa Die Schule fängt um acht Uhr an mı? Düşün!",
+          "startMs": 53300,
+          "endMs": 65740,
+          "startFrame": 1599,
+          "endFrame": 1972
+        },
+        {
+          "index": 7,
+          "sahneId": "ayrilma_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Die Schule fängt um acht Uhr an! Çekimli gövde fängt ikinci sırada, an öneki en sonda!",
+          "startMs": 67290,
+          "endMs": 77148,
+          "startFrame": 2019,
+          "endFrame": 2314
+        }
+      ]
+    },
+    {
+      "id": "siklik_matris",
+      "baslik": "4. Sıklık",
+      "altyaziBaslik": "Sıklık Zarfları ve Zaman Önce Kuralı",
+      "ornekDe": "Am Montag stehe ich um 6 Uhr auf.",
+      "startMs": 77508,
+      "endMs": 103231,
+      "startFrame": 2325,
+      "endFrame": 3097,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "siklik_matris",
+          "lang": "tr",
+          "text": "Sıklık zarfları rutini canlandırır: immer, meistens, oft, manchmal, selten ve nie. Dikkat: nie zaten asla demektir, ekstra nicht konmaz!",
+          "startMs": 77508,
+          "endMs": 90383,
+          "startFrame": 2325,
+          "endFrame": 2711
+        },
+        {
+          "index": 9,
+          "sahneId": "siklik_matris",
+          "lang": "tr",
+          "text": "Cümlede zaman bilgisi yerden önce gelir: Wir frühstücken um acht zu Hause. Zaman başa gelirse fiil ikinci sırada kalır: Am Montag stehe ich früh auf.",
+          "startMs": 90623,
+          "endMs": 102871,
+          "startFrame": 2719,
+          "endFrame": 3086
+        }
+      ]
+    },
+    {
+      "id": "arbeiten_ozet",
+      "baslik": "5. -et & Özet",
+      "altyaziBaslik": "-t Gövde (-e-) Tuzağı ve Altın Özet",
+      "ornekDe": "Du arbeitest jeden Tag.",
+      "startMs": 103231,
+      "endMs": 126643,
+      "startFrame": 3097,
+      "endFrame": 3800,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "arbeiten_ozet",
+          "lang": "tr",
+          "text": "Son küçük kural: arbeiten, warten gibi -t ile biten fiillerde du, er ve ihr için araya -e- girer: du arbeitest, er arbeitet!",
+          "startMs": 103231,
+          "endMs": 115959,
+          "startFrame": 3097,
+          "endFrame": 3479
+        },
+        {
+          "index": 11,
+          "sahneId": "arbeiten_ozet",
+          "lang": "tr",
+          "text": "Özet: Ayrılabilir fiilde önek en sonda, cümlede zaman yerden önce, -t ile biten fiillerde araya -e- eklenir!",
+          "startMs": 116199,
+          "endMs": 126243,
+          "startFrame": 3486,
+          "endFrame": 3787
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "ayrilabilir_kopru",
+      "lang": "tr",
+      "text": "Almancanın en karakteristik kuralı ayrılabilir fiillerdir: aufstehen, einkaufen, anrufen gibi fiillerde vurgu baştaki önektedir.",
+      "startMs": 220,
+      "endMs": 10056,
+      "startFrame": 7,
+      "endFrame": 302
+    },
+    {
+      "index": 2,
+      "sahneId": "ayrilabilir_kopru",
+      "lang": "tr",
+      "text": "Cümlede bu önek kopup en sona gider, gövde ikinci sırada çekilir: Ich stehe um sieben Uhr auf! Sakın Ich aufstehe deme!",
+      "startMs": 10296,
+      "endMs": 19490,
+      "startFrame": 309,
+      "endFrame": 585
+    },
+    {
+      "index": 3,
+      "sahneId": "ayrilabilir_matris",
+      "lang": "tr",
+      "text": "Günlük rutinde en sık dört ayrılabilir fiil: aufstehen, einkaufen, fernsehen ve anrufen. Hepsinde önek cümle sonuna uçar!",
+      "startMs": 19850,
+      "endMs": 31775,
+      "startFrame": 596,
+      "endFrame": 953
+    },
+    {
+      "index": 4,
+      "sahneId": "ayrilabilir_matris",
+      "lang": "tr",
+      "text": "Örneğin: Wir kaufen im Supermarkt ein; Er sieht abends fern; Rufst du mich heute an? Vurgu kökteyse — bezahlen gibi — ayrılmaz!",
+      "startMs": 32015,
+      "endMs": 44423,
+      "startFrame": 960,
+      "endFrame": 1333
+    },
+    {
+      "index": 5,
+      "sahneId": "ayrilma_tahmin",
+      "lang": "tr",
+      "text": "Unutma: Ayrılabilir fiili sözlük hâliyle ortada bırakmak en sık hatadır! Önek sona gitmeden cümle Almanca olmaz.",
+      "startMs": 44783,
+      "endMs": 53080,
+      "startFrame": 1343,
+      "endFrame": 1592
+    },
+    {
+      "index": 6,
+      "sahneId": "ayrilma_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Okul saat sekizde başlıyor.' Hangisi doğru? Die Schule anfängt um acht Uhr mı, yoksa Die Schule fängt um acht Uhr an mı? Düşün!",
+      "startMs": 53300,
+      "endMs": 65740,
+      "startFrame": 1599,
+      "endFrame": 1972
+    },
+    {
+      "index": 7,
+      "sahneId": "ayrilma_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Die Schule fängt um acht Uhr an! Çekimli gövde fängt ikinci sırada, an öneki en sonda!",
+      "startMs": 67290,
+      "endMs": 77148,
+      "startFrame": 2019,
+      "endFrame": 2314
+    },
+    {
+      "index": 8,
+      "sahneId": "siklik_matris",
+      "lang": "tr",
+      "text": "Sıklık zarfları rutini canlandırır: immer, meistens, oft, manchmal, selten ve nie. Dikkat: nie zaten asla demektir, ekstra nicht konmaz!",
+      "startMs": 77508,
+      "endMs": 90383,
+      "startFrame": 2325,
+      "endFrame": 2711
+    },
+    {
+      "index": 9,
+      "sahneId": "siklik_matris",
+      "lang": "tr",
+      "text": "Cümlede zaman bilgisi yerden önce gelir: Wir frühstücken um acht zu Hause. Zaman başa gelirse fiil ikinci sırada kalır: Am Montag stehe ich früh auf.",
+      "startMs": 90623,
+      "endMs": 102871,
+      "startFrame": 2719,
+      "endFrame": 3086
+    },
+    {
+      "index": 10,
+      "sahneId": "arbeiten_ozet",
+      "lang": "tr",
+      "text": "Son küçük kural: arbeiten, warten gibi -t ile biten fiillerde du, er ve ihr için araya -e- girer: du arbeitest, er arbeitet!",
+      "startMs": 103231,
+      "endMs": 115959,
+      "startFrame": 3097,
+      "endFrame": 3479
+    },
+    {
+      "index": 11,
+      "sahneId": "arbeiten_ozet",
+      "lang": "tr",
+      "text": "Özet: Ayrılabilir fiilde önek en sonda, cümlede zaman yerden önce, -t ile biten fiillerde araya -e- eklenir!",
+      "startMs": 116199,
+      "endMs": 126243,
+      "startFrame": 3486,
+      "endFrame": 3787
+    }
+  ]
+}

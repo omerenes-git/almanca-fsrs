@@ -1,0 +1,294 @@
+{
+  "surum": 3,
+  "id": "u22-alt-01-ikili-nesne",
+  "unite": "unite-22",
+  "sahneler": [
+    {
+      "id": "ikili_donusum",
+      "baslik": "1. Üç Sıra FLIP",
+      "altyaziBaslik": "2 İsim: Dat → Akk · Karışık: Zamir Önce · 2 Zamir: Akk → Dat",
+      "ornekDe": "Ich gebe dem Mann das Buch.",
+      "startMs": 220,
+      "endMs": 21446,
+      "sablon": "donusum",
+      "veri": {
+        "ustBaslik": "İkili Nesne Sırası (geben / schenken / zeigen)",
+        "durumlar": [
+          {
+            "ms": 220,
+            "etiket": "1. İki İsim → Dativ önce, Akkusativ sonra",
+            "aciklama": "İki nesne de isimse önce Dativ (kime?), sonra Akkusativ (neyi?) gelir.",
+            "parcalar": [
+              { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+              { "id": "fiil", "metin": "gebe", "alt": "2 · Fiil", "rol": "notr" },
+              { "id": "dat", "metin": "dem Mann", "alt": "Dativ (İsim)", "rol": "warn" },
+              { "id": "akk", "metin": "das Buch.", "alt": "Akk (İsim)", "rol": "acc" }
+            ]
+          },
+          {
+            "ms": 12478,
+            "etiket": "2. Akk Zamir + Dat İsim → Zamir Önce!",
+            "aciklama": "Akkusativ zamir (es) olunca isim olan Dativ'in (dem Mann) önüne fırlar!",
+            "parcalar": [
+              { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+              { "id": "fiil", "metin": "gebe", "alt": "2 · Fiil", "rol": "notr" },
+              { "id": "akk", "metin": "es", "alt": "Zamir ÖNCE!", "rol": "ok" },
+              { "id": "dat", "metin": "dem Mann.", "alt": "Dativ (İsim)", "rol": "warn" }
+            ]
+          },
+          {
+            "ms": 17200,
+            "etiket": "3. Dat Zamir + Akk İsim → Zamir Önce!",
+            "aciklama": "Dativ zamir (ihm) olunca da yine isim olan Akkusativ'den önce gelir.",
+            "parcalar": [
+              { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+              { "id": "fiil", "metin": "gebe", "alt": "2 · Fiil", "rol": "notr" },
+              { "id": "dat", "metin": "ihm", "alt": "Zamir ÖNCE!", "rol": "warn" },
+              { "id": "akk", "metin": "das Buch.", "alt": "Akk (İsim)", "rol": "acc" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ikili_tahmin",
+      "baslik": "2. İki Zamir Tuzağı",
+      "altyaziBaslik": "İki Zamirde Sıra Tersine Döner: Akk (es) + Dat (ihm)",
+      "ornekDe": "Ich gebe es ihm.",
+      "startMs": 21446,
+      "endMs": 49168,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "İki İsimde (Dat → Akk)",
+            "rol": "warn",
+            "gosterMs": 21800,
+            "parcalar": [
+              { "metin": "Ich gebe ", "rol": "notr" },
+              { "metin": "dem Mann", "rol": "warn" },
+              { "metin": " ", "rol": "notr" },
+              { "metin": "das Buch", "rol": "acc" },
+              { "metin": ".", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "İki Zamirde (Akk → Dat!)",
+            "rol": "ok",
+            "gosterMs": 24800,
+            "parcalar": [
+              { "metin": "Ich gebe ", "rol": "notr" },
+              { "metin": "es", "rol": "ok", "altCizgi": true },
+              { "metin": " ", "rol": "notr" },
+              { "metin": "ihm", "rol": "warn", "altCizgi": true },
+              { "metin": ".", "rol": "notr" }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Onu ona veriyorum“ (es + ihm) hangisi doğru?",
+          "secenekler": [
+            { "id": "dogru", "metin": "Ich gebe es ihm." },
+            { "id": "yanlis", "metin": "Ich gebe ihm es." }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! İki nesne de zamir olduğunda Akkusativ (es) her zaman Dativ'den (ihm) önce gelir.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! İsimlerde Dativ önde olsa da iki zamirde Akk öndedir: Ich gebe es ihm.",
+          "kilitDurum": "Cevap: Ich gebe es ihm.",
+          "kilitMesaj": "Doğru cevap: Ich gebe es ihm. (2 zamir → Akk + Dat)",
+          "soruBasMs": 28250,
+          "geriSayimBasMs": 38569,
+          "geriSayimBitMs": 40119,
+          "cevapBasMs": 40119
+        }
+      }
+    },
+    {
+      "id": "ikili_ozet",
+      "baslik": "3. Günlük Örnekler",
+      "altyaziBaslik": "Ich schenke meiner Mutter Blumen. · Zeig mir das Foto!",
+      "ornekDe": "Kannst du mir das Foto zeigen?",
+      "startMs": 49168,
+      "endMs": 66384,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "İki İsim & Emirde Zamir Önce",
+            "rol": "acc",
+            "gosterMs": 49500,
+            "parcalar": [
+              { "metin": "Ich schenke ", "rol": "notr" },
+              { "metin": "meiner Mutter", "rol": "warn" },
+              { "metin": " ", "rol": "notr" },
+              { "metin": "Blumen", "rol": "acc" },
+              { "metin": ". · Zeig ", "rol": "notr" },
+              { "metin": "mir", "rol": "ok" },
+              { "metin": " das Foto!", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "Soru Cümlesinde Zamir",
+            "rol": "ok",
+            "gosterMs": 53500,
+            "parcalar": [
+              { "metin": "Kannst du ", "rol": "notr" },
+              { "metin": "sie mir", "rol": "ok" },
+              { "metin": " leihen? · Bringt ihr ", "rol": "notr" },
+              { "metin": "uns", "rol": "warn" },
+              { "metin": " das Essen?", "rol": "notr" }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 57201,
+        "ozetParcalar": [
+          { "metin": "2 isim: ", "rol": "notr" },
+          { "metin": "Dat → Akk", "rol": "warn" },
+          { "metin": " · karışık: ", "rol": "notr" },
+          { "metin": "zamir önce", "rol": "acc" },
+          { "metin": " · 2 zamir: ", "rol": "notr" },
+          { "metin": "Akk → Dat (es ihm)", "rol": "ok" }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "ikili_donusum",
+      "lang": "tr",
+      "text": "geben, schenken, zeigen gibi fiiller iki nesne alır. İkisi de isimse önce Dativ, sonra Akkusativ gelir: Ich gebe dem Mann das Buch.",
+      "startMs": 220,
+      "endMs": 12238,
+      "startFrame": 7,
+      "endFrame": 367
+    },
+    {
+      "index": 2,
+      "sahneId": "ikili_donusum",
+      "lang": "tr",
+      "text": "Nesnelerden biri zamire dönüşürse zamir hemen öne fırlar: Ich gebe es dem Mann veya Ich gebe ihm das Buch!",
+      "startMs": 12478,
+      "endMs": 21086,
+      "startFrame": 374,
+      "endFrame": 633
+    },
+    {
+      "index": 3,
+      "sahneId": "ikili_tahmin",
+      "lang": "tr",
+      "text": "Peki iki nesnenin ikisi de zamir olursa ne olur? İşte burada çok dikkatli olmalısın.",
+      "startMs": 21446,
+      "endMs": 28030,
+      "startFrame": 643,
+      "endFrame": 841
+    },
+    {
+      "index": 4,
+      "sahneId": "ikili_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Onu ona veriyorum' hangisi doğru? Ich gebe es ihm mi, Ich gebe ihm es mi? Düşün!",
+      "startMs": 28250,
+      "endMs": 38569,
+      "startFrame": 848,
+      "endFrame": 1157
+    },
+    {
+      "index": 5,
+      "sahneId": "ikili_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich gebe es ihm! İki zamir yan yana geldiğinde Akkusativ öne oturur, Dativ arkada kalır.",
+      "startMs": 40119,
+      "endMs": 48808,
+      "startFrame": 1204,
+      "endFrame": 1464
+    },
+    {
+      "index": 6,
+      "sahneId": "ikili_ozet",
+      "lang": "tr",
+      "text": "Günlük konuşmada da aynı kural işler: Ich schenke meiner Mutter Blumen veya emirde Zeig mir das Foto!",
+      "startMs": 49168,
+      "endMs": 56961,
+      "startFrame": 1475,
+      "endFrame": 1709
+    },
+    {
+      "index": 7,
+      "sahneId": "ikili_ozet",
+      "lang": "tr",
+      "text": "Özetle: iki isimde Dativ önce, zamir varsa zamir önce, iki zamirde ise daima Akkusativ önce!",
+      "startMs": 57201,
+      "endMs": 65984,
+      "startFrame": 1716,
+      "endFrame": 1980
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "İkili Nesne Sırası (Akk + Dat) FLIP Laboratuvarı",
+    "aciklama": "İki isimden tek zamire ve iki zamire geçerken es ile ihm bloklarının nasıl yer değiştirdiğini izle.",
+    "durumlar": [
+      {
+        "id": "iki_isim",
+        "etiket": "1. İki İsim (Dat → Akk)",
+        "kural": "İki nesne de isimse Dativ önce (dem Mann), Akkusativ sonra (das Buch) gelir.",
+        "parcalar": [
+          { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+          { "id": "fiil", "metin": "gebe", "alt": "2 · Fiil", "rol": "notr" },
+          { "id": "dat", "metin": "dem Mann", "alt": "3 · Dativ İsim", "rol": "warn" },
+          { "id": "akk", "metin": "das Buch.", "alt": "4 · Akk İsim", "rol": "acc" }
+        ]
+      },
+      {
+        "id": "akk_zamir",
+        "etiket": "2. Akk Zamir Önce",
+        "kural": "Akkusativ zamir olunca (es) isim olan Dativ'in önüne geçer!",
+        "parcalar": [
+          { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+          { "id": "fiil", "metin": "gebe", "alt": "2 · Fiil", "rol": "notr" },
+          { "id": "akk", "metin": "es", "alt": "3 · Zamir ÖNCE!", "rol": "ok" },
+          { "id": "dat", "metin": "dem Mann.", "alt": "4 · Dativ İsim", "rol": "warn" }
+        ]
+      },
+      {
+        "id": "dat_zamir",
+        "etiket": "3. Dat Zamir Önce",
+        "kural": "Dativ zamir olunca (ihm) yine isim olan Akkusativ'in önünde durur.",
+        "parcalar": [
+          { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+          { "id": "fiil", "metin": "gebe", "alt": "2 · Fiil", "rol": "notr" },
+          { "id": "dat", "metin": "ihm", "alt": "3 · Zamir ÖNCE!", "rol": "warn" },
+          { "id": "akk", "metin": "das Buch.", "alt": "4 · Akk İsim", "rol": "acc" }
+        ]
+      },
+      {
+        "id": "iki_zamir",
+        "etiket": "4. İki Zamir (Akk → Dat)",
+        "kural": "İki zamirde sıra kilitlenir: Akkusativ (es) + Dativ (ihm)!",
+        "parcalar": [
+          { "id": "ozne", "metin": "Ich", "alt": "1 · Özne", "rol": "notr" },
+          { "id": "fiil", "metin": "gebe", "alt": "2 · Fiil", "rol": "notr" },
+          { "id": "akk", "metin": "es", "alt": "3 · Akk Zamir", "rol": "ok" },
+          { "id": "dat", "metin": "ihm.", "alt": "4 · Dat Zamir", "rol": "warn" }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "Onu (nötr) ona (erkek) veriyorum.",
+        "kelimeler": ["Ich", "gebe", "es", "ihm."],
+        "kural": "İki zamirde Akkusativ (es) Dativ'den (ihm) önce gelir."
+      },
+      {
+        "tr": "Bana fotoğrafı gösterebilir misin?",
+        "kelimeler": ["Kannst", "du", "mir", "das", "Foto", "zeigen?"],
+        "kural": "Zamir (mir) isimden (das Foto) önce gelir."
+      }
+    ]
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "id": "u01-tanisma",
+  "unite": "unite-01",
+  "baslik": "Tanışma ve Selamlama: sein, Fiil Çekimi ve Fiil 2. Konum",
+  "fps": 30,
+  "motor": "gemini-2.5-flash-preview-tts/Zephyr",
+  "totalMs": 112165,
+  "durationInFrames": 3365,
+  "sahneler": [
+    {
+      "id": "sein_matris",
+      "baslik": "1. sein",
+      "altyaziBaslik": "Kişi Zamirleri, sein Fiili ve Meslekte Artikel Yok",
+      "ornekDe": "Ich bin Lehrer.",
+      "startMs": 220,
+      "endMs": 21398,
+      "startFrame": 7,
+      "endFrame": 642,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "sein_matris",
+          "lang": "tr",
+          "text": "Almanca cümlenin iskeleti kişi zamiri artı sein fiilidir: ich bin, du bist, er sie es ist.",
+          "startMs": 220,
+          "endMs": 7965,
+          "startFrame": 7,
+          "endFrame": 239
+        },
+        {
+          "index": 2,
+          "sahneId": "sein_matris",
+          "lang": "tr",
+          "text": "Çoğulda wir, sie ve resmî Sie sind; samimi ihr seid olur. Altın kural: meslekte artikel yok! Ich bin Lehrer, sakın ein Lehrer deme!",
+          "startMs": 8205,
+          "endMs": 21038,
+          "startFrame": 246,
+          "endFrame": 631
+        }
+      ]
+    },
+    {
+      "id": "duzenli_fiiller",
+      "baslik": "2. Çekim",
+      "altyaziBaslik": "Düzenli Fiil Çekimi (-e, -st, -t, -en) ve heißen",
+      "ornekDe": "Ich wohne in Berlin.",
+      "startMs": 21398,
+      "endMs": 45714,
+      "startFrame": 642,
+      "endFrame": 1371,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "duzenli_fiiller",
+          "lang": "tr",
+          "text": "Düzenli fiiller tek kalıpla çekilir: gövdeye ich -e, du -st, er -t, wir ve Sie -en, ihr -t eklenir: ich wohne, du wohnst, wir kommen.",
+          "startMs": 21398,
+          "endMs": 36451,
+          "startFrame": 642,
+          "endFrame": 1094
+        },
+        {
+          "index": 4,
+          "sahneId": "duzenli_fiiller",
+          "lang": "tr",
+          "text": "Küçük bir ipucu: heißen zaten ß ile bittiği için du formunda ekstra s gelmez: du heißt, er heißt!",
+          "startMs": 36691,
+          "endMs": 45354,
+          "startFrame": 1101,
+          "endFrame": 1361
+        }
+      ]
+    },
+    {
+      "id": "du_sie_tahmin",
+      "baslik": "3. Tahmin",
+      "altyaziBaslik": "du / Sie Ayrımı ve Meslek Tuzağı (Aktif Tahmin)",
+      "ornekDe": "Ich bin Lehrer.",
+      "startMs": 45714,
+      "endMs": 73186,
+      "startFrame": 1371,
+      "endFrame": 2196,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "du_sie_tahmin",
+          "lang": "tr",
+          "text": "İlk tanışmada yabancılara büyük harfle resmî Sie, arkadaş ve aileye samimi du denir: Wie heißen Sie? veya Wie heißt du?",
+          "startMs": 45714,
+          "endMs": 56078,
+          "startFrame": 1371,
+          "endFrame": 1682
+        },
+        {
+          "index": 6,
+          "sahneId": "du_sie_tahmin",
+          "lang": "tr",
+          "text": "Test edelim: 'Ben öğretmenim' derken hangisi doğru? Ich bin ein Lehrer mı, yoksa Ich bin Lehrer mı? Düşün!",
+          "startMs": 56298,
+          "endMs": 64288,
+          "startFrame": 1689,
+          "endFrame": 1929
+        },
+        {
+          "index": 7,
+          "sahneId": "du_sie_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Ich bin Lehrer! Almancada meslek söylerken ein artikeli kullanılmaz.",
+          "startMs": 65838,
+          "endMs": 72826,
+          "startFrame": 1975,
+          "endFrame": 2185
+        }
+      ]
+    },
+    {
+      "id": "fiil_iki_kopru",
+      "baslik": "4. Fiil 2.",
+      "altyaziBaslik": "Cümle Dizimi: Çekimli Fiil Daima 2. Konumda",
+      "ornekDe": "Heute bin ich müde.",
+      "startMs": 73186,
+      "endMs": 89679,
+      "startFrame": 2196,
+      "endFrame": 2690,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "fiil_iki_kopru",
+          "lang": "tr",
+          "text": "Almancanın altın kuralı: düz cümlede çekimli fiil her zaman ikinci sıradadır! Ich wohne in Berlin.",
+          "startMs": 73186,
+          "endMs": 80422,
+          "startFrame": 2196,
+          "endFrame": 2413
+        },
+        {
+          "index": 9,
+          "sahneId": "fiil_iki_kopru",
+          "lang": "tr",
+          "text": "Başa zaman veya yer gelse bile fiil ikinci sırada kalır, özne arkaya geçer: Heute bin ich müde; In Berlin wohne ich.",
+          "startMs": 80662,
+          "endMs": 89319,
+          "startFrame": 2420,
+          "endFrame": 2680
+        }
+      ]
+    },
+    {
+      "id": "w_soru_ozet",
+      "baslik": "5. Sorular",
+      "altyaziBaslik": "W-Soruları, Evet/Hayır Sorusu ve Altın Özet",
+      "ornekDe": "Woher kommst du?",
+      "startMs": 89679,
+      "endMs": 112165,
+      "startFrame": 2690,
+      "endFrame": 3365,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "w_soru_ozet",
+          "lang": "tr",
+          "text": "W-sorularında soru kelimesi başta, fiil yine ikinci sırada: Wie heißt du? Woher kommst du? Evet/hayır sorusunda ise fiil birinci sıraya geçer: Bist du müde?",
+          "startMs": 89679,
+          "endMs": 102948,
+          "startFrame": 2690,
+          "endFrame": 3088
+        },
+        {
+          "index": 11,
+          "sahneId": "w_soru_ozet",
+          "lang": "tr",
+          "text": "Özet: sein çekimini bil, meslekte artikel kullanma, düz cümlede çekimli fiili hep ikinci sırada tut!",
+          "startMs": 103188,
+          "endMs": 111765,
+          "startFrame": 3096,
+          "endFrame": 3353
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "sein_matris",
+      "lang": "tr",
+      "text": "Almanca cümlenin iskeleti kişi zamiri artı sein fiilidir: ich bin, du bist, er sie es ist.",
+      "startMs": 220,
+      "endMs": 7965,
+      "startFrame": 7,
+      "endFrame": 239
+    },
+    {
+      "index": 2,
+      "sahneId": "sein_matris",
+      "lang": "tr",
+      "text": "Çoğulda wir, sie ve resmî Sie sind; samimi ihr seid olur. Altın kural: meslekte artikel yok! Ich bin Lehrer, sakın ein Lehrer deme!",
+      "startMs": 8205,
+      "endMs": 21038,
+      "startFrame": 246,
+      "endFrame": 631
+    },
+    {
+      "index": 3,
+      "sahneId": "duzenli_fiiller",
+      "lang": "tr",
+      "text": "Düzenli fiiller tek kalıpla çekilir: gövdeye ich -e, du -st, er -t, wir ve Sie -en, ihr -t eklenir: ich wohne, du wohnst, wir kommen.",
+      "startMs": 21398,
+      "endMs": 36451,
+      "startFrame": 642,
+      "endFrame": 1094
+    },
+    {
+      "index": 4,
+      "sahneId": "duzenli_fiiller",
+      "lang": "tr",
+      "text": "Küçük bir ipucu: heißen zaten ß ile bittiği için du formunda ekstra s gelmez: du heißt, er heißt!",
+      "startMs": 36691,
+      "endMs": 45354,
+      "startFrame": 1101,
+      "endFrame": 1361
+    },
+    {
+      "index": 5,
+      "sahneId": "du_sie_tahmin",
+      "lang": "tr",
+      "text": "İlk tanışmada yabancılara büyük harfle resmî Sie, arkadaş ve aileye samimi du denir: Wie heißen Sie? veya Wie heißt du?",
+      "startMs": 45714,
+      "endMs": 56078,
+      "startFrame": 1371,
+      "endFrame": 1682
+    },
+    {
+      "index": 6,
+      "sahneId": "du_sie_tahmin",
+      "lang": "tr",
+      "text": "Test edelim: 'Ben öğretmenim' derken hangisi doğru? Ich bin ein Lehrer mı, yoksa Ich bin Lehrer mı? Düşün!",
+      "startMs": 56298,
+      "endMs": 64288,
+      "startFrame": 1689,
+      "endFrame": 1929
+    },
+    {
+      "index": 7,
+      "sahneId": "du_sie_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich bin Lehrer! Almancada meslek söylerken ein artikeli kullanılmaz.",
+      "startMs": 65838,
+      "endMs": 72826,
+      "startFrame": 1975,
+      "endFrame": 2185
+    },
+    {
+      "index": 8,
+      "sahneId": "fiil_iki_kopru",
+      "lang": "tr",
+      "text": "Almancanın altın kuralı: düz cümlede çekimli fiil her zaman ikinci sıradadır! Ich wohne in Berlin.",
+      "startMs": 73186,
+      "endMs": 80422,
+      "startFrame": 2196,
+      "endFrame": 2413
+    },
+    {
+      "index": 9,
+      "sahneId": "fiil_iki_kopru",
+      "lang": "tr",
+      "text": "Başa zaman veya yer gelse bile fiil ikinci sırada kalır, özne arkaya geçer: Heute bin ich müde; In Berlin wohne ich.",
+      "startMs": 80662,
+      "endMs": 89319,
+      "startFrame": 2420,
+      "endFrame": 2680
+    },
+    {
+      "index": 10,
+      "sahneId": "w_soru_ozet",
+      "lang": "tr",
+      "text": "W-sorularında soru kelimesi başta, fiil yine ikinci sırada: Wie heißt du? Woher kommst du? Evet/hayır sorusunda ise fiil birinci sıraya geçer: Bist du müde?",
+      "startMs": 89679,
+      "endMs": 102948,
+      "startFrame": 2690,
+      "endFrame": 3088
+    },
+    {
+      "index": 11,
+      "sahneId": "w_soru_ozet",
+      "lang": "tr",
+      "text": "Özet: sein çekimini bil, meslekte artikel kullanma, düz cümlede çekimli fiili hep ikinci sırada tut!",
+      "startMs": 103188,
+      "endMs": 111765,
+      "startFrame": 3096,
+      "endFrame": 3353
+    }
+  ]
+}

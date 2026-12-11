@@ -1,0 +1,293 @@
+{
+  "id": "u14-perfekt-sein",
+  "unite": "unite-14",
+  "baslik": "Perfekt II: sein + Düzensiz Fiiller",
+  "fps": 30,
+  "motor": "gemini-2.5-flash-preview-tts/Zephyr",
+  "totalMs": 159788,
+  "durationInFrames": 4794,
+  "sahneler": [
+    {
+      "id": "sein_donusum",
+      "baslik": "1. sein vs haben",
+      "altyaziBaslik": "Hareket ve Durum Değişiminde Yardımcı sein Olur",
+      "ornekDe": "Ich bin in die Schule gegangen.",
+      "startMs": 220,
+      "endMs": 21848,
+      "startFrame": 7,
+      "endFrame": 655,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "sein_donusum",
+          "lang": "tr",
+          "text": "Ünite 13'te düzenli Perfekt'i haben ile kurduk: Ich habe einen Apfel gegessen. Peki her geçmiş zaman haben mı alır?",
+          "startMs": 220,
+          "endMs": 8919,
+          "startFrame": 7,
+          "endFrame": 268
+        },
+        {
+          "index": 2,
+          "sahneId": "sein_donusum",
+          "lang": "tr",
+          "text": "Hayır! İşin içinde bir yerden bir yere hareket ya da durum değişimi varsa yardımcı fiil sein olur: Ich bin in die Schule gegangen! Soruda yine başa geçer: Bist du früh aufgestanden?",
+          "startMs": 9179,
+          "endMs": 21468,
+          "startFrame": 275,
+          "endFrame": 644
+        }
+      ]
+    },
+    {
+      "id": "duzensiz_desenler",
+      "baslik": "2. -en & Ablaut",
+      "altyaziBaslik": "Düzensiz Partizip II (-en) ve Karışık Fiiller",
+      "ornekDe": "Er hat viel Wasser getrunken.",
+      "startMs": 21848,
+      "endMs": 56351,
+      "startFrame": 655,
+      "endFrame": 1691,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "duzensiz_desenler",
+          "lang": "tr",
+          "text": "Düzensiz fiillerin Partizip II hâli -t değil -en ile biter. Kimi kök değiştirmez: lesen → gelesen, sehen → gesehen, essen → gegessen. Kimi ünlü değiştirir: trinken → getrunken, finden → gefunden; bazıları ise tamamen değişir: gehen → gegangen, nehmen → genommen.",
+          "startMs": 21848,
+          "endMs": 43140,
+          "startFrame": 655,
+          "endFrame": 1294
+        },
+        {
+          "index": 4,
+          "sahneId": "duzensiz_desenler",
+          "lang": "tr",
+          "text": "Küçük ama çok sık geçen altı karışık fiil hem gövde değiştirir hem -t alır: bringen → gebracht, denken → gedacht, wissen → gewusst, kennen → gekannt!",
+          "startMs": 43400,
+          "endMs": 55971,
+          "startFrame": 1302,
+          "endFrame": 1679
+        }
+      ]
+    },
+    {
+      "id": "sein_tuzak_tahmin",
+      "baslik": "3. sein Tuzağı",
+      "altyaziBaslik": "sein Kuralları, İstisnalar (bleiben / sein) ve Tahmin",
+      "ornekDe": "Ich bin zu Hause geblieben.",
+      "startMs": 56351,
+      "endMs": 100129,
+      "startFrame": 1691,
+      "endFrame": 3004,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "sein_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Ne zaman sein kullanırız? İki net kural: hareket ve yer değiştirme — gehen, fahren, fliegen — ve durum değişimi — einschlafen, aufwachen, werden. Bir de hareket olmadığı hâlde sein alan iki altın istisna var: bleiben ve sein!",
+          "startMs": 56351,
+          "endMs": 72299,
+          "startFrame": 1691,
+          "endFrame": 2169
+        },
+        {
+          "index": 6,
+          "sahneId": "sein_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Hadi test edelim: 'Dün evde kaldım' derken bleiben fiiliyle hangisi doğru? Ich habe zu Hause geblieben mı, yoksa Ich bin zu Hause geblieben mı? Düşün!",
+          "startMs": 72519,
+          "endMs": 85047,
+          "startFrame": 2176,
+          "endFrame": 2551
+        },
+        {
+          "index": 7,
+          "sahneId": "sein_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Ich bin zu Hause geblieben! Çünkü bleiben hareket içermese de her zaman sein yardımcısıyla kurulur; aynı şekilde sein fiilinin Perfekt hâli de bin gewesen olur!",
+          "startMs": 86597,
+          "endMs": 99749,
+          "startFrame": 2598,
+          "endFrame": 2992
+        }
+      ]
+    },
+    {
+      "id": "ayrilabilir_duzensiz",
+      "baslik": "4. Ayrılabilir",
+      "altyaziBaslik": "Ayrılabilir Düzensiz Fiilde ge- Ortada ve -en Sonda",
+      "ornekDe": "Ich bin heute spät aufgestanden.",
+      "startMs": 100129,
+      "endMs": 127479,
+      "startFrame": 3004,
+      "endFrame": 3824,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "ayrilabilir_duzensiz",
+          "lang": "tr",
+          "text": "Ayrılabilir düzensiz fiillerde ge- yine ön ek ile gövdenin tam ortasına sıkışır ve sonu -en ile biter: aufstehen → auf-ge-standen, anrufen → an-ge-rufen, mitnehmen → mit-ge-nommen, einschlafen → ein-ge-schlafen!",
+          "startMs": 100129,
+          "endMs": 116850,
+          "startFrame": 3004,
+          "endFrame": 3506
+        },
+        {
+          "index": 9,
+          "sahneId": "ayrilabilir_duzensiz",
+          "lang": "tr",
+          "text": "Cümlede hareket varsa sein, yoksa haben seçilir: Ich bin heute spät aufgestanden; Er hat mich gestern angerufen.",
+          "startMs": 117090,
+          "endMs": 127099,
+          "startFrame": 3513,
+          "endFrame": 3813
+        }
+      ]
+    },
+    {
+      "id": "ayrilmaz_ozet",
+      "baslik": "5. ge- Yok & Özet",
+      "altyaziBaslik": "Ayrılmaz Önekler (ge- Yok) ve Altın Özet",
+      "ornekDe": "Ich habe meinen Schlüssel vergessen.",
+      "startMs": 127479,
+      "endMs": 159788,
+      "startFrame": 3824,
+      "endFrame": 4794,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "ayrilmaz_ozet",
+          "lang": "tr",
+          "text": "be-, ver- gibi ayrılmaz önekli düzensiz fiillerde ge- hiç gelmez: vergessen → hat vergessen, verstehen → hat verstanden, bekommen → hat bekommen! Örnek: Ich habe meinen Schlüssel vergessen.",
+          "startMs": 127479,
+          "endMs": 144036,
+          "startFrame": 3824,
+          "endFrame": 4321
+        },
+        {
+          "index": 11,
+          "sahneId": "ayrilmaz_ozet",
+          "lang": "tr",
+          "text": "Özet tek cümle: hareket, durum değişimi, bleiben ve sein için yardımcı sein; düzensiz Partizip II ge-…-en olarak her zaman en sonda!",
+          "startMs": 144276,
+          "endMs": 159368,
+          "startFrame": 4328,
+          "endFrame": 4781
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "sein_donusum",
+      "lang": "tr",
+      "text": "Ünite 13'te düzenli Perfekt'i haben ile kurduk: Ich habe einen Apfel gegessen. Peki her geçmiş zaman haben mı alır?",
+      "startMs": 220,
+      "endMs": 8919,
+      "startFrame": 7,
+      "endFrame": 268
+    },
+    {
+      "index": 2,
+      "sahneId": "sein_donusum",
+      "lang": "tr",
+      "text": "Hayır! İşin içinde bir yerden bir yere hareket ya da durum değişimi varsa yardımcı fiil sein olur: Ich bin in die Schule gegangen! Soruda yine başa geçer: Bist du früh aufgestanden?",
+      "startMs": 9179,
+      "endMs": 21468,
+      "startFrame": 275,
+      "endFrame": 644
+    },
+    {
+      "index": 3,
+      "sahneId": "duzensiz_desenler",
+      "lang": "tr",
+      "text": "Düzensiz fiillerin Partizip II hâli -t değil -en ile biter. Kimi kök değiştirmez: lesen → gelesen, sehen → gesehen, essen → gegessen. Kimi ünlü değiştirir: trinken → getrunken, finden → gefunden; bazıları ise tamamen değişir: gehen → gegangen, nehmen → genommen.",
+      "startMs": 21848,
+      "endMs": 43140,
+      "startFrame": 655,
+      "endFrame": 1294
+    },
+    {
+      "index": 4,
+      "sahneId": "duzensiz_desenler",
+      "lang": "tr",
+      "text": "Küçük ama çok sık geçen altı karışık fiil hem gövde değiştirir hem -t alır: bringen → gebracht, denken → gedacht, wissen → gewusst, kennen → gekannt!",
+      "startMs": 43400,
+      "endMs": 55971,
+      "startFrame": 1302,
+      "endFrame": 1679
+    },
+    {
+      "index": 5,
+      "sahneId": "sein_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Ne zaman sein kullanırız? İki net kural: hareket ve yer değiştirme — gehen, fahren, fliegen — ve durum değişimi — einschlafen, aufwachen, werden. Bir de hareket olmadığı hâlde sein alan iki altın istisna var: bleiben ve sein!",
+      "startMs": 56351,
+      "endMs": 72299,
+      "startFrame": 1691,
+      "endFrame": 2169
+    },
+    {
+      "index": 6,
+      "sahneId": "sein_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Hadi test edelim: 'Dün evde kaldım' derken bleiben fiiliyle hangisi doğru? Ich habe zu Hause geblieben mı, yoksa Ich bin zu Hause geblieben mı? Düşün!",
+      "startMs": 72519,
+      "endMs": 85047,
+      "startFrame": 2176,
+      "endFrame": 2551
+    },
+    {
+      "index": 7,
+      "sahneId": "sein_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich bin zu Hause geblieben! Çünkü bleiben hareket içermese de her zaman sein yardımcısıyla kurulur; aynı şekilde sein fiilinin Perfekt hâli de bin gewesen olur!",
+      "startMs": 86597,
+      "endMs": 99749,
+      "startFrame": 2598,
+      "endFrame": 2992
+    },
+    {
+      "index": 8,
+      "sahneId": "ayrilabilir_duzensiz",
+      "lang": "tr",
+      "text": "Ayrılabilir düzensiz fiillerde ge- yine ön ek ile gövdenin tam ortasına sıkışır ve sonu -en ile biter: aufstehen → auf-ge-standen, anrufen → an-ge-rufen, mitnehmen → mit-ge-nommen, einschlafen → ein-ge-schlafen!",
+      "startMs": 100129,
+      "endMs": 116850,
+      "startFrame": 3004,
+      "endFrame": 3506
+    },
+    {
+      "index": 9,
+      "sahneId": "ayrilabilir_duzensiz",
+      "lang": "tr",
+      "text": "Cümlede hareket varsa sein, yoksa haben seçilir: Ich bin heute spät aufgestanden; Er hat mich gestern angerufen.",
+      "startMs": 117090,
+      "endMs": 127099,
+      "startFrame": 3513,
+      "endFrame": 3813
+    },
+    {
+      "index": 10,
+      "sahneId": "ayrilmaz_ozet",
+      "lang": "tr",
+      "text": "be-, ver- gibi ayrılmaz önekli düzensiz fiillerde ge- hiç gelmez: vergessen → hat vergessen, verstehen → hat verstanden, bekommen → hat bekommen! Örnek: Ich habe meinen Schlüssel vergessen.",
+      "startMs": 127479,
+      "endMs": 144036,
+      "startFrame": 3824,
+      "endFrame": 4321
+    },
+    {
+      "index": 11,
+      "sahneId": "ayrilmaz_ozet",
+      "lang": "tr",
+      "text": "Özet tek cümle: hareket, durum değişimi, bleiben ve sein için yardımcı sein; düzensiz Partizip II ge-…-en olarak her zaman en sonda!",
+      "startMs": 144276,
+      "endMs": 159368,
+      "startFrame": 4328,
+      "endFrame": 4781
+    }
+  ]
+}

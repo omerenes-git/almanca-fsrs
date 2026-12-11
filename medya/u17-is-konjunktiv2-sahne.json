@@ -1,0 +1,687 @@
+{
+  "surum": 3,
+  "id": "u17-is-konjunktiv2",
+  "unite": "unite-17",
+  "sahneler": [
+    {
+      "id": "kibar_donusum",
+      "baslik": "1. Kibar Rica",
+      "altyaziBaslik": "Düz İstekten Kibar Konjunktiv II Ricasına Geçiş",
+      "ornekDe": "Könnten Sie mir bitte helfen?",
+      "startMs": 220,
+      "endMs": 25024,
+      "sablon": "donusum",
+      "veri": {
+        "ustBaslik": "Düz İstek → Kibar Konjunktiv II Ricası",
+        "durumlar": [
+          {
+            "ms": 220,
+            "etiket": "Düz Soru (Indikativ)",
+            "aciklama": "Können Sie… iş hayatında biraz doğrudan ve sert duyulabilir.",
+            "parcalar": [
+              {
+                "id": "modal",
+                "metin": "Können",
+                "alt": "1 · Düz",
+                "rol": "notr"
+              },
+              {
+                "id": "ozne",
+                "metin": "Sie",
+                "alt": "2 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "nesne",
+                "metin": "mir",
+                "alt": "Dativ",
+                "rol": "acc"
+              },
+              {
+                "id": "fiil",
+                "metin": "helfen?",
+                "alt": "SON · Mastar",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "ms": 11059,
+            "etiket": "Kibar Rica (Könnten)",
+            "aciklama": "Präteritum + Umlaut (konnten → könnten) cümleyi anında kibarlaştırır!",
+            "parcalar": [
+              {
+                "id": "modal",
+                "metin": "Könnten",
+                "alt": "1 · Konj. II",
+                "rol": "ok"
+              },
+              {
+                "id": "ozne",
+                "metin": "Sie",
+                "alt": "2 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "nesne",
+                "metin": "mir bitte",
+                "alt": "Dativ + lütfen",
+                "rol": "acc"
+              },
+              {
+                "id": "fiil",
+                "metin": "helfen?",
+                "alt": "SON · Mastar",
+                "rol": "ok"
+              }
+            ]
+          },
+          {
+            "ms": 18200,
+            "etiket": "Altın Kafecilik & Zaman Ricası",
+            "aciklama": "Ich hätte gern… ve Hätten Sie kurz Zeit? kalıplarını refleks yap!",
+            "parcalar": [
+              {
+                "id": "ozne",
+                "metin": "Ich",
+                "alt": "1 · Özne",
+                "rol": "notr"
+              },
+              {
+                "id": "modal",
+                "metin": "hätte gern",
+                "alt": "2 · Rica",
+                "rol": "warn"
+              },
+              {
+                "id": "nesne",
+                "metin": "einen Kaffee,",
+                "alt": "Akkusativ",
+                "rol": "acc"
+              },
+              {
+                "id": "fiil",
+                "metin": "bitte.",
+                "alt": "Kibar son",
+                "rol": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kritik_altili",
+      "baslik": "2. 6 Kritik Form",
+      "altyaziBaslik": "Ezberlenecek 6 Çekirdek Konjunktiv II Fiili",
+      "ornekDe": "Ich würde gern in Berlin arbeiten.",
+      "startMs": 25024,
+      "endMs": 52535,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "En Kritik 6 Konjunktiv II Formu (ich = er/sie/es)",
+        "etiket": "6 Altın Fiil",
+        "sutunlar": [
+          "Mastar",
+          "Konjunktiv II",
+          "Kullanım / Anlam"
+        ],
+        "satirlar": [
+          {
+            "gosterMs": 25500,
+            "odakBasMs": 27500,
+            "odakBitMs": 33000,
+            "rol": "acc",
+            "hucreler": [
+              "werden",
+              {
+                "metin": "würde",
+                "rol": "acc"
+              },
+              "Genel kibar / würde + Infinitiv"
+            ]
+          },
+          {
+            "gosterMs": 31500,
+            "odakBasMs": 33000,
+            "odakBitMs": 41000,
+            "rol": "warn",
+            "hucreler": [
+              "haben / sein",
+              {
+                "metin": "hätte · wäre",
+                "rol": "warn"
+              },
+              "Sahip olsam · Olsaydım (Umlaut!)"
+            ]
+          },
+          {
+            "gosterMs": 38500,
+            "odakBasMs": 41000,
+            "odakBitMs": 51000,
+            "rol": "ok",
+            "hucreler": [
+              "können / müssen / sollen",
+              {
+                "metin": "könnte · müsste · sollte",
+                "rol": "ok"
+              },
+              "Rica · gereklilik · tavsiye"
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 44500,
+          "rol": "warn",
+          "parcalar": [
+            {
+              "metin": "İpucu: ",
+              "rol": "notr"
+            },
+            {
+              "metin": "hatte → hätte · war → wäre · konnte → könnte",
+              "rol": "warn"
+            },
+            {
+              "metin": " (sollte Umlaut almaz!)",
+              "rol": "notr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wurde_tuzak_tahmin",
+      "baslik": "3. würde Tuzağı",
+      "altyaziBaslik": "haben / sein / modal Fiillerinde würde Kullanılmaz!",
+      "ornekDe": "Wenn ich mehr Zeit hätte, würde ich reisen.",
+      "startMs": 52535,
+      "endMs": 98614,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Diğer Fiiller → würde + Infinitiv",
+            "rol": "acc",
+            "gosterMs": 53000,
+            "parcalar": [
+              {
+                "metin": "Ich ",
+                "rol": "notr"
+              },
+              {
+                "metin": "würde",
+                "rol": "acc",
+                "altCizgi": true
+              },
+              {
+                "metin": " gern nach Japan ",
+                "rol": "notr"
+              },
+              {
+                "metin": "reisen",
+                "rol": "ok"
+              },
+              {
+                "metin": ".",
+                "rol": "notr"
+              }
+            ]
+          },
+          {
+            "baslik": "haben / sein / modal → würde YOK!",
+            "rol": "warn",
+            "gosterMs": 60500,
+            "parcalar": [
+              {
+                "metin": "Doğrudan: ",
+                "rol": "notr"
+              },
+              {
+                "metin": "hätte · wäre · könnte",
+                "rol": "warn",
+                "altCizgi": true
+              }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Daha fazla vaktim olsa seyahat ederdim“",
+          "secenekler": [
+            {
+              "id": "dogru",
+              "metin": "Wenn ich mehr Zeit hätte, würde ich reisen."
+            },
+            {
+              "id": "yanlis",
+              "metin": "Wenn ich mehr Zeit haben würde, würde ich reisen."
+            }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! haben, sein ve modal fiiller doğrudan hätte / wäre / könnte olur; würde haben denmez!",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! haben için würde haben kullanılmaz; doğrudan hätte seçilir.",
+          "kilitDurum": "Cevap: hätte",
+          "kilitMesaj": "Doğru cevap: Wenn ich mehr Zeit hätte, würde ich reisen.",
+          "soruBasMs": 69099,
+          "geriSayimBasMs": 83403,
+          "geriSayimBitMs": 84953,
+          "cevapBasMs": 84953
+        }
+      }
+    },
+    {
+      "id": "irreal_kopru",
+      "baslik": "4. Wenn & Öneri",
+      "altyaziBaslik": "İrreal Şart Yapısı (Wenn …, würde …) ve solltest Önerisi",
+      "ornekDe": "Wenn ich du wäre, würde ich den Job nehmen.",
+      "startMs": 98614,
+      "endMs": 121307,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "İrreal Şart ve Tavsiye Köprüsü",
+        "etiket": "Wenn …, würde …",
+        "trParca": "Senin yerinde olsam o işi",
+        "trFiil": "alırdım",
+        "slotlar": [
+          {
+            "metin": "Wenn ich du",
+            "alt": "Şart Yan Cümle",
+            "rol": "acc",
+            "gosterMs": 99100,
+            "odakBitMs": 103000
+          },
+          {
+            "metin": "wäre,",
+            "alt": "Konj. II SONDA",
+            "rol": "warn",
+            "gosterMs": 102000,
+            "odakBitMs": 106500
+          },
+          {
+            "metin": "würde",
+            "alt": "Ana · Fiil 1!",
+            "rol": "ok",
+            "gosterMs": 105500,
+            "odakBitMs": 110500
+          },
+          {
+            "metin": "ich den Job nehmen.",
+            "alt": "Mastar SONDA",
+            "rol": "notr",
+            "gosterMs": 109000,
+            "odakBitMs": 118000
+          }
+        ],
+        "parantezBaslik": "Öneri kalıbı: Du solltest mehr schlafen! / Du könntest mit dem Bus fahren.",
+        "parantezBasMs": 110421,
+        "parantezBitMs": 119000
+      }
+    },
+    {
+      "id": "eposta_ozet",
+      "baslik": "5. E-posta & Özet",
+      "altyaziBaslik": "Resmî E-posta İskeleti ve Randevu Erteleme Kalıpları",
+      "ornekDe": "Könnten wir den Termin auf Freitag verschieben?",
+      "startMs": 121307,
+      "endMs": 154340,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Resmî E-posta İskeleti",
+            "rol": "acc",
+            "gosterMs": 121800,
+            "parcalar": [
+              {
+                "metin": "Sehr geehrte Frau Müller,",
+                "rol": "acc"
+              },
+              {
+                "metin": " … Könnten Sie…? … ",
+                "rol": "notr"
+              },
+              {
+                "metin": "Mit freundlichen Grüßen",
+                "rol": "ok"
+              }
+            ]
+          },
+          {
+            "baslik": "Randevu Erteleme (auf + Akk)",
+            "rol": "warn",
+            "gosterMs": 131500,
+            "parcalar": [
+              {
+                "metin": "Könnten wir den Termin ",
+                "rol": "notr"
+              },
+              {
+                "metin": "auf Freitag verschieben",
+                "rol": "warn"
+              },
+              {
+                "metin": "?",
+                "rol": "notr"
+              }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 140819,
+        "ozetParcalar": [
+          {
+            "metin": "Kibar rica → ",
+            "rol": "notr"
+          },
+          {
+            "metin": "Könnten / Hätten",
+            "rol": "acc"
+          },
+          {
+            "metin": " · Hayal → ",
+            "rol": "notr"
+          },
+          {
+            "metin": "Wenn + hätte/wäre, würde",
+            "rol": "warn"
+          },
+          {
+            "metin": " · Öneri → ",
+            "rol": "notr"
+          },
+          {
+            "metin": "solltest",
+            "rol": "ok"
+          }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "kibar_donusum",
+      "lang": "tr",
+      "text": "İş hayatında ve günlük yaşamda 'Kannst du' ya da 'Können Sie' biraz sert kalabilir. Almancada kibarlık anahtarı Konjunktiv II kipidir!",
+      "startMs": 220,
+      "endMs": 10819,
+      "startFrame": 7,
+      "endFrame": 325
+    },
+    {
+      "index": 2,
+      "sahneId": "kibar_donusum",
+      "lang": "tr",
+      "text": "Können yerine Könnten Sie mir bitte helfen? ya da Hätten Sie kurz Zeit? dediğinde cümle anında nazikleşir. Kafede ise altın kalıp: Ich hätte gern einen Kaffee, bitte.",
+      "startMs": 11059,
+      "endMs": 24664,
+      "startFrame": 332,
+      "endFrame": 740
+    },
+    {
+      "index": 3,
+      "sahneId": "kritik_altili",
+      "lang": "tr",
+      "text": "A2'de tüm Konjunktiv II kuralları şu altı altın formun etrafında döner: würde, hätte, wäre, könnte, müsste ve sollte!",
+      "startMs": 25024,
+      "endMs": 37039,
+      "startFrame": 751,
+      "endFrame": 1111
+    },
+    {
+      "index": 4,
+      "sahneId": "kritik_altili",
+      "lang": "tr",
+      "text": "Dikkat edersen çoğu Präteritum'a Umlaut eklenerek üretilir: hatte → hätte, war → wäre, konnte → könnte; lediglich sollte ve würde ayrı durur.",
+      "startMs": 37279,
+      "endMs": 52175,
+      "startFrame": 1118,
+      "endFrame": 1565
+    },
+    {
+      "index": 5,
+      "sahneId": "wurde_tuzak_tahmin",
+      "lang": "tr",
+      "text": "İrreal şart cümlelerinde diğer fiillerde würde + mastar kullanırız. Ama altın bir kural var: haben, sein ve modal fiillerde asla würde eklenmez, doğrudan hätte, wäre ve könnte seçilir!",
+      "startMs": 52535,
+      "endMs": 68879,
+      "startFrame": 1576,
+      "endFrame": 2066
+    },
+    {
+      "index": 6,
+      "sahneId": "wurde_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Hadi tahmin et: 'Daha fazla vaktim olsa seyahat ederdim' derken hangisi doğru? Wenn ich mehr Zeit hätte, würde ich reisen mi, yoksa Wenn ich mehr Zeit haben würde mü? Düşün!",
+      "startMs": 69099,
+      "endMs": 83403,
+      "startFrame": 2073,
+      "endFrame": 2502
+    },
+    {
+      "index": 7,
+      "sahneId": "wurde_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Wenn ich mehr Zeit hätte, würde ich reisen! haben fiilinde würde haben denmez, doğrudan hätte konur ve yan cümlede en sona gider.",
+      "startMs": 84953,
+      "endMs": 98254,
+      "startFrame": 2549,
+      "endFrame": 2948
+    },
+    {
+      "index": 8,
+      "sahneId": "irreal_kopru",
+      "lang": "tr",
+      "text": "Hayali bir durum kurarken kalıp nettir: Wenn ich du wäre, würde ich den Job nehmen! Virgülden sonra ana cümle hemen würde fiiliyle başlar.",
+      "startMs": 98614,
+      "endMs": 110181,
+      "startFrame": 2958,
+      "endFrame": 3305
+    },
+    {
+      "index": 9,
+      "sahneId": "irreal_kopru",
+      "lang": "tr",
+      "text": "Birine yumuşak tavsiye verirken ise solltest ve könntest parlar: Du solltest mehr schlafen ya da Du könntest mit dem Bus fahren.",
+      "startMs": 110421,
+      "endMs": 120947,
+      "startFrame": 3313,
+      "endFrame": 3628
+    },
+    {
+      "index": 10,
+      "sahneId": "eposta_ozet",
+      "lang": "tr",
+      "text": "Resmî e-postada düzen hep aynıdır: Sehr geehrte Frau Müller hitabıyla başla, ricanı Konjunktiv II ile yaz ve Mit freundlichen Grüßen ile kapat. Randevu ertelerken verschieben + auf kullanılır: Könnten wir den Termin auf Freitag verschieben?",
+      "startMs": 121307,
+      "endMs": 140579,
+      "startFrame": 3639,
+      "endFrame": 4217
+    },
+    {
+      "index": 11,
+      "sahneId": "eposta_ozet",
+      "lang": "tr",
+      "text": "Özet: kibar ricada Könnten/Hätten, hayalde Wenn + hätte/wäre + würde, tavsiyede solltest kullan!",
+      "startMs": 140819,
+      "endMs": 153940,
+      "startFrame": 4225,
+      "endFrame": 4618
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "Konjunktiv II Söz Dizimi & İrreal Şart Laboratuvarı",
+    "aciklama": "Düz ricanın kibarlaşmasını ve Wenn yan cümlesinde fiilin nereye uçtuğunu izle; sonra Cümle Kur ile pekiştir.",
+    "durumlar": [
+      {
+        "id": "duz",
+        "etiket": "1. Düz Rica",
+        "kural": "Normal şimdiki zaman (Können) daha resmi ve sert duyulabilir.",
+        "parcalar": [
+          {
+            "id": "fiil1",
+            "metin": "Können",
+            "alt": "1 · İndikativ",
+            "rol": "notr"
+          },
+          {
+            "id": "ozne",
+            "metin": "Sie",
+            "alt": "2 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "orta",
+            "metin": "mir bitte",
+            "alt": "Dativ + lütfen",
+            "rol": "acc"
+          },
+          {
+            "id": "son",
+            "metin": "helfen?",
+            "alt": "SON · Mastar",
+            "rol": "notr"
+          }
+        ]
+      },
+      {
+        "id": "kibar",
+        "etiket": "2. Kibar Rica (Könnten)",
+        "kural": "Könnten Sie… iş hayatında ve günlük hayatta standart kibarlıktır.",
+        "parcalar": [
+          {
+            "id": "fiil1",
+            "metin": "Könnten",
+            "alt": "1 · Konj. II",
+            "rol": "ok"
+          },
+          {
+            "id": "ozne",
+            "metin": "Sie",
+            "alt": "2 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "orta",
+            "metin": "mir bitte",
+            "alt": "Dativ + lütfen",
+            "rol": "acc"
+          },
+          {
+            "id": "son",
+            "metin": "helfen?",
+            "alt": "SON · Mastar",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "irreal",
+        "etiket": "3. İrreal Şart (Wenn)",
+        "kural": "Wenn yan cümlesinde hätte en sonda; virgülden sonra ana cümle würde ile başlar.",
+        "parcalar": [
+          {
+            "id": "bag",
+            "metin": "Wenn",
+            "alt": "Bağlaç",
+            "rol": "acc"
+          },
+          {
+            "id": "ozne",
+            "metin": "ich Zeit",
+            "alt": "Özne + Nesne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil1",
+            "metin": "hätte,",
+            "alt": "SON · Konj. II",
+            "rol": "warn"
+          },
+          {
+            "id": "son",
+            "metin": "würde ich reisen.",
+            "alt": "Ana · würde + Inf",
+            "rol": "ok"
+          }
+        ]
+      },
+      {
+        "id": "oneri",
+        "etiket": "4. Öneri (solltest)",
+        "kural": "Yumuşak tavsiye verirken solltest 2. sırada, asıl fiil mastar olarak sondadır.",
+        "parcalar": [
+          {
+            "id": "ozne",
+            "metin": "Du",
+            "alt": "1 · Özne",
+            "rol": "notr"
+          },
+          {
+            "id": "fiil1",
+            "metin": "solltest",
+            "alt": "2 · Öneri",
+            "rol": "warn"
+          },
+          {
+            "id": "orta",
+            "metin": "mehr",
+            "alt": "Zarf",
+            "rol": "acc"
+          },
+          {
+            "id": "son",
+            "metin": "schlafen.",
+            "alt": "SON · Mastar",
+            "rol": "ok"
+          }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "Bana lütfen yardım edebilir misiniz?",
+        "kelimeler": [
+          "Könnten",
+          "Sie",
+          "mir",
+          "bitte",
+          "helfen?"
+        ],
+        "kural": "Kibar rica: Könnten + Sie + mir + bitte + helfen?"
+      },
+      {
+        "tr": "Senin yerinde olsam o işi alırdım.",
+        "kelimeler": [
+          "Wenn",
+          "ich",
+          "du",
+          "wäre,",
+          "würde",
+          "ich",
+          "den",
+          "Job",
+          "nehmen."
+        ],
+        "kural": "Wenn yan cümlesinde wäre sonda; virgülden sonra würde hemen 1. konumda!"
+      },
+      {
+        "tr": "Randevuyu cumaya erteleyebilir miyiz?",
+        "kelimeler": [
+          "Könnten",
+          "wir",
+          "den",
+          "Termin",
+          "auf",
+          "Freitag",
+          "verschieben?"
+        ],
+        "kural": "Randevu erteleme kalıbı: einen Termin auf + gün + verschieben."
+      }
+    ]
+  }
+}

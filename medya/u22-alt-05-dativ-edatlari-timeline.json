@@ -1,0 +1,189 @@
+{
+  "id": "u22-alt-05-dativ-edatlari",
+  "unite": "unite-22",
+  "baslik": "Her Zaman Dativ: aus, bei, mit, nach, seit, von, zu",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 72331,
+  "durationInFrames": 2170,
+  "sahneler": [
+    {
+      "id": "yedi_dativ_tablo",
+      "baslik": "1. 7 Sabit Dativ Edatı",
+      "altyaziBaslik": "aus · bei · mit · nach · seit · von · zu (beim · vom · zum · zur)",
+      "ornekDe": "Er fährt mit dem Fahrrad zur Arbeit.",
+      "startMs": 220,
+      "endMs": 25260,
+      "startFrame": 7,
+      "endFrame": 758,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "yedi_dativ_tablo",
+          "lang": "tr",
+          "text": "aus, bei, mit, nach, seit, von, zu — bu yedi edat her zaman Dativ ister!",
+          "startMs": 220,
+          "endMs": 11834,
+          "startFrame": 7,
+          "endFrame": 355
+        },
+        {
+          "index": 2,
+          "sahneId": "yedi_dativ_tablo",
+          "lang": "tr",
+          "text": "Kaynaşmalar: bei dem = beim, von dem = vom, zu dem = zum, zu der = zur.",
+          "startMs": 12074,
+          "endMs": 24900,
+          "startFrame": 362,
+          "endFrame": 747
+        }
+      ]
+    },
+    {
+      "id": "seit_tahmin",
+      "baslik": "2. seit + Präsens & -n",
+      "altyaziBaslik": "seit + Dativ Çoğul (-n) + Şimdiki Zaman (Präsens)",
+      "ornekDe": "Ich lerne seit zwei Jahren Deutsch.",
+      "startMs": 25260,
+      "endMs": 56896,
+      "startFrame": 758,
+      "endFrame": 1707,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "seit_tahmin",
+          "lang": "tr",
+          "text": "Türkçede 'iki yıldır öğreniyorum' dediğimiz yapıda iki tuzak birden vardır: zaman seçimi ve Dativ çoğul eki!",
+          "startMs": 25260,
+          "endMs": 33947,
+          "startFrame": 758,
+          "endFrame": 1018
+        },
+        {
+          "index": 4,
+          "sahneId": "seit_tahmin",
+          "lang": "tr",
+          "text": "Tahmin et: 'İki yıldır Almanca öğreniyorum' hangisi doğru? Ich lerne seit zwei Jahren Deutsch mı, Ich habe seit zwei Jahre gelernt mı? Düşün!",
+          "startMs": 34167,
+          "endMs": 45288,
+          "startFrame": 1025,
+          "endFrame": 1359
+        },
+        {
+          "index": 5,
+          "sahneId": "seit_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Ich lerne seit zwei Jahren Deutsch! Eylem sürdüğü için Präsens kullanılır ve Jahre sonuna -n alır.",
+          "startMs": 46838,
+          "endMs": 56536,
+          "startFrame": 1405,
+          "endFrame": 1696
+        }
+      ]
+    },
+    {
+      "id": "dativ_ozet",
+      "baslik": "3. Artikel Özeti",
+      "altyaziBaslik": "Eril/Nötr: dem (einem) · Dişil: der (einer) · Çoğul: den + -n",
+      "ornekDe": "Ich wohne bei meinen Eltern.",
+      "startMs": 56896,
+      "endMs": 72331,
+      "startFrame": 1707,
+      "endFrame": 2170,
+      "segmentler": [
+        {
+          "index": 6,
+          "sahneId": "dativ_ozet",
+          "lang": "tr",
+          "text": "Dativ'de eril ve nötr dem, dişil der, çoğul ise den ve isim sonuna -n alır: mit den Kindern.",
+          "startMs": 56896,
+          "endMs": 67850,
+          "startFrame": 1707,
+          "endFrame": 2036
+        },
+        {
+          "index": 7,
+          "sahneId": "dativ_ozet",
+          "lang": "tr",
+          "text": "Bu yedi edatı gördüğün an düşünmeden Dativ çek!",
+          "startMs": 68090,
+          "endMs": 71931,
+          "startFrame": 2043,
+          "endFrame": 2158
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "yedi_dativ_tablo",
+      "lang": "tr",
+      "text": "aus, bei, mit, nach, seit, von, zu — bu yedi edat her zaman Dativ ister!",
+      "startMs": 220,
+      "endMs": 11834,
+      "startFrame": 7,
+      "endFrame": 355
+    },
+    {
+      "index": 2,
+      "sahneId": "yedi_dativ_tablo",
+      "lang": "tr",
+      "text": "Kaynaşmalar: bei dem = beim, von dem = vom, zu dem = zum, zu der = zur.",
+      "startMs": 12074,
+      "endMs": 24900,
+      "startFrame": 362,
+      "endFrame": 747
+    },
+    {
+      "index": 3,
+      "sahneId": "seit_tahmin",
+      "lang": "tr",
+      "text": "Türkçede 'iki yıldır öğreniyorum' dediğimiz yapıda iki tuzak birden vardır: zaman seçimi ve Dativ çoğul eki!",
+      "startMs": 25260,
+      "endMs": 33947,
+      "startFrame": 758,
+      "endFrame": 1018
+    },
+    {
+      "index": 4,
+      "sahneId": "seit_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'İki yıldır Almanca öğreniyorum' hangisi doğru? Ich lerne seit zwei Jahren Deutsch mı, Ich habe seit zwei Jahre gelernt mı? Düşün!",
+      "startMs": 34167,
+      "endMs": 45288,
+      "startFrame": 1025,
+      "endFrame": 1359
+    },
+    {
+      "index": 5,
+      "sahneId": "seit_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich lerne seit zwei Jahren Deutsch! Eylem sürdüğü için Präsens kullanılır ve Jahre sonuna -n alır.",
+      "startMs": 46838,
+      "endMs": 56536,
+      "startFrame": 1405,
+      "endFrame": 1696
+    },
+    {
+      "index": 6,
+      "sahneId": "dativ_ozet",
+      "lang": "tr",
+      "text": "Dativ'de eril ve nötr dem, dişil der, çoğul ise den ve isim sonuna -n alır: mit den Kindern.",
+      "startMs": 56896,
+      "endMs": 67850,
+      "startFrame": 1707,
+      "endFrame": 2036
+    },
+    {
+      "index": 7,
+      "sahneId": "dativ_ozet",
+      "lang": "tr",
+      "text": "Bu yedi edatı gördüğün an düşünmeden Dativ çek!",
+      "startMs": 68090,
+      "endMs": 71931,
+      "startFrame": 2043,
+      "endFrame": 2158
+    }
+  ]
+}

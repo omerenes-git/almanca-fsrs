@@ -1,0 +1,295 @@
+{
+  "surum": 3,
+  "id": "u01-alt-01-sein",
+  "unite": "unite-01",
+  "sahneler": [
+    {
+      "id": "sein_tablo",
+      "baslik": "1. sein Çekimi",
+      "altyaziBaslik": "ich bin · du bist · er/sie/es ist · wir/sie/Sie sind · ihr seid",
+      "ornekDe": "Ich bin Lehrer.",
+      "startMs": 220,
+      "endMs": 19704,
+      "sablon": "tablo_vurgu",
+      "veri": {
+        "ustBaslik": "Kişi Zamirleri + sein Fiili",
+        "etiket": "7 Kişi Çekimi",
+        "sutunlar": ["Kişi", "sein", "Örnek"],
+        "satirlar": [
+          {
+            "gosterMs": 600,
+            "odakBasMs": 1800,
+            "odakBitMs": 10818,
+            "rol": "acc",
+            "hucreler": [
+              "ich · du · er/sie/es",
+              { "metin": "bin · bist · ist", "rol": "acc" },
+              {
+                "parcalar": [
+                  { "metin": "Ich ", "rol": "notr" },
+                  { "metin": "bin", "rol": "acc" },
+                  { "metin": " Lehrer. · Du ", "rol": "notr" },
+                  { "metin": "bist", "rol": "acc" },
+                  { "metin": " nett.", "rol": "notr" }
+                ]
+              }
+            ]
+          },
+          {
+            "gosterMs": 11058,
+            "odakBasMs": 11058,
+            "odakBitMs": 19344,
+            "rol": "ok",
+            "hucreler": [
+              "wir · ihr · sie/Sie",
+              { "metin": "sind · seid · sind", "rol": "ok" },
+              {
+                "parcalar": [
+                  { "metin": "Wir ", "rol": "notr" },
+                  { "metin": "sind", "rol": "ok" },
+                  { "metin": " hier. · Ihr ", "rol": "notr" },
+                  { "metin": "seid", "rol": "warn" },
+                  { "metin": " müde.", "rol": "notr" }
+                ]
+              }
+            ]
+          }
+        ],
+        "altNot": {
+          "gosterMs": 14500,
+          "rol": "warn",
+          "parcalar": [
+            { "metin": "İpucu: ", "rol": "warn" },
+            { "metin": "er / sie / es → ist", "rol": "acc" },
+            { "metin": " · ", "rol": "notr" },
+            { "metin": "wir / sie / Sie → sind", "rol": "ok" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "meslek_tahmin",
+      "baslik": "2. Meslek Tuzağı",
+      "altyaziBaslik": "Meslekte Artikel Kullanılmaz: Ich bin Lehrer.",
+      "ornekDe": "Sie ist Ärztin.",
+      "startMs": 19704,
+      "endMs": 45747,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Türkçe Kalıp (Zihin Alışkanlığı)",
+            "rol": "bad",
+            "gosterMs": 20000,
+            "parcalar": [
+              { "metin": "„Ben (bir) öğretmenim“ → ", "rol": "notr" },
+              { "metin": "✗ ein Lehrer", "rol": "bad", "altCizgi": true }
+            ]
+          },
+          {
+            "baslik": "Almanca Kural (Artikel YOK!)",
+            "rol": "ok",
+            "gosterMs": 22500,
+            "parcalar": [
+              { "metin": "Ich bin ", "rol": "notr" },
+              { "metin": "Lehrer", "rol": "ok", "altCizgi": true },
+              { "metin": ". · Sie ist ", "rol": "notr" },
+              { "metin": "Ärztin", "rol": "ok" },
+              { "metin": ".", "rol": "notr" }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Ben öğretmenim“ hangisi doğru?",
+          "secenekler": [
+            { "id": "dogru", "metin": "Ich bin Lehrer." },
+            { "id": "yanlis", "metin": "Ich bin ein Lehrer." }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! Almancada meslek ve kimlik söylerken artikel (ein/eine) kullanılmaz.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! Türkçedeki 'bir' kelimesini çevirme; doğrusu: Ich bin Lehrer.",
+          "kilitDurum": "Cevap: Ich bin Lehrer.",
+          "kilitMesaj": "Doğru cevap: Ich bin Lehrer. (kadın: Ich bin Lehrerin.)",
+          "soruBasMs": 26607,
+          "geriSayimBasMs": 35166,
+          "geriSayimBitMs": 36716,
+          "cevapBasMs": 36716
+        }
+      }
+    },
+    {
+      "id": "sie_ozet",
+      "baslik": "3. Sie vs sie & Özet",
+      "altyaziBaslik": "Büyük Sie (Resmî) · Küçük sie (o kadın / onlar)",
+      "ornekDe": "Sind Sie verheiratet?",
+      "startMs": 45747,
+      "endMs": 64410,
+      "sablon": "soru_ozet",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Büyük Sie (Resmî Siz)",
+            "rol": "acc",
+            "gosterMs": 46200,
+            "parcalar": [
+              { "metin": "Sind ", "rol": "acc" },
+              { "metin": "Sie", "rol": "acc", "altCizgi": true },
+              { "metin": " verheiratet? (daima ", "rol": "notr" },
+              { "metin": "sind", "rol": "ok" },
+              { "metin": ")", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "Küçük sie (Fiilden Anlaşılır)",
+            "rol": "warn",
+            "gosterMs": 55055,
+            "parcalar": [
+              { "metin": "sie ", "rol": "notr" },
+              { "metin": "ist", "rol": "warn" },
+              { "metin": " Ärztin (o) · sie ", "rol": "notr" },
+              { "metin": "sind", "rol": "ok" },
+              { "metin": " Studenten (onlar)", "rol": "notr" }
+            ]
+          }
+        ],
+        "ozetBaslik": "ALTIN ÖZET",
+        "ozetGosterMs": 59000,
+        "ozetParcalar": [
+          { "metin": "ich ", "rol": "notr" },
+          { "metin": "bin", "rol": "acc" },
+          { "metin": " · du ", "rol": "notr" },
+          { "metin": "bist", "rol": "acc" },
+          { "metin": " · er/sie/es ", "rol": "notr" },
+          { "metin": "ist", "rol": "acc" },
+          { "metin": " · wir/sie/Sie ", "rol": "notr" },
+          { "metin": "sind", "rol": "ok" },
+          { "metin": " · meslekte ", "rol": "notr" },
+          { "metin": "artikel YOK!", "rol": "warn" }
+        ]
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "sein_tablo",
+      "lang": "tr",
+      "text": "Almanca cümlede zamir ve sein fiili ayrı yazılır: ich bin, du bist, er veya sie ist!",
+      "startMs": 220,
+      "endMs": 10818,
+      "startFrame": 7,
+      "endFrame": 325
+    },
+    {
+      "index": 2,
+      "sahneId": "sein_tablo",
+      "lang": "tr",
+      "text": "Çoğulda ise wir sind, ihr seid ve onlar ya da resmî Siz için sie sind olur.",
+      "startMs": 11058,
+      "endMs": 19344,
+      "startFrame": 332,
+      "endFrame": 580
+    },
+    {
+      "index": 3,
+      "sahneId": "meslek_tahmin",
+      "lang": "tr",
+      "text": "Türkçede 'Ben bir öğretmenim' deriz ama Almancada meslek söylerken araya artikel konmaz.",
+      "startMs": 19704,
+      "endMs": 26387,
+      "startFrame": 591,
+      "endFrame": 792
+    },
+    {
+      "index": 4,
+      "sahneId": "meslek_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Ben öğretmenim' nasıl söylenir? Ich bin Lehrer mi, Ich bin ein Lehrer mi? Düşün!",
+      "startMs": 26607,
+      "endMs": 35166,
+      "startFrame": 798,
+      "endFrame": 1055
+    },
+    {
+      "index": 5,
+      "sahneId": "meslek_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich bin Lehrer! Meslek ve kimlik bildirirken artikel kullanılmaz; kadın için Lehrerin denir.",
+      "startMs": 36716,
+      "endMs": 45387,
+      "startFrame": 1101,
+      "endFrame": 1362
+    },
+    {
+      "index": 6,
+      "sahneId": "sie_ozet",
+      "lang": "tr",
+      "text": "Büyük harfli Sie her zaman resmî Siz demektir ve sind alır: Sind Sie verheiratet?",
+      "startMs": 45747,
+      "endMs": 54815,
+      "startFrame": 1372,
+      "endFrame": 1644
+    },
+    {
+      "index": 7,
+      "sahneId": "sie_ozet",
+      "lang": "tr",
+      "text": "Küçük sie ise fiilden anlaşılır: sie ist kadın, sie sind onlar! Meslekte artikel yok, unutma!",
+      "startMs": 55055,
+      "endMs": 64010,
+      "startFrame": 1652,
+      "endFrame": 1920
+    }
+  ],
+  "oyuncak": {
+    "tip": "donusturucu",
+    "baslik": "Kişi Zamiri × sein + Meslek / Durum Seçici",
+    "aciklama": "Kişi zamirini ve yüklemi değiştir; fiilin ve meslek biçiminin artikelsiz nasıl uyumlandığını gör.",
+    "gruplar": [
+      {
+        "etiket": "Kişi",
+        "secenekler": [
+          { "id": "ich", "etiket": "ich" },
+          { "id": "du", "etiket": "du" },
+          { "id": "sie_k", "etiket": "sie (kadın)" },
+          { "id": "ihr", "etiket": "ihr" },
+          { "id": "Sie_r", "etiket": "Sie (resmî)" }
+        ]
+      },
+      {
+        "etiket": "Yüklem",
+        "secenekler": [
+          { "id": "meslek", "etiket": "Meslek (Lehrer/in)" },
+          { "id": "durum", "etiket": "Durum (ledig / müde)" }
+        ]
+      }
+    ],
+    "sonuclar": {
+      "ich|meslek": { "de": "Ich bin Lehrer.", "vurgu": "bin", "tr": "Ben öğretmenim. (kadın: Lehrerin)", "kural": "ich → bin · meslekte artikel (ein) kullanılmaz." },
+      "ich|durum": { "de": "Ich bin ledig.", "vurgu": "bin", "tr": "Bekârım.", "kural": "ich → bin + sıfat." },
+      "du|meslek": { "de": "Du bist Ärztin.", "vurgu": "bist", "tr": "Sen doktorsun (kadın).", "kural": "du → bist · meslekte artikel yok." },
+      "du|durum": { "de": "Du bist müde.", "vurgu": "bist", "tr": "Sen yorgunsun.", "kural": "du → bist + sıfat." },
+      "sie_k|meslek": { "de": "Sie ist Studentin.", "vurgu": "ist", "tr": "O (kadın) üniversite öğrencisi.", "kural": "3. tekil sie → ist · meslekte artikel yok." },
+      "sie_k|durum": { "de": "Sie ist verheiratet.", "vurgu": "ist", "tr": "O (kadın) evli.", "kural": "3. tekil sie → ist." },
+      "ihr|meslek": { "de": "Ihr seid Studenten.", "vurgu": "seid", "tr": "Siz üniversite öğrencisisiniz.", "kural": "ihr → seid · çoğul meslekte de artikel yok." },
+      "ihr|durum": { "de": "Ihr seid müde.", "vurgu": "seid", "tr": "Siz yorgunsunuz.", "kural": "ihr → seid (seind değil!)." },
+      "Sie_r|meslek": { "de": "Sie sind Lehrer.", "vurgu": "sind", "tr": "Siz öğretmensiniz (resmî).", "kural": "Resmî Sie → sind." },
+      "Sie_r|durum": { "de": "Sind Sie verheiratet?", "vurgu": "Sind", "tr": "Evli misiniz? (resmî)", "kural": "Soruda sind başa, büyük Sie hemen arkasına gelir." }
+    },
+    "cumleKur": [
+      {
+        "tr": "Ben öğretmenim. (artikel yok)",
+        "kelimeler": ["Ich", "bin", "Lehrer."],
+        "kural": "ich → bin; Almancada meslekte ein/eine kullanılmaz."
+      },
+      {
+        "tr": "Siz yorgunsunuz. (samimi çoğul: ihr)",
+        "kelimeler": ["Ihr", "seid", "müde."],
+        "kural": "ihr için sein çekimi seid olur."
+      }
+    ]
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "id": "u19-sifat-cekimi-1",
+  "unite": "unite-19",
+  "baslik": "Sıfat Çekimi I: der / die / das (Zayıf Çekim)",
+  "fps": 30,
+  "motor": "gemini-3.1-flash-tts-preview/Zephyr",
+  "totalMs": 136092,
+  "durationInFrames": 4083,
+  "sahneler": [
+    {
+      "id": "yuklem_isim_kopru",
+      "baslik": "1. İki Konum",
+      "altyaziBaslik": "Yüklemde Eksiz Sıfat vs İsim Önünde Çekimli Sıfat",
+      "ornekDe": "Der große Tisch ist neu.",
+      "startMs": 220,
+      "endMs": 24579,
+      "startFrame": 7,
+      "endFrame": 737,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "yuklem_isim_kopru",
+          "lang": "tr",
+          "text": "Almancada sıfatın davranışını cümledeki yeri belirler! İsimden sonra, yani sein fiiliyle yüklemdeyse sıfat hiçbir ek almaz: Der Tisch ist groß.",
+          "startMs": 220,
+          "endMs": 12507,
+          "startFrame": 7,
+          "endFrame": 375
+        },
+        {
+          "index": 2,
+          "sahneId": "yuklem_isim_kopru",
+          "lang": "tr",
+          "text": "Ama sıfat artikel ile ismin arasına girerse hemen çekim eki alır: Der große Tisch ist neu! İşte bu der/die/das sonrası zayıf çekimdir.",
+          "startMs": 12747,
+          "endMs": 24219,
+          "startFrame": 382,
+          "endFrame": 727
+        }
+      ]
+    },
+    {
+      "id": "dort_e_tablo",
+      "baslik": "2. 4 -e / 12 -en",
+      "altyaziBaslik": "Belirli Artikelde Altın Kural: Yalnız 4 Yerde -e, Kalanı -en",
+      "ornekDe": "Die kleinen Kinder spielen im großen Garten.",
+      "startMs": 24579,
+      "endMs": 53435,
+      "startFrame": 737,
+      "endFrame": 1603,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "dort_e_tablo",
+          "lang": "tr",
+          "text": "der, die, das cinsiyeti zaten gösterdiği için sıfata sadece iki ek kalır: -e ve -en! Tabloda yalnız dört kutu -e alır: Nominativ tekil der, die, das ve Akkusativ tekil die, das.",
+          "startMs": 24579,
+          "endMs": 42447,
+          "startFrame": 737,
+          "endFrame": 1273
+        },
+        {
+          "index": 4,
+          "sahneId": "dort_e_tablo",
+          "lang": "tr",
+          "text": "Geri kalan on iki kutunun tamamı -en olur! Yani tüm Dativ'ler, tüm çoğullar ve değişen eril Akkusativ hep -en eki alır.",
+          "startMs": 42687,
+          "endMs": 53075,
+          "startFrame": 1281,
+          "endFrame": 1592
+        }
+      ]
+    },
+    {
+      "id": "eril_akk_tahmin",
+      "baslik": "3. Eril Akk Tuzağı",
+      "altyaziBaslik": "den + sıfat (-en): Eril Akkusativ Tahmini",
+      "ornekDe": "Ich kaufe den großen Tisch.",
+      "startMs": 53435,
+      "endMs": 89608,
+      "startFrame": 1603,
+      "endFrame": 2688,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "eril_akk_tahmin",
+          "lang": "tr",
+          "text": "En çok yapılan hata eril Akkusativ'de yaşanır! Nominativ'de der große Tisch deriz ama nesne olunca der artikelinin den olarak değiştiğini hatırla!",
+          "startMs": 53435,
+          "endMs": 65283,
+          "startFrame": 1603,
+          "endFrame": 1958
+        },
+        {
+          "index": 6,
+          "sahneId": "eril_akk_tahmin",
+          "lang": "tr",
+          "text": "Şimdi tahmin et: 'Büyük masayı satın alıyorum' derken hangisi doğru? Ich kaufe den großen Tisch mi, yoksa Ich kaufe den große Tisch mi? Düşün!",
+          "startMs": 65503,
+          "endMs": 77347,
+          "startFrame": 1965,
+          "endFrame": 2320
+        },
+        {
+          "index": 7,
+          "sahneId": "eril_akk_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Ich kaufe den großen Tisch! Artikel der'den den'e döndüğü anda sıfat dört -e kutusundan çıkar ve -en alır.",
+          "startMs": 78897,
+          "endMs": 89248,
+          "startFrame": 2367,
+          "endFrame": 2677
+        }
+      ]
+    },
+    {
+      "id": "coklu_sifat_sandvic",
+      "baslik": "4. Çoklu Sıfat",
+      "altyaziBaslik": "Peş Peşe Gelen Birden Fazla Sıfat Aynı Eki Alır",
+      "ornekDe": "Ich nehme das neue, blaue Hemd.",
+      "startMs": 89608,
+      "endMs": 111615,
+      "startFrame": 2688,
+      "endFrame": 3348,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "coklu_sifat_sandvic",
+          "lang": "tr",
+          "text": "Bir ismin önünde iki veya üç sıfat varsa hiçbiri ayrı kalmaz, hepsi birebir aynı eki alır: der neue, große Tisch.",
+          "startMs": 89608,
+          "endMs": 99625,
+          "startFrame": 2688,
+          "endFrame": 2989
+        },
+        {
+          "index": 9,
+          "sahneId": "coklu_sifat_sandvic",
+          "lang": "tr",
+          "text": "Dativ olursa hepsi birden -en'e döner: mit dem neuen, großen Auto! Önce öznel değer, sonra millet veya malzeme gelir.",
+          "startMs": 99865,
+          "endMs": 111255,
+          "startFrame": 2996,
+          "endFrame": 3338
+        }
+      ]
+    },
+    {
+      "id": "sifat1_ozet",
+      "baslik": "5. Altın Test",
+      "altyaziBaslik": "der / die / das Sıfat Çekimi İçin 4 Hızlı Test",
+      "ornekDe": "In der schönen alten Stadt wohnen viele Menschen.",
+      "startMs": 111615,
+      "endMs": 136092,
+      "startFrame": 3348,
+      "endFrame": 4083,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "sifat1_ozet",
+          "lang": "tr",
+          "text": "Kendini şu dört testle kontrol et: Tekil Nominativ mi? -e koy. Dişil veya nötr Akkusativ mi? Yine -e koy!",
+          "startMs": 111615,
+          "endMs": 120961,
+          "startFrame": 3348,
+          "endFrame": 3629
+        },
+        {
+          "index": 11,
+          "sahneId": "sifat1_ozet",
+          "lang": "tr",
+          "text": "Eril Akkusativ den mi gördün, yoksa Dativ veya çoğul mu var? Hiç düşünmeden -en ekle: den neuen Film, in der schönen alten Stadt, die kleinen Kinder!",
+          "startMs": 121181,
+          "endMs": 135692,
+          "startFrame": 3635,
+          "endFrame": 4071
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "yuklem_isim_kopru",
+      "lang": "tr",
+      "text": "Almancada sıfatın davranışını cümledeki yeri belirler! İsimden sonra, yani sein fiiliyle yüklemdeyse sıfat hiçbir ek almaz: Der Tisch ist groß.",
+      "startMs": 220,
+      "endMs": 12507,
+      "startFrame": 7,
+      "endFrame": 375
+    },
+    {
+      "index": 2,
+      "sahneId": "yuklem_isim_kopru",
+      "lang": "tr",
+      "text": "Ama sıfat artikel ile ismin arasına girerse hemen çekim eki alır: Der große Tisch ist neu! İşte bu der/die/das sonrası zayıf çekimdir.",
+      "startMs": 12747,
+      "endMs": 24219,
+      "startFrame": 382,
+      "endFrame": 727
+    },
+    {
+      "index": 3,
+      "sahneId": "dort_e_tablo",
+      "lang": "tr",
+      "text": "der, die, das cinsiyeti zaten gösterdiği için sıfata sadece iki ek kalır: -e ve -en! Tabloda yalnız dört kutu -e alır: Nominativ tekil der, die, das ve Akkusativ tekil die, das.",
+      "startMs": 24579,
+      "endMs": 42447,
+      "startFrame": 737,
+      "endFrame": 1273
+    },
+    {
+      "index": 4,
+      "sahneId": "dort_e_tablo",
+      "lang": "tr",
+      "text": "Geri kalan on iki kutunun tamamı -en olur! Yani tüm Dativ'ler, tüm çoğullar ve değişen eril Akkusativ hep -en eki alır.",
+      "startMs": 42687,
+      "endMs": 53075,
+      "startFrame": 1281,
+      "endFrame": 1592
+    },
+    {
+      "index": 5,
+      "sahneId": "eril_akk_tahmin",
+      "lang": "tr",
+      "text": "En çok yapılan hata eril Akkusativ'de yaşanır! Nominativ'de der große Tisch deriz ama nesne olunca der artikelinin den olarak değiştiğini hatırla!",
+      "startMs": 53435,
+      "endMs": 65283,
+      "startFrame": 1603,
+      "endFrame": 1958
+    },
+    {
+      "index": 6,
+      "sahneId": "eril_akk_tahmin",
+      "lang": "tr",
+      "text": "Şimdi tahmin et: 'Büyük masayı satın alıyorum' derken hangisi doğru? Ich kaufe den großen Tisch mi, yoksa Ich kaufe den große Tisch mi? Düşün!",
+      "startMs": 65503,
+      "endMs": 77347,
+      "startFrame": 1965,
+      "endFrame": 2320
+    },
+    {
+      "index": 7,
+      "sahneId": "eril_akk_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich kaufe den großen Tisch! Artikel der'den den'e döndüğü anda sıfat dört -e kutusundan çıkar ve -en alır.",
+      "startMs": 78897,
+      "endMs": 89248,
+      "startFrame": 2367,
+      "endFrame": 2677
+    },
+    {
+      "index": 8,
+      "sahneId": "coklu_sifat_sandvic",
+      "lang": "tr",
+      "text": "Bir ismin önünde iki veya üç sıfat varsa hiçbiri ayrı kalmaz, hepsi birebir aynı eki alır: der neue, große Tisch.",
+      "startMs": 89608,
+      "endMs": 99625,
+      "startFrame": 2688,
+      "endFrame": 2989
+    },
+    {
+      "index": 9,
+      "sahneId": "coklu_sifat_sandvic",
+      "lang": "tr",
+      "text": "Dativ olursa hepsi birden -en'e döner: mit dem neuen, großen Auto! Önce öznel değer, sonra millet veya malzeme gelir.",
+      "startMs": 99865,
+      "endMs": 111255,
+      "startFrame": 2996,
+      "endFrame": 3338
+    },
+    {
+      "index": 10,
+      "sahneId": "sifat1_ozet",
+      "lang": "tr",
+      "text": "Kendini şu dört testle kontrol et: Tekil Nominativ mi? -e koy. Dişil veya nötr Akkusativ mi? Yine -e koy!",
+      "startMs": 111615,
+      "endMs": 120961,
+      "startFrame": 3348,
+      "endFrame": 3629
+    },
+    {
+      "index": 11,
+      "sahneId": "sifat1_ozet",
+      "lang": "tr",
+      "text": "Eril Akkusativ den mi gördün, yoksa Dativ veya çoğul mu var? Hiç düşünmeden -en ekle: den neuen Film, in der schönen alten Stadt, die kleinen Kinder!",
+      "startMs": 121181,
+      "endMs": 135692,
+      "startFrame": 3635,
+      "endFrame": 4071
+    }
+  ]
+}

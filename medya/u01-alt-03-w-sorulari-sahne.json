@@ -1,0 +1,256 @@
+{
+  "surum": 3,
+  "id": "u01-alt-03-w-sorulari",
+  "unite": "unite-01",
+  "sahneler": [
+    {
+      "id": "w_kopru",
+      "baslik": "1. W-Soru Köprüsü",
+      "altyaziBaslik": "Soru Kelimesi (1) + Çekimli Fiil (2) + Özne (3)",
+      "ornekDe": "Wie heißt du?",
+      "startMs": 220,
+      "endMs": 18680,
+      "sablon": "kopru",
+      "veri": {
+        "ustBaslik": "Türkçeden Almancaya W-Sorusu Dizimi",
+        "etiket": "W-Soru + Fiil + Özne",
+        "trParca": "Adın",
+        "trFiil": "ne? (nasıl çağrılıyorsun?)",
+        "slotlar": [
+          { "metin": "Wie", "alt": "1 · W-Soru", "rol": "warn", "gosterMs": 8446, "odakBitMs": 12000 },
+          { "metin": "heißt", "alt": "2 · FİİL", "rol": "acc", "gosterMs": 11500, "odakBitMs": 15200 },
+          { "metin": "du?", "alt": "3 · Özne", "rol": "ok", "gosterMs": 14600, "odakBitMs": 18000 }
+        ],
+        "parantezBaslik": "Soru Kelimesi (1) → Çekimli Fiil (2) → Özne (3)",
+        "parantezBasMs": 14000,
+        "parantezBitMs": 18000
+      }
+    },
+    {
+      "id": "w_donusum",
+      "baslik": "2. 4 Soru Kelimesi",
+      "altyaziBaslik": "Wie (Adın ne?) · Wo (Nerede?) · Woher (Nereden?) · Wer (Kim?)",
+      "ornekDe": "Woher kommst du?",
+      "startMs": 18680,
+      "endMs": 37872,
+      "sablon": "donusum",
+      "veri": {
+        "ustBaslik": "Bildirmeden W-Sorusuna FLIP Geçişi",
+        "durumlar": [
+          {
+            "ms": 18680,
+            "etiket": "Başlangıç · Bildirme",
+            "aciklama": "Normal cümlede özne 1. sırada, çekimli fiil 2. sıradadır.",
+            "parcalar": [
+              { "id": "ozne", "metin": "Du", "alt": "1 · Özne", "rol": "notr" },
+              { "id": "fiil", "metin": "wohnst", "alt": "2 · Fiil", "rol": "acc" },
+              { "id": "yer", "metin": "in Berlin.", "alt": "3 · Yer", "rol": "ok" }
+            ]
+          },
+          {
+            "ms": 22800,
+            "etiket": "Wo? (Nerede?) → Fiil 2'de!",
+            "aciklama": "Wo 1. sırayı alınca wohnst 2. sırada kalır, du 3. sıraya kayar!",
+            "parcalar": [
+              { "id": "soru", "metin": "Wo", "alt": "1 · Nerede?", "rol": "warn" },
+              { "id": "fiil", "metin": "wohnst", "alt": "2 · Fiil", "rol": "acc" },
+              { "id": "ozne", "metin": "du?", "alt": "3 · Özne", "rol": "notr" }
+            ]
+          },
+          {
+            "ms": 28453,
+            "etiket": "Woher? (Nereden?) · Wer? (Kim?)",
+            "aciklama": "Woher kommst du? · Wer ist das? · Wie heißt du? (Adın ne?)",
+            "parcalar": [
+              { "id": "soru", "metin": "Woher", "alt": "1 · Nereden?", "rol": "warn" },
+              { "id": "fiil", "metin": "kommst", "alt": "2 · Fiil", "rol": "acc" },
+              { "id": "ozne", "metin": "du?", "alt": "3 · Özne", "rol": "notr" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "w_tahmin",
+      "baslik": "3. Sıra Tuzağı",
+      "altyaziBaslik": "Fiil Daima 2. Konumda: Wo wohnst du?",
+      "ornekDe": "Wo wohnst du?",
+      "startMs": 37872,
+      "endMs": 64947,
+      "sablon": "tuzak_tahmin",
+      "veri": {
+        "kartlar": [
+          {
+            "baslik": "Doğru W-Soru Kalıbı",
+            "rol": "ok",
+            "gosterMs": 38200,
+            "parcalar": [
+              { "metin": "Wo ", "rol": "warn" },
+              { "metin": "wohnst", "rol": "acc", "altCizgi": true },
+              { "metin": " du?", "rol": "notr" }
+            ]
+          },
+          {
+            "baslik": "Türkçe Çeviri Tuzağı",
+            "rol": "bad",
+            "gosterMs": 41200,
+            "parcalar": [
+              { "metin": "✗ Wo ", "rol": "bad" },
+              { "metin": "du wohnst?", "rol": "bad", "altCizgi": true }
+            ]
+          }
+        ],
+        "soru": {
+          "baslik": "Tahmin Et: „Nerede oturuyorsun?“ hangisi doğru?",
+          "secenekler": [
+            { "id": "dogru", "metin": "Wo wohnst du?" },
+            { "id": "yanlis", "metin": "Wo du wohnst?" }
+          ],
+          "dogruId": "dogru",
+          "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
+          "dogruDurum": "Harika!",
+          "dogruMesaj": "✓ Doğru! W-soru kelimesinden hemen sonra çekimli fiil (wohnst) gelir, özne 3. sıraya geçer.",
+          "yanlisDurum": "Tuzak!",
+          "yanlisMesaj": "✗ Tuzak! W-sorularında özne fiilden önce gelemez; doğrusu: Wo wohnst du?",
+          "kilitDurum": "Cevap: Wo wohnst du?",
+          "kilitMesaj": "Doğru cevap: Wo wohnst du? (Soru + Fiil + Özne)",
+          "soruBasMs": 44909,
+          "geriSayimBasMs": 54032,
+          "geriSayimBitMs": 55582,
+          "cevapBasMs": 55582
+        }
+      }
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "w_kopru",
+      "lang": "tr",
+      "text": "Türkçede 'Sen nerelisin?' derken özne başta kalır ama Almanca W-sorularında düzen katıdır.",
+      "startMs": 220,
+      "endMs": 8206,
+      "startFrame": 7,
+      "endFrame": 246
+    },
+    {
+      "index": 2,
+      "sahneId": "w_kopru",
+      "lang": "tr",
+      "text": "İlk sırada soru kelimesi, hemen ardından ikinci sırada çekimli fiil, üçüncü sırada ise özne gelir: Wie heißt du?",
+      "startMs": 8446,
+      "endMs": 18320,
+      "startFrame": 253,
+      "endFrame": 550
+    },
+    {
+      "index": 3,
+      "sahneId": "w_donusum",
+      "lang": "tr",
+      "text": "Du wohnst in Berlin cümlesini soruya çevirirken Wo başa geçer, wohnst ikinci sıraya yapışır: Wo wohnst du?",
+      "startMs": 18680,
+      "endMs": 28213,
+      "startFrame": 560,
+      "endFrame": 846
+    },
+    {
+      "index": 4,
+      "sahneId": "w_donusum",
+      "lang": "tr",
+      "text": "Aynı biçimde Woher kommst du ve Wer ist das kurulur; Wie heißt du kelimesi ise 'Adın ne?' demektir.",
+      "startMs": 28453,
+      "endMs": 37512,
+      "startFrame": 854,
+      "endFrame": 1125
+    },
+    {
+      "index": 5,
+      "sahneId": "w_tahmin",
+      "lang": "tr",
+      "text": "Türkçe düşünen öğrencilerin en sık yaptığı hata soru kelimesinden sonra doğrudan özneyi koymaktır.",
+      "startMs": 37872,
+      "endMs": 44689,
+      "startFrame": 1136,
+      "endFrame": 1341
+    },
+    {
+      "index": 6,
+      "sahneId": "w_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Nerede oturuyorsun?' hangisi doğru? Wo wohnst du mu, Wo du wohnst mu? Düşün!",
+      "startMs": 44909,
+      "endMs": 54032,
+      "startFrame": 1347,
+      "endFrame": 1621
+    },
+    {
+      "index": 7,
+      "sahneId": "w_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Wo wohnst du! W-kelimesinden hemen sonra çekimli fiil gelir, özne üçüncü sıraya kayar.",
+      "startMs": 55582,
+      "endMs": 64547,
+      "startFrame": 1667,
+      "endFrame": 1936
+    }
+  ],
+  "oyuncak": {
+    "tip": "soz_dizimi",
+    "baslik": "W-Sorusu vs Evet-Hayır Sorusu FLIP Laboratuvarı",
+    "aciklama": "Bildirmeden W-sorularına geçerken özne ile fiilin nasıl yer değiştirdiğini izle.",
+    "durumlar": [
+      {
+        "id": "bildirme",
+        "etiket": "Bildirme",
+        "kural": "Bildirme cümlesinde özne 1. sırada, çekimli fiil 2. sıradadır.",
+        "parcalar": [
+          { "id": "ozne", "metin": "Du", "alt": "1 · Özne", "rol": "notr" },
+          { "id": "fiil", "metin": "kommst", "alt": "2 · Fiil", "rol": "acc" },
+          { "id": "ek", "metin": "aus Ankara.", "alt": "3 · Köken", "rol": "ok" }
+        ]
+      },
+      {
+        "id": "woher",
+        "etiket": "W-Soru (Woher)",
+        "kural": "W-sorusunda soru kelimesi 1., fiil 2., özne 3. sıradadır.",
+        "parcalar": [
+          { "id": "soru", "metin": "Woher", "alt": "1 · Nereden?", "rol": "warn" },
+          { "id": "fiil", "metin": "kommst", "alt": "2 · Fiil", "rol": "acc" },
+          { "id": "ozne", "metin": "du?", "alt": "3 · Özne", "rol": "notr" }
+        ]
+      },
+      {
+        "id": "wie",
+        "etiket": "W-Soru (Wie)",
+        "kural": "Wie heißt du? kalıp olarak 'Adın ne?' demektir; fiil yine 2. sırada.",
+        "parcalar": [
+          { "id": "soru", "metin": "Wie", "alt": "1 · Nasıl?", "rol": "warn" },
+          { "id": "fiil", "metin": "heißt", "alt": "2 · Fiil", "rol": "acc" },
+          { "id": "ozne", "metin": "du?", "alt": "3 · Özne", "rol": "notr" }
+        ]
+      },
+      {
+        "id": "evet_hayir",
+        "etiket": "Evet/Hayır (V1)",
+        "kural": "Soru kelimesi yoksa fiil 1. sıraya geçer: Kommst du aus Ankara?",
+        "parcalar": [
+          { "id": "fiil", "metin": "Kommst", "alt": "1 · Fiil başa!", "rol": "acc" },
+          { "id": "ozne", "metin": "du", "alt": "2 · Özne", "rol": "notr" },
+          { "id": "ek", "metin": "aus Ankara?", "alt": "3 · Köken", "rol": "ok" }
+        ]
+      }
+    ],
+    "cumleKur": [
+      {
+        "tr": "Nerelisin? (Nereden geliyorsun?)",
+        "kelimeler": ["Woher", "kommst", "du?"],
+        "kural": "W-sorusu: Woher (1) + kommst (2) + du (3)."
+      },
+      {
+        "tr": "O kim?",
+        "kelimeler": ["Wer", "ist", "das?"],
+        "kural": "Wer (1) + ist (2) + das (3)."
+      }
+    ]
+  }
+}

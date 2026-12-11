@@ -1,0 +1,293 @@
+{
+  "id": "u22-ikili-nesne-wechsel",
+  "unite": "unite-22",
+  "baslik": "İkili Nesne Sırası & Wechselpräposition",
+  "fps": 30,
+  "motor": "gemini-3.8-flash-tts/Zephyr",
+  "totalMs": 135496,
+  "durationInFrames": 4065,
+  "sahneler": [
+    {
+      "id": "ikili_nesne_donusum",
+      "baslik": "1. İkili Nesne FLIP",
+      "altyaziBaslik": "2 İsim (Dat → Akk) · Zamir Önce · 2 Zamir (Akk → Dat)",
+      "ornekDe": "Ich gebe dem Mann das Buch.",
+      "startMs": 220,
+      "endMs": 21409,
+      "startFrame": 7,
+      "endFrame": 642,
+      "segmentler": [
+        {
+          "index": 1,
+          "sahneId": "ikili_nesne_donusum",
+          "lang": "tr",
+          "text": "geben veya schenken gibi fiiller iki nesne alır! İkisi de isimse önce Dativ, sonra Akkusativ gelir: Ich gebe dem Mann das Buch.",
+          "startMs": 220,
+          "endMs": 10133,
+          "startFrame": 7,
+          "endFrame": 304
+        },
+        {
+          "index": 2,
+          "sahneId": "ikili_nesne_donusum",
+          "lang": "tr",
+          "text": "Nesnelerden biri zamire dönüşürse zamir hemen öne geçer: Ich gebe es dem Mann! İkisi de zamir olursa Akkusativ öne oturur ve Ich gebe es ihm olur!",
+          "startMs": 10373,
+          "endMs": 21049,
+          "startFrame": 311,
+          "endFrame": 631
+        }
+      ]
+    },
+    {
+      "id": "wechsel_tablo",
+      "baslik": "2. 9 Edat Tablosu",
+      "altyaziBaslik": "9 Wechselpräposition: Wo? (Dativ) vs Wohin? (Akkusativ)",
+      "ornekDe": "Das Bild hängt an der Wand.",
+      "startMs": 21409,
+      "endMs": 46791,
+      "startFrame": 642,
+      "endFrame": 1404,
+      "segmentler": [
+        {
+          "index": 3,
+          "sahneId": "wechsel_tablo",
+          "lang": "tr",
+          "text": "in, an, auf, vor, hinter, neben, über, unter, zwischen — işte dokuz iki yönlü edat! Hepsini tek bir soru çözer.",
+          "startMs": 21409,
+          "endMs": 31285,
+          "startFrame": 642,
+          "endFrame": 939
+        },
+        {
+          "index": 4,
+          "sahneId": "wechsel_tablo",
+          "lang": "tr",
+          "text": "Eğer yer sabitse, yani Wo? sorusuna yanıt veriyorsan Dativ: in der Stadt, am Tisch! Eğer bir yere yöneliyorsan, yani Wohin? diyorsan Akkusativ: in die Stadt, ans Fenster!",
+          "startMs": 31525,
+          "endMs": 46431,
+          "startFrame": 946,
+          "endFrame": 1393
+        }
+      ]
+    },
+    {
+      "id": "wechsel_tuzak_tahmin",
+      "baslik": "3. Wo / Wohin Tuzağı",
+      "altyaziBaslik": "Hareket (legen → Akk) vs Konum (liegen → Dat) Tahmini",
+      "ornekDe": "Ich lege das Buch auf den Tisch.",
+      "startMs": 46791,
+      "endMs": 80931,
+      "startFrame": 1404,
+      "endFrame": 2428,
+      "segmentler": [
+        {
+          "index": 5,
+          "sahneId": "wechsel_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Şimdi en kritik ayrım: kitabı masanın üstüne koyarken elim hareket ediyor, yani hedef Wohin! Bu yüzden duruma göre Dativ değil Akkusativ seçmeliyiz.",
+          "startMs": 46791,
+          "endMs": 58231,
+          "startFrame": 1404,
+          "endFrame": 1747
+        },
+        {
+          "index": 6,
+          "sahneId": "wechsel_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Tahmin et: 'Kitabı masanın üstüne koyuyorum' hangisi doğru? Ich lege das Buch auf den Tisch mi, yoksa auf dem Tisch mi? Düşün!",
+          "startMs": 58451,
+          "endMs": 67737,
+          "startFrame": 1754,
+          "endFrame": 2032
+        },
+        {
+          "index": 7,
+          "sahneId": "wechsel_tuzak_tahmin",
+          "lang": "tr",
+          "text": "Doğru cevap: Ich lege das Buch auf den Tisch! Koyma eylemi Wohin olduğu için auf den Tisch; kitap orada dururken ise Das Buch liegt auf dem Tisch deriz.",
+          "startMs": 69287,
+          "endMs": 80571,
+          "startFrame": 2079,
+          "endFrame": 2417
+        }
+      ]
+    },
+    {
+      "id": "fiil_cift_kopru",
+      "baslik": "4. 4 Fiil Çifti",
+      "altyaziBaslik": "stellen/stehen · legen/liegen · setzen/sitzen · hängen/hängen",
+      "ornekDe": "Ich stelle die Vase auf den Tisch.",
+      "startMs": 80931,
+      "endMs": 108765,
+      "startFrame": 2428,
+      "endFrame": 3263,
+      "segmentler": [
+        {
+          "index": 8,
+          "sahneId": "fiil_cift_kopru",
+          "lang": "tr",
+          "text": "Türkçede tek bir 'koymak' fiili varken Almanca şekle göre seçer: dik koymak stellen, yatay koymak legen, oturtmak setzen, asmak hängen — bunların dördü de Akkusativ ister!",
+          "startMs": 80931,
+          "endMs": 94439,
+          "startFrame": 2428,
+          "endFrame": 2833
+        },
+        {
+          "index": 9,
+          "sahneId": "fiil_cift_kopru",
+          "lang": "tr",
+          "text": "Karşı tarafta hareketsiz duruş fiilleri vardır ve Dativ ile yaşar: stehen, liegen, sitzen ve hängen! Vazoyu koyarken stellen auf den, vazo dururken stehen auf dem!",
+          "startMs": 94679,
+          "endMs": 108405,
+          "startFrame": 2840,
+          "endFrame": 3252
+        }
+      ]
+    },
+    {
+      "id": "dativ_edat_ozet",
+      "baslik": "5. 7 Dativ & seit",
+      "altyaziBaslik": "Her Zaman Dativ 7 Edat ve seit + Präsens / bis",
+      "ornekDe": "Ich lerne seit einem Jahr Deutsch.",
+      "startMs": 108765,
+      "endMs": 135496,
+      "startFrame": 3263,
+      "endFrame": 4065,
+      "segmentler": [
+        {
+          "index": 10,
+          "sahneId": "dativ_edat_ozet",
+          "lang": "tr",
+          "text": "aus, bei, mit, nach, seit, von ve zu edatları ise Wo/Wohin dinlemez, her zaman Dativ ister! Unutma, seit şu anı kapsadığı için şimdiki zamanla kurulur: Ich lerne seit einem Jahr Deutsch.",
+          "startMs": 108765,
+          "endMs": 125487,
+          "startFrame": 3263,
+          "endFrame": 3765
+        },
+        {
+          "index": 11,
+          "sahneId": "dativ_edat_ozet",
+          "lang": "tr",
+          "text": "Özet: zamir daima isimden önce; iki zamirde Akk önde; Wo? eşittir Dativ, Wohin? eşittir Akkusativ!",
+          "startMs": 125727,
+          "endMs": 135096,
+          "startFrame": 3772,
+          "endFrame": 4053
+        }
+      ]
+    }
+  ],
+  "segmentler": [
+    {
+      "index": 1,
+      "sahneId": "ikili_nesne_donusum",
+      "lang": "tr",
+      "text": "geben veya schenken gibi fiiller iki nesne alır! İkisi de isimse önce Dativ, sonra Akkusativ gelir: Ich gebe dem Mann das Buch.",
+      "startMs": 220,
+      "endMs": 10133,
+      "startFrame": 7,
+      "endFrame": 304
+    },
+    {
+      "index": 2,
+      "sahneId": "ikili_nesne_donusum",
+      "lang": "tr",
+      "text": "Nesnelerden biri zamire dönüşürse zamir hemen öne geçer: Ich gebe es dem Mann! İkisi de zamir olursa Akkusativ öne oturur ve Ich gebe es ihm olur!",
+      "startMs": 10373,
+      "endMs": 21049,
+      "startFrame": 311,
+      "endFrame": 631
+    },
+    {
+      "index": 3,
+      "sahneId": "wechsel_tablo",
+      "lang": "tr",
+      "text": "in, an, auf, vor, hinter, neben, über, unter, zwischen — işte dokuz iki yönlü edat! Hepsini tek bir soru çözer.",
+      "startMs": 21409,
+      "endMs": 31285,
+      "startFrame": 642,
+      "endFrame": 939
+    },
+    {
+      "index": 4,
+      "sahneId": "wechsel_tablo",
+      "lang": "tr",
+      "text": "Eğer yer sabitse, yani Wo? sorusuna yanıt veriyorsan Dativ: in der Stadt, am Tisch! Eğer bir yere yöneliyorsan, yani Wohin? diyorsan Akkusativ: in die Stadt, ans Fenster!",
+      "startMs": 31525,
+      "endMs": 46431,
+      "startFrame": 946,
+      "endFrame": 1393
+    },
+    {
+      "index": 5,
+      "sahneId": "wechsel_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Şimdi en kritik ayrım: kitabı masanın üstüne koyarken elim hareket ediyor, yani hedef Wohin! Bu yüzden duruma göre Dativ değil Akkusativ seçmeliyiz.",
+      "startMs": 46791,
+      "endMs": 58231,
+      "startFrame": 1404,
+      "endFrame": 1747
+    },
+    {
+      "index": 6,
+      "sahneId": "wechsel_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Tahmin et: 'Kitabı masanın üstüne koyuyorum' hangisi doğru? Ich lege das Buch auf den Tisch mi, yoksa auf dem Tisch mi? Düşün!",
+      "startMs": 58451,
+      "endMs": 67737,
+      "startFrame": 1754,
+      "endFrame": 2032
+    },
+    {
+      "index": 7,
+      "sahneId": "wechsel_tuzak_tahmin",
+      "lang": "tr",
+      "text": "Doğru cevap: Ich lege das Buch auf den Tisch! Koyma eylemi Wohin olduğu için auf den Tisch; kitap orada dururken ise Das Buch liegt auf dem Tisch deriz.",
+      "startMs": 69287,
+      "endMs": 80571,
+      "startFrame": 2079,
+      "endFrame": 2417
+    },
+    {
+      "index": 8,
+      "sahneId": "fiil_cift_kopru",
+      "lang": "tr",
+      "text": "Türkçede tek bir 'koymak' fiili varken Almanca şekle göre seçer: dik koymak stellen, yatay koymak legen, oturtmak setzen, asmak hängen — bunların dördü de Akkusativ ister!",
+      "startMs": 80931,
+      "endMs": 94439,
+      "startFrame": 2428,
+      "endFrame": 2833
+    },
+    {
+      "index": 9,
+      "sahneId": "fiil_cift_kopru",
+      "lang": "tr",
+      "text": "Karşı tarafta hareketsiz duruş fiilleri vardır ve Dativ ile yaşar: stehen, liegen, sitzen ve hängen! Vazoyu koyarken stellen auf den, vazo dururken stehen auf dem!",
+      "startMs": 94679,
+      "endMs": 108405,
+      "startFrame": 2840,
+      "endFrame": 3252
+    },
+    {
+      "index": 10,
+      "sahneId": "dativ_edat_ozet",
+      "lang": "tr",
+      "text": "aus, bei, mit, nach, seit, von ve zu edatları ise Wo/Wohin dinlemez, her zaman Dativ ister! Unutma, seit şu anı kapsadığı için şimdiki zamanla kurulur: Ich lerne seit einem Jahr Deutsch.",
+      "startMs": 108765,
+      "endMs": 125487,
+      "startFrame": 3263,
+      "endFrame": 3765
+    },
+    {
+      "index": 11,
+      "sahneId": "dativ_edat_ozet",
+      "lang": "tr",
+      "text": "Özet: zamir daima isimden önce; iki zamirde Akk önde; Wo? eşittir Dativ, Wohin? eşittir Akkusativ!",
+      "startMs": 125727,
+      "endMs": 135096,
+      "startFrame": 3772,
+      "endFrame": 4053
+    }
+  ]
+}
