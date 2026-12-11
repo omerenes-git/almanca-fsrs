@@ -5,7 +5,7 @@ globalThis.estetikMotor = (() => {
 
   const ATMOSFERLER = [
     { kod: 'gece', ad: 'Gece Masası', alt: 'Kömür, gül ve sis mavisi', ornek: ['#211d23', '#f6a494', '#88abc5'] },
-    { kod: 'berlin', ad: 'Berlin Kütüphanesi', alt: 'Kâğıt, tuğla ve koyu yeşil', ornek: ['#f6f1e8', '#a43832', '#265754'] },
+    { kod: 'berlin', ad: 'Berlin Atlası', alt: 'Fildişi, orman yeşili ve metro sarısı', ornek: ['#f7f4ec', '#234c3e', '#e4ad3f'] },
     { kod: 'alpler', ad: 'Alpler Sabahı', alt: 'Ferah buzul & zümrüt', ornek: ['#eef5f7', '#0e6b74', '#10b981'] },
     { kod: 'varsayilan', ad: 'Klasik', alt: 'Temiz açık & koyu', ornek: ['#f5f6f8', '#1b4fd8', '#ffffff'] },
   ];
@@ -248,8 +248,8 @@ globalThis.estetikMotor = (() => {
     B2: { ana: '#4d69a0', parlak: '#b7c8ed', koyu: '#344773' },
     kisisel: { ana: '#875878', parlak: '#e2b9d5', koyu: '#653953' },
   };
-  const VITRIN_YAW = 0.56;
-  const VITRIN_PITCH = -0.49;
+  const VITRIN_YAW = 0.47;
+  const VITRIN_PITCH = -0.65;
   const HARITA_YAW = 0.22;
   const HARITA_PITCH = -0.77;
 
@@ -446,9 +446,146 @@ globalThis.estetikMotor = (() => {
 
   function kaideModeli() {
     const model = [];
-    kutuEkle(model, 0, 0, 3.37, 2.41, -0.84, -0.75, '#88746a', 0.13);
-    kutuEkle(model, 0, 0, 3.45, 2.47, -0.76, -0.65, '#b59a86', 0.135);
-    kutuEkle(model, 0, 0, 3.48, 2.5, -0.66, -0.58, '#efd7b9', 0.14);
+    kutuEkle(model, 0, 0, 3.37, 2.41, -0.84, -0.75, '#a69a82', 0.13);
+    kutuEkle(model, 0, 0, 3.45, 2.47, -0.76, -0.65, '#dacdb5', 0.135);
+    kutuEkle(model, 0, 0, 3.48, 2.5, -0.66, -0.58, '#f9efdb', 0.14);
+    return model;
+  }
+
+  const METRO_DUZ = 1.15;
+  const METRO_YAY = 0.78;
+  const METRO_RAY_Y = -0.296;
+  const METRO_TUR = METRO_DUZ * 4 + 2 * Math.PI * METRO_YAY;
+  const METRO_BASLANGIC = 1.47;
+  const METRO_HIZ = 0.00054;
+
+  // İki düz hat ve yarım daireler. Mesafe, maket ölçeğinde gerçek yay uzunluğudur.
+  function metroKonumu(mesafe, sapma = 0, y = METRO_RAY_Y) {
+    const t = (mesafe % METRO_TUR + METRO_TUR) % METRO_TUR;
+    const duz = METRO_DUZ * 2;
+    const yay = Math.PI * METRO_YAY;
+    const r = METRO_YAY + sapma;
+    if (t < duz) return { x: -METRO_DUZ + t, y, z: -r, aci: 0 };
+    if (t < duz + yay) {
+      const aci = (t - duz) / METRO_YAY;
+      return { x: METRO_DUZ + Math.sin(aci) * r, y, z: -Math.cos(aci) * r, aci };
+    }
+    if (t < duz * 2 + yay) return { x: METRO_DUZ - (t - duz - yay), y, z: r, aci: Math.PI };
+    const aci = (t - duz * 2 - yay) / METRO_YAY + Math.PI;
+    return { x: -METRO_DUZ + Math.sin(aci) * r, y, z: -Math.cos(aci) * r, aci };
+  }
+
+  function metroParkuruEkle(model) {
+    const ornekler = [0];
+    for (const [bas, boy, adet] of [
+      [0, 2 * METRO_DUZ, 12],
+      [2 * METRO_DUZ, Math.PI * METRO_YAY, 12],
+      [2 * METRO_DUZ + Math.PI * METRO_YAY, 2 * METRO_DUZ, 12],
+      [4 * METRO_DUZ + Math.PI * METRO_YAY, Math.PI * METRO_YAY, 12],
+    ]) {
+      for (let i = 1; i <= adet; i++) ornekler.push(bas + i * boy / adet);
+    }
+
+    const serit = (s1, s2, alt, ust, renk) => {
+      for (let i = 1; i < ornekler.length; i++) {
+        const a = ornekler[i - 1], b = ornekler[i];
+        const kenarlar = [metroKonumu(a, s1), metroKonumu(a, s2), metroKonumu(b, s2), metroKonumu(b, s1)];
+        prizmaEkle(model, kenarlar.map(p => [p.x, p.z]), alt, ust, renk);
+      }
+    };
+    serit(-0.205, 0.205, -0.41, -0.339, '#ddc8ad');
+    serit(-0.145, 0.145, -0.34, -0.328, '#85817a');
+    for (let t = 0; t < METRO_TUR; t += 0.116) {
+      const a = metroKonumu(t - 0.019, -0.125, -0.327);
+      const b = metroKonumu(t + 0.019, -0.125, -0.327);
+      const c = metroKonumu(t + 0.019, 0.125, -0.327);
+      const d = metroKonumu(t - 0.019, 0.125, -0.327);
+      yuzEkle(model, [a, b, c, d], '#685f57');
+    }
+    for (const s of [-0.088, 0.088]) serit(s - 0.011, s + 0.011, -0.33, METRO_RAY_Y, '#56616a');
+
+    // Öndeki kemerlerin altında boşluk kalır. İki yüzde aynı kemer açıklığı vardır.
+    for (let i = 0; i < 4; i++) {
+      const x = (i - 1.5) * 0.565;
+      const z = -METRO_YAY;
+      const r = 0.214;
+      kutuEkle(model, x - 0.268, z, 0.118, 0.273, -0.581, -0.4, '#e4d0b4', 0.012);
+      for (let k = 0; k < 8; k++) {
+        const a = Math.PI - k * Math.PI / 8, b = Math.PI - (k + 1) * Math.PI / 8;
+        const xa = x + Math.cos(a) * r, xb = x + Math.cos(b) * r;
+        const ya = -0.558 + Math.sin(a) * 0.131, yb = -0.558 + Math.sin(b) * 0.131;
+        const f = z - 0.134, g = z + 0.134;
+        yuzEkle(model, [nokta(xa, ya, f), nokta(xa, -0.393, f), nokta(xb, -0.393, f), nokta(xb, yb, f)], '#d7bda1');
+        yuzEkle(model, [nokta(xb, yb, g), nokta(xb, -0.393, g), nokta(xa, -0.393, g), nokta(xa, ya, g)], '#c0a78c');
+        yuzEkle(model, [nokta(xa, ya, g), nokta(xa, ya, f), nokta(xb, yb, f), nokta(xb, yb, g)], '#bda184');
+      }
+    }
+    kutuEkle(model, 1.12, -METRO_YAY, 0.118, 0.273, -0.581, -0.4, '#e4d0b4', 0.012);
+    for (const t of [2.95, 3.45, 4, 4.53, 5.1, 5.7, 6.35, 6.98, 7.55, 8.17, 8.75, 9.23]) {
+      const { x, z } = metroKonumu(t);
+      kutuEkle(model, x, z, 0.12, 0.125, -0.581, -0.399, '#dfc8ac', 0.016);
+    }
+  }
+
+  function metroPeronuEkle(model, x, z, en, renk) {
+    kutuEkle(model, x, z, en, 0.23, -0.426, -0.362, '#eee0c9', 0.022);
+    kutuEkle(model, x, z, en - 0.055, 0.205, -0.363, -0.348, '#faf0dc', 0.02);
+    kutuEkle(model, x, z, en - 0.21, 0.096, -0.58, -0.422, '#d7c0a5', 0.016);
+    for (const dx of [-0.32, 0, 0.32]) {
+      kutuEkle(model, x + en * dx, z + 0.025, 0.019, 0.019, -0.35, -0.092, '#527171');
+    }
+    kutuEkle(model, x, z + 0.022, en * 0.76, 0.132, -0.112, -0.083, renk, 0.015);
+    for (const dx of [-0.16, 0.16]) {
+      kutuEkle(model, x + en * dx, z - 0.015, 0.096, 0.044, -0.349, -0.319, '#aa7960', 0.006);
+    }
+  }
+
+  function atlasAgaciEkle(model, x, z, ust, renk) {
+    donelHacimEkle(model, x, z, [[-0.578, 0.02], [ust - 0.12, 0.014]], '#a08369');
+    donelHacimEkle(model, x, z, [[ust - 0.18, 0.027], [ust - 0.145, 0.078], [ust - 0.08, 0.087], [ust, 0.021]], renk);
+  }
+
+  function metroVagonu() {
+    const model = [];
+    const alt = METRO_RAY_Y;
+    kutuEkle(model, 0, 0, 0.57, 0.236, alt - 0.002, alt + 0.07, '#464943', 0.033);
+    const govdeBas = model.length;
+    kutuEkle(model, 0, 0, 0.65, 0.266, alt + 0.052, alt + 0.279, '#f7bd3e', 0.037);
+    kutuEkle(model, 0, 0, 0.602, 0.254, alt + 0.277, alt + 0.316, '#ffe6a7', 0.033);
+    kutuEkle(model, 0, 0, 0.112, 0.113, alt + 0.316, alt + 0.327, '#cbb993', 0.01);
+
+    for (const arka of [false, true]) {
+      const z = arka ? 0.133 : -0.133;
+      const paneller = [];
+      model[govdeBas + (arka ? 6 : 2)].ekler = paneller;
+      const panel = (x, w, y0, y1, renk) => {
+        if (!arka) onYuzEkle(paneller, x, z, w, alt + y0, alt + y1, renk);
+        else yuzEkle(paneller, [
+          nokta(x + w / 2, alt + y0, z), nokta(x + w / 2, alt + y1, z),
+          nokta(x - w / 2, alt + y1, z), nokta(x - w / 2, alt + y0, z),
+        ], renk);
+      };
+      panel(0, 0.565, 0.075, 0.097, '#b67c26');
+      for (const x of [-0.192, 0, 0.192]) {
+        panel(x, 0.119, 0.149, 0.232, '#345461');
+        panel(x, 0.097, 0.207, 0.227, '#76949a');
+      }
+      panel(-0.076, 0.009, 0.109, 0.248, '#9d6d2d');
+      panel(0.076, 0.009, 0.109, 0.248, '#9d6d2d');
+    }
+    for (const yon of [-1, 1]) {
+      const x = yon * 0.325;
+      const panel = (zc, w, y0, y1, renk) => {
+        const a = nokta(x, alt + y0, zc + w / 2 * yon);
+        const b = nokta(x, alt + y0, zc - w / 2 * yon);
+        const c = nokta(x, alt + y1, zc - w / 2 * yon);
+        const d = nokta(x, alt + y1, zc + w / 2 * yon);
+        yuzEkle(model, [a, b, c, d], renk);
+      };
+      panel(0, 0.165, 0.152, 0.244, '#365463');
+      panel(-0.064, 0.031, 0.092, 0.123, '#fff6ca');
+      panel(0.064, 0.031, 0.092, 0.123, '#fff6ca');
+    }
     return model;
   }
 
@@ -456,9 +593,9 @@ globalThis.estetikMotor = (() => {
     const model = [];
 
     // TV kulesi: ince beton gövde, metal seyir kabini, kırmızı-beyaz anten.
-    const kuleX = -1.02, kuleZ = 0.56;
-    kutuEkle(model, kuleX, kuleZ, 0.43, 0.39, -0.582, -0.5, '#ae9180', 0.07);
-    donelHacimEkle(model, kuleX, kuleZ, [[-0.5, 0.12], [-0.39, 0.1], [0.64, 0.045]], '#ded0bd');
+    const kuleX = -1.18, kuleZ = 0.237;
+    kutuEkle(model, kuleX, kuleZ, 0.43, 0.39, -0.582, -0.5, '#cbb49b', 0.07);
+    donelHacimEkle(model, kuleX, kuleZ, [[-0.5, 0.12], [-0.39, 0.1], [0.64, 0.045]], '#f4e7d0');
     donelHacimEkle(model, kuleX, kuleZ, [[0.51, 0.05], [0.56, 0.125], [0.63, 0.158], [0.7, 0.156], [0.77, 0.108], [0.8, 0.048]], '#b4bcb8');
     donelHacimEkle(model, kuleX, kuleZ, [[0.626, 0.161], [0.66, 0.164]], '#435a60');
     donelHacimEkle(model, kuleX, kuleZ, [[0.79, 0.029], [0.91, 0.016]], '#bc4d3e');
@@ -466,22 +603,22 @@ globalThis.estetikMotor = (() => {
     donelHacimEkle(model, kuleX, kuleZ, [[1.02, 0.011], [1.15, 0.008]], '#c95342');
 
     // Brandenburg Kapısı: Dor sütunları, kornişler ve çatı üzerindeki quadriga.
-    const kapiX = -0.13, kapiZ = 0.06;
-    kutuEkle(model, kapiX, kapiZ, 1.33, 0.54, -0.58, -0.535, '#a98d79', 0.025);
-    kutuEkle(model, kapiX, kapiZ, 1.29, 0.49, -0.535, -0.49, '#ccb298', 0.02);
+    const kapiX = -0.16, kapiZ = -0.09;
+    kutuEkle(model, kapiX, kapiZ, 1.33, 0.54, -0.58, -0.535, '#c4ab91', 0.025);
+    kutuEkle(model, kapiX, kapiZ, 1.29, 0.49, -0.535, -0.49, '#e3cbb0', 0.02);
     for (const z of [kapiZ - 0.135, kapiZ + 0.135]) {
       for (let i = 0; i < 6; i++) {
         const x = kapiX + (i - 2.5) * 0.215;
-        kutuEkle(model, x, z, 0.133, 0.135, -0.496, -0.458, '#cfb090', 0.012);
-        donelHacimEkle(model, x, z, [[-0.46, 0.056], [-0.09, 0.045]], '#f0d2ab');
-        kutuEkle(model, x, z, 0.132, 0.138, -0.1, -0.054, '#e2bd95', 0.01);
+        kutuEkle(model, x, z, 0.133, 0.135, -0.496, -0.458, '#e4c9a5', 0.012);
+        donelHacimEkle(model, x, z, [[-0.46, 0.056], [-0.09, 0.045]], '#fff0d5');
+        kutuEkle(model, x, z, 0.132, 0.138, -0.1, -0.054, '#ecd1ad', 0.01);
       }
     }
-    kutuEkle(model, kapiX, kapiZ, 1.3, 0.45, -0.06, 0.002, '#d6ae85', 0.02);
-    kutuEkle(model, kapiX, kapiZ, 1.27, 0.42, 0, 0.104, '#e2bc95', 0.02);
-    kutuEkle(model, kapiX, kapiZ, 1.38, 0.47, 0.104, 0.152, '#efd1a8', 0.025);
-    kutuEkle(model, kapiX, kapiZ, 0.65, 0.411, 0.152, 0.22, '#d2a783', 0.024);
-    kutuEkle(model, kapiX, kapiZ, 0.33, 0.23, 0.218, 0.251, '#aa856d', 0.019);
+    kutuEkle(model, kapiX, kapiZ, 1.3, 0.45, -0.06, 0.002, '#dcbfa1', 0.02);
+    kutuEkle(model, kapiX, kapiZ, 1.27, 0.42, 0, 0.104, '#efdbc0', 0.02);
+    kutuEkle(model, kapiX, kapiZ, 1.38, 0.47, 0.104, 0.152, '#fff0d5', 0.025);
+    kutuEkle(model, kapiX, kapiZ, 0.65, 0.411, 0.152, 0.22, '#e4c9ac', 0.024);
+    kutuEkle(model, kapiX, kapiZ, 0.33, 0.23, 0.218, 0.251, '#c5ac91', 0.019);
     for (let i = 0; i < 4; i++) {
       const x = kapiX + (i - 1.5) * 0.065;
       kutuEkle(model, x, kapiZ - 0.018, 0.044, 0.11, 0.25, 0.295, '#427165', 0.009);
@@ -490,9 +627,9 @@ globalThis.estetikMotor = (() => {
     kutuEkle(model, kapiX, kapiZ + 0.05, 0.057, 0.057, 0.256, 0.365, '#4b776c', 0.009);
 
     // Tuğla istasyon binası ve derin çatı pencereleri.
-    const binaX = 0.96, binaZ = 0.51;
+    const binaX = 0.865, binaZ = 0.135;
     kutuEkle(model, binaX, binaZ, 0.66, 0.57, -0.58, -0.49, '#ae8873', 0.035);
-    kutuEkle(model, binaX, binaZ, 0.61, 0.49, -0.49, 0.39, '#ba6858');
+    kutuEkle(model, binaX, binaZ, 0.61, 0.49, -0.49, 0.39, '#ead9bd');
     for (const y of [-0.39, -0.08, 0.21]) {
       for (const x of [binaX - 0.18, binaX, binaX + 0.18]) {
         onYuzEkle(model, x, binaZ - 0.247, 0.114, y - 0.013, y + 0.139, '#d99778');
@@ -500,80 +637,57 @@ globalThis.estetikMotor = (() => {
         onYuzEkle(model, x, binaZ - 0.25, 0.009, y + 0.006, y + 0.121, '#c0b29a');
       }
     }
-    catiEkle(model, binaX, binaZ, 0.71, 0.59, 0.389, 0.647, '#654e50');
-    kutuEkle(model, binaX + 0.15, binaZ + 0.13, 0.103, 0.113, 0.49, 0.712, '#945548');
+    catiEkle(model, binaX, binaZ, 0.71, 0.59, 0.389, 0.647, '#6c8c83');
+    kutuEkle(model, binaX + 0.15, binaZ + 0.13, 0.103, 0.113, 0.49, 0.712, '#be8f73');
 
-    // Rayın döküm traversleri ve sarı U-Bahn vagonu.
-    const rayZ = -0.63;
-    kutuEkle(model, 0.08, rayZ, 2.87, 0.44, -0.581, -0.548, '#a38b77', 0.04);
-    for (let i = 0; i < 14; i++) {
-      kutuEkle(model, i * 0.192 - 1.19, rayZ, 0.048, 0.373, -0.55, -0.528, '#795c52');
-    }
-    for (const z of [rayZ - 0.126, rayZ + 0.126]) {
-      kutuEkle(model, 0.08, z, 2.84, 0.025, -0.534, -0.506, '#6a6f6b');
-    }
-    const trenX = 0.42;
-    kutuEkle(model, trenX, rayZ, 1.26, 0.297, -0.507, -0.405, '#52483f', 0.038);
-    const govdeBas = model.length;
-    kutuEkle(model, trenX, rayZ, 1.39, 0.343, -0.436, -0.115, '#e9b74d', 0.054);
-    const onDuvar = model[govdeBas + 2];
-    const arkaDuvar = model[govdeBas + 6];
-    kutuEkle(model, trenX, rayZ, 1.29, 0.335, -0.117, -0.062, '#ebcb87', 0.052);
-    for (const arka of [false, true]) {
-      const z = rayZ + (arka ? 0.172 : -0.172);
-      const paneller = [];
-      const duvar = arka ? arkaDuvar : onDuvar;
-      duvar.ekler = paneller;
-      const pencere = (x, w, y0, y1, renk) => {
-        if (!arka) onYuzEkle(paneller, x, z, w, y0, y1, renk);
-        else yuzEkle(paneller, [
-          nokta(x + w / 2, y0, z), nokta(x + w / 2, y1, z),
-          nokta(x - w / 2, y1, z), nokta(x - w / 2, y0, z),
-        ], renk);
-      };
-      pencere(trenX, 1.24, -0.375, -0.356, '#be8540');
-      for (let i = 0; i < 5; i++) {
-        const x = trenX + (i - 2) * 0.213;
-        pencere(x, i === 2 ? 0.112 : 0.163, -0.297, -0.158, '#3b535a');
-        pencere(x, i === 2 ? 0.084 : 0.134, -0.2, -0.171, '#668187');
-      }
-      pencere(trenX - 0.075, 0.009, -0.433, -0.123, '#ac7535');
-      pencere(trenX + 0.075, 0.009, -0.433, -0.123, '#ac7535');
-    }
-    const burun = trenX + 0.697;
-    yuzEkle(model, [nokta(burun, -0.312, rayZ + 0.103), nokta(burun, -0.312, rayZ - 0.103),
-      nokta(burun, -0.161, rayZ - 0.103), nokta(burun, -0.161, rayZ + 0.103)], '#3e6067');
-    for (const z of [rayZ + 0.092, rayZ - 0.092]) {
-      kutuEkle(model, burun, z, 0.025, 0.036, -0.394, -0.358, '#fff0ab');
-    }
-
-    // Meydanın küçük ağaçları, binaların ölçeğini verir.
+    // Spree kıyısı, bostan ve küçük istasyonların yükseltilmiş peronları.
+    kutuEkle(model, 1.63, 0.105, 0.5, 1.02, -0.581, -0.566, '#a5c5bd', 0.15);
+    kutuEkle(model, 1.62, 0.35, 0.16, 0.014, -0.568, -0.564, '#d4dfcf');
+    kutuEkle(model, 1.73, -0.14, 0.14, 0.014, -0.568, -0.564, '#d4dfcf');
+    kutuEkle(model, 1.6, 0.04, 0.586, 0.152, -0.57, -0.505, '#f4e9d5', 0.024);
+    kutuEkle(model, -0.55, 0.47, 0.485, 0.21, -0.582, -0.561, '#c2d0b2', 0.032);
     for (const [x, z, ust, renk] of [
-      [-1.4, 0.01, -0.17, '#798b64'],
-      [-0.67, 0.87, -0.12, '#597f6b'],
-      [0.36, 0.78, -0.19, '#798b64'],
-      [1.39, 0.02, -0.16, '#597f6b'],
-    ]) {
-      donelHacimEkle(model, x, z, [[-0.578, 0.028], [ust - 0.14, 0.017]], '#98735a');
-      donelHacimEkle(model, x, z, [[ust - 0.22, 0.038], [ust - 0.16, 0.103], [ust - 0.08, 0.098], [ust, 0.029]], renk);
-    }
+      [-2.09, 0.32, -0.185, '#557b69'], [-1.49, 0.44, -0.229, '#6d9985'],
+      [-1.68, -0.23, -0.244, '#417e73'], [-1.43, 0.41, -0.17, '#659381'],
+      [-0.75, 0.46, -0.24, '#579079'], [-0.46, 0.47, -0.24, '#4d7b6a'],
+      [0.38, 0.31, -0.22, '#649887'], [0.53, 0.39, -0.24, '#3d7b71'],
+      [2.09, 0.36, -0.19, '#517c66'], [2.06, -0.44, -0.23, '#6d9d86'],
+      [1.46, -0.9, -0.26, '#4c846d'], [-1.71, -0.91, -0.23, '#689482'],
+      [-1.5, -1.07, -0.25, '#4a826e'], [1.52, 0.9, -0.21, '#437b71'],
+    ]) atlasAgaciEkle(model, x, z, ust, renk);
+    metroParkuruEkle(model);
+    metroPeronuEkle(model, -0.82, -1.036, 0.74, '#658b83');
+    metroPeronuEkle(model, 0.18, 1.025, 1.03, '#4d8278');
 
-    // Lacivert U tabelası ve durak platformu.
-    kutuEkle(model, -1.03, -0.41, 0.37, 0.42, -0.58, -0.544, '#c7ad95', 0.035);
-    kutuEkle(model, -1.03, -0.41, 0.027, 0.027, -0.544, 0.096, '#536775');
-    kutuEkle(model, -1.03, -0.41, 0.265, 0.064, 0.071, 0.316, '#345a88', 0.015);
+    // U tabelasının baskısı ön yüzde kalır ve diğer parçalarla birlikte örtülür.
+    kutuEkle(model, -1.26, -0.41, 0.031, 0.031, -0.581, 0.054, '#567371');
+    const tabela = model.length + 2;
+    kutuEkle(model, -1.26, -0.41, 0.237, 0.057, 0.028, 0.25, '#326c70', 0.013);
+    const isaret = [
+      [-0.064, 0.205], [-0.04, 0.205], [-0.04, 0.115], [-0.028, 0.099],
+      [0.028, 0.099], [0.04, 0.115], [0.04, 0.205], [0.064, 0.205],
+      [0.064, 0.11], [0.044, 0.077], [0.022, 0.068], [-0.022, 0.068],
+      [-0.044, 0.077], [-0.064, 0.11],
+    ];
+    model[tabela].ekler = [];
+    yuzEkle(model[tabela].ekler, isaret.map(([x, y]) => nokta(x - 1.26, y, -0.439)), '#fff7e5');
     return model;
   }
 
   const VITRIN_MODEL = vitrinModeli();
+  const VITRIN_TREN = metroVagonu();
   const HARITA_KAIDE = kaideModeli();
+  const VITRIN_KAIDE = [];
+  kutuEkle(VITRIN_KAIDE, 0, 0, 4.5, 2.6, -0.835, -0.753, '#b7a48d', 0.18);
+  kutuEkle(VITRIN_KAIDE, 0, 0, 4.55, 2.65, -0.754, -0.664, '#dbccb5', 0.18);
+  kutuEkle(VITRIN_KAIDE, 0, 0, 4.59, 2.68, -0.665, -0.58, '#fcf2df', 0.18);
   const VITRIN_KADRAJ = (() => {
     const cam = {
       cy: Math.cos(VITRIN_YAW), sy: Math.sin(VITRIN_YAW),
       cp: Math.cos(VITRIN_PITCH), sp: Math.sin(VITRIN_PITCH),
       mesafe: 7, odak: 1, cx: 0, cyEkr: 0,
     };
-    const noktalar = [...HARITA_KAIDE, ...VITRIN_MODEL].flatMap(yuz => yuz.kose.map(p => nokta3dCevir(p, cam)));
+    const noktalar = [...VITRIN_KAIDE, ...VITRIN_MODEL].flatMap(yuz => yuz.kose.map(p => nokta3dCevir(p, cam)));
     const x = noktalar.map(p => p.sx), y = noktalar.map(p => p.sy);
     const sol = Math.min(...x), sag = Math.max(...x);
     const ust = Math.min(...y), alt = Math.max(...y);
@@ -587,20 +701,38 @@ globalThis.estetikMotor = (() => {
     if (kapali) ctx.closePath();
   }
 
-  function maketCiz(ctx, model, cam) {
+  function maketIzdusumu(model, cam, konum) {
     const yuzler = [];
+    const ca = konum ? Math.cos(konum.aci) : 1;
+    const sa = konum ? Math.sin(konum.aci) : 0;
+    const cevir = p => {
+      if (!konum) return nokta3dCevir(p, cam);
+      return nokta3dCevir(nokta(
+        konum.x + p.x * ca - p.z * sa,
+        p.y,
+        konum.z + p.x * sa + p.z * ca,
+      ), cam);
+    };
     for (const yuz of model) {
-      const kose = yuz.kose.map(p => nokta3dCevir(p, cam));
+      const kose = yuz.kose.map(cevir);
       let alan = 0, z2 = 0;
       for (let i = 0; i < kose.length; i++) {
         const a = kose[i], b = kose[(i + 1) % kose.length];
         alan += a.sx * b.sy - a.sy * b.sx;
         z2 += a.z2;
       }
-      if (alan > 0.05) yuzler.push({ kose, renk: yuz.renk, ekler: yuz.ekler, z2: z2 / kose.length });
+      if (alan > 0.05) {
+        const ekler = yuz.ekler?.map(ek => ({ renk: ek.renk, kose: ek.kose.map(cevir) }));
+        yuzler.push({ kose, renk: yuz.renk, ekler, z2: z2 / kose.length });
+      }
     }
-    yuzler.sort((a, b) => b.z2 - a.z2);
-    ctx.lineWidth = 0.6;
+    return yuzler;
+  }
+
+  const derinligeGore = (a, b) => b.z2 - a.z2;
+
+  function maketCiz(ctx, yuzler) {
+    ctx.lineWidth = 0.55;
     ctx.lineJoin = 'round';
     for (const yuz of yuzler) {
       yolCiz(ctx, yuz.kose, true);
@@ -608,26 +740,23 @@ globalThis.estetikMotor = (() => {
       ctx.strokeStyle = yuz.renk;
       ctx.fill();
       ctx.stroke();
-      for (const ek of yuz.ekler || []) {
-        yolCiz(ctx, ek.kose.map(p => nokta3dCevir(p, cam)), true);
-        ctx.fillStyle = ek.renk;
-        ctx.fill();
+      if (yuz.ekler) {
+        for (const ek of yuz.ekler) {
+          yolCiz(ctx, ek.kose, true);
+          ctx.fillStyle = ek.renk;
+          ctx.fill();
+        }
       }
     }
   }
 
-  function vitrinTabelaCiz(ctx, cam) {
-    const sol = nokta3dCevir(nokta(-1.141, 0.294, -0.443), cam);
-    const sag = nokta3dCevir(nokta(-0.919, 0.294, -0.443), cam);
-    const alt = nokta3dCevir(nokta(-1.141, 0.089, -0.443), cam);
-    if ((sag.sx - sol.sx) * (alt.sy - sol.sy) - (sag.sy - sol.sy) * (alt.sx - sol.sx) < 0) return;
-    ctx.save();
-    ctx.transform((sag.sx - sol.sx) / 24, (sag.sy - sol.sy) / 24, (alt.sx - sol.sx) / 24, (alt.sy - sol.sy) / 24, sol.sx, sol.sy);
-    ctx.fillStyle = '#fff4da';
-    ctx.textAlign = 'center';
-    ctx.font = '800 23px sans-serif';
-    ctx.fillText('U', 12, 20);
-    ctx.restore();
+  function vitrinIzdusumu(cam, anahtar, onbellek) {
+    if (onbellek.anahtar !== anahtar) {
+      onbellek.anahtar = anahtar;
+      onbellek.kaide = maketIzdusumu(VITRIN_KAIDE, cam).sort(derinligeGore);
+      onbellek.model = maketIzdusumu(VITRIN_MODEL, cam).sort(derinligeGore);
+    }
+    return onbellek;
   }
 
   function semtModeli(veriler) {
@@ -717,14 +846,34 @@ globalThis.estetikMotor = (() => {
     ctx.fillText(yazi, p.sx, y);
   }
 
-  function sahne3dCiz(ctx, { w, h, veriler, model, yaw, pitch, zoom, mod, seciliId, hoverId }) {
+  function haritaKlavuzuCiz(ctx, cam) {
+    ctx.strokeStyle = 'rgba(113,105,84,.14)';
+    ctx.lineWidth = 0.65;
+    for (let x = -1.48; x <= 1.5; x += 0.247) {
+      yolCiz(ctx, [nokta(x, -0.577, -1.11), nokta(x, -0.577, 1.11)].map(p => nokta3dCevir(p, cam)));
+      ctx.stroke();
+    }
+    for (let z = -1.1; z <= 1.12; z += 0.244) {
+      yolCiz(ctx, [nokta(-1.48, -0.577, z), nokta(1.48, -0.577, z)].map(p => nokta3dCevir(p, cam)));
+      ctx.stroke();
+    }
+  }
+
+  function sahne3dCiz(ctx, { w, h, veriler, model, yaw, pitch, zoom, mod, seciliId, hoverId, mesafe, onbellek }) {
     const vitrin = mod === 'vitrin';
     const cam = sahneKamerasi(w, h, yaw, pitch, zoom, mod);
     kagitZeminCiz(ctx, w, h, cam);
-    // Kamera kaidenin üstünde kalır. Maket parçalarını kaidenin üzerine çiz.
-    maketCiz(ctx, HARITA_KAIDE, cam);
-    if (model) maketCiz(ctx, model, cam);
-    if (vitrin) vitrinTabelaCiz(ctx, cam);
+    // Kaidenin ve mimarinin izdüşümü yalnızca kamera hareket ettiğinde değişir.
+    if (vitrin) {
+      const statik = vitrinIzdusumu(cam, `${w}/${h}/${yaw}/${pitch}`, onbellek);
+      const vagonlar = [mesafe, mesafe - 0.677].flatMap(t => maketIzdusumu(VITRIN_TREN, cam, metroKonumu(t)));
+      maketCiz(ctx, statik.kaide);
+      maketCiz(ctx, [...statik.model, ...vagonlar].sort(derinligeGore));
+    } else {
+      maketCiz(ctx, maketIzdusumu(HARITA_KAIDE, cam).sort(derinligeGore));
+      haritaKlavuzuCiz(ctx, cam);
+      if (model) maketCiz(ctx, maketIzdusumu(model, cam).sort(derinligeGore));
+    }
 
     const projeksiyon = haritaProjeksiyon(veriler, { yaw, pitch, zoom, genislik: w, yukseklik: h, mod });
     const sira = new Map(projeksiyon.map(p => [p.id, p]));
@@ -767,16 +916,19 @@ globalThis.estetikMotor = (() => {
   function hero3dHtml({ olgun = 0, gorulen = 0, toplam = 0 } = {}) {
     return `<div class="hero-3d-kart" id="hero-3d-kart">
       <div class="hero-3d-ust">
-        <h2 class="sahne-baslik">Berlin maketi</h2>
+        <h2 class="sahne-baslik">Berlin metro hattı</h2>
       </div>
       <div class="hero-3d-sahne">
-        <canvas class="hero-3d-tuval" id="hero-3d-tuval" aria-label="Brandenburg Kapısı, TV kulesi ve metro vagonu ile Berlin maketi"></canvas>
+        <canvas class="hero-3d-tuval" id="hero-3d-tuval" aria-label="Berlin metro maketi. Sarı tren, kemerli viyadük ve dört öğrenme durağı."></canvas>
         <div class="harita-etiket" id="hero-3d-etiket" hidden></div>
         <span class="harita-ipucu">Döndürmek için sürükle</span>
       </div>
       <div class="hero-3d-alt">
         <span class="small muted">${gorulen}/${toplam} ünite · ${olgun} olgun</span>
-        <button type="button" class="btn small primary-soft" id="hero-3d-ac">Haritayı aç</button>
+        <div class="hero-3d-islem">
+          <button type="button" class="btn small" id="hero-3d-hareket" aria-controls="hero-3d-tuval" aria-pressed="false" hidden>Oynat</button>
+          <button type="button" class="btn small primary-soft" id="hero-3d-ac">Haritayı aç</button>
+        </div>
       </div>
     </div>`;
   }
@@ -809,6 +961,7 @@ globalThis.estetikMotor = (() => {
   }
 
   let aktifHeroTemizle = null;
+  let heroHareketTercihi = null;
   function hero3dTemizle() {
     if (typeof aktifHeroTemizle === 'function') {
       try { aktifHeroTemizle(); } catch {}
@@ -824,7 +977,7 @@ globalThis.estetikMotor = (() => {
     const unitelerVerisi = haritaVerisiHazirla(uniteler, secenek.durumMap, secenek.pasifList, secenek.simdi || Date.now(), 'tumu');
     const veriler = HAT_SEVIYELERI.slice(0, 4).flatMap((seviye, i) => {
       const bas = unitelerVerisi.find(d => d.seviye === seviye);
-      return bas ? [{ ...bas, vitrin: nokta((i - 1.5) * 0.62, DURAK_Y, -1.03) }] : [];
+      return bas ? [{ ...bas, vitrin: nokta((i - 1.5) * 0.69 + 0.265, DURAK_Y, -1.17) }] : [];
     });
     let yaw = VITRIN_YAW;
     let pitch = VITRIN_PITCH;
@@ -834,19 +987,79 @@ globalThis.estetikMotor = (() => {
     let hoverId = null;
     let sonProjeksiyon = [];
     const etiketEl = kapsayici.querySelector?.('#hero-3d-etiket');
+    const hareketBtn = kapsayici.querySelector?.('#hero-3d-hareket');
+    const ctx = tuval.getContext?.('2d');
+    const onbellek = {};
+    const tercih = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+    let oynuyor = !tercih?.matches && heroHareketTercihi !== false;
+    let gorunuyor = !globalThis.IntersectionObserver;
+    let mesafe = METRO_BASLANGIC;
+    let oncekiKare = null;
+    let rafId = null;
 
     const ciz = () => {
-      const ctx = tuval.getContext?.('2d');
       if (!ctx) return;
       const { w, h, dpr } = tuvalOlculeri(tuval, 360, 250);
       ctx.save();
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, w, h);
       sonProjeksiyon = sahne3dCiz(ctx, {
-        w, h, veriler, model: VITRIN_MODEL, yaw, pitch, zoom: 1, mod: 'vitrin', hoverId,
+        w, h, veriler, yaw, pitch, zoom: 1, mod: 'vitrin', hoverId, mesafe, onbellek,
       });
       ctx.restore();
     };
+
+    const kareDurdur = () => {
+      if (rafId !== null) globalThis.cancelAnimationFrame?.(rafId);
+      rafId = null;
+      oncekiKare = null;
+    };
+
+    const oynatmaUygula = () => {
+      const cizilebilir = ctx && oynuyor && gorunuyor && aktifPointer === null && !globalThis.document?.hidden;
+      if (!cizilebilir) kareDurdur();
+      else if (rafId === null && globalThis.requestAnimationFrame) rafId = globalThis.requestAnimationFrame(kare);
+    };
+
+    const kare = zaman => {
+      rafId = null;
+      if (oncekiKare !== null) {
+        const gecen = Math.min(50, zaman - oncekiKare);
+        mesafe = (mesafe + gecen * METRO_HIZ) % METRO_TUR;
+        ciz();
+      }
+      oncekiKare = zaman;
+      oynatmaUygula();
+    };
+
+    const dugmeGuncelle = () => {
+      if (!hareketBtn) return;
+      hareketBtn.hidden = !ctx || !globalThis.requestAnimationFrame;
+      hareketBtn.textContent = oynuyor ? 'Duraklat' : 'Oynat';
+      hareketBtn.setAttribute('aria-pressed', String(oynuyor));
+    };
+    const hareketSec = () => {
+      oynuyor = !oynuyor;
+      heroHareketTercihi = oynuyor;
+      dugmeGuncelle();
+      oynatmaUygula();
+    };
+    const tercihDegisti = olay => {
+      if (!olay.matches) return;
+      oynuyor = false;
+      heroHareketTercihi = null;
+      dugmeGuncelle();
+      oynatmaUygula();
+    };
+    const gorunurluk = ctx && globalThis.IntersectionObserver ? new IntersectionObserver(([gozlem]) => {
+      gorunuyor = gozlem.isIntersecting;
+      oynatmaUygula();
+    }) : null;
+    gorunurluk?.observe(tuval);
+    globalThis.document?.addEventListener?.('visibilitychange', oynatmaUygula);
+    tercih?.addEventListener?.('change', tercihDegisti);
+    hareketBtn?.addEventListener?.('click', hareketSec);
+    dugmeGuncelle();
 
     const noktaAl = (e) => {
       const r = tuval.getBoundingClientRect();
@@ -855,6 +1068,7 @@ globalThis.estetikMotor = (() => {
     const onDown = (e) => {
       if (aktifPointer !== null || e.button !== 0) return;
       aktifPointer = e.pointerId;
+      oynatmaUygula();
       suruklemeMesafe = 0;
       sonX = e.clientX;
       sonY = e.clientY;
@@ -892,6 +1106,7 @@ globalThis.estetikMotor = (() => {
     const onUp = (e) => {
       if (aktifPointer !== e.pointerId) return;
       aktifPointer = null;
+      oynatmaUygula();
       if (e.type === 'pointerup' && suruklemeMesafe < 7) {
         const { x, y } = noktaAl(e);
         const hit = haritaDugumBul(sonProjeksiyon, x, y);
@@ -917,9 +1132,15 @@ globalThis.estetikMotor = (() => {
     acBtn?.addEventListener?.('click', onAc);
 
     ciz();
+    oynatmaUygula();
     const izlemeBitir = gorunumIzle(tuval, ciz);
 
     const temizle = () => {
+      kareDurdur();
+      gorunurluk?.disconnect();
+      globalThis.document?.removeEventListener?.('visibilitychange', oynatmaUygula);
+      tercih?.removeEventListener?.('change', tercihDegisti);
+      hareketBtn?.removeEventListener?.('click', hareketSec);
       izlemeBitir();
       tuval.removeEventListener?.('pointerleave', onLeave);
       tuval.removeEventListener?.('pointerdown', onDown);
@@ -1052,15 +1273,31 @@ globalThis.estetikMotor = (() => {
     };
 
     let oncekiKare = 0;
-    const dongu = (zaman) => {
-      if (!otoDonus) return;
-      if (aktifPointer === null && !hoverId && !globalThis.document?.hidden && oncekiKare) {
+    let gorunuyor = !globalThis.IntersectionObserver;
+    const donusuUygula = () => {
+      if (otoDonus && gorunuyor && !globalThis.document?.hidden) {
+        if (!rafId) rafId = globalThis.requestAnimationFrame?.(dongu) || 0;
+      } else {
+        if (rafId) globalThis.cancelAnimationFrame?.(rafId);
+        rafId = 0;
+        oncekiKare = 0;
+      }
+    };
+    const dongu = zaman => {
+      rafId = 0;
+      if (aktifPointer === null && !hoverId && oncekiKare) {
         yaw += Math.min(50, zaman - oncekiKare) * 0.00018;
         ciz();
       }
       oncekiKare = zaman;
-      rafId = globalThis.requestAnimationFrame?.(dongu) || 0;
+      donusuUygula();
     };
+    const gorunurluk = globalThis.IntersectionObserver ? new IntersectionObserver(([gozlem]) => {
+      gorunuyor = gozlem.isIntersecting;
+      donusuUygula();
+    }) : null;
+    gorunurluk?.observe(tuval);
+    dinle(globalThis.document, 'visibilitychange', donusuUygula);
 
     const noktaAl = (e) => {
       const r = tuval.getBoundingClientRect();
@@ -1161,9 +1398,7 @@ globalThis.estetikMotor = (() => {
       otoDonus = !otoDonus;
       otoBtn.textContent = otoDonus ? 'Dönüş: Açık' : 'Dönüş: Kapalı';
       otoBtn.setAttribute('aria-pressed', String(otoDonus));
-      oncekiKare = 0;
-      if (otoDonus) rafId = globalThis.requestAnimationFrame?.(dongu) || 0;
-      else if (rafId) globalThis.cancelAnimationFrame?.(rafId);
+      donusuUygula();
     });
     dinle(kutu.querySelector?.('#harita-yakin'), 'click', () => zoomla(0.18));
     dinle(kutu.querySelector?.('#harita-uzak'), 'click', () => zoomla(-0.18));
@@ -1189,7 +1424,8 @@ globalThis.estetikMotor = (() => {
 
     const temizle = () => {
       otoDonus = false;
-      if (rafId) globalThis.cancelAnimationFrame?.(rafId);
+      donusuUygula();
+      gorunurluk?.disconnect();
       dinleyici?.abort();
       izlemeBitir();
     };

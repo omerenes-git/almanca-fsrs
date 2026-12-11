@@ -1,6 +1,6 @@
 // Otomatik üretildi — Almanca FSRS PWA Service Worker
 const CACHE_PREFIX = "almanca-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "31365a0e978e";
+const CACHE_NAME = CACHE_PREFIX + "7a6f8f6f16c0";
 const SES_CACHE = "almanca-ses-v1";
 const MEDYA_CACHE = "almanca-medya-v1";
 const SES_PREFIXES = [
@@ -8,7 +8,7 @@ const SES_PREFIXES = [
   "https://cdn.jsdelivr.net/npm/@diffusionstudio/",
   "https://huggingface.co/diffusionstudio/piper-voices/resolve/main/de/de_DE/",
 ];
-const ASSETS = ["./", "./index.html", "./icerik.json", "./ses.js", "./estetik.js", "./animasyon.js", "./alt-konular.json", "./baglam.json", "./sozluk.js", "./calisma.js", "./okuma.js", "./yazma.js", "./studyo.js", "./ilerleme.js", "./senkron.js", "./manifest.webmanifest", "./bricolage-grotesque.woff2", "./bricolage-OFL.txt", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+const ASSETS = ["./", "./index.html", "./icerik.json", "./ses.js", "./estetik.js", "./animasyon.js", "./alt-konular.json", "./baglam.json", "./sozluk.js", "./calisma.js", "./okuma.js", "./yazma.js", "./studyo.js", "./ilerleme.js", "./senkron.js", "./manifest.webmanifest", "./bricolage-grotesque.woff2", "./bricolage-OFL.txt", "./dm-serif-display.woff2", "./dm-serif-OFL.txt", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 async function medyaYaniti(req, url) {
   const tamIstek = new Request(url.origin + url.pathname);
