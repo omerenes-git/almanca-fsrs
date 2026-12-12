@@ -16,9 +16,10 @@ const ilerlemeEkran = (() => {
   const KART_AD = { yeni: 'Yeni', ogren: 'Öğreniliyor', genc: 'Genç', olgun: 'Olgun' };
   const GUN_KISA = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
 
+  // Tek kaynak: gece.js geceMotor.seviye (yüklenme sırası: gece.js, ilerleme.js'ten önce). Kişisel dosyalar (Hatalarım) → null.
   function seviye(no) {
-    if (!(no >= 1)) return null;          // kişisel dosyalar (Hatalarım)
-    return no <= 12 ? 'A1' : no <= 24 ? 'A2' : no <= 36 ? 'B1' : 'B2';
+    const s = globalThis.geceMotor.seviye(no);
+    return s === 'Kişisel' ? null : s;
   }
 
   function uniteOlc(u) {
@@ -45,12 +46,13 @@ const ilerlemeEkran = (() => {
   }
 
   const yuzde = (a, b) => b ? '%' + sayi.format(100 * a / b) : '—';
-  const genislik = (a, b) => (b ? 100 * a / b : 0).toFixed(1) + '%';
+  // Çubuk katmanı ölçeği: oran [0,1] aralığına sıkıştırılır, toplam 0 ise 0; en çok 3 ondalık.
+  const olcek = (a, b) => `scaleX(${b > 0 ? Number(Math.min(1, Math.max(0, a / b)).toFixed(3)) : 0})`;
 
   function cubuk(t, etiket) {
     return `<div class="prog" role="progressbar" aria-label="${esc(etiket)}" aria-valuemin="0" aria-valuemax="${t.kart || 1}" aria-valuenow="${t.goruldu}">
-      <i style="width:${genislik(t.olgun, t.kart)};background:var(--ok)"></i>
-      <i style="width:${genislik(t.goruldu - t.olgun, t.kart)};background:var(--acc);opacity:.55"></i>
+      <i style="transform:${olcek(t.goruldu, t.kart)};background:var(--acc);opacity:.55"></i>
+      <i style="transform:${olcek(t.olgun, t.kart)};background:var(--ok)"></i>
     </div>`;
   }
 
@@ -281,6 +283,29 @@ const ilerlemeEkran = (() => {
     </details>`;
   }
 
+  // Gaslicht sahnesinin altındaki tek bulgu: en çok titreyen ünite (eşitlikte düşük numara).
+  // Pasif üniteler ve numarasız Kişisel dosyalar (Hatalarım) bulguya girmez.
+  function gaslichtBulgu(veri) {
+    let en = null;
+    for (const b of (veri && veri.binalar) || []) {
+      if (!(b.no >= 1) || b.pasif || !(b.say && b.say.titrek > 0)) continue;
+      if (!en || b.say.titrek > en.say.titrek || (b.say.titrek === en.say.titrek && b.no < en.no)) en = b;
+    }
+    return en ? `En çok titreyen: Ünite ${en.no}, ${en.say.titrek} pencere` : 'Hiçbir pencerenin ışığı zayıflamadı';
+  }
+
+  function gaslichtDokum(bina) {
+    const ad = bina.no >= 1 ? `Ünite ${bina.no}` : (bina.id === 'hatalarim' ? 'Hatalarım' : String(bina.id));
+    const s = bina.say || {};
+    return `<div class="ilr-gl-dokum-ust"><b>${esc(ad)}${bina.pasif ? ' (kapalı)' : ''}</b>
+      <button class="btn small" type="button" id="gaslicht-dokum-kapat">Kapat</button></div>
+      <dl class="ilr-gl-say">
+        <div><dt>Işıkta</dt><dd><b>${s.isik | 0}</b></dd></div>
+        <div><dt>Titrek</dt><dd><b>${s.titrek | 0}</b></dd></div>
+        <div><dt>Karanlık</dt><dd><b>${s.karanlik | 0}</b></dd></div>
+      </dl>`;
+  }
+
   function stilleriYukle() {
     if (document.getElementById('ilerleme-stilleri')) return;
     const stil = document.createElement('style');
@@ -292,13 +317,24 @@ const ilerlemeEkran = (() => {
       .ilr-ozet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:10px;margin:14px 0}
       .ilr-ozet div{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius);padding:11px 13px}
       .ilr-ozet b{display:block;font-size:1.45em;font-variant-numeric:tabular-nums;line-height:1.2}
+      .ilr-gl-bulgu{margin:10px 0 0;font-weight:600}
+      .ilr-gl-dokum{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel-2)}
+      .ilr-gl-dokum[hidden]{display:none}
+      .ilr-gl-dokum:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+      .ilr-gl-dokum-ust{display:flex;justify-content:space-between;align-items:center;gap:10px}
+      .ilr-gl-dokum .btn{min-height:44px;min-width:44px}
+      .ilr-gl-say{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 0}
+      .ilr-gl-say div{padding:8px 10px;border:1px solid var(--line);border-radius:var(--radius-sm)}
+      .ilr-gl-say dt{font-size:.85rem;color:var(--muted)}
+      .ilr-gl-say dd{margin:0;font-variant-numeric:tabular-nums}
+      .ilr-gl-say b{font-size:1.3em}
       .ilr-seviye-izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:12px;margin-top:8px}
       .ilr-seviye-kart{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;display:grid;gap:8px;box-shadow:var(--shadow-sm)}
       .ilr-seviye-baslik{display:flex;justify-content:space-between;align-items:baseline}
       .ilr-seviye-baslik b{font-size:1.25em}
-      .ilr-seviye-yuzde{font-weight:700;font-size:1.15em;color:var(--acc);font-variant-numeric:tabular-nums}
+      .ilr-seviye-yuzde{font-weight:600;font-size:1.15em;color:var(--acc);font-variant-numeric:tabular-nums}
       .ilr-grup>summary{cursor:pointer;padding:10px 6px;margin:0 -6px;font-weight:600;border-radius:var(--radius-sm);transition:background-color .14s}
-      .ilr-grup>summary:hover,.ilr-unite summary:hover{background:var(--panel-2)}
+      @media (hover: hover) and (pointer: fine){.ilr-grup>summary:hover,.ilr-unite summary:hover{background:var(--panel-2)}}
       .ilr-grup>summary:focus-visible,.ilr-unite summary:focus-visible,.ilr-secim select:focus-visible,.ilr-secim input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
       .ilr-unite{border-top:1px solid var(--line)}
       .ilr-unite summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:10px 6px;margin:0 -6px;border-radius:var(--radius-sm);list-style-position:inside;transition:background-color .14s}
@@ -327,7 +363,7 @@ const ilerlemeEkran = (() => {
       .ilr-akt-etiket{margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
       .ilr-donut-kapsam{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:center;margin:10px 0 16px}
       .ilr-donut{width:130px;height:130px;display:block}
-      .ilr-donut-ana{font-size:18px;font-weight:700;fill:var(--ink);font-variant-numeric:tabular-nums}
+      .ilr-donut-ana{font-size:18px;font-weight:600;fill:var(--ink);font-variant-numeric:tabular-nums}
       .ilr-donut-alt{font-size:11px;fill:var(--muted)}
       .ilr-donut-liste{display:grid;gap:6px}
       .ilr-donut-satir{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-variant-numeric:tabular-nums}
@@ -444,6 +480,21 @@ const ilerlemeEkran = (() => {
       </details>`;
     }).join('');
 
+    if (!D.kayitlar.length) {
+      // Hiç tekrar kaydı yok: boş "—" göstergeleri yerine davet.
+      $('#app').innerHTML = `<div id="ilerleme-sayfasi"><section class="panel ilr-bos">
+        <h1>Konu ilerlemesi ve İstatistikler</h1>
+        <p>İlk oturumundan sonra burada ilerlemeni, doğruluk oranını ve takıldığın konuları göreceksin.</p>
+        <div class="row"><button class="btn primary big" id="basla-ilerleme" type="button">İlk oturumu başlat</button></div>
+      </section></div>`;
+      $('#basla-ilerleme')?.addEventListener('click', () => oturumBaslat(true));
+      return;
+    }
+    const gece = globalThis.geceMotor;
+    const glVeri = gece?.gaslichtVerisi?.({ uniteler: D.uniteler, durum: D.durum, pasif: D.ayar.pasif, simdi: Date.now(), bugunBas: gunBasi(bugun()) });
+    const gaslichtBolumu = glVeri ? `${gece.gaslichtHtml({ toplam: glVeri.toplam })}
+      <p class="ilr-gl-bulgu" id="gaslicht-bulgu">${esc(gaslichtBulgu(glVeri))}</p>
+      <div class="ilr-gl-dokum" id="gaslicht-dokum" tabindex="-1" hidden></div>` : '';
     $('#app').innerHTML = `<div id="ilerleme-sayfasi">
       <section class="panel">
         <h1>Konu ilerlemesi ve İstatistikler</h1>
@@ -459,6 +510,7 @@ const ilerlemeEkran = (() => {
         <div class="legend"><span><i class="dot" style="background:var(--ok)"></i>Olgun</span><span><i class="dot" style="background:var(--acc);opacity:.55"></i>Görüldü</span><span><i class="dot" style="background:var(--chip)"></i>Görülmedi</span></div>
         <p class="small muted">Bir ünitenin bütün kartlarını en az bir kez gördüğünde ünite <b>Tamamlandı</b> olur. Kartlarının en az %80'i olgunlaştığında (tekrar aralığı 3 haftayı geçtiğinde) <b>Pekişti</b> olur.</p>
       </section>
+      ${gaslichtBolumu}
       ${aktiviteHtml}
       ${dagilimHtml}
       <section class="panel"><h2>Seviyeler</h2>${seviyeHtml}</section>
@@ -499,7 +551,7 @@ const ilerlemeEkran = (() => {
       </section>` : ''}
       ${kal ? `<section class="panel">
         <div class="row spread" style="margin-bottom:6px"><h2 style="margin:0">FSRS-6 Kalibrasyon Durumu</h2><span class="chip">${kal.toplamTekrar} / 1.000 tekrar</span></div>
-        <div class="prog" style="margin:8px 0"><i style="width:${Math.min(100, Math.round(100 * kal.toplamTekrar / 1000))}%;background:${kal.hazir ? 'var(--ok)' : 'var(--acc)'}"></i></div>
+        <div class="prog" style="margin:8px 0"><i style="transform:${olcek(kal.toplamTekrar, 1000)};background:${kal.hazir ? 'var(--ok)' : 'var(--acc)'}"></i></div>
         <p class="small muted">${esc(kal.yorum)}</p>
         <div class="row"><button class="btn small" type="button" data-ilr-studyo="dna">Kalibrasyon ve Koç Detayı</button></div>
       </section>` : ''}
@@ -520,6 +572,24 @@ const ilerlemeEkran = (() => {
     ayarla('ilr-hedef', 'ilerlemeHedefi', x => SEVIYELER.includes(x) ? x : 'B2');
     ayarla('ilr-gunluk', 'tahminYeniGunluk', x => ayarSayi(Number(x), 1, 500, undefined));
     ayarla('ilr-hafta', 'calismaGunleri', x => ayarSayi(Number(x), 0, 7, 0));
+    // Çiçekler (cicekIdleri) Bugün'e aittir; burada geçilmez ki sonOturumKartlari boşalmasın.
+    if (typeof gaslichtKur === 'function') {
+      gaslichtKur(glVeri, glVeri && {
+        lambalar: gece.lambalar(D.kayitlar, Date.now()),
+        uniteler: D.uniteler,
+        onBina: id => {
+          const bina = glVeri.binalar.find(b => b.id === id), kutu = $('#gaslicht-dokum');
+          if (!bina || !kutu) return;
+          kutu.innerHTML = gaslichtDokum(bina);
+          kutu.hidden = false;
+          kutu.focus?.({ preventScroll: true });
+          $('#gaslicht-dokum-kapat')?.addEventListener('click', () => {
+            kutu.hidden = true;
+            $('#gaslicht-tuval')?.focus?.({ preventScroll: true });
+          });
+        },
+      });
+    }
     const sayfa = $('#ilerleme-sayfasi');
     sayfa.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
@@ -542,6 +612,6 @@ const ilerlemeEkran = (() => {
       }
     });
   };
-  f.yardimci = { sulukKartlar, hataTurleri, hataPaneli, konuSorulari, siradakiUnite, gunlukAktivite, calismaMetrikleri, kartTuruDagilimi, yeniKartHizi };
+  f.yardimci = { seviye, gaslichtBulgu, cubuk, sulukKartlar, hataTurleri, hataPaneli, konuSorulari, siradakiUnite, gunlukAktivite, calismaMetrikleri, kartTuruDagilimi, yeniKartHizi };
   return f;
 })();
