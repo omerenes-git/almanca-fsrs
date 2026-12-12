@@ -1,0 +1,73 @@
+#ilerleme-sayfasi{container-type:inline-size}
+.ilr-berlin{
+  --cizgi:color-mix(in srgb,currentColor 36%,transparent);
+  --cetvel:color-mix(in srgb,#af792e 76%,transparent);
+  color:var(--ink);padding:0 1.2%;margin:0 0 2em;
+  font-size:clamp(1rem,2.05cqw,1.95rem);line-height:1.25;letter-spacing:-.025em
+}
+.ilr-ust{position:relative;display:grid;align-content:center;gap:4.4cqw;min-height:37cqw}
+#ilerleme-sayfasi .ilr-baslik h1{font:550 9.25cqw/.99 var(--font-serif);margin:0 0 1cqw;letter-spacing:-.035em;color:inherit}
+.ilr-baslik,.ilr-rakamlar{position:relative;z-index:1;width:fit-content}
+.ilr-baslik select{line-height:1.2;font-family:inherit;font-size:inherit;font-weight:600;letter-spacing:inherit;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:.4em;padding:.27em .55em;min-height:42px;cursor:pointer}
+.ilr-baslik option{color:var(--ink);background:var(--panel)}
+.ilr-rakamlar{display:flex;font-size:max(14px,1.97cqw)}
+.ilr-rakamlar div+div{margin-left:4cqw;padding-left:3.7cqw;border-left:1px solid var(--cizgi)}
+.ilr-rakamlar strong{display:block;font:550 6.7cqw/.96 var(--font-serif);letter-spacing:-.045em;margin-bottom:.45cqw}
+.ilr-model{position:absolute;right:-1%;width:58%;height:103%;bottom:0;pointer-events:none}
+#ilr-kapi{width:100%;height:100%;display:block;mask-image:linear-gradient(to right,transparent,#000 7%,#000 96%,transparent);touch-action:pan-y;cursor:grab;pointer-events:auto}
+#ilr-kapi:active{cursor:grabbing}
+#ilr-kapi[tabindex]+.ilr-yedek{display:none}
+.ilr-yedek{position:absolute;inset:35% 12% 12%;display:flex;justify-content:space-around;border-bottom:.45em double;border-top:1em double;opacity:.36}
+.ilr-yedek i{width:7%;background:repeating-linear-gradient(90deg,currentColor 0 16%,transparent 16% 26%);border-block:.25em solid}
+.ilr-yedek::before{content:"";position:absolute;width:40%;height:20%;bottom:calc(100% + 1.45em);background:currentColor;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.ilr-yol,.ilr-pratik{display:flex;align-items:center}
+.ilr-yol{gap:2.2cqw;padding:1.8cqw 0 2.6cqw;border-bottom:1px solid var(--cetvel)}
+.ilr-yol label{cursor:pointer}
+.ilr-yol b,.ilr-pratik b{font-size:1.09em}
+.ilr-yol progress{appearance:none;flex:1;min-width:0;height:.67em;border:none;border-radius:1em;overflow:hidden;background:color-mix(in srgb,currentColor 18%,transparent);color:inherit}
+.ilr-yol progress::-webkit-progress-bar{background:transparent}
+.ilr-yol progress::-webkit-progress-value{background:currentColor;border-radius:1em}
+.ilr-yol progress::-moz-progress-bar{background:currentColor;border-radius:1em}
+#ilerleme-sayfasi .ilr-berlin h2{font:550 max(24px,3.45cqw)/1.2 var(--font-serif);margin:1.25cqw 0 2.3cqw;letter-spacing:-.024em;color:inherit}
+.ilr-berlin h2 small{font:400 .62em/1 var(--font-sans,sans-serif)}
+.ilr-sure{display:flex;gap:.8em;height:max(110px,10cqw);font-size:max(12px,1.58cqw);margin-bottom:3.15em}
+.ilr-olcek{display:flex;flex-direction:column;justify-content:space-between;align-items:end;line-height:0}
+.ilr-grafik{display:flex;flex:1;position:relative;padding:0 .65em;border-block:1px solid var(--cizgi)}
+.ilr-grafik::before{position:absolute;content:"";top:50%;border-top:1px solid var(--cizgi);inset-inline:0}
+.ilr-gun,.ilr-pratik button{color:inherit;background:none;padding:0;border:0;cursor:pointer;font:inherit;letter-spacing:inherit}
+.ilr-gun{position:relative;flex:1;min-width:0;display:flex;align-items:end;justify-content:center;height:100%}
+.ilr-gun i{width:56%;max-width:2em;background:currentColor;border-radius:1px 1px 0 0}
+.ilr-gun span,.ilr-gun::after{position:absolute;white-space:nowrap}
+.ilr-gun span{top:calc(100% + .55em)}
+.ilr-gun:is(:hover,:focus){background:color-mix(in srgb,currentColor 12%,transparent)}
+.ilr-gun:is(:hover,:focus)::after{content:attr(aria-label);bottom:72%;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:.4em .7em;border-radius:.3em;z-index:2}
+.ilr-gun:nth-child(-n+6)::after{left:0;transform:none}
+.ilr-gun:nth-last-of-type(-n+6)::after{left:auto;right:0;transform:none}
+.ilr-bos-sure{pointer-events:none;position:absolute;top:20%;left:50%;transform:translate(-50%,-50%);width:100%;text-align:center}
+.ilr-pratik{border-block:1px solid var(--cetvel);padding:1.3cqw 0;gap:3cqw;font-size:1.04em}
+.ilr-pratik b{border-right:1px solid var(--cizgi);padding-right:3cqw}
+.ilr-pratik button{margin-left:auto;min-height:44px;display:flex;align-items:center;gap:.65em;font-weight:600}
+.ilr-pratik button span{font-size:1.38em}
+.ilr-pratik button:hover,.ilr-yol label:hover{text-decoration:underline}
+.ilr-berlin :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#ilerleme-sayfasi .panel{background:transparent;border:none;box-shadow:none;border-radius:0;border-bottom:1px solid var(--line-strong);padding:1.2%;margin:0 0 1rem}
+#ilerleme-sayfasi .panel h2{font:400 clamp(1.4rem,2.35cqw,2.2rem)/1.15 var(--font-serif)}
+#ilerleme-sayfasi :is(.ilr-ozet div,.ilr-seviye-kart,.ilr-tahmin){background:transparent;border-radius:0;box-shadow:none}
+@media(max-width:680px){
+  .ilr-ust{display:flex;flex-direction:column;gap:1em;align-items:center}
+  .ilr-baslik{display:flex;align-items:center;justify-content:space-between;width:100%}
+  #ilerleme-sayfasi .ilr-baslik h1{font-size:12cqw;margin:0}
+  .ilr-model{position:relative;order:1;right:0;width:100%;height:68cqw}
+  .ilr-rakamlar{order:2;width:100%;justify-content:center;font-size:max(13px,4.2cqw)}
+  .ilr-rakamlar strong{font-size:11.5cqw}
+  .ilr-yol{display:grid;grid-template-columns:auto auto;padding:1.4em 0;font-size:.94em}
+  .ilr-yol label{justify-self:end}
+  .ilr-yol progress{width:100%;grid-area:2/1/3/3}
+  #ilerleme-sayfasi .ilr-berlin h2{margin:.6em 0 .9em}
+  .ilr-pratik{flex-wrap:wrap;padding:.8em 0;gap:.5em}
+  .ilr-pratik button{width:100%;justify-content:space-between}
+  .ilr-gun:first-child span{left:-.7em}
+  .ilr-gun:last-of-type span{right:-.7em}
+  .ilr-grafik:has(.ilr-gun:nth-of-type(90)) .ilr-gun:nth-child(-n+25)::after{left:0;transform:none}
+  .ilr-grafik:has(.ilr-gun:nth-of-type(90)) .ilr-gun:nth-last-of-type(-n+25)::after{right:0;left:auto;transform:none}
+}

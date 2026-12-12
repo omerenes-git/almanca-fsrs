@@ -1,6 +1,6 @@
 // Otomatik üretildi — Almanca FSRS PWA Service Worker
 const CACHE_PREFIX = "almanca-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "b083c54a4a15";
+const CACHE_NAME = CACHE_PREFIX + "4204867366c7";
 const SES_CACHE = "almanca-ses-v1";
 const MEDYA_CACHE = "almanca-medya-v1";
 const SES_PREFIXES = [
@@ -8,7 +8,7 @@ const SES_PREFIXES = [
   "https://cdn.jsdelivr.net/npm/@diffusionstudio/",
   "https://huggingface.co/diffusionstudio/piper-voices/resolve/main/de/de_DE/",
 ];
-const ASSETS = ["./", "./index.html", "./icerik.json", "./ses.js", "./kalem.js", "./gece.js", "./estetik.js", "./animasyon.js", "./alt-konular.json", "./baglam.json", "./sozluk.js", "./calisma.js", "./okuma.js", "./yazma.js", "./studyo.js", "./ilerleme.js", "./senkron.js", "./manifest.webmanifest", "./jost.woff2", "./jost-OFL.txt", "./newsreader.woff2", "./newsreader-OFL.txt", "./caveat.woff2", "./caveat-OFL.txt", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+const ASSETS = ["./", "./index.html", "./icerik.json", "./ses.js", "./kalem.js", "./gece.js", "./estetik.js", "./animasyon.js", "./alt-konular.json", "./baglam.json", "./sozluk.js", "./calisma.js", "./okuma.js", "./yazma.js", "./studyo.js", "./ilerleme.js", "./senkron.js", "./manifest.webmanifest", "./jost.woff2", "./jost-OFL.txt", "./newsreader.woff2", "./newsreader-OFL.txt", "./caveat.woff2", "./caveat-OFL.txt", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./berlin.css", "./studyo-berlin.css", "./kart-berlin.css", "./gramer.css", "./atlas.css", "./ilerleme-berlin.css", "./berlin.js", "./gramer.js", "./atlas.js", "./three.module.js", "./three-LICENSE.txt", "./sabah.webp", "./aksam.webp", "./masa.webp", "./ses.webp", "./atlas.webp", "./hamburg.webp", "./munih.webp", "./frankfurt.webp", "./berlin.webp", "./tramvay.webp"];
 
 async function medyaYaniti(req, url) {
   const tamIstek = new Request(url.origin + url.pathname);

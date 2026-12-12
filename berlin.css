@@ -1,0 +1,128 @@
+/* Berlin Living — ortak gezinme, oda ve kişiselleştirme */
+:root{
+  --bl-bar:clamp(64px,7vw,84px); --sayfa-genisligi:1448px;
+  --oda-fon:url("sabah.webp"); --oda-ink:#073b28; --oda-vurgu:#00472e;
+  --oda-dugme:#fff9ef; --oda-kagit:#fbefdd; --oda-perde:rgba(254,240,218,.87)
+}
+:root[data-atmosfer="berlin"][data-theme="light"]{
+  --bg:#faf3e6; --panel:#fffaf1; --panel-2:#f9f3e8; --ink:#0b3125;
+  --acc:#064930; --acc-hover:#003d29; --acc-ink:#fff; --muted:#506156; --line:#d8d2c2;
+  --canvas-sheen:none
+}
+:root[data-theme="dark"]{
+  --oda-fon:url("aksam.webp"); --oda-ink:#fff3dc; --oda-vurgu:#f3c781;
+  --oda-dugme:#171308; --oda-kagit:#0a131e; --oda-perde:rgba(5,13,22,.86)
+}
+:root[data-atmosfer="berlin"][data-theme="dark"]{
+  --bg:#0c1720; --panel:#12222d; --panel-2:#192b36; --ink:#f8f0df;
+  --acc:#f2c983; --acc-hover:#ffe1ac; --acc-ink:#1e1b13; --muted:#bcc7ca;
+  --bg-subtle:#182a35; --line:#30434c; --line-strong:#526772; --chip:#233946;
+  --canvas-sheen:none
+}
+header .bar, header.odak-modu .bar{height:var(--bl-bar);min-height:0;padding-block:0;max-width:1920px}
+header .logo-isaret{border-radius:0;color:var(--acc);background:none;width:38px;height:36px}
+.logo-isaret svg{display:none}
+.logo-isaret::before,.logo-isaret::after{content:"";grid-area:1/1;width:23px;height:22px;background:currentColor;border-radius:3px;transform:translate(-6px,-3px) skewY(-20deg)}
+.logo-isaret::after{transform:translate(6px,3px) skewY(-20deg);box-shadow:0 0 0 1.5px var(--bg);opacity:.8}
+header .bar-sag{gap:4px}
+header .bar-sag :is(.tema-btn,.atmosfer-btn,.sessiz-btn){background:transparent;color:inherit;border:0;box-shadow:none;min-width:38px;height:42px;padding:0 7px}
+header .bar-sag :is(.tema-btn,.atmosfer-btn,.sessiz-btn):hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+header .bar-sag button svg{width:21px;height:21px}
+header .sessiz-btn span,header .kayit-rozet.durum-ok .rozet-yazi{display:none}
+header .kayit-rozet.durum-ok{background:none;border:0;padding:4px}
+body[data-sayfa=ana] header{background:var(--oda-perde);color:var(--oda-ink);border-color:color-mix(in srgb,currentColor 28%,transparent)}
+body[data-sayfa=ana] .logo-isaret,body[data-sayfa=ana] .logo{color:var(--oda-vurgu)}
+body[data-sayfa=ana] .kayit-bari{background:var(--panel)}
+@media(min-width:701px){
+  #oda-selam{white-space:nowrap}
+  header .logo>span+span{display:none}
+  header .bar{gap:clamp(12px,3.4vw,62px)}
+  header #nav{flex:1;display:flex;position:static;background:none;box-shadow:none;border:0;backdrop-filter:none;gap:clamp(6px,2vw,36px);padding:0;height:100%}
+  header nav button{color:inherit;opacity:.85;justify-content:center;flex-direction:row;height:100%;font-size:clamp(16px,1.65vw,26px);padding:0 .55em;border-radius:0}
+  header nav button.on{background:none;box-shadow:inset 0 -3px var(--acc);color:inherit;opacity:1;font-weight:600}
+  header nav button:hover{color:inherit;background:color-mix(in srgb,currentColor 7%,transparent)}
+  header #nav button:not([data-ekran=ayarlar]) svg,header [data-ekran=ayarlar] span{display:none}
+  header [data-ekran=ayarlar]{margin-left:auto;min-width:42px}
+  header [data-ekran=ayarlar] svg{width:25px;height:25px}
+  header .kayit-rozet .rozet-yazi{display:none}
+}
+body[data-sayfa=ana] main#app{max-width:none;padding:0 0 100px}
+.bugun-panel{display:flex;flex-direction:column}
+.bugun-panel>:not(.oda),body[data-sayfa=ana] main#app>:not(.bugun-panel){width:min(92%,1220px);margin-inline:auto}
+.oda{
+  isolation:isolate;position:relative;display:flex;flex-direction:column;overflow:hidden;
+  min-height:max(600px,100svh);margin-top:calc(-1 * var(--bl-bar) - 1px);
+  padding:var(--bl-bar) 4.2vw 0;color:var(--oda-ink);background:var(--oda-kagit)
+}
+.oda-fon,#oda-hava{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
+.oda-fon{background:var(--oda-fon) center 57%/cover no-repeat}
+#oda-hava{z-index:-1}
+.oda::before{content:'';inset:0;position:absolute;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--oda-perde),transparent 52%)}
+.oda-metin{flex:1;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;padding:4.5vh 0 6vh;gap:clamp(16px,3.3vh,38px);width:50%}
+.oda #bugun-baslik{font:550 clamp(42px,min(6.55vw,11.2vh),142px)/.99 var(--font-serif);letter-spacing:-.052em;color:inherit;margin:0 0 .17em;overflow-wrap:anywhere}
+.oda h2{color:inherit;font:500 clamp(21px,2.3vw,36px)/1.2 var(--font-display);margin:0}
+.oda-sayilar{display:flex;gap:0;margin:0}
+.oda-sayilar div{display:flex;flex-direction:column-reverse;line-height:1.2;padding-right:clamp(32px,5vw,90px)}
+.oda-sayilar div+div{border-left:1px solid color-mix(in srgb,currentColor 44%,transparent);padding-left:clamp(32px,5vw,90px)}
+.oda-sayilar dd{margin:0;font:500 clamp(42px,4.8vw,80px)/1 var(--font-sans);font-variant-numeric:tabular-nums}
+.oda-sayilar dt,.oda-sure{font-size:clamp(18px,1.85vw,30px);margin:0}
+.oda-sure{display:flex;gap:.65em;align-items:center}
+.oda-sure svg{width:1.25em;height:1.25em}
+.oda #basla{background:var(--oda-vurgu);color:var(--oda-dugme);font-size:clamp(18px,1.62vw,26px);line-height:1.15;padding:.9em 1.12em;gap:16px;width:fit-content;border:0;border-radius:10px}
+.oda #basla small{font-size:.76em}
+.oda #basla kbd{display:none}
+.oda #basla:hover{filter:brightness(1.09)}
+.oda-ders{margin:0 -4.2vw;padding:0 4.2vw;min-height:clamp(64px,9vh,112px);display:flex;align-items:center;gap:2vw;font-size:clamp(17px,1.8vw,28px);cursor:pointer;background:var(--oda-perde);color:inherit;border:0;border-top:1px solid color-mix(in srgb,currentColor 33%,transparent);text-align:left}
+.oda-ders strong{padding-right:2vw;border-right:1px solid currentColor;white-space:nowrap}
+.oda-ders span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:53vw}
+.oda-ders progress{flex:1;min-width:60px;width:0;height:10px;accent-color:var(--oda-vurgu);border:0;border-radius:6px;background:color-mix(in srgb,currentColor 22%, transparent)}
+.oda-ders progress::-webkit-progress-bar{background:none}
+.oda-ders progress::-webkit-progress-value{background:var(--oda-vurgu);border-radius:6px}
+.oda-ders svg{flex:none}
+.oda-ders:hover span{text-decoration:underline;text-underline-offset:.2em}
+.oda-kisayol{display:flex;flex-wrap:wrap;gap:4px 24px}
+.oda-kisayol button{background:none;border:0;display:inline-flex;align-items:center;gap:8px;font-size:18px;color:var(--acc);padding:12px 0;cursor:pointer}
+.oda-kisayol button:hover{text-decoration:underline}
+.oda-kisayol button:last-child{margin-left:auto}
+.oda-kisayol svg{width:21px;height:21px}
+.oda :focus-visible,.oda-kisayol :focus-visible{outline:3px solid currentColor;outline-offset:-5px}
+#oda-lamba{position:absolute;right:.5%;bottom:24%;width:min(28vw,37vh);aspect-ratio:.8;background:none;border:none;padding:0;cursor:pointer;z-index:0}
+#oda-lamba:not(.sade)::after{content:'';position:absolute;bottom:4.7%;right:3%;width:36%;height:5%;border-radius:50%;background:#21170990;filter:blur(4px);z-index:-1}
+#oda-lamba canvas{display:block;width:100%;height:100%;position:relative}
+#oda-lamba[aria-pressed=true]::before{content:'';position:absolute;inset:4% 17% -16% -10%;background:radial-gradient(ellipse at 50% 23%,#ffcf8166,transparent 43%),radial-gradient(ellipse 51% 12% at 50% 87%,#ffa73f66,transparent);mix-blend-mode:screen}
+#oda-lamba.sade{aspect-ratio:auto;bottom:14%;right:4%;width:auto;padding:10px 17px;color:var(--oda-ink);background:var(--oda-perde);border:1px solid currentColor;border-radius:8px}
+#oda-lamba.sade::before{display:none}
+.oda.uyku .oda-fon{filter:brightness(.74)}
+.oda-fon{transition:filter .35s}
+body[data-sayfa=ayarlar] #app{max-width:1040px}
+body[data-sayfa=ayarlar] .ekran-baslik{font:550 clamp(42px,6vw,76px)/1.1 var(--font-serif)}
+#oda-ayarlar{margin:1em 0 2em}
+#oda-ayarlar :is(select,input){max-width:46%;min-width:0}
+@media(max-aspect-ratio: 11/10){
+  .oda-fon{background-position:65% center}
+  .oda::before{background:linear-gradient(90deg,var(--oda-kagit) 0%,var(--oda-perde) 28%,transparent 70%)}
+  #oda-lamba{width:36vw;bottom:25%}
+}
+@media(max-width:700px){
+  :root{--bl-bar:62px}
+  header .bar{padding-inline:4vw}
+  header .logo{font-size:1.15rem}
+  header .bar-sag{gap:0}
+  header .bar-sag button:is(.tema-btn,.atmosfer-btn,.sessiz-btn){padding:0;min-width:36px;width:36px}
+  .oda{min-height:max(580px,calc(100svh - 60px - env(safe-area-inset-bottom)));padding-inline:6vw}
+  .oda-fon{background-size:auto 68%;background-position:91% 0;mask-image:linear-gradient(#000 41%,transparent 68%)}
+  .oda::before{background:linear-gradient(90deg,var(--oda-kagit),transparent 80%)}
+  .oda-metin{width:auto;justify-content:flex-end;padding:32px 0;gap:16px}
+  .oda #bugun-baslik{font-size:clamp(39px,10.8vw,70px);max-width:74%;margin:auto 0}
+  .oda-sayilar dd{font-size:38px}
+  .oda-ders{margin:0 -6vw;padding:0 6vw;gap:3vw;font-size:16px}
+  .oda-ders span{flex:1;max-width:none}
+  .oda-ders progress{display:none}
+  .oda #basla{width:100%;max-width:360px}
+  #oda-lamba:not(.sade){width:min(33vw,23svh);top:51%;transform:translateY(-100%);bottom:auto;right:1%}
+  .oda-kisayol button{font-size:16px}
+  .oda-kisayol button:last-child{margin-left:0}
+  header .kayit-rozet .rozet-yazi{display:none}
+  body[data-sayfa=ana] header{backdrop-filter:none}
+}
+@media(max-width:365px){header .logo>span+span{display:none}}
