@@ -1,6 +1,6 @@
 'use strict';
 
-/* Goethe B2 Yazma Stüdyosu.
+/* Goethe B2 yazma.
    Görevler icerik/*.md içindeki "## yazma" bölümlerinden gelir (### başlık = bir görev).
    - 30 dakikalık Goethe B2 sınav sayacı (başlat / duraklat / sıfırla)
    - Canlı 150+ kelime hedef göstergesi ve ilerleme çubuğu
@@ -134,10 +134,10 @@ const yazmaEkran = (() => {
     const pwa = Boolean(globalThis.senkron?.pwaModu?.());
 
     kapsayici.innerHTML = `<div class="panel yz-studyo-panel">
-      <div class="row spread" style="margin-bottom:10px">
+      <div class="yz-baslik">
         <div>
-          <h2 style="margin:0 0 4px">Goethe B2 Yazma Stüdyosu</h2>
-          <p class="small muted" style="margin:0">30 dk sınav sayacı, canlı 150+ kelime hedefi ve otomatik Redemittel kontrol listesi.</p>
+          <h2 style="margin:0 0 4px">Goethe B2 yazma</h2>
+          <p class="small muted" style="margin:0">30 dakikada en az 150 kelime yaz. Kullandığın kalıpları listeden takip et.</p>
         </div>
         <div class="yz-sayac-kutu" id="yz-timer-kutu">
           <span class="yz-timer-rakam" id="yz-timer" aria-live="off">30:00</span>

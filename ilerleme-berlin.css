@@ -71,3 +71,7 @@
   .ilr-grafik:has(.ilr-gun:nth-of-type(90)) .ilr-gun:nth-child(-n+25)::after{left:0;transform:none}
   .ilr-grafik:has(.ilr-gun:nth-of-type(90)) .ilr-gun:nth-last-of-type(-n+25)::after{right:0;left:auto;transform:none}
 }
+#ilr-sehir{margin:1.2em 1.2% 2em}
+#ilr-sehir summary{font-size:1.1rem;color:var(--acc);cursor:pointer;padding:12px 0}
+#ilerleme-sayfasi .ilr-gun:focus-visible{outline-offset:1px}
+:root[data-theme=dark] #ilr-kapi{filter:brightness(.87) saturate(.87) drop-shadow(0 8px 16px #0004)}

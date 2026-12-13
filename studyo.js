@@ -5,7 +5,7 @@
    2. Otomatik Hata DNA'sı & 5 Dakikalık Sniper Drill
    3. Ünite Sonu Mikro-Okuma & Mikro-Dinleme (Goethe A1 → B2 Köprüsü)
    4. 3 Dakika Refleks Hız Turu (Olgun kart refleksi + Skor Tablosu)
-   5. Goethe B2 Yazma Stüdyosu (yazma.js ile entegre)
+   5. Goethe B2 yazma (yazma.js ile entegre)
    6. Kişisel Koçluk & FSRS-6 Parametre Kalibrasyonu */
 globalThis.studyoMotor = (() => {
   const SPRINT_SKOR_ANAHTAR = 'almanca-sprint-skorlar';
@@ -671,7 +671,7 @@ globalThis.studyoMotor = (() => {
       ['okuma', 'Okuma ve dinleme'],
       ['sprint', '3 dk refleks'],
       ['yazma', 'B2 yazma'],
-      ['dna', 'Hata DNA ve koç'],
+      ['dna', 'Hatalar ve öneriler'],
     ];
     const baslik = sekmeler.find(([id]) => id === aktifSekme)?.[1] || 'Stüdyo';
     $('#app').innerHTML = `
@@ -2411,21 +2411,21 @@ globalThis.studyoMotor = (() => {
       const kaynakAd = paket.kaynak === 'olgun' ? `${paket.olgunSayisi} olgun karttan`
         : paket.kaynak === 'olgun+genc' ? 'olgun ve genç kartlardan'
         : 'aktif ünite kartlarından';
-      kutu.innerHTML = `<div class="panel">
+      kutu.innerHTML = `<div class="panel sp-giris">
         <div class="row spread" style="margin-bottom:8px">
           <div>
-            <h2 style="margin:0 0 4px">3 Dakika Refleks Hız Turu</h2>
-            <p class="small muted" style="margin:0">Hedef: <b>3 saniyenin altında</b> otomatik üretim refleksi. Hızlı doğru cevaplar kombo puanı kazandırır. FSRS takvimini değiştirmez.</p>
+            <h2 style="margin:0 0 4px">Refleks turu</h2>
+            <p class="small muted" style="margin:0">Her soruyu <b>3 saniye içinde</b> yanıtlamaya çalış. Art arda doğru cevaplarla puanını artır. Tekrar takvimin değişmez.</p>
           </div>
           <span class="chip">${esc(kaynakAd)}</span>
         </div>
         <div class="row" style="margin:14px 0">
-          <button type="button" class="btn primary big" id="sp-basla" style="max-width:340px">3 Dakika Sprint Başlat</button>
+          <button type="button" class="btn primary big" id="sp-basla" style="max-width:340px">3 dakikalık turu başlat</button>
         </div>
         ${skorlar.length ? `<h3 class="small" style="margin:18px 0 8px">Kişisel Skor Tablosu (En İyi 10)</h3>
           <div class="sp-tablo-kapsam"><table class="sp-tablo"><thead><tr><th>#</th><th>Tarih</th><th>Puan</th><th>Doğru</th><th>&lt;3sn Refleks</th><th>Kombo</th></tr></thead><tbody>
           ${skorlar.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(String(s.tarih || '').slice(0, 10))}</td><td><b>${s.puan}</b></td><td>${s.dogru}/${s.toplam}</td><td>${s.refleks}</td><td>x${s.enIyiKombo}</td></tr>`).join('')}
-          </tbody></table></div>` : '<p class="small muted">Henüz tamamlanmış sprint skorun yok. İlk rekorunu şimdi kır!</p>'}
+          </tbody></table></div>` : '<p class="small muted">İlk turundan sonra en iyi puanların burada görünecek.</p>'}
       </div>`;
       $('#sp-basla', kutu).onclick = () => {
         if (!paket.sorular.length) return toast('Aktif ünitelerde sprint sorusu bulunamadı.');
@@ -2566,8 +2566,8 @@ globalThis.studyoMotor = (() => {
       <section class="panel">
         <div class="row spread" style="margin-bottom:8px">
           <div>
-            <h2 style="margin:0 0 4px">Otomatik Hata DNA’sı (Son 30 Gün)</h2>
-            <p class="small muted" style="margin:0">Yanlış cevapların tarayıcıda dil bilgisi kalıplarına ayrılır. En çok kaçak veren alana tek tıkla 5 dakikalık Sniper Drill başlat.</p>
+            <h2 style="margin:0 0 4px">Son 30 gündeki hataların</h2>
+            <p class="small muted" style="margin:0">Yanlış cevapların konulara göre gruplandı. Bir konu seçip kısa bir tekrar yapabilirsin.</p>
           </div>
           ${dna.toplamHata ? `<span class="chip">${dna.toplamHata} hata analiz edildi</span>` : ''}
         </div>
@@ -2577,22 +2577,22 @@ globalThis.studyoMotor = (() => {
             return `<div class="dna-satir${birincil ? ' en-buyuk' : ''}">
             <div class="dna-bilgi">
               <div class="row spread">
-                <b>${birincil ? '1. Kaçak · ' : ''}${esc(k.ad)}</b>
+                <b>${birincil ? 'Öncelikli · ' : ''}${esc(k.ad)}</b>
                 <span class="small"><b>${k.adet}</b> <span class="muted">(%${Math.round(k.oran * 100)})</span></span>
               </div>
               <div class="prog" style="margin:6px 0"><i style="width:${Math.max(4, Math.round(k.oran * 100))}%;background:${birincil ? 'var(--bad)' : 'var(--warn)'}"></i></div>
               <p class="small muted" style="margin:0">${esc(k.aciklama)}</p>
               ${k.ornekler.length ? `<div class="dna-ornekler">${k.ornekler.map(o => `<span class="dna-ornek-hap"><del lang="de">${esc(o.girdi)}</del> → <b lang="de">${esc(o.beklenen)}</b></span>`).join('')}</div>` : ''}
             </div>
-            <button type="button" class="btn ${birincil ? 'primary' : 'small'}" data-sniper="${esc(k.id)}">5 dk Sniper Drill</button>
+            <button type="button" class="btn ${birincil ? 'primary' : 'small'}" data-sniper="${esc(k.id)}">Kısa pratik</button>
           </div>`;
           }).join('')}
-        </div>` : '<p class="small muted">Son 30 günde analiz edilecek hata kaydı yok. Çalıştıkça Hata DNA’n otomatik oluşur.</p>'}
+        </div>` : '<p class="small muted">Şu an gösterilecek hata yok. Yanlış yanıtladığın kartlar burada görünür.</p>'}
       </section>
 
       <section class="panel">
         <div class="row spread" style="margin-bottom:8px">
-          <h2 style="margin:0">Kişisel Koçluk Önerileri</h2>
+          <h2 style="margin:0">Çalışma önerileri</h2>
           <span class="chip">${koc.son30Oran === null ? 'Veri birikiyor' : `30 gün doğruluk: %${Math.round(koc.son30Oran * 100)}`}</span>
         </div>
         ${koc.oneriler.length ? `<div class="koc-liste">
@@ -2673,7 +2673,7 @@ globalThis.studyoMotor = (() => {
     const sorular = sniperDrillSorulari(katId, dna, aktifKartlar, 12);
     if (!sorular.length) return toast('Bu hata kategorisi için aktif soru bulunamadı.');
     const katBilgi = DNA_KATEGORILER.find(k => k.id === katId);
-    pratikBaslat(sorular, `5 dk Sniper Drill · ${katBilgi?.kisa || katId}`, donus);
+    pratikBaslat(sorular, `Kısa pratik · ${katBilgi?.kisa || katId}`, donus);
   }
 
   return {

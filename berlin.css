@@ -69,7 +69,6 @@ body[data-sayfa=ana] main#app{max-width:none;padding:0 0 100px}
 .oda-sure{display:flex;gap:.65em;align-items:center}
 .oda-sure svg{width:1.25em;height:1.25em}
 .oda #basla{background:var(--oda-vurgu);color:var(--oda-dugme);font-size:clamp(18px,1.62vw,26px);line-height:1.15;padding:.9em 1.12em;gap:16px;width:fit-content;border:0;border-radius:10px}
-.oda #basla small{font-size:.76em}
 .oda #basla kbd{display:none}
 .oda #basla:hover{filter:brightness(1.09)}
 .oda-ders{margin:0 -4.2vw;padding:0 4.2vw;min-height:clamp(64px,9vh,112px);display:flex;align-items:center;gap:2vw;font-size:clamp(17px,1.8vw,28px);cursor:pointer;background:var(--oda-perde);color:inherit;border:0;border-top:1px solid color-mix(in srgb,currentColor 33%,transparent);text-align:left}
@@ -90,14 +89,10 @@ body[data-sayfa=ana] main#app{max-width:none;padding:0 0 100px}
 #oda-lamba:not(.sade)::after{content:'';position:absolute;bottom:4.7%;right:3%;width:36%;height:5%;border-radius:50%;background:#21170990;filter:blur(4px);z-index:-1}
 #oda-lamba canvas{display:block;width:100%;height:100%;position:relative}
 #oda-lamba[aria-pressed=true]::before{content:'';position:absolute;inset:4% 17% -16% -10%;background:radial-gradient(ellipse at 50% 23%,#ffcf8166,transparent 43%),radial-gradient(ellipse 51% 12% at 50% 87%,#ffa73f66,transparent);mix-blend-mode:screen}
-#oda-lamba.sade{aspect-ratio:auto;bottom:14%;right:4%;width:auto;padding:10px 17px;color:var(--oda-ink);background:var(--oda-perde);border:1px solid currentColor;border-radius:8px}
+
 #oda-lamba.sade::before{display:none}
-.oda.uyku .oda-fon{filter:brightness(.74)}
+
 .oda-fon{transition:filter .35s}
-body[data-sayfa=ayarlar] #app{max-width:1040px}
-body[data-sayfa=ayarlar] .ekran-baslik{font:550 clamp(42px,6vw,76px)/1.1 var(--font-serif)}
-#oda-ayarlar{margin:1em 0 2em}
-#oda-ayarlar :is(select,input){max-width:46%;min-width:0}
 @media(max-aspect-ratio: 11/10){
   .oda-fon{background-position:65% center}
   .oda::before{background:linear-gradient(90deg,var(--oda-kagit) 0%,var(--oda-perde) 28%,transparent 70%)}
@@ -126,3 +121,128 @@ body[data-sayfa=ayarlar] .ekran-baslik{font:550 clamp(42px,6vw,76px)/1.1 var(--f
   body[data-sayfa=ana] header{backdrop-filter:none}
 }
 @media(max-width:365px){header .logo>span+span{display:none}}
+
+/* Aynı pencere ışığı ve malzemeler ana ekrandan çalışma masasına taşınır. */
+:root{
+  --oda-sokak:url('tramvay.webp');--oda-studyo:url('ses-sabah.webp');--oda-masa:url('masa-sabah.webp');
+  --oda-cizgi:color-mix(in srgb,var(--ink) 20%,transparent);
+  --oda-baslik:550 clamp(36px,4.4vw,66px)/1.04 var(--font-serif)
+}
+:root[data-theme=dark]{
+  --oda-sokak:url('tramvay-aksam.webp');--oda-studyo:url('ses.webp');--oda-masa:url('masa.webp')
+}
+:root[data-atmosfer=berlin][data-theme=light]{
+  --bg:#f9f5ec;--panel:#fffdf7;--panel-2:#f4efe4;--line:#ded9cc;--line-strong:#b9b9a9;
+  --acc:#124b39;--acc-soft:#e5ede5;--muted:#4b6056;--chip:#e9eddf
+}
+.oda #basla{justify-content:space-between;min-width:min(100%,14em)}
+.oda #basla .bugun-basla-isaret{min-width:20px}
+.oda #basla svg{width:22px;height:22px}
+#oda-lamba.sade{
+  aspect-ratio:auto;color:var(--oda-ink);background:var(--oda-perde);border:1px solid;top:36%;bottom:auto;width:46px;height:46px;right:5%;display:grid;place-items:center;
+  border-radius:50%;padding:10px;border-color:var(--oda-cizgi)
+}
+#oda-lamba.sade[aria-pressed=true]{color:#412c0e;background:#ffdb9f;box-shadow:0 0 40px 12px #ffd49161}
+.oda.uyku .oda-fon{filter:brightness(.72)}
+.bugun-panel .bugun-hedef{border-top:0;margin-block:0;padding:clamp(16px,2vw,30px) 0;gap:clamp(14px,1.8vw,28px)}
+.bugun-hedef .bugun-bilgi h2{font:550 clamp(26px,2.8vw,40px)/1.1 var(--font-serif);letter-spacing:-.025em}
+.bugun-hedef .bugun-sayac{font-size:clamp(16px,1.4vw,20px)}
+.bugun-hedef .halka span{box-shadow:none;background:none;font-size:18px}
+.bugun-hedef .halka-iz,.bugun-hedef .halka-dolgu{stroke-width:5px}
+.bugun-hedef .halka-iz{stroke:var(--line)}
+.bugun-gunler .seri-gun{gap:clamp(6px,1.35vw,20px)}
+.bugun-gunler .seri-gun i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:none;color:var(--muted);border:1px solid var(--line-strong)}
+.bugun-gunler .seri-gun i.v{background:var(--acc);color:var(--acc-ink);border-color:transparent;box-shadow:none}
+.bugun-gunler .seri-gun i::after{content:attr(data-gun);font:500 12px var(--font-sans)}
+.bugun-gunler .seri-gun i:last-child{outline:1px solid var(--acc);outline-offset:2px}
+.bugun-gunler :is(.seri-rozet,.bugun-gunler-baslik){font-size:15px;background:none;padding:0;color:var(--muted)}
+.oda-masa{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4vw,68px);padding-block:clamp(10px,1.8vw,30px)}
+.oda-masa button{cursor:pointer;border:0;text-align:left}
+.oda-masa svg{width:1.22em;height:1.22em;flex:none}
+.oda-masa .oda-ileri{transition:transform .2s}
+.oda-masa button:hover .oda-ileri{transform:translateX(4px)}
+.oda-masa button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.oda-okuma{
+  isolation:isolate;position:relative;display:flex;justify-content:flex-end;flex-direction:column;
+  gap:14px;overflow:hidden;background:#132027;color:#fff9ee;border-radius:14px;
+  padding:clamp(22px,3vw,44px);font-size:clamp(16px,1.4vw,21px)
+}
+.oda-okuma::before,.oda-okuma::after{content:"";position:absolute;inset:0;z-index:-1}
+.oda-okuma::before{background:var(--oda-sokak) 44% center/cover;transition:transform .5s ease-out}
+.oda-okuma::after{background:linear-gradient(0deg,#061315f7,#071417bf 30%,transparent 91%)}
+.oda-okuma span{display:flex;align-items:center;gap:.6em}
+.oda-okuma strong{font:500 clamp(34px,3.55vw,56px)/1.05 var(--font-serif);letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+.oda-okuma span:last-child{color:#ffda98;font-weight:550}
+.oda-dersler h2{font:var(--oda-baslik);letter-spacing:-.04em;margin:5px 0 .28em}
+.oda-dersler button{
+  display:flex;align-items:center;gap:clamp(12px,1.4vw,24px);width:100%;font:500 clamp(18px,1.9vw,26px)/1.25 var(--font-display);
+  background:none;color:var(--ink);padding:.72em 0;min-height:56px;border-bottom:1px solid var(--oda-cizgi)
+}
+.oda-dersler button svg{color:var(--acc)}
+.oda-dersler .oda-ileri{width:1em}
+.oda-dersler button small{margin-left:auto;color:var(--muted);font-size:.73em;white-space:nowrap;font-weight:400}
+.oda-dersler button:hover span{text-decoration:underline;text-underline-offset:.2em}
+.oda-kisayol{border-top:1px solid var(--oda-cizgi);justify-content:space-between}
+.oda-kisayol button{font-size:16px;min-height:44px}
+.bugun-panel .daha-fazla>summary,.bugun-ek-panel>summary{box-shadow:none;border-width:0 0 1px;border-radius:0;background:none;font-size:17px;padding:10px 0}
+.bugun-panel .daha-fazla>summary::after{content:'＋';margin-left:auto}
+.bugun-panel .daha-fazla[open]>summary::after{content:'−'}
+.bugun-panel .oneri-ayar-kutu{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:12px}
+body:is([data-sayfa=ayarlar],[data-sayfa=odak]) #app{max-width:1060px}
+body:is([data-sayfa=ayarlar],[data-sayfa=odak],[data-sayfa=uniteler]) #app>.panel{
+  background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin-block:0 36px
+}
+body:is([data-sayfa=ayarlar],[data-sayfa=odak],[data-sayfa=uniteler]) #app .ekran-baslik{
+  font:550 clamp(46px,5.8vw,88px)/1.08 var(--font-serif);letter-spacing:-.04em
+}
+body:is([data-sayfa=ayarlar],[data-sayfa=odak]) #app .panel h2{
+  font:550 clamp(25px,2.8vw,38px)/1.15 var(--font-serif);letter-spacing:-.025em;
+  margin:1.1em 0 .35em;border-top:1px solid var(--oda-cizgi);padding-top:.86em
+}
+#oda-ayarlar{margin:0}
+#oda-ayarlar label.ayar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);align-items:center}
+#oda-ayarlar :is(input,select){font-size:16px;max-width:none;max-inline-size:none;width:100%;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line-strong);background:var(--panel)}
+body[data-sayfa=ayarlar] label.ayar{padding:14px 0;font-size:17px}
+body[data-sayfa=ayarlar] .small,body[data-sayfa=odak] .small{font-size:15px}
+body[data-sayfa=uniteler] .unite{border-radius:0;box-shadow:none;padding-block:18px}
+body[data-sayfa=uniteler] .unite .small{font-size:15px}
+@media(max-width:700px){
+  .oda-masa{grid-template-columns:1fr;gap:24px}
+  .oda-okuma{min-height:clamp(274px,77vw,390px)}
+  .oda-dersler button{font-size:19px}
+  .bugun-panel .bugun-hedef{flex-wrap:wrap;gap:14px}
+  .bugun-hedef .bugun-gunler{display:grid;grid-template-columns:minmax(0,1fr);width:100%;justify-items:stretch;gap:10px}
+  .bugun-gunler .seri-gun{justify-content:space-between;margin:0 3px}
+  .bugun-gunler .seri-gun i{width:clamp(31px,9vw,42px);height:clamp(31px,9vw,42px)}
+  .bugun-hedef .halka.halka-3d{width:68px;height:68px}
+  .oda-kisayol{gap:8px}
+  #oda-ayarlar label.ayar{grid-template-columns:minmax(0,1fr) minmax(0,52%)}
+  #oda-ayarlar :is(input,select){padding-inline:7px}
+  .oda #basla{gap:8px;padding-inline:14px}
+}
+@media(max-width:365px){
+  #oda-ayarlar label.ayar{grid-template-columns:minmax(0,1fr)}
+  .oda #basla{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .oda-okuma:hover::before{transform:scale(1.025)}
+}
+@media(min-width:701px){
+  :root[data-theme=light] .oda::before{
+    background:linear-gradient(90deg,#fff4de9e 0%,#fff4de50 35%,transparent 57%),
+      radial-gradient(ellipse 28% 26% at 34% 24%,#fff1dae6 4%,transparent 84%)
+  }
+}
+@media(min-width:701px) and (max-aspect-ratio:11/10){
+  :root[data-theme=light] .oda::before{background:linear-gradient(90deg,#f9efdd,#f9efdddb 32%,transparent 71%)}
+}
+@media(max-width:700px){
+  :root[data-theme=light] .oda::before{background:linear-gradient(90deg,#fbefddf2,#fbefddbd 28%,transparent 78%)}
+}
+body[data-sayfa=uniteler] .linie-pano{background:var(--panel);border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+body[data-sayfa=uniteler] .linie-pano-satir>span{color:var(--muted)}
+body[data-sayfa=uniteler] .linie-flap .hucre{background:var(--bg-subtle);color:var(--ink);box-shadow:none}
+body[data-sayfa=uniteler] .linie-flap .hucre::after{background:var(--oda-cizgi)}
+@media(min-width:701px) and (max-aspect-ratio:11/10){
+  .oda-fon{background-position:78% center}
+}

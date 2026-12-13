@@ -2437,10 +2437,8 @@ function linieTemizle() {
 function ekranGoster(ad, secenek = {}) {
   sesOtoIptal();
   if (ad !== 'uniteler') linieTemizle();
-  if (ad !== 'ana') {
-    bugunSeritOturum.aktif.clear();
-    gaslichtTemizle();
-  }
+  if (ad !== 'ana') bugunSeritOturum.aktif.clear();
+  if (ad !== 'ilerleme') gaslichtTemizle();
   if (ad !== 'calis') sonBitenOturum = null;
   if (ad !== 'studyo') globalThis.studyoMotor?.temizle?.();
   D.ekran = ad;
@@ -2499,6 +2497,7 @@ function araDurumuAnaliz(kayitlar, vadeKartlar, durumHaritasi, simdi = Date.now(
 function anaEkran() {
   const { yapilan, vade, yeni, toplam } = bugunIlerleme();
   const kartVar = vade + yeni > 0;
+  const tahmin = kartVar ? tahminiDakika(vade + yeni, D.kayitlar) : 0;
   const yeniKartVar = yeniler(1).length > 0;
   const oran = toplam ? yapilan / toplam : 0, yuzde = Math.round(100 * oran);
   const { seri: sr, son7 } = gunlukSeri(D.kayitlar);
@@ -2543,14 +2542,14 @@ function anaEkran() {
       <button class="serit-kapat" id="donus-kapat" type="button" aria-label="Aradan dönüş önerisini bugün için kapat" title="Bugün için kapat">×</button>
     </div>
   </div>` : '';
-  const sniperHtml = sniperGoster ? `<div class="sniper-serit" role="region" aria-label="Hata DNA Sniper Drill">
+  const sniperHtml = sniperGoster ? `<div class="sniper-serit" role="region" aria-label="Hata pratiği">
     <div class="sniper-serit-metin">
-      <b>En Büyük Kaçak: ${esc(dna.enBuyukKacak.ad)} (${dna.enBuyukKacak.adet} hata · %${Math.round(dna.enBuyukKacak.oran * 100)})</b>
+      <b>En çok zorlandığın konu · ${esc(dna.enBuyukKacak.ad)} (${dna.enBuyukKacak.adet} hata · %${Math.round(dna.enBuyukKacak.oran * 100)})</b>
       <span class="small muted">${esc(dna.enBuyukKacak.aciklama)}</span>
     </div>
     <div class="sniper-serit-islem">
-      <button class="btn primary small" id="bugun-sniper" type="button">5 dk Sniper Drill</button>
-      <button class="serit-kapat" id="bugun-sniper-kapat" type="button" aria-label="Sniper Drill önerisini bugün için kapat" title="Bugün için kapat">×</button>
+      <button class="btn primary small" id="bugun-sniper" type="button">Kısa pratik</button>
+      <button class="serit-kapat" id="bugun-sniper-kapat" type="button" aria-label="Pratik önerisini bugün için kapat" title="Bugün için kapat">×</button>
     </div>
   </div>` : '';
   const kocSeritHtml = kocGoster ? `<div class="sniper-serit koc-serit" role="region" aria-label="Kişisel Koç Önerisi">
@@ -2591,16 +2590,14 @@ function anaEkran() {
   </div>` : '';
   const halkaHtml = globalThis.estetikMotor?.heroHalkaHtml?.(oran, yuzde)
     || `<div class="halka" style="--p:${oran.toFixed(3)}" role="img" aria-label="Bugünkü hedefin yüzde ${yuzde} kadarı tamam"><span>%${yuzde}</span></div>`;
-  const gaslichtVeri = globalThis.geceMotor?.gaslichtVerisi?.({
-    uniteler: D.uniteler, durum: D.durum, pasif: D.ayar.pasif, simdi: Date.now(), bugunBas: gunBasi(bugun()),
-  });
-  const gaslichtHtml = gaslichtVeri ? globalThis.geceMotor.gaslichtHtml({ toplam: gaslichtVeri.toplam }) : '';
   const seritler = { donus: donusHtml, sniper: sniperHtml, ayar: ayarHtml, dun: dunHtml };
   const anaKoc = kocSecimi({ donus: donusGoster, sniper: sniperGoster, ayarOnerisi: ayarOnerisiGoster, dun: Boolean(dun) });
   const anaKocHtml = anaKoc ? seritler[anaKoc] : '';
   const ikincilSeritler = ['donus', 'sniper', 'ayar', 'dun'].filter(k => k !== anaKoc && seritler[k]).map(k => seritler[k]).join('') + kocSeritHtml;
   const dahaFazlaHtml = (ikincilSeritler || ikincilDugmeler) ? `<details class="daha-fazla"><summary>Daha fazla</summary>${ikincilDugmeler}${ikincilSeritler}</details>` : '';
   const ders = siradaki?.u || D.uniteler.find(u => u.no && !D.ayar.pasif.includes(u.id));
+  const parca = globalThis.okumaKutuphanesi?.uniteIcinParca?.(ders?.no);
+  const ileri = '<svg class="oda-ileri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
   const dersBaslik = ders?.baslik?.replace(/^Ünite\s+\d+\s*[-–—:]\s*/i, '').replace(/\s*\([AB][12]\)$/, '') || '';
   const gorulen = ders?.kartlar.filter(k => D.durum.has(k.id)).length || 0;
   $('#app').innerHTML = `
@@ -2616,21 +2613,15 @@ function anaEkran() {
           <div><dt>tekrar</dt><dd>${vade}</dd></div>
           <div><dt>yeni</dt><dd>${yeni}</dd></div>
         </dl>
-        ${kartVar ? `<p class="oda-sure"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg>Yaklaşık ${tahminiDakika(vade + yeni, D.kayitlar)} dakika</p>` : ''}
+        ${kartVar ? `<p class="oda-sure"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg>${tahmin > 10 ? "10 dakikalık oturum" : `Yaklaşık ${tahmin} dakika`}</p>` : ''}
         ${kartVar ? `<div class="bugun-dugmeler">
-          <button class="btn primary big" id="basla"><span>${yapilan ? 'Devam et' : 'Çalışmaya başla'} <small>· En fazla 10 dk</small></span><span class="bugun-basla-isaret"><kbd>Enter</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button>
+          <button class="btn primary big" id="basla"><span>${yapilan ? 'Devam et' : 'Çalışmaya başla'}</span><span class="bugun-basla-isaret"><kbd>Enter</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button>
         </div>` : `<p style="margin:0">${yeniKartVar ? 'Bugünkü çalışma sıran bitti.' : 'Şu anda çalışılacak kart yok.'}</p>
         ${yeniKartVar ? '<div class="row"><button class="btn" id="ekyeni">10 yeni kart daha ekle</button></div>' : ''}`}
       </div>
       ${ders ? `<button type="button" class="oda-ders" id="oda-ders"><strong>${esc(uniteEtiketi(ders))}</strong>
         <span>${esc(dersBaslik)}</span><progress aria-label="Görülen kartlar" value="${gorulen}" max="${ders.kartlar.length || 1}"></progress>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 4 8 8-8 8"/></svg></button>` : ''}
-    </div>
-    <div class="oda-kisayol">
-      <button id="oda-gramer" type="button">${IKON.kitap} 3D ders · Wo oder wohin?</button>
-      <button id="oda-atlas" type="button">${IKON.hedef} Şehirleri keşfet</button>
-      <button id="oda-yagmur" type="button" aria-pressed="false">Yağmur sesini aç</button>
-      <button id="oda-ayar" type="button">Oda ayarları</button>
     </div>
     <div class="bugun-hedef">
       ${halkaHtml}
@@ -2641,38 +2632,34 @@ function anaEkran() {
       </div>
       <div class="bugun-gunler">
         ${sr ? `<span class="seri-rozet">${sr} günlük seri</span>` : '<span class="bugun-gunler-baslik">Son 7 gün</span>'}
-        <div class="seri-gun" role="img" aria-label="Son 7 günde ${son7.filter(Boolean).length} gün çalıştın">${son7.map((v, i) => `<i${v ? ' class="v"' : ''} title="${gunEtiketi(bugun() - 6 + i)}: ${v ? 'çalışıldı' : 'çalışılmadı'}"></i>`).join('')}</div>
+        <div class="seri-gun" role="img" aria-label="Son 7 günde ${son7.filter(Boolean).length} gün çalıştın">${son7.map((v, i) => `<i${v ? ' class="v"' : ''} data-gun="${new Date(gunBasi(bugun() - 6 + i)).toLocaleDateString('tr-TR',{weekday:'short'})}" title="${gunEtiketi(bugun() - 6 + i)}: ${v ? 'çalışıldı' : 'çalışılmadı'}"></i>`).join('')}</div>
       </div>
     </div>
     ${sessizSeritHtml}
+    <section class="oda-masa" id="oda-masa" aria-label="Çalışma masası">
+      ${st ? `<button class="oda-okuma" type="button" data-hizli-studyo="okuma" data-parca="${esc(parca?.id || '')}">
+        <span>${IKON.okuma} Okuma ve dinleme${parca?.seviye ? ' · ' + esc(parca.seviye) : ''}</span>
+        <strong lang="de">${esc(parca?.baslik || 'Lesen und hören')}</strong>
+        <span>Metni aç ${ileri}</span>
+      </button>` : ''}
+      <div class="oda-dersler">
+        <h2>Çalışma masası</h2>
+        <button id="oda-gramer" type="button">${IKON.kitap}<span lang="de">Wo oder wohin?</span><small>3D ders</small>${ileri}</button>
+        ${st ? `<button type="button" data-hizli-studyo="konusma">${IKON.mikrofon}<span>Konuşma</span><small>${sessiz ? 'Ses gerekir' : '5 dk'}</small>${ileri}</button>
+        <button type="button" data-hizli-studyo="sprint">${IKON.sprint}<span>Refleks turu</span><small>3 dk</small>${ileri}</button>
+        <button type="button" data-hizli-studyo="yazma">${IKON.kalem}<span>Yazma</span><small>B2</small>${ileri}</button>` : ''}
+        <button id="oda-atlas" type="button">${IKON.hedef}<span>Şehirleri keşfet</span><small>Atlas</small>${ileri}</button>
+      </div>
+    </section>
+    <div class="oda-kisayol">
+      <button id="oda-yagmur" type="button" aria-pressed="false">Yağmur sesini aç</button>
+      <button id="oda-ayar" type="button">Oda ayarları</button>
+    </div>
     ${anaKocHtml}
     ${dahaFazlaHtml}
-    ${gaslichtHtml}
   </section>
   <details class="bugun-ek-panel sahne-giris" id="bugun-daha-fazla"${bugunEkAcikMi() ? ' open' : ''}>
-    <summary><span class="bugun-arac-ozet">${IKON.hedef}<span><strong>Çalışma araçları</strong><small>Stüdyo ve kısa pratik</small></span></span></summary>
-    ${st ? `<section class="studyo-hizli-izgara" aria-label="Antrenman Stüdyosu Hızlı Erişim">
-      <button type="button" class="studyo-hizli-kart${sessiz ? ' sessiz-uyari-kart' : ''}" data-hizli-studyo="konusma">
-        <span class="sh-ust">${IKON.mikrofon}<span class="chip${sessiz ? ' kademe-orta' : ''}">${sessiz ? 'Ses gerekir' : '4/3/2 &amp; 5 dk'}</span></span>
-        <b>Konuşma &amp; Gölgeleme</b>
-        <span class="small muted">Gölgeleme, konuşarak kur veya kolay 4/3/2 akıcılık turu</span>
-      </button>
-      <button type="button" class="studyo-hizli-kart" data-hizli-studyo="okuma">
-        <span class="sh-ust">${IKON.okuma}<span class="chip">A1→B2</span></span>
-        <b>Okuma &amp; Dinleme</b>
-        <span class="small muted">12 Goethe metni, sesli oynatma ve 3 sınav sorusu</span>
-      </button>
-      <button type="button" class="studyo-hizli-kart" data-hizli-studyo="sprint">
-        <span class="sh-ust">${IKON.sprint}<span class="chip">3 dk</span></span>
-        <b>Refleks Hız Turu</b>
-        <span class="small muted">3 saniye altı otomatik üretim refleksi + skor tablosu</span>
-      </button>
-      <button type="button" class="studyo-hizli-kart" data-hizli-studyo="yazma">
-        <span class="sh-ust">${IKON.kalem}<span class="chip">B2</span></span>
-        <b>B2 Yazma Stüdyosu</b>
-        <span class="small muted">30 dk sayaç, 150+ kelime hedefi ve canlı Redemittel</span>
-      </button>
-    </section>` : ''}
+    <summary><span class="bugun-arac-ozet">${IKON.hedef}<span><strong>Çalışma araçları</strong><small>Konu, artikel ve kelime pratiği</small></span></span></summary>
     <section class="panel" style="margin-top:12px" aria-labelledby="pratik-baslik">
       <h2 id="pratik-baslik">Kısa pratik</h2>
       <div class="pratik-dugmeler">
@@ -2707,17 +2694,12 @@ function anaEkran() {
   $('#bugun-koc-ac')?.addEventListener('click', () => ekranGoster('studyo', { sekme: 'dna' }));
   $('#bugun-koc-kapat')?.addEventListener('click', () => { bugunSeritKapat('koc'); anaEkran(); });
   document.querySelectorAll('[data-hizli-studyo]').forEach(btn => {
-    btn.onclick = () => ekranGoster('studyo', { sekme: btn.dataset.hizliStudyo });
+    btn.onclick = () => ekranGoster('studyo', { sekme: btn.dataset.hizliStudyo, parcaId:btn.dataset.parca || undefined });
   });
   $('#dun-pratik')?.addEventListener('click', () => pratikBaslat(zorSorular, dun.zorKonu.ad, 'ana'));
   $('#odak-sec').onclick = () => ekranGoster('odak');
   $('#zorlandiklarim').onclick = zorlandiklarimiCalis;
   $('#artikel-pratik').onclick = () => artikelPratikBaslat('ana');
-  gaslichtKur(gaslichtVeri, gaslichtVeri && {
-    lambalar: globalThis.geceMotor.lambalar(D.kayitlar, Date.now()),
-    cicekIdleri: globalThis.geceMotor.sonOturumKartlari,
-    uniteler: D.uniteler,
-  });
   $('#ekyeni')?.addEventListener('click', () => {
     D.ayar.ekYeni = { [bugun()]: (D.ayar.ekYeni?.[bugun()] || 0) + 10 };
     ayarKaydet(); anaEkran();
@@ -4795,6 +4777,7 @@ $('#sessiz-btn')?.addEventListener('click', () => sessizModAyarla(!sessizModMu()
 
 const TEMA_ANAHTAR = 'almanca-tema';
 function temaUygula(secim) {
+  globalThis.almancaAtlas?.temaGuncelle?.(secim);
   if (document.documentElement?.setAttribute) {
     if (secim === 'light' || secim === 'dark') document.documentElement.setAttribute('data-theme', secim);
     else document.documentElement.removeAttribute('data-theme');

@@ -106,3 +106,11 @@ almanca-harita.hazir canvas{visibility:visible}
 }
 .atlas .atlas-pin.kenarda::after{display:none}
 .atlas .atlas-pin.kenarda span{transform:none;bottom:90%}
+.atlas .atlas-calis{color:var(--acc-ink);background:var(--acc);border-radius:10px}
+.atlas .atlas-calis:hover{background:var(--acc-hover)}
+.atlas-calis svg{color:inherit}
+.atlas-arac button:hover,.atlas-geri:hover{text-decoration:underline;text-underline-offset:.25em}
+:root[data-theme=dark] .atlas .atlas-pin span{background:#0b1723ed;color:#fff1d4;box-shadow:0 1px 6px #0009}
+:root[data-theme=dark] .atlas-pin::before{border-color:#ffedc6;background:#faad5a;box-shadow:0 0 14px 4px #ffae4eaa}
+:root[data-theme=dark] .atlas-pin::after{background:#ffdb94;box-shadow:none}
+:root[data-theme=dark] .atlas .atlas-pin:is(:hover,:focus-visible) span{background:var(--acc);color:var(--acc-ink)}

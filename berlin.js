@@ -10,7 +10,7 @@ globalThis.berlinOda = (() => {
   const ayarlar = `<section id="oda-ayarlar">
     <h2>Berlin’deki çalışma odan</h2>
     <label class="ayar">Karşılama adı<input id="oda-ad" maxlength="22" autocomplete="given-name" placeholder="Enes"></label>
-    <label class="ayar">Gün ışığı<select id="oda-zaman"><option value="auto">Saate göre</option><option value="light">Sabah</option><option value="dark">Akşam</option></select></label>
+    <label class="ayar">Tema<select id="oda-zaman"><option value="auto">Saate göre</option><option value="light">Gündüz</option><option value="dark">Gece</option></select></label>
     <label class="ayar">Pencere<select id="oda-pencere"><option value="auto">Saate göre</option><option value="kar">Kar</option><option value="yagmur">Yağmur</option><option value="sabit">Hareketsiz</option></select></label>
     <label class="ayar">Oda ayrıntısı<select id="oda-kalite"><option value="auto">Otomatik</option><option value="dusuk">Düşük</option><option value="yuksek">Yüksek</option><option value="sade">Sade</option></select></label>
     <label class="ayar">Yağmur sesi<select id="oda-ses"><option value="auto">Hafif</option><option value="orta">Orta</option><option value="yuksek">Yüksek</option></select></label>
@@ -129,7 +129,7 @@ globalThis.berlinOda = (() => {
       h = canvas.height = canvas.clientHeight;
       const dar = w<=700;
       olcek = dar ? h*.68/1086 : Math.max(w/1448,h/1086);
-      dx = (w-1448*olcek)*(dar?.91:w/h<=1.1?.65:.5);
+      dx = (w-1448*olcek)*(dar?.91:w/h<=1.1?.78:.5);
       dy = dar ? 0 : (h-1086*olcek)*(w/h<=1.1?.5:.57);
       ctx.setTransform(olcek,0,0,olcek,dx,dy);
     }
@@ -146,7 +146,8 @@ globalThis.berlinOda = (() => {
           p.y=(p.y+p.hiz*dt*(kar?.42:1))%.6;
           const x=p.x*1448 + (kar ? Math.sin(gecen+p.x*300)*10 : 0);
           const y=p.y*1086;
-          if((x>748&&x<791)||(x>971&&x<1035)||x<637) continue;
+          const gunduz = document.documentElement.dataset.theme==='light';
+          if (gunduz ? x < 765 || (x>971 && x<1035) : x<637 || (x>748&&x<791) || (x>971&&x<1035)) continue;
           ctx.fillStyle=kar?'#fffcf4bb':'#e0f2ff66';
           ctx.beginPath();ctx.ellipse(x,y,p.r,p.r*(kar?1:2.7),.02,0,Math.PI*2);ctx.fill();
         }
@@ -253,7 +254,7 @@ globalThis.berlinOda = (() => {
     aktif = oturum;
     guncelle();
     dugme.onclick=()=>lambaAc(dugme.getAttribute('aria-pressed')!=='true');
-    const sade=()=>{dugme.classList.add('sade');dugme.textContent='Masa lambası'};
+    const sade=()=>{dugme.classList.add('sade');dugme.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 10H3L7 3ZM12 13v8M6 21h12M17 13v4"/></svg>'};
     if(kalite==='sade') return sade();
     import('./three.module.js').then(T=>{
       if(aktif!==oturum)return;

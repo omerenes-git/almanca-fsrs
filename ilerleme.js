@@ -728,6 +728,7 @@ const ilerlemeEkran = (() => {
   }
 
   const f = function ilerlemeEkran() {
+    if (typeof gaslichtTemizle === 'function') gaslichtTemizle();
     stilleriYukle();
     const hedef = SEVIYELER.includes(D.ayar.ilerlemeHedefi) ? D.ayar.ilerlemeHedefi : 'B2';
     const hedefSira = SEVIYELER.indexOf(hedef);
@@ -853,9 +854,9 @@ const ilerlemeEkran = (() => {
     }
     const gece = globalThis.geceMotor;
     const glVeri = gece?.gaslichtVerisi?.({ uniteler: D.uniteler, durum: D.durum, pasif: D.ayar.pasif, simdi: Date.now(), bugunBas: gunBasi(bugun()) });
-    const gaslichtBolumu = glVeri ? `${gece.gaslichtHtml({ toplam: glVeri.toplam })}
+    const gaslichtBolumu = glVeri ? `<details id="ilr-sehir"><summary>Berlin’in ışıkları · Ünite haritası</summary>${gece.gaslichtHtml({ toplam: glVeri.toplam })}
       <p class="ilr-gl-bulgu" id="gaslicht-bulgu">${esc(gaslichtBulgu(glVeri))}</p>
-      <div class="ilr-gl-dokum" id="gaslicht-dokum" tabindex="-1" hidden></div>` : '';
+      <div class="ilr-gl-dokum" id="gaslicht-dokum" tabindex="-1" hidden></div></details>` : '';
     $('#app').innerHTML = `<div id="ilerleme-sayfasi">${kapak}
       <section class="panel">
         <h2>Konu ilerlemesi ve İstatistikler</h2>
@@ -903,11 +904,11 @@ const ilerlemeEkran = (() => {
           <div class="ilr-hata-cubuk"><i style="width:${(100 * n / hataMax).toFixed(1)}%"></i></div>
         </li>`).join('')}</ul></section>` : ''}
       ${dna?.kategoriler?.length ? `<section class="panel">
-        <div class="row spread" style="margin-bottom:6px"><h2 style="margin:0">Hata DNA’sı &amp; Sniper Drill</h2><button class="btn small" type="button" data-ilr-studyo="dna">Tüm Koç Paneli</button></div>
+        <div class="row spread" style="margin-bottom:6px"><h2 style="margin:0">Konulara göre hatalar</h2><button class="btn small" type="button" data-ilr-studyo="dna">Tüm öneriler</button></div>
         <p class="small muted">Son 30 günün hataları Almanca dil bilgisi kalıplarına göre gruplandı.</p>
         <ul class="ilr-zayif">${dna.kategoriler.slice(0, 4).map(k => `<li>
           <span><b>${esc(k.ad)}</b> <span class="small muted">· ${k.adet} hata (${yuzde(k.oran, 1)})</span></span>
-          <button class="btn small" type="button" data-ilr-sniper="${esc(k.id)}">5 dk Sniper Drill</button>
+          <button class="btn small" type="button" data-ilr-sniper="${esc(k.id)}">Kısa pratik</button>
         </li>`).join('')}</ul>
       </section>` : ''}
       ${kal ? `<section class="panel">
@@ -933,9 +934,12 @@ const ilerlemeEkran = (() => {
     ayarla('ilr-hedef', 'ilerlemeHedefi', x => SEVIYELER.includes(x) ? x : 'B2');
     ayarla('ilr-gunluk', 'tahminYeniGunluk', x => ayarSayi(Number(x), 1, 500, undefined));
     ayarla('ilr-hafta', 'calismaGunleri', x => ayarSayi(Number(x), 0, 7, 0));
-    // Çiçekler (cicekIdleri) Bugün'e aittir; burada geçilmez ki sonOturumKartlari boşalmasın.
-    if (typeof gaslichtKur === 'function') {
-      gaslichtKur(glVeri, glVeri && {
+    // Gizli tuval çizilmez. Boyut ve klavye dinleyicileri yalnız açıkken gereklidir.
+    const sehir = $('#ilr-sehir');
+    if (sehir && glVeri && typeof gaslichtKur === 'function') sehir.ontoggle = () => {
+      if (sehir.isConnected === false) return;
+      if (!sehir.open) return gaslichtTemizle();
+      gaslichtKur(glVeri, {
         lambalar: gece.lambalar(D.kayitlar, Date.now()),
         uniteler: D.uniteler,
         onBina: id => {
@@ -950,7 +954,7 @@ const ilerlemeEkran = (() => {
           });
         },
       });
-    }
+    };
     const sayfa = $('#ilerleme-sayfasi');
     ozetBagla(sayfa);
     sayfa.addEventListener('click', e => {

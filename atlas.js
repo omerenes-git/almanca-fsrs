@@ -25,6 +25,13 @@ globalThis.almancaAtlas = (() => {
   const liste = ikon('M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14') + 'Ünite listesi';
   const aralik = s => s.uniteler[0].no + '–' + s.uniteler.at(-1).no;
 
+  function gorsel(ad, tema = document.documentElement.dataset.theme) {
+    return './' + ad + (tema === 'dark' ? '-aksam' : '') + '.webp';
+  }
+  function temaGuncelle(tema) {
+    const resim = document.querySelector('.atlas [data-gorsel]');
+    if (resim) resim.src = gorsel(resim.dataset.gorsel, tema);
+  }
   function goster(app, veri, uid, islem) {
     const {esc} = islem;
     const tum = sehirler(veri);
@@ -52,7 +59,7 @@ globalThis.almancaAtlas = (() => {
         </div>
         <div class="atlas-sag">
           <almanca-harita>
-            <img src="./atlas.webp" alt="" draggable="false">
+            <img data-gorsel="atlas" src="${gorsel('atlas')}" alt="" draggable="false">
             <canvas tabindex="0" aria-label="Almanya haritası. Sürükleyin veya yön tuşlarıyla döndürün."></canvas>
             ${tum.map(s => `<button class="atlas-pin" data-sehir="${s.seviye}" style="left:${s.x*100}%;top:${s.y*100}%"><span>${s.ad}</span></button>`).join('')}
             <div class="atlas-kamera" hidden>
@@ -74,7 +81,7 @@ globalThis.almancaAtlas = (() => {
     function detay(s, id) {
       let u = sec(s.uniteler, id);
       app.innerHTML = `<section class="atlas atlas-detay">
-        <img class="atlas-foto" src="./${s.dosya}.webp" alt="">
+        <img class="atlas-foto" data-gorsel="${s.dosya}" src="${gorsel(s.dosya)}" alt="">
         <div class="atlas-sol">
           <button class="atlas-geri">${ikon('M16 2 6 12l10 10')}Tüm şehirler</button>
           <h1>${s.ad}</h1>
@@ -130,8 +137,11 @@ globalThis.almancaAtlas = (() => {
   }
 
   async function model(el) {
-    const img = new Image(), canvas = el.querySelector('canvas');
-    img.src = el.querySelector('img').src;
+    // Three.js dokuyu img.width ile ayırır. Sayfadaki CSS ölçüleri yerine
+    // özgün piksel boyutunu kullanmak için görseli belge dışında çözüyoruz.
+    const kaynak = el.querySelector('img'), canvas = el.querySelector('canvas');
+    const img = new Image();
+    img.src = kaynak.src;
     const [T] = await Promise.all([import('./three.module.js'), img.decode()]);
     if (!el.isConnected || !canvas.getContext('webgl2', { alpha:true, antialias:true })) return;
     const renderer = new T.WebGLRenderer({canvas, alpha:true, antialias:true});
@@ -168,6 +178,10 @@ globalThis.almancaAtlas = (() => {
         b.style.top = (1-y)*50+'%';
       }
     }
+    // Yeni doku yüklenince aynı kamera ve işaretlerle devam et.
+    img.onload = () => { doku.needsUpdate = true; ciz(); };
+    kaynak.onload = () => { if (img.src !== kaynak.src) img.src = kaynak.src; };
+    kaynak.onload();
     const boyut = new ResizeObserver(() => {
       if (!el.isConnected) return;
       renderer.setSize(el.clientWidth,el.clientHeight,false);
@@ -203,6 +217,7 @@ globalThis.almancaAtlas = (() => {
     kontrol.hidden = false;
     el.classList.add('hazir');
     el.temizle = () => {
+      kaynak.onload = img.onload = null;
       boyut.disconnect();
       geometri.dispose();
       doku.dispose();
@@ -225,5 +240,5 @@ globalThis.almancaAtlas = (() => {
     connectedCallback() { model(this).catch(() => this.temizle?.()); }
     disconnectedCallback() { this.temizle?.(); }
   });
-  return {goster, sehirler, sec, kisaAd};
+  return {goster, sehirler, sec, kisaAd, gorsel, temaGuncelle};
 })();

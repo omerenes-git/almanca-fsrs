@@ -58,3 +58,24 @@ dialog.gramer{
   .gr-kural{margin-top:1vh}
   .gr-tr{font-size:1em}
 }
+:root[data-theme=light] dialog.gramer{
+  --altin:#075137;background:#f9f4e8;color:#0a3629;color-scheme:light
+}
+:root[data-theme=light] .gr-sahne{
+  background-image:linear-gradient(90deg,#f9efdfec,#fff2da9e 30%,transparent 56%),var(--oda-masa)
+}
+:root[data-theme=light] .gr-metin{text-shadow:none}
+:root[data-theme=light] .gramer .gr-metin h2,:root[data-theme=light] .gr-ornek{color:inherit}
+:root[data-theme=light] .gr-sec [aria-pressed=true]{background:#094632;color:#fffaf0!important}
+:root[data-theme=light] .gr-sec{background:#fffaf0ac}
+:root[data-theme=light] .gr-sec button:hover{background:#d9e6d7}
+:root[data-theme=light] .gr-sec button[aria-pressed=true]:hover{background:#12392e}
+:root[data-theme=light] .gr-ok{filter:drop-shadow(0 0 2px white)}
+:root[data-theme=light] .gramer .gr-kapat{background:#fff9eeeb}
+:root[data-theme=light] .gr-cubuk,:root[data-theme=light] .gr-cubuk .gr-oynat{border-color:#9284746b}
+:root[data-theme=light] .btn.gramer-ac{background-image:linear-gradient(90deg,#fff4dff7, #fff9e6bc),var(--oda-masa);color:#113c2b;border-color:#b6a984;text-shadow:none}
+:root[data-theme=light] .gramer-ac span{color:inherit}
+@media(max-aspect-ratio:1/1){
+  :root[data-theme=light] .gr-sahne{background-image:linear-gradient(155deg,#fff7e9 0%,#fff2dcda 41%,transparent 72%),var(--oda-masa)}
+  :root[data-theme=dark] .gr-sahne{background-image:linear-gradient(155deg,#05101ef5,#05101ebf 42%,transparent 78%),var(--oda-masa)}
+}
