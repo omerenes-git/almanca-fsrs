@@ -1,6 +1,6 @@
 // Otomatik üretildi — Almanca FSRS PWA Service Worker
 const CACHE_PREFIX = "almanca-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "c644bee94696";
+const CACHE_NAME = CACHE_PREFIX + "057dc76d9b63";
 const SES_CACHE = "almanca-ses-v1";
 const MEDYA_CACHE = "almanca-medya-v1";
 const SES_PREFIXES = [
@@ -8,7 +8,7 @@ const SES_PREFIXES = [
   "https://cdn.jsdelivr.net/npm/@diffusionstudio/",
   "https://huggingface.co/diffusionstudio/piper-voices/resolve/main/de/de_DE/",
 ];
-const ASSETS = ["./", "./index.html", "./icerik.json", "./ses.js", "./animasyon.js", "./alt-konular.json", "./baglam.json", "./sozluk.js", "./calisma.js", "./okuma.js", "./yazma.js", "./studyo.js", "./ilerleme.js", "./senkron.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+const ASSETS = ["./", "./index.html", "./icerik.json", "./ses.js", "./animasyon.js", "./alt-konular.json", "./baglam.json", "./sozluk.js", "./calisma.js", "./okuma.js", "./yazma.js", "./studyo.js", "./ilerleme.js", "./senkron.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./gunluk/akis.js", "./gunluk/aksam.webp", "./gunluk/berlin-aksam.webp", "./gunluk/berlin.webp", "./gunluk/caveat-OFL.txt", "./gunluk/caveat-latin.woff2", "./gunluk/ders.html", "./gunluk/dersler.js", "./gunluk/jost-OFL.txt", "./gunluk/jost-latin.woff2", "./gunluk/masa-gun.webp", "./gunluk/masa.webp", "./gunluk/newsreader-OFL.txt", "./gunluk/newsreader-latin.woff2", "./gunluk/oda.webp", "./gunluk/stil.css", "./gunluk/tramvay-aksam.webp", "./gunluk/tramvay.webp"];
 
 async function medyaYaniti(req, url) {
   const tamIstek = new Request(url.origin + url.pathname);
@@ -80,7 +80,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (req.mode === "navigate") {
+  if (req.mode === "navigate" && !url.pathname.endsWith("/gunluk/ders.html")) {
     event.respondWith(
       fetch(req)
         .then((res) => {

@@ -842,6 +842,9 @@ span.an-r-bad:not(.an-kart),b.an-r-bad:not(.an-kart){background:none;border:0;co
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+.hikaye-giris{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:14px 18px;margin:14px 0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--acc);text-decoration:none}
+.hikaye-giris span{color:var(--muted)}
+.hikaye-giris:hover{border-color:var(--acc)}
 </style>
 </head>
 <body>
@@ -2144,6 +2147,7 @@ function anaEkran() {
     </div>` : `<p style="margin:0">${yeniKartVar ? 'Bugünkü çalışma sıran bitti.' : 'Şu anda çalışılacak kart yok.'}</p>
     ${yeniKartVar ? '<div class="row"><button class="btn" id="ekyeni">10 yeni kart daha ekle</button></div>' : ''}`}
   </section>
+  <a href="./gunluk/ders.html" class="hikaye-giris"><strong>Hikâyeyle çalış</strong><span>8 günlük yaşam senaryosu →</span></a>
   ${st ? `<details class="bugun-ek-panel" id="bugun-daha-fazla"${bugunEkAcikMi() ? ' open' : ''}>
     <summary>Antrenman Stüdyosu araçları</summary>
     <section class="studyo-hizli-izgara" aria-label="Antrenman Stüdyosu Hızlı Erişim">
