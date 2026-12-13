@@ -444,6 +444,31 @@ const ilerlemeEkran = (() => {
       </details>`;
     }).join('');
 
+    const pm = globalThis.planlayiciMotor;
+    const rapor = D.ayar?.kisiselProgram !== false && pm?.haftalikOgretmenRaporu
+      ? pm.haftalikOgretmenRaporu({
+          D,
+          profil: typeof kisiselProfilAl === 'function' ? kisiselProfilAl() : null,
+          kayitlar: D.kayitlar,
+          simdi: Date.now(),
+        })
+      : null;
+    const raporHtml = rapor ? `<section class="panel" id="haftalik-ogretmen-raporu">
+      <div class="row spread" style="margin-bottom:6px"><h2 style="margin:0">Haftalık öğretmen raporu</h2><span class="chip">Bugün hariç · ayrık 7 gün</span></div>
+      <div class="ilr-ozet">
+        <div><b>${esc(rapor.donemler.onceki7.yuzde === null ? '—' : '%' + rapor.donemler.onceki7.yuzde)}</b><span class="small muted">${esc(rapor.donemler.onceki7.baslangicTarih)} .. ${esc(rapor.donemler.onceki7.bitisTarih)} (${rapor.donemler.onceki7.ornekSayisi} yardımsız)</span></div>
+        <div><b>${esc(rapor.donemler.son7.yuzde === null ? '—' : '%' + rapor.donemler.son7.yuzde)}</b><span class="small muted">${esc(rapor.donemler.son7.baslangicTarih)} .. ${esc(rapor.donemler.son7.bitisTarih)} (${rapor.donemler.son7.ornekSayisi} yardımsız)</span></div>
+      </div>
+      <p class="small"><b>Gelişim:</b> ${esc(rapor.gelisim.baslik)} — <span class="muted">${esc(rapor.gelisim.aciklama)}</span></p>
+      <p class="small"><b>Öncelikli ihtiyaç:</b> ${esc(rapor.oncelikliIhtiyac.baslik)} — <span class="muted">${esc(rapor.oncelikliIhtiyac.neden)}</span></p>
+      ${rapor.kalicilik.hikayeSayisi ? `<p class="small muted">Hikâye kalıcılığı (kartlardan ayrı · cihaz yerel): 1. gün ${rapor.kalicilik.ozet.gun1Dogru} · +1 gün ${rapor.kalicilik.ozet.gunSonrasiDogru} · 30. gün ${rapor.kalicilik.ozet.gun30Dogru} doğru (bekleyen ${rapor.kalicilik.ozet.bekleyenSayisi}, kaçırılan ${rapor.kalicilik.ozet.kacirilanSayisi}). ${esc(rapor.kalicilik.cihazYerelNotu)}</p>` : ''}
+      <div class="row">
+        <button class="btn primary" id="rapor-pratik-basla" data-rapor-pratik="1" type="button">${esc(rapor.sonrakiAdim.etiket)}</button>
+        ${globalThis.yzMotoru?.etkinMi?.() ? '<button class="btn" id="rapor-yz-ozet" data-rapor-yz="1" type="button">YZ haftalık geri bildirim</button>' : ''}
+      </div>
+      ${globalThis.yzMotoru?.etkinMi?.() ? '<div id="rapor-yz-cikti" class="small muted" style="margin-top:8px" role="status"></div>' : ''}
+    </section>` : '';
+
     $('#app').innerHTML = `<div id="ilerleme-sayfasi">
       <section class="panel">
         <h1>Konu ilerlemesi ve İstatistikler</h1>
@@ -459,6 +484,7 @@ const ilerlemeEkran = (() => {
         <div class="legend"><span><i class="dot" style="background:var(--ok)"></i>Olgun</span><span><i class="dot" style="background:var(--acc);opacity:.55"></i>Görüldü</span><span><i class="dot" style="background:var(--chip)"></i>Görülmedi</span></div>
         <p class="small muted">Bir ünitenin bütün kartlarını en az bir kez gördüğünde ünite <b>Tamamlandı</b> olur. Kartlarının en az %80'i olgunlaştığında (tekrar aralığı 3 haftayı geçtiğinde) <b>Pekişti</b> olur.</p>
       </section>
+      ${raporHtml}
       ${aktiviteHtml}
       ${dagilimHtml}
       <section class="panel"><h2>Seviyeler</h2>${seviyeHtml}</section>
@@ -520,10 +546,58 @@ const ilerlemeEkran = (() => {
     ayarla('ilr-hedef', 'ilerlemeHedefi', x => SEVIYELER.includes(x) ? x : 'B2');
     ayarla('ilr-gunluk', 'tahminYeniGunluk', x => ayarSayi(Number(x), 1, 500, undefined));
     ayarla('ilr-hafta', 'calismaGunleri', x => ayarSayi(Number(x), 0, 7, 0));
+    const raporAdimBaslat = () => {
+      if (!rapor) return;
+      if (rapor.sonrakiAdim.tur === 'konu_pratik' && rapor.sonrakiAdim.konuId && globalThis.beceriMotoru?.konuIcinOgeler) {
+        const sorular = globalThis.beceriMotoru.konuIcinOgeler(rapor.sonrakiAdim.konuId, D, { pasifDahil: false })
+          .slice(0, rapor.sonrakiAdim.adet || 5)
+          .map(x => ({ kart: x.kart, oge: x.oge }));
+        if (sorular.length) return pratikBaslat(sorular, rapor.sonrakiAdim.baslik, 'ilerleme');
+      }
+      if (pm?.gunlukPlanOlustur && typeof planliOturumBaslat === 'function') {
+        const plan = pm.gunlukPlanOlustur({ sureDk: rapor.sonrakiAdim.sureDk || 10, D, simdi: Date.now() });
+        if (plan?.adimlar?.length) return planliOturumBaslat(plan);
+      }
+      ekranGoster('ana');
+    };
+    const raporYzGetir = async () => {
+      const ciktiEl = $('#rapor-yz-cikti');
+      const ym = globalThis.yzMotoru;
+      if (!rapor || !ciktiEl || !ym) return;
+      ciktiEl.textContent = 'Haftalık yapay zekâ geri bildirimi hazırlanıyor…';
+      const yuk = {
+        seviye: rapor.oncelikliIhtiyac?.konuId ? (globalThis.beceriMotoru?.konuBilgisi?.(rapor.oncelikliIhtiyac.konuId)?.seviye || 'A1') : 'A1',
+        konuId: rapor.oncelikliIhtiyac?.konuId || '',
+        konuAd: rapor.oncelikliIhtiyac?.baslik || '',
+        hedefYapi: rapor.oncelikliIhtiyac?.baslik || '',
+        donemOzet: {
+          son7Yuzde: rapor.donemler?.son7?.yuzde ?? null,
+          onceki7Yuzde: rapor.donemler?.onceki7?.yuzde ?? null,
+          son7Ornek: rapor.donemler?.son7?.ornekSayisi || 0,
+          onceki7Ornek: rapor.donemler?.onceki7?.ornekSayisi || 0,
+          gelisimDurum: rapor.gelisim?.baslik || '',
+          oncelikBaslik: rapor.oncelikliIhtiyac?.baslik || '',
+          oncelikKonuId: rapor.oncelikliIhtiyac?.konuId || '',
+        },
+      };
+      const sonuc = await ym.istekYap('haftalik_geri_bildirim', yuk, () => ({
+        seviye: yuk.seviye,
+        ozet: `${rapor.gelisim?.baslik || ''} — ${rapor.gelisim?.aciklama || ''}`.trim(),
+        odakOnerisi: rapor.oncelikliIhtiyac?.neden || rapor.sonrakiAdim?.etiket || '',
+      }));
+      const kaynakNotu = sonuc.kaynak === 'yz'
+        ? 'YZ haftalık geri bildirim (FSRS dışı)'
+        : `Yerel özet (${sonuc.neden || 'çevrimdışı/kapalı'})`;
+      ciktiEl.innerHTML = sonuc.veri
+        ? `<b>${esc(kaynakNotu)}:</b> ${esc(sonuc.veri.ozet || '')}${sonuc.veri.odakOnerisi ? ` — <span>${esc(sonuc.veri.odakOnerisi)}</span>` : ''}`
+        : esc(kaynakNotu);
+    };
     const sayfa = $('#ilerleme-sayfasi');
     sayfa.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.konu) konuAc(D.uniteler.find(u => u.id === b.dataset.konu));
+      if (b.dataset.raporPratik) raporAdimBaslat();
+      else if (b.dataset.raporYz) raporYzGetir();
+      else if (b.dataset.konu) konuAc(D.uniteler.find(u => u.id === b.dataset.konu));
       else if (b.dataset.ilrSniper) st?.sniperDrillBaslat?.(b.dataset.ilrSniper, 'ilerleme');
       else if (b.dataset.ilrStudyo) ekranGoster('studyo', { sekme: b.dataset.ilrStudyo });
       else if (b.dataset.zayif) { const z = zayif[+b.dataset.zayif]; pratikBaslat(z.sorular, z.ad, 'ilerleme'); }

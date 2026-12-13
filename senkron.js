@@ -15,12 +15,12 @@
 
   const SKALER_ALANLAR = [
     'yeniLimit', 'hedef', 'sesOto', 'yeniSira', 'dikte', 'onceGoster',
-    'kuralTur', 'yukKoruma', 'ilerlemeHedefi', 'tahminYeniGunluk', 'calismaGunleri',
+    'kuralTur', 'yukKoruma', 'ciftAsama', 'kisiselProgram', 'ilerlemeHedefi', 'tahminYeniGunluk', 'calismaGunleri',
   ];
 
   const VARSAYILAN_AYAR = {
     yeniLimit: 20, hedef: 0.9, sesOto: false, yeniSira: 'kural-once',
-    pasif: [], ekYeni: {}, dikte: true, onceGoster: true, kuralTur: true, yukKoruma: true,
+    pasif: [], ekYeni: {}, dikte: true, onceGoster: true, kuralTur: true, yukKoruma: true, ciftAsama: false, kisiselProgram: true,
   };
 
   let mod = 'yerel'; // 'yerel' | 'pwa'
@@ -201,6 +201,9 @@
       }
       if (temiz.trim()) k.g = temiz;
       else delete k.g;
+    }
+    if ('y' in k && !['yok', 'ipucu', 'tas', 'cozum', 'oz', 'eleme'].includes(k.y)) {
+      delete k.y;
     }
     return k;
   }
@@ -678,11 +681,29 @@
       if (u === '/api/tekrarlar') return pwaVeriTopla().tekrarlar;
       if (u === '/api/ayarlar') return pwaVeriTopla().ayarlar;
       if (u === '/api/yazilar') return [];
+      if (u === '/api/yz/durum') {
+        return {
+          yapilandirildi: false,
+          saglayici: 'yok',
+          model: '',
+          yerelYedek: true,
+          neden: 'Statik PWA sürümünde güvenli yapay zekâ sunucusu yok; yerel mod kullanılır.',
+        };
+      }
       if (u === '/api/yedek') {
         const { tekrarlar, ayarlar } = pwaVeriTopla();
         return { surum: 1, uygulama: UYGULAMA, tekrarlar, ayarlar };
       }
       throw new Error('Bilinmeyen adres: ' + u);
+    }
+
+    if (u === '/api/yz/istek') {
+      return {
+        ok: false,
+        kaynak: 'yerel',
+        kod: 'pwa_yerel',
+        neden: 'Statik PWA sürümünde yapay zekâ kapalı; yerel mod kullanılır.',
+      };
     }
 
     const ps = pwaDurum || bosPwaDurum();
