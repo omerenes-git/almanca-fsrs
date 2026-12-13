@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f4f7">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10151c">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f6f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1118">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Almanca FSRS">
@@ -14,67 +14,71 @@
 <title>Almanca FSRS</title>
 <style>
 :root{
-  --radius-sm:8px; --radius:12px; --radius-lg:16px;
-  --ease-out:cubic-bezier(0.16, 1, 0.3, 1);
-  --font-sans:'Inter','Segoe UI Variable','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  --radius-sm:9px; --radius:13px; --radius-lg:18px;
+  --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+  --font-sans:'Inter','Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
   --font-serif:'Iowan Old Style','Palatino Linotype',Georgia,'Times New Roman',serif;
-  --font-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;
 }
 :root, :root[data-theme="light"]{
   color-scheme:light;
-  --bg:#f2f4f7; --bg-subtle:#e7ebf1; --panel:#ffffff; --panel-2:#f8fafc;
-  --ink:#111b29; --muted:#4d5d73; --line:#d6dde8; --line-strong:#bcc7d6;
-  --acc:#1b4fd8; --acc-hover:#1641b5; --acc-ink:#ffffff;
-  --acc-soft:color-mix(in srgb,var(--acc) 10%,var(--panel));
+  --bg:#f5f6f8; --bg-subtle:#eaeef4; --panel:#ffffff; --panel-2:#f8fafc;
+  --ink:#0f172a; --muted:#4b5b73; --line:#d8e0eb; --line-strong:#bac6d8;
+  --acc:#1b4fd8; --acc-hover:#1540b3; --acc-ink:#ffffff;
+  --acc-soft:color-mix(in srgb,var(--acc) 9%,var(--panel));
   --b2:#4338ca; --b2-bg:#eef2ff;
-  --ok:#136f45; --ok-bg:#eaf6f0; --ok-border:#bce3cf;
-  --warn:#8a5000; --warn-bg:#fef3de; --warn-border:#f3d295;
-  --bad:#b42b22; --bad-bg:#fdeceb; --bad-border:#f4c2be;
-  --chip:#e8eef6;
-  --shadow-sm:0 1px 2px rgba(15,27,45,.05);
-  --shadow:0 4px 16px -2px rgba(15,27,45,.06),0 1px 3px rgba(15,27,45,.04);
-  --shadow-card:0 14px 34px -10px rgba(15,27,45,.10),0 2px 6px rgba(15,27,45,.05),inset 0 1px 0 rgba(255,255,255,.7);
+  --ok:#0f764a; --ok-bg:#e8f6ef; --ok-border:#b4e0ca;
+  --warn:#9a5204; --warn-bg:#fef4e0; --warn-border:#f2cf8d;
+  --bad:#bc2522; --bad-bg:#fdeceb; --bad-border:#f5bfbb;
+  --chip:#eaf0f7;
+  --canvas-sheen:radial-gradient(960px 360px at 50% -140px, color-mix(in srgb,var(--acc) 6.5%,transparent), transparent 72%);
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05);
+  --shadow:0 6px 20px -4px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.04);
+  --shadow-card:0 18px 40px -14px rgba(15,23,42,.11),0 2px 8px rgba(15,23,42,.05),inset 0 1px 0 rgba(255,255,255,.85);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#10151c; --bg-subtle:#161d27; --panel:#1b2431; --panel-2:#212c3c;
-    --ink:#ecf2f9; --muted:#9fb0c7; --line:#2c3a4e; --line-strong:#3d4f69;
-    --acc:#82aeff; --acc-hover:#9bc0ff; --acc-ink:#0d1d42;
-    --acc-soft:color-mix(in srgb,var(--acc) 12%,var(--panel));
-    --b2:#a5b4fc; --b2-bg:#1e2340;
-    --ok:#6ee2a8; --ok-bg:#172e27; --ok-border:#255243;
-    --warn:#f4ba62; --warn-bg:#2e2312; --warn-border:#57401c;
-    --bad:#f69389; --bad-bg:#321d20; --bad-border:#5c3136;
-    --chip:#253245;
-    --shadow-sm:0 1px 2px rgba(0,0,0,.28);
-    --shadow:0 8px 24px -6px rgba(0,0,0,.38),0 1px 3px rgba(0,0,0,.24);
-    --shadow-card:0 18px 42px -10px rgba(0,0,0,.52),0 2px 8px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.04);
+    --bg:#0c1118; --bg-subtle:#131b26; --panel:#17202d; --panel-2:#1d2838;
+    --ink:#edf3fb; --muted:#95a7c0; --line:#273447; --line-strong:#394b66;
+    --acc:#7eaaff; --acc-hover:#99beff; --acc-ink:#0b1a3d;
+    --acc-soft:color-mix(in srgb,var(--acc) 13%,var(--panel));
+    --b2:#a5b4fc; --b2-bg:#1c2142;
+    --ok:#5ee0a4; --ok-bg:#142c24; --ok-border:#224f40;
+    --warn:#f5bc62; --warn-bg:#2c2110; --warn-border:#583e1a;
+    --bad:#f79188; --bad-bg:#311b1e; --bad-border:#5d2e33;
+    --chip:#222f42;
+    --canvas-sheen:radial-gradient(960px 380px at 50% -140px, color-mix(in srgb,var(--acc) 9%,transparent), transparent 72%);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.32);
+    --shadow:0 10px 28px -8px rgba(0,0,0,.44),0 1px 3px rgba(0,0,0,.28);
+    --shadow-card:0 22px 48px -12px rgba(0,0,0,.58),0 2px 10px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.05);
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#10151c; --bg-subtle:#161d27; --panel:#1b2431; --panel-2:#212c3c;
-  --ink:#ecf2f9; --muted:#9fb0c7; --line:#2c3a4e; --line-strong:#3d4f69;
-  --acc:#82aeff; --acc-hover:#9bc0ff; --acc-ink:#0d1d42;
-  --acc-soft:color-mix(in srgb,var(--acc) 12%,var(--panel));
-  --b2:#a5b4fc; --b2-bg:#1e2340;
-  --ok:#6ee2a8; --ok-bg:#172e27; --ok-border:#255243;
-  --warn:#f4ba62; --warn-bg:#2e2312; --warn-border:#57401c;
-  --bad:#f69389; --bad-bg:#321d20; --bad-border:#5c3136;
-  --chip:#253245;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.28);
-  --shadow:0 8px 24px -6px rgba(0,0,0,.38),0 1px 3px rgba(0,0,0,.24);
-  --shadow-card:0 18px 42px -10px rgba(0,0,0,.52),0 2px 8px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.04);
+  --bg:#0c1118; --bg-subtle:#131b26; --panel:#17202d; --panel-2:#1d2838;
+  --ink:#edf3fb; --muted:#95a7c0; --line:#273447; --line-strong:#394b66;
+  --acc:#7eaaff; --acc-hover:#99beff; --acc-ink:#0b1a3d;
+  --acc-soft:color-mix(in srgb,var(--acc) 13%,var(--panel));
+  --b2:#a5b4fc; --b2-bg:#1c2142;
+  --ok:#5ee0a4; --ok-bg:#142c24; --ok-border:#224f40;
+  --warn:#f5bc62; --warn-bg:#2c2110; --warn-border:#583e1a;
+  --bad:#f79188; --bad-bg:#311b1e; --bad-border:#5d2e33;
+  --chip:#222f42;
+  --canvas-sheen:radial-gradient(960px 380px at 50% -140px, color-mix(in srgb,var(--acc) 9%,transparent), transparent 72%);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.32);
+  --shadow:0 10px 28px -8px rgba(0,0,0,.44),0 1px 3px rgba(0,0,0,.28);
+  --shadow-card:0 22px 48px -12px rgba(0,0,0,.58),0 2px 10px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.05);
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 ::selection{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--ink)}
-html{scrollbar-color:var(--line-strong) transparent;scrollbar-width:thin;scroll-padding-top:72px}
+html{scrollbar-color:var(--line-strong) transparent;scrollbar-width:thin;scroll-padding-top:76px}
 html,body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.5 var(--font-sans);
-  -webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
-body{min-height:100dvh}
+  font:16px/1.55 var(--font-sans);
+  -webkit-text-size-adjust:100%;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;background-image:var(--canvas-sheen);background-repeat:no-repeat;background-attachment:fixed}
 button,input,select,textarea{font:inherit;color:inherit}
 button,select,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 select{background-color:var(--panel-2);color:var(--ink)}
@@ -91,7 +95,7 @@ p{text-wrap:pretty}
 /* üst çerçeve & gezinme */
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background-color .15s,border-color .15s}
-.bar{max-width:780px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.bar{max-width:860px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px}
 .logo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem;letter-spacing:-.02em;margin-right:auto;color:var(--ink)}
 .logo svg{width:20px;height:20px;color:var(--acc);flex:none}
 #nav{display:inline-flex;align-items:center;gap:2px;background:var(--bg-subtle);padding:3px;border-radius:11px;border:1px solid var(--line)}
@@ -108,7 +112,7 @@ nav button.on svg{color:var(--acc);opacity:1}
 .kayit-rozet.durum-bekliyor .rozet-nokta{background:var(--warn)}
 .kayit-rozet.durum-uyari{border-color:var(--bad-border);background:var(--bad-bg);color:var(--bad)}
 .kayit-rozet.durum-uyari .rozet-nokta{background:var(--bad)}
-.kayit-bari{max-width:780px;margin:0 auto;padding:6px 16px 8px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);background:color-mix(in srgb,var(--warn-bg) 55%,transparent)}
+.kayit-bari{max-width:860px;margin:0 auto;padding:6px 18px 8px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);background:color-mix(in srgb,var(--warn-bg) 55%,transparent)}
 .kayit-bari:not(.dikkat){display:none}
 .kayit-bari .btn{padding:3px 10px;font-size:12px}
 .kayit-bari .uyari-renk{color:var(--warn);font-weight:500}
@@ -122,13 +126,13 @@ nav button.on svg{color:var(--acc);opacity:1}
 header.odak-modu #nav{display:none}
 header.odak-modu .bar{padding-block:8px}
 
-main{max-width:780px;margin:0 auto;padding:22px 16px 80px}
-body.calisma-ekrani main{padding-top:16px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow)}
+main{max-width:860px;margin:0 auto;padding:24px 18px 84px}
+body.calisma-ekrani main{max-width:780px;padding-top:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow)}
 .panel+.panel{margin-top:16px}
-h2{font-size:1.0625rem;margin:0 0 12px;color:var(--ink);font-weight:650;letter-spacing:-.015em}
+h2{font-size:1.0625rem;margin:0 0 12px;color:var(--ink);font-weight:680;letter-spacing:-.018em}
 h3{font-size:.98rem;margin:0 0 8px;color:var(--ink);font-weight:650;letter-spacing:-.012em}
-.ekran-baslik{margin:0;font-size:1.625rem;line-height:1.18;letter-spacing:-.025em;font-weight:700}
+.ekran-baslik{margin:0;font-size:1.7rem;line-height:1.15;letter-spacing:-.03em;font-weight:750}
 
 /* Bugün bento */
 .bugun-panel{display:grid;gap:16px}
@@ -148,6 +152,7 @@ h3{font-size:.98rem;margin:0 0 8px;color:var(--ink);font-weight:650;letter-spaci
 .seri-gun i.v{background:var(--ok);border-color:var(--ok)}
 .bugun-dugmeler{display:grid;gap:10px}
 .oneri-ayar-kutu{background:var(--acc-soft);border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line));border-radius:var(--radius);padding:12px 14px;display:grid;gap:8px}
+.oneri-ayar-kutu .row.spread{align-items:flex-start;flex-wrap:nowrap}
 .oneri-ayar-kutu p{margin:0;font-size:14px}
 .konu hr{border:0;border-top:1px solid var(--line);margin:24px 0 18px}
 .konu h4{font-size:16px;margin:16px 0 6px}
@@ -172,9 +177,9 @@ h3{font-size:.98rem;margin:0 0 8px;color:var(--ink);font-weight:650;letter-spaci
 .btn{border:1px solid var(--line-strong);background:var(--panel);padding:9px 15px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:500;transition:border-color .16s var(--ease-out),background-color .16s var(--ease-out),transform .12s var(--ease-out),box-shadow .16s var(--ease-out)}
 .btn.small{padding:6px 11px;font-size:13px;border-radius:var(--radius-sm)}
 .btn:hover:not(:disabled){border-color:var(--muted);background:var(--panel-2)}
-.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:active:not(:disabled){transform:scale(0.97)}
 .btn:focus-visible,nav button:focus-visible,.tema-btn:focus-visible,.sessiz-btn:focus-visible,.unite-sekmeler button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.artikel-secim button:focus-visible,.umlaut button:focus-visible,.puan button:focus-visible,.studyo-tab:focus-visible,.studyo-hizli-kart:focus-visible,.ok-parca-btn:focus-visible,.ok-sec-btn:focus-visible,.yz-rm-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600;box-shadow:var(--shadow-sm)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:650;box-shadow:0 2px 8px -2px color-mix(in srgb,var(--acc) 45%,transparent)}
 .btn.primary:hover:not(:disabled){background:var(--acc-hover);border-color:var(--acc-hover)}
 .btn.primary-soft{background:var(--acc-soft);border-color:color-mix(in srgb,var(--acc) 30%,var(--line));color:var(--acc);font-weight:600}
 .btn.primary-soft:hover:not(:disabled){border-color:var(--acc)}
@@ -810,11 +815,11 @@ span.an-r-bad:not(.an-kart),b.an-r-bad:not(.an-kart){background:none;border:0;co
 @media (max-width:600px){
   header{backdrop-filter:none;background:color-mix(in srgb,var(--bg) 96%,transparent)}
   .bar{padding:8px 14px;gap:8px}
-  #nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-    padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 95%,transparent);
+  #nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 95%,transparent);
     backdrop-filter:blur(12px);border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:0 -4px 16px rgba(15,27,45,.06)}
   header.odak-modu #nav{display:none}
-  nav button{flex-direction:column;justify-content:center;gap:3px;padding:6px 4px;font-size:11px;min-height:48px;border-radius:10px}
+  nav button{flex-direction:column;justify-content:center;gap:3px;padding:6px 2px;font-size:10.5px;min-height:48px;border-radius:10px}
   nav button svg{width:18px;height:18px}
   nav button.on{background:var(--acc-soft);color:var(--acc);box-shadow:none}
   main{padding:14px 12px calc(92px + env(safe-area-inset-bottom))}
@@ -844,6 +849,7 @@ span.an-r-bad:not(.an-kart),b.an-r-bad:not(.an-kart){background:none;border:0;co
   <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="14" height="15" rx="2.5"/><path d="M7 5V3.5A1.5 1.5 0 0 1 8.5 2H19a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/><path d="M7 10h6M7 14h4"/></svg><span>Almanca</span></div>
   <nav id="nav" aria-label="Uygulama">
     <button data-ekran="ana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Bugün</span></button>
+    <button data-ekran="studyo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><span>Stüdyo</span></button>
     <button data-ekran="uniteler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Üniteler</span></button>
     <button data-ekran="ilerleme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20v-4"/></svg><span>İlerleme</span></button>
     <button data-ekran="ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ayarlar</span></button>
@@ -2062,14 +2068,14 @@ function anaEkran() {
   const pratikDugmeleri = `<button class="btn pratik-btn" id="odak-sec">${IKON.hedef}<span>Konu seç</span></button>
       <button class="btn pratik-btn" id="zorlandiklarim">${IKON.zor}<span>Zorlandıklarım</span></button>
       <button class="btn pratik-btn" id="artikel-pratik">${IKON.artikel}<span>Artikel pratiği (der/die/das)</span></button>
-      ${elemeUnite ? `<button class="btn pratik-btn" id="bugun-ele">${IKON.kitap}<span>${esc(uniteEtiketi(elemeUnite))} kelimelerini ele (${elemeSayi})</span></button>` : ''}
-      <button class="btn pratik-btn" id="bugun-studyo" type="button">${IKON.mikrofon}<span>Antrenman Stüdyosu</span></button>`;
+      ${elemeUnite ? `<button class="btn pratik-btn" id="bugun-ele">${IKON.kitap}<span>${esc(uniteEtiketi(elemeUnite))} kelimelerini ele (${elemeSayi})</span></button>` : ''}`;
   const st = globalThis.studyoMotor;
   const dna = st ? st.hataDnaAnaliz(D.kayitlar, D.kartlar) : null;
   const koc = st ? st.koclukAnalizi(D.kayitlar, D.ayar, D.durum) : null;
   const ilkKoc = koc?.oneriler?.find(x => x.oncelik === 'yuksek' || x.id === 'dikte-ac' || x.id === 'mezuniyet-ac') || null;
   const araDurumu = araDurumuAnaliz(D.kayitlar, vadesiGelenler(), D.durum);
   const donusGoster = bugunSeritGorunurMu('donus', araDurumu.oner);
+  const ayarOneriGoster = bugunSeritGorunurMu('ayar', ayarOnerisiGoster);
   const sniperGoster = bugunSeritGorunurMu('sniper', Boolean(dna?.enBuyukKacak));
   const kocGoster = bugunSeritGorunurMu('koc', Boolean(ilkKoc && (!ayarOnerisiGoster || ilkKoc.oncelik === 'yuksek')));
   const donusHtml = donusGoster ? `<div class="sniper-serit donus-serit" id="donus-serit" role="region" aria-label="Aradan Dönüş">
@@ -2117,8 +2123,8 @@ function anaEkran() {
     <div class="row spread"><h1 class="ekran-baslik" id="bugun-baslik">Bugün</h1>${sr ? `<span class="seri-rozet">${sr} günlük seri</span>` : ''}</div>
     ${sessizSeritHtml}
     ${donusHtml}
-    ${ayarOnerisiGoster ? `<div class="oneri-ayar-kutu" role="region" aria-label="Önerilen B2 ayarları">
-      <p><b>Gramer ve üretim odağı:</b> Mevcut ayarların (${D.ayar.yeniLimit} yeni kart/gün · %${Math.round(D.ayar.hedef * 100)} hatırlama · ${D.ayar.yeniSira === 'sirali' ? 'ünite sırasıyla' : D.ayar.yeniSira === 'kural-once' ? 'önce kural' : D.ayar.yeniSira} · ${D.ayar.sesOto ? 'otomatik ses açık' : 'otomatik ses kapalı'}) B2 verimini düşürebilir.</p>
+    ${ayarOneriGoster ? `<div class="oneri-ayar-kutu" role="region" aria-label="Önerilen B2 ayarları">
+      <div class="row spread"><p><b>Gramer ve üretim odağı:</b> Mevcut ayarların (${D.ayar.yeniLimit} yeni kart/gün · %${Math.round(D.ayar.hedef * 100)} hatırlama · ${D.ayar.yeniSira === 'sirali' ? 'ünite sırasıyla' : D.ayar.yeniSira === 'kural-once' ? 'önce kural' : D.ayar.yeniSira} · ${D.ayar.sesOto ? 'otomatik ses açık' : 'otomatik ses kapalı'}) B2 verimini düşürebilir.</p><button class="serit-kapat" id="oneri-ayar-kapat" type="button" aria-label="Önerilen ayar bildirimini bugün için kapat" title="Bugün için kapat">×</button></div>
       <div class="row"><button class="btn primary-soft" id="oneri-ayar" type="button">B2 Gramer Önerilen Ayarlarını Uygula: 35 yeni/gün · %90 hatırlama · Önce kural · Otomatik ses</button></div>
     </div>` : ''}
     ${sniperHtml}
@@ -2138,25 +2144,6 @@ function anaEkran() {
     </div>` : `<p style="margin:0">${yeniKartVar ? 'Bugünkü çalışma sıran bitti.' : 'Şu anda çalışılacak kart yok.'}</p>
     ${yeniKartVar ? '<div class="row"><button class="btn" id="ekyeni">10 yeni kart daha ekle</button></div>' : ''}`}
   </section>
-  <div class="bugun-alt-izgara${dun ? ' ikili' : ''}">
-    ${dun ? `<section class="panel" aria-labelledby="dun-baslik">
-      <h2 id="dun-baslik">Dün</h2>
-      <div class="dun-ozet">
-        <div><b>${dun.ilkDogruOrani === null ? '—' : '%' + Math.round(100 * dun.ilkDogruOrani)}</b><span class="small muted">ilk cevapta doğru</span></div>
-        <div><b>${dun.takilan}</b><span class="small muted">takılan kart</span></div>
-        <div><b>${siradaki ? esc(uniteEtiketi(siradaki.u)) : '—'}</b><span class="small muted">sıradaki ünite</span></div>
-      </div>
-      ${dun.zorKonu ? `<p class="small">En çok zorlandığın: <b>${esc(dun.zorKonu.ad)}</b></p>` : ''}
-      ${zorSorular.length ? `<div class="row"><button class="btn primary-soft" id="dun-pratik">Bu konudan ${zorSorular.length} soru</button></div>` : ''}
-    </section>` : ''}
-    <section class="panel" aria-labelledby="pratik-baslik">
-      <h2 id="pratik-baslik">Kısa pratik</h2>
-      <div class="pratik-dugmeler">
-        ${pratikDugmeleri}
-      </div>
-      <p class="small muted" id="pratik-durum" role="status" hidden></p>
-    </section>
-  </div>
   ${st ? `<details class="bugun-ek-panel" id="bugun-daha-fazla"${bugunEkAcikMi() ? ' open' : ''}>
     <summary>Antrenman Stüdyosu araçları</summary>
     <section class="studyo-hizli-izgara" aria-label="Antrenman Stüdyosu Hızlı Erişim">
@@ -2187,6 +2174,25 @@ function anaEkran() {
       </button>
     </section>
   </details>` : ''}
+  <div class="bugun-alt-izgara${dun ? ' ikili' : ''}">
+    ${dun ? `<section class="panel" aria-labelledby="dun-baslik">
+      <h2 id="dun-baslik">Dün</h2>
+      <div class="dun-ozet">
+        <div><b>${dun.ilkDogruOrani === null ? '—' : '%' + Math.round(100 * dun.ilkDogruOrani)}</b><span class="small muted">ilk cevapta doğru</span></div>
+        <div><b>${dun.takilan}</b><span class="small muted">takılan kart</span></div>
+        <div><b>${siradaki ? esc(uniteEtiketi(siradaki.u)) : '—'}</b><span class="small muted">sıradaki ünite</span></div>
+      </div>
+      ${dun.zorKonu ? `<p class="small">En çok zorlandığın: <b>${esc(dun.zorKonu.ad)}</b></p>` : ''}
+      ${zorSorular.length ? `<div class="row"><button class="btn primary-soft" id="dun-pratik">Bu konudan ${zorSorular.length} soru</button></div>` : ''}
+    </section>` : ''}
+    <section class="panel" aria-labelledby="pratik-baslik">
+      <h2 id="pratik-baslik">Kısa pratik</h2>
+      <div class="pratik-dugmeler">
+        ${pratikDugmeleri}
+      </div>
+      <p class="small muted" id="pratik-durum" role="status" hidden></p>
+    </section>
+  </div>
   ${D.uyarilar.length ? `<div class="panel" style="margin-top:16px"><h2>İçerik uyarısı</h2><p class="small muted">${D.uyarilar.length} satır okunamadı. Ayrıntılar Ayarlar'da.</p></div>` : ''}`;
   $('#basla')?.addEventListener('click', () => oturumBaslat(true));
   $('#isinma-basla')?.addEventListener('click', () => hizliIsinmaBaslat(10));
@@ -2202,8 +2208,8 @@ function anaEkran() {
     durumuKur();
     anaEkran();
   });
+  $('#oneri-ayar-kapat')?.addEventListener('click', () => { bugunSeritKapat('ayar'); anaEkran(); });
   $('#bugun-ele')?.addEventListener('click', () => kelimeElemeBaslat(elemeUnite.id));
-  $('#bugun-studyo')?.addEventListener('click', () => ekranGoster('studyo'));
   $('#bugun-sniper')?.addEventListener('click', () => st?.sniperDrillBaslat?.(dna.enBuyukKacak.id, 'ana'));
   $('#bugun-sniper-kapat')?.addEventListener('click', () => { bugunSeritKapat('sniper'); anaEkran(); });
   $('#bugun-koc-ac')?.addEventListener('click', () => ekranGoster('studyo', { sekme: 'dna' }));

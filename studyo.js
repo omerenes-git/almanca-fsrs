@@ -675,10 +675,7 @@ globalThis.studyoMotor = (() => {
       <div class="studyo-kabuk">
         <div class="studyo-ust">
           <div>
-            <div class="row" style="gap:10px;align-items:center;margin-bottom:2px">
-              <button type="button" class="btn small" id="studyo-don">← Bugün</button>
-              <h1 class="ekran-baslik">Antrenman Stüdyosu</h1>
-            </div>
+            <h1 class="ekran-baslik">Antrenman Stüdyosu</h1>
             <p class="small muted" style="margin:4px 0 0">Goethe B2 üretim, konuşma, okuma/dinleme, hız refleksi ve hata analizi modülleri.</p>
           </div>
           <div class="studyo-sekmeler" role="tablist" aria-label="Stüdyo modülleri">
@@ -688,7 +685,6 @@ globalThis.studyoMotor = (() => {
         <div id="studyo-icerik"></div>
       </div>`;
 
-    $('#studyo-don')?.addEventListener('click', () => ekranGoster('ana'));
     document.querySelectorAll('[data-st-tab]').forEach(btn => {
       btn.onclick = () => {
         aktifSekme = btn.dataset.stTab;
