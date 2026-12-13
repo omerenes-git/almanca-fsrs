@@ -5,7 +5,7 @@
    2. Otomatik Hata DNA'sı & 5 Dakikalık Sniper Drill
    3. Ünite Sonu Mikro-Okuma & Mikro-Dinleme (Goethe A1 → B2 Köprüsü)
    4. 3 Dakika Refleks Hız Turu (Olgun kart refleksi + Skor Tablosu)
-   5. Goethe B2 yazma (yazma.js ile entegre)
+   5. Goethe B2 Yazma Stüdyosu (yazma.js ile entegre)
    6. Kişisel Koçluk & FSRS-6 Parametre Kalibrasyonu */
 globalThis.studyoMotor = (() => {
   const SPRINT_SKOR_ANAHTAR = 'almanca-sprint-skorlar';
@@ -648,7 +648,6 @@ globalThis.studyoMotor = (() => {
   let sesDurdurucu = null;
 
   function temizle() {
-    if (globalThis.document?.body?.dataset) delete document.body.dataset.studyo;
     if (aktifZamanlayici) { clearInterval(aktifZamanlayici); aktifZamanlayici = null; }
     if (sesDurdurucu) { sesDurdurucu(); sesDurdurucu = null; }
     globalThis.yazmaEkran?.sayacDurdur?.();
@@ -661,39 +660,43 @@ globalThis.studyoMotor = (() => {
     return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   }
 
-  const okSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
-  const kaydetSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-2 2-2h10q2 0 2 2v17l-7-5Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-
   function studyoEkran(secilenSekme = null, secenek = {}) {
     temizle();
     if (secilenSekme) aktifSekme = secilenSekme;
-    if (document.body?.dataset) document.body.dataset.studyo = aktifSekme;
     const sekmeler = [
-      ['konusma', 'Konuşma ve gölgeleme'],
-      ['okuma', 'Okuma ve dinleme'],
-      ['sprint', '3 dk refleks'],
-      ['yazma', 'B2 yazma'],
-      ['dna', 'Hatalar ve öneriler'],
+      ['konusma', 'Konuşma & Gölgeleme'],
+      ['okuma', 'Okuma & Dinleme'],
+      ['sprint', '3 dk Refleks'],
+      ['yazma', 'B2 Yazma'],
+      ['dna', 'Hata DNA & Koç'],
     ];
-    const baslik = sekmeler.find(([id]) => id === aktifSekme)?.[1] || 'Stüdyo';
+
     $('#app').innerHTML = `
       <div class="studyo-kabuk">
-        <details class="st-menu">
-          <summary title="Stüdyo modülleri">${baslik} ${okSvg}</summary>
-          <div class="studyo-sekmeler" role="group" aria-label="Stüdyo modülleri">
-            ${sekmeler.map(([id, ad]) => `<button type="button" aria-pressed="${aktifSekme === id}" class="studyo-tab${aktifSekme === id ? ' on' : ''}" data-st-tab="${id}">${ad}</button>`).join('')}
+        <div class="studyo-ust">
+          <div>
+            <div class="row" style="gap:10px;align-items:center;margin-bottom:2px">
+              <button type="button" class="btn small" id="studyo-don">← Bugün</button>
+              <h1 class="ekran-baslik">Antrenman Stüdyosu</h1>
+            </div>
+            <p class="small muted" style="margin:4px 0 0">Goethe B2 üretim, konuşma, okuma/dinleme, hız refleksi ve hata analizi modülleri.</p>
           </div>
-        </details>
+          <div class="studyo-sekmeler" role="tablist" aria-label="Stüdyo modülleri">
+            ${sekmeler.map(([id, ad]) => `<button type="button" role="tab" aria-selected="${aktifSekme === id}" class="studyo-tab${aktifSekme === id ? ' on' : ''}" data-st-tab="${id}">${ad}</button>`).join('')}
+          </div>
+        </div>
         <div id="studyo-icerik"></div>
       </div>`;
 
+    $('#studyo-don')?.addEventListener('click', () => ekranGoster('ana'));
     document.querySelectorAll('[data-st-tab]').forEach(btn => {
       btn.onclick = () => {
-        window.scrollTo(0, 0);
         aktifSekme = btn.dataset.stTab;
         studyoEkran(aktifSekme);
       };
     });
+    try { document.querySelector('.studyo-tab.on')?.scrollIntoView?.({ inline: 'center', block: 'nearest' }); } catch {}
+
     const kutu = $('#studyo-icerik');
     if (aktifSekme === 'konusma') konusmaModuluCiz(kutu);
     else if (aktifSekme === 'okuma') okumaModuluCiz(kutu, secenek?.parcaId || null);
@@ -1098,49 +1101,6 @@ globalThis.studyoMotor = (() => {
   }
 
   // -------------------- 1. Konuşma & Gölgeleme Antrenörü (5 dk)
-  // Tarayıcı izin verirse mikrofon seviyesini yalnızca ekranda göster.
-  // Tanıma sona erdiğinde geç gelen izin dahil tüm ses izlerini kapat.
-  function dalgaIzle(kutu) {
-    const cubuklar = kutu.querySelectorAll('.kon-dalga i');
-    const sure = $('#kon-gecen', kutu);
-    const dalga = $('.kon-dalga', kutu);
-    const bas = Date.now();
-    let bitti = false, baglam, akis, analiz, veri;
-    const saat = setInterval(() => {
-      sure.textContent = sureFmt(Math.floor((Date.now() - bas) / 1000));
-      if (!analiz) return;
-      analiz.getByteTimeDomainData(veri);
-      let tepe = 0;
-      for (const deger of veri) tepe = Math.max(tepe, Math.abs(deger - 128));
-      const cubuk = dalga.firstElementChild;
-      cubuk.style.height = Math.min(100, 5 + tepe * 1.4) + '%';
-      dalga.append(cubuk);
-    }, 80);
-    const birak = () => {
-      akis?.getTracks().forEach(t => t.stop());
-      baglam?.close().catch(() => {});
-      baglam = akis = analiz = null;
-    };
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC && navigator.mediaDevices?.getUserMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
-        akis = stream;
-        if (bitti) return birak();
-        cubuklar.forEach(el => { el.style.height = '5%'; });
-        baglam = new AC();
-        analiz = baglam.createAnalyser();
-        analiz.fftSize = 1024;
-        veri = new Uint8Array(analiz.fftSize);
-        baglam.createMediaStreamSource(stream).connect(analiz);
-      }).catch(birak);
-    }
-    return () => {
-      bitti = true;
-      clearInterval(saat);
-      birak();
-    };
-  }
-
   function konusmaModuluCiz(kutu) {
     const aktifKartlar = D.sira.filter(k => !pasifMi(k));
     const mikVar = Boolean(globalThis.calismaYardim?.sesleYazmaDestegi?.());
@@ -1148,14 +1108,12 @@ globalThis.studyoMotor = (() => {
     let havuz = konusmaHavuzuSec(aktifKartlar, D.durum, 12, mod);
     let sira = 0, hiz = 1.0, metinGizli = false, kalanSn = 300, sayacAcik = false;
     let skorlar = [];
-    let aktifRec = null, dalgaBitir;
+    let aktifRec = null;
 
     const bitirRec = () => {
-      dalgaBitir?.(); dalgaBitir = null;
       if (aktifRec) {
         const rec = aktifRec;
         aktifRec = null;
-        rec.onstart = null;
         rec.onresult = null;
         rec.onerror = null;
         rec.onend = null;
@@ -1185,7 +1143,6 @@ globalThis.studyoMotor = (() => {
 
     const ciz = () => {
       bitirRec();
-      sesDurdurucu = bitirRec;
       if (!havuz.length) {
         kutu.innerHTML = `<div class="panel studyo-kart">
           <div class="row spread" style="margin-bottom:12px">
@@ -1226,51 +1183,48 @@ globalThis.studyoMotor = (() => {
       const sessizBilgi = globalThis.sessizModMu?.()
         ? `<div class="sessiz-serit" style="margin-bottom:12px" role="status"><span class="small">Sessiz mod açık. Gölgeleme ses ve mikrofon gerektirir; sessiz çalışmak için Okuma, Refleks Hız Turu veya B2 Yazma sekmesini kullanabilir ya da Sesli moda geçebilirsin.</span><button type="button" class="btn small primary-soft" id="kon-sesli-ac">Sesli moda geç</button></div>`
         : '';
-      kutu.innerHTML = `<section class="kon-berlin">
+      kutu.innerHTML = `<div class="panel studyo-kart">
         ${sessizBilgi}
-        <div class="kon-ana">
-          <h1>Sıra sende.</h1>
-          ${mod === 'golgeleme'
-            ? `<div class="kon-cumle${metinGizli ? ' gizli' : ''}" lang="de">${esc(oge.de)}</div>`
-            : `<div class="kon-cumle">${esc(oge.tr)}</div>
-               <p id="kon-hedef-gizli" hidden lang="de">${esc(oge.de)}</p>`}
-          <button type="button" id="kon-dinle">${SES_SVG} Örneği dinle</button>
-          <div class="kon-dalga" aria-hidden="true">${[6,10,13,16,32,42,25,15,7,9,11,17,26,35,24,19,30,60,84,98,82,54,34,15,11,9,14,23,33,26,21,40,65,57,52,78,62,32,14,9,6,5,7,10,13,20,35,43,28,16,10,6].map(h => `<i style="height:${h}%"></i>`).join('')}</div>
-          ${mikVar ? `<div class="kon-kayit">
-            <span id="kon-gecen" role="timer">00:00</span>
-            <button type="button" id="kon-mik" aria-pressed="false">Konuşmaya başla</button>
-          </div>` : '<p>Bu tarayıcı ses tanımayı desteklemiyor. Yanıtını yazabilirsin.</p>'}
-          <details class="kon-yazi"${mikVar ? '' : ' open'}>
-            <summary>Yazarak karşılaştır</summary>
+        <div class="row spread" style="margin-bottom:12px">
+          <div class="row">
+            <button type="button" class="btn small${mod === 'golgeleme' ? ' primary' : ''}" data-kon-mod="golgeleme">Gölgeleme (Dinle &amp; Tekrar Et)</button>
+            <button type="button" class="btn small${mod === 'kur' ? ' primary' : ''}" data-kon-mod="kur">Konuşarak Kur (TR → DE)</button>
+            <button type="button" class="btn small${mod === 'akicilik' ? ' primary' : ''}" data-kon-mod="akicilik">Akıcılık 4/3/2 (Kolay)</button>
+          </div>
+          <span class="chip" id="kon-sure" aria-live="off">${sureFmt(kalanSn)} · ${sira + 1}/${havuz.length}</span>
+        </div>
+
+        <div class="kon-sahne">
+          <div class="row spread" style="margin-bottom:8px">
+            <span class="chip">${esc(uniteEtiketi(oge.kart.unite))}</span>
             <div class="row">
-              <input class="giris" id="kon-girdi" lang="de" autocomplete="off" spellcheck="false" aria-label="Almanca yanıtın" placeholder="Almanca yanıtın">
-              <button type="button" class="btn" id="kon-karsilastir">Karşılaştır</button>
+              <button type="button" class="btn small${hiz === 0.85 ? ' primary-soft' : ''}" data-kon-hiz="0.85">0.85x</button>
+              <button type="button" class="btn small${hiz === 1.0 ? ' primary-soft' : ''}" data-kon-hiz="1.0">1.0x</button>
+              ${mod === 'golgeleme' ? `<button type="button" class="btn small" id="kon-gizle">${metinGizli ? 'Metni Göster' : 'Kör Dinleme'}</button>` : ''}
             </div>
-          </details>
-          <div id="kon-sonuc" aria-live="polite"></div>
+          </div>
+          ${mod === 'golgeleme'
+            ? `<div class="soru kon-cumle${metinGizli ? ' gizli' : ''}" lang="de">${esc(oge.de)}</div>
+               ${oge.tr ? `<p class="small muted" style="margin:0 0 12px">${esc(oge.tr)}</p>` : ''}`
+            : `<div class="soru kon-cumle">${esc(oge.tr)}</div>
+               <p class="small muted" id="kon-hedef-gizli" style="margin:0 0 12px" hidden lang="de">Hedef: <b>${esc(oge.de)}</b></p>`}
+          <div class="row" style="margin-top:10px">
+            <button type="button" class="btn primary-soft" id="kon-dinle">${SES_SVG} ${mod === 'golgeleme' ? 'Dinle (Model Ses)' : 'Modeli Dinle'}</button>
+            ${mikVar ? '<button type="button" class="btn primary mik-btn" id="kon-mik">Mikrofonla Konuş</button>' : ''}
+          </div>
+          ${!mikVar ? '<p class="small muted" style="margin:10px 0 0">Bu tarayıcıda Web Speech mikrofonu bulunmuyor; cümleyi yüksek sesle söyleyip aşağıya yazarak ya da dinleyerek kontrol edebilirsin.</p>' : ''}
+          <div class="row" style="margin-top:12px">
+            <input class="giris" id="kon-girdi" style="font-size:16px;padding:10px 12px;flex:1" lang="de" autocomplete="off" spellcheck="false" placeholder="${mikVar ? 'Mikrofondan gelen metin burada görünür (istersen elle de yazabilirsin)…' : 'Yüksek sesle söyleyip buraya yazabilirsin…'}">
+            <button type="button" class="btn" id="kon-karsilastir">Karşılaştır</button>
+          </div>
+          <div id="kon-sonuc" style="margin-top:12px" aria-live="polite"></div>
         </div>
-        <div class="kon-alt">
-          <span>Cümle ${sira + 1} / ${havuz.length}</span>
-          <span id="kon-sure" title="Kalan tur süresi" role="timer">${sureFmt(kalanSn)}</span>
-          <details class="kon-ayar">
-            <summary>Seçenekler</summary>
-            <div>
-              <p>${esc(uniteEtiketi(oge.kart.unite))}</p>
-              <button type="button" class="btn small${mod === 'golgeleme' ? ' primary' : ''}" data-kon-mod="golgeleme">Gölgeleme</button>
-              <button type="button" class="btn small${mod === 'kur' ? ' primary' : ''}" data-kon-mod="kur">Konuşarak kur (TR → DE)</button>
-              <button type="button" class="btn small" data-kon-mod="akicilik">Akıcılık 4/3/2</button>
-              <div class="row">
-                <button type="button" class="btn small${hiz === 0.85 ? ' primary-soft' : ''}" data-kon-hiz="0.85">0.85×</button>
-                <button type="button" class="btn small${hiz === 1 ? ' primary-soft' : ''}" data-kon-hiz="1.0">1×</button>
-                ${mod === 'golgeleme' ? `<button type="button" class="btn small" id="kon-gizle">${metinGizli ? 'Metni göster' : 'Kör dinleme'}</button>` : ''}
-              </div>
-              ${mod === 'golgeleme' && oge.tr ? `<p>${esc(oge.tr)}</p>` : ''}
-            </div>
-          </details>
-          <button type="button" id="kon-onceki" aria-label="Önceki cümle"${sira === 0 ? ' disabled' : ''}>${okSvg}</button>
-          <button type="button" id="kon-sonraki" aria-label="${sira + 1 === havuz.length ? 'Turu bitir' : 'Sonraki cümle'}">${sira + 1 === havuz.length ? 'Bitir' : okSvg}</button>
+
+        <div class="row spread" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+          <button type="button" class="btn small" id="kon-onceki"${sira === 0 ? ' disabled' : ''}>Önceki</button>
+          <button type="button" class="btn primary" id="kon-sonraki">${sira + 1 === havuz.length ? 'Turu Bitir' : 'Sonraki Cümle'}</button>
         </div>
-      </section>`;
+      </div>`;
 
       if (!sayacAcik) {
         sayacAcik = true;
@@ -1278,7 +1232,7 @@ globalThis.studyoMotor = (() => {
           const el = $('#kon-sure', kutu);
           if (!el?.isConnected) { clearInterval(aktifZamanlayici); aktifZamanlayici = null; return; }
           kalanSn = Math.max(0, kalanSn - 1);
-          el.textContent = sureFmt(kalanSn);
+          el.textContent = `${sureFmt(kalanSn)} · ${sira + 1}/${havuz.length}`;
           if (kalanSn === 0) {
             toast('5 dakikalık konuşma turu süresi doldu!');
             turOzetiCiz('Süresi Doldu');
@@ -1347,13 +1301,7 @@ globalThis.studyoMotor = (() => {
       const mikBtn = $('#kon-mik', kutu);
       if (mikBtn) {
         mikBtn.onclick = () => {
-          if (aktifRec) {
-            dalgaBitir?.(); dalgaBitir = null;
-            try { aktifRec.stop(); } catch { aktifRec.onend?.(); }
-            return;
-          }
-          if (globalThis.sessizModMu?.()) return toast('Önce sesli moda geç.');
-          globalThis.sesMotoru?.durdur?.();
+          if (aktifRec) { bitirRec(); mikBtn.classList.remove('dinliyor'); mikBtn.textContent = 'Mikrofonla Konuş'; return; }
           const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
           if (!SR) return;
           const rec = new SR();
@@ -1361,22 +1309,13 @@ globalThis.studyoMotor = (() => {
           rec.lang = 'de-DE';
           rec.interimResults = false;
           rec.maxAlternatives = 1;
-          const dinleBtn = $('#kon-dinle', kutu);
-          rec.onstart = () => {
-            if (aktifRec !== rec) return;
-            dinleBtn.disabled = true;
-            mikBtn.setAttribute('aria-pressed', 'true');
-            mikBtn.textContent = 'Kaydı durdur';
-            $('#kon-gecen', kutu).textContent = '00:00';
-            dalgaBitir = dalgaIzle(kutu);
-          };
+          mikBtn.classList.add('dinliyor');
+          mikBtn.textContent = 'Dinleniyor… (Durdur)';
           const bitir = () => {
             if (aktifRec !== rec) return;
-            dalgaBitir?.(); dalgaBitir = null;
             aktifRec = null;
-            dinleBtn.disabled = false;
-            mikBtn.setAttribute('aria-pressed', 'false');
-            mikBtn.textContent = 'Konuşmaya başla';
+            mikBtn.classList.remove('dinliyor');
+            mikBtn.textContent = 'Mikrofonla Konuş';
           };
           rec.onresult = ev => {
             if (aktifRec !== rec) return;
@@ -1390,8 +1329,7 @@ globalThis.studyoMotor = (() => {
           rec.onerror = ev => {
             if (aktifRec !== rec) return;
             bitir();
-            $('.kon-yazi', kutu).open = true;
-            if (ev?.error && ev.error !== 'aborted') toast('Ses tanınamadı. Tekrar dene veya yanıtını yaz.');
+            if (ev?.error && ev.error !== 'aborted') toast('Mikrofon hatası: ' + ev.error);
           };
           rec.onend = bitir;
           try { rec.start(); } catch { bitir(); toast('Mikrofon başlatılamadı.'); }
@@ -1767,32 +1705,6 @@ globalThis.studyoMotor = (() => {
     let beklemeTimer = null, bekciTimer = null;
     let cevaplar = {}, kontrolEdildi = false;
 
-    const depo = 'almanca-okuma-kelimeler';
-    let kayitlar = new Set();
-    try {
-      const veri = JSON.parse(localStorage.getItem(depo));
-      if (Array.isArray(veri)) kayitlar = new Set(veri);
-    } catch {}
-    const sozluk = new Map();
-    for (const k of D.sira) {
-      if (k.tur !== 'kelime' && k.tur !== 'tanima') continue;
-      const o = k.ogeler[0];
-      const [de, tr] = k.tur === 'kelime' ? [o.cevaplar[0], o.soru] : [o.soru, o.cevaplar[0]];
-      sozluk.set(de, tr);
-    }
-    for (const p of liste) for (const k of p.kelimeler) sozluk.set(k.de, k.tr);
-
-    const oynaticiGuncelle = () => {
-      const btn = $('#ok-oynat', kutu);
-      if (!btn) return;
-      btn.setAttribute('aria-label', oynuyor ? 'Durdur' : 'Sesli dinle');
-      btn.setAttribute('aria-pressed', String(oynuyor));
-      const sayac = $('#ok-ilerleme', kutu);
-      const sira = aktifCumle + 1;
-      if (sayac) sayac.textContent = `${sira} / ${secili.cumleler.length}`;
-      kutu.querySelectorAll('.ok-dalga button').forEach((b, i) => b.classList.toggle('ok-calinan', i < sira));
-    };
-
     const zamanTemizle = () => {
       if (beklemeTimer) { clearTimeout(beklemeTimer); beklemeTimer = null; }
       if (bekciTimer) { clearTimeout(bekciTimer); bekciTimer = null; }
@@ -1806,7 +1718,8 @@ globalThis.studyoMotor = (() => {
       try { globalThis.sesMotoru?.durdur?.(); } catch {}
       try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
       kutu.querySelectorAll('.ok-cumle.aktif').forEach(el => el.classList.remove('aktif'));
-      oynaticiGuncelle();
+      const btn = $('#ok-oynat', kutu);
+      if (btn) btn.innerHTML = `${SES_SVG} Sesli Dinle`;
     };
     sesDurdurucu = durdur;
 
@@ -1817,7 +1730,6 @@ globalThis.studyoMotor = (() => {
         return;
       }
       aktifCumle = idx;
-      oynaticiGuncelle();
       kutu.querySelectorAll('.ok-cumle').forEach((el, i) => el.classList.toggle('aktif', i === idx));
       const metin = secili.cumleler[idx];
       let ilerledi = false;
@@ -1825,7 +1737,7 @@ globalThis.studyoMotor = (() => {
         if (ilerledi || jeton !== oynatmaJetonu) return;
         ilerledi = true;
         zamanTemizle();
-        if (durum && durum.ok === false && ['yok', 'sessiz'].includes(durum.kaynak)) {
+        if (durum && durum.ok === false && durum.kaynak === 'yok') {
           durdur();
           return;
         }
@@ -1848,37 +1760,12 @@ globalThis.studyoMotor = (() => {
       }
     };
 
-    const oynat = i => {
-      durdur();
-      oynuyor = true;
-      cumleCal(i, ++oynatmaJetonu);
-    };
-
-    const ciz = (listeAcik = false) => {
+    const ciz = () => {
       durdur();
       const skorlar = lib.skorlariOku();
       const gorunenListe = sevFiltre === 'tumu' ? liste : liste.filter(p => p.seviye === sevFiltre);
       const toplamKelime = secili.cumleler.join(' ').split(/\s+/).length;
-      const dizin = new Map();
-      const ekle = de => {
-        const kok = de.replace(/^(der|die|das) /, '');
-        if (/^[\p{L}-]+$/u.test(kok)) dizin.set(kok, de);
-      };
-      sozluk.forEach((_, de) => ekle(de));
-      secili.kelimeler.forEach(k => ekle(k.de));
-      let ilkKelime;
-      const metinHtml = secili.cumleler.map((c, i) => {
-        const html = c.split(/([\p{L}-]+)/u).map(m => {
-          const de = dizin.get(m);
-          if (!de) return esc(m);
-          if (!ilkKelime || (!ilkKelime.includes(' ') && de.includes(' '))) ilkKelime = de;
-          return `<button type="button" data-ok-kel="${esc(de)}">${esc(m)}</button>`;
-        }).join('');
-        return `<span class="ok-cumle" data-c-idx="${i}">${html}</span>`;
-      }).join(' ');
-      kutu.innerHTML = `<div class="ok-berlin">
-        <details class="ok-kitap"${listeAcik ? ' open' : ''}>
-          <summary>${esc(secili.seviye)} · Metinler ${okSvg}</summary>
+      kutu.innerHTML = `<div class="ok-duzen">
         <aside class="panel ok-liste-panel" aria-label="Okuma parçaları">
           <h2 style="margin-bottom:8px">Metinler (${gorunenListe.length})</h2>
           <div class="unite-sekmeler" style="margin-bottom:10px">
@@ -1895,29 +1782,31 @@ globalThis.studyoMotor = (() => {
             }).join('')}
           </div>
         </aside>
-        </details>
-        <section class="ok-okuyucu">
-          <h1 class="ok-baslik${secili.baslik.length > 34 ? ' uzun' : ''}" lang="de">${esc(secili.baslik)}</h1>
-          <div class="ok-sayfa">
-            <div class="ok-metin${metinGizli ? ' gizli' : ''}" lang="de" ${metinGizli ? 'inert' : ''}>${metinHtml}</div>
-            <aside id="ok-sozluk" aria-live="polite"${metinGizli ? ' hidden' : ''}></aside>
+        <section class="panel ok-okuyucu">
+          <div class="row spread" style="margin-bottom:8px">
+            <div class="row">
+              <span class="sev-rozet sev-${esc(secili.seviye)}">${esc(secili.seviye)}</span>
+              <span class="chip">${esc(secili.tur)}</span>
+              <span class="chip">${toplamKelime} kelime</span>
+            </div>
+            <div class="row">
+              <button type="button" class="btn small${hiz === 0.85 ? ' primary-soft' : ''}" data-ok-hiz="0.85">0.85x</button>
+              <button type="button" class="btn small${hiz === 1.0 ? ' primary-soft' : ''}" data-ok-hiz="1.0">1.0x</button>
+              <button type="button" class="btn small${hiz === 1.15 ? ' primary-soft' : ''}" data-ok-hiz="1.15">1.15x</button>
+            </div>
           </div>
-          <div class="ok-oynatici">
-            <button type="button" id="ok-oynat" aria-label="Sesli dinle" aria-pressed="false"></button>
-            <div class="ok-dalga">${secili.cumleler.map((c, i) => `<button type="button" data-ok-atla="${i}" aria-label="${i+1}. cümleden dinle">${c.split(/\s+/).slice(0, 6).map(k => `<i style="height:${Math.min(100, k.length * 10 + 6)}%"></i>`).join('')}</button>`).join('')}</div>
-            <span id="ok-ilerleme" title="Cümle">0 / ${secili.cumleler.length}</span>
-            <select aria-label="Okuma hızı" id="ok-hiz">${[0.85, 1, 1.15].map(h => `<option value="${h}"${h === hiz ? ' selected' : ''}>${h}×</option>`).join('')}</select>
+          <h2 class="ok-baslik" lang="de">${esc(secili.baslik)}</h2>
+          <div class="row" style="margin-bottom:14px">
+            <button type="button" class="btn primary" id="ok-oynat">${SES_SVG} Sesli Dinle</button>
+            <button type="button" class="btn" id="ok-gizle">${metinGizli ? 'Metni Göster (Lesen)' : 'Metni Gizle (Hören Modu)'}</button>
           </div>
-        </section>
-        <section class="ok-ek">
-          <div class="row spread">
-            <span>${esc(secili.tur)} · ${toplamKelime} kelime</span>
-            <button type="button" class="btn" id="ok-gizle">${metinGizli ? 'Metni göster (Lesen)' : 'Metni gizle (Hören)'}</button>
+          <div class="ok-metin${metinGizli ? ' gizli' : ''}" lang="de">
+            ${secili.cumleler.map((c, i) => `<span class="ok-cumle" data-c-idx="${i}">${esc(c)}</span> `).join('')}
           </div>
-          <div class="ok-kelimeler">
-            ${secili.kelimeler.map(k => `<button type="button" class="ok-kel-hap" data-ok-kel="${esc(k.de)}"><b lang="de">${esc(k.de)}</b> — ${esc(k.tr)}</button>`).join('')}
-          </div>
-          <details class="ok-kayitlar"><summary>Bu cihazda kaydedilen kelimeler</summary><div></div></details>
+          ${secili.kelimeler?.length ? `<div class="ok-kelimeler">
+            <span class="small muted" style="font-weight:600">Anahtar Kelimeler:</span>
+            ${secili.kelimeler.map(k => `<span class="ok-kel-hap"><b lang="de">${esc(k.de)}</b> <span class="muted">— ${esc(k.tr)}</span></span>`).join('')}
+          </div>` : ''}
           <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
           <h3>Goethe Anlama Soruları (3 Soru)</h3>
           <div class="ok-sorular">
@@ -1949,41 +1838,6 @@ globalThis.studyoMotor = (() => {
         </section>
       </div>`;
 
-      const kayitlariCiz = () => {
-        $('.ok-kayitlar div', kutu).innerHTML = [...kayitlar].filter(k => sozluk.has(k)).map(de =>
-          `<button type="button" class="ok-kel-hap" data-ok-kel="${esc(de)}"><b lang="de">${esc(de)}</b> — ${esc(sozluk.get(de))}</button>`).join(' ') || 'Henüz kelime kaydetmedin.';
-      };
-      const kelimeGoster = de => {
-        if (!sozluk.has(de)) return;
-        const kayitli = kayitlar.has(de);
-        const panel = $('#ok-sozluk', kutu);
-        panel.innerHTML = `<button type="button" id="ok-telaffuz" lang="de">${SES_SVG} ${esc(de)}</button>
-          <p>${esc(sozluk.get(de))}</p>
-          <button type="button" id="ok-kaydet" aria-pressed="${kayitli}">${kaydetSvg} ${kayitli ? 'Kaydedildi' : 'Kaydet'}</button>`;
-        $('#ok-telaffuz', kutu).onclick = () => { durdur(); seslendir(de, hiz); };
-        $('#ok-kaydet', kutu).onclick = () => {
-          const yeni = new Set(kayitlar);
-          if (kayitli) yeni.delete(de); else yeni.add(de);
-          try { localStorage.setItem(depo, JSON.stringify([...yeni])); }
-          catch { return toast('Kelime bu cihazda kaydedilemedi.'); }
-          kayitlar = yeni;
-          kayitlariCiz();
-          kelimeGoster(de);
-          $('#ok-kaydet', kutu).focus({ preventScroll:true });
-        };
-        kutu.querySelectorAll('.ok-metin [data-ok-kel]').forEach(b => b.classList.toggle('secili', b.dataset.okKel === de));
-      };
-      kayitlariCiz();
-      kelimeGoster(ilkKelime || secili.kelimeler[0]?.de);
-      $('.ok-berlin', kutu).onclick = e => {
-        const btn = e.target.closest('[data-ok-kel]');
-        if (!btn) return;
-        const panel = $('#ok-sozluk', kutu);
-        panel.hidden = false;
-        kelimeGoster(btn.dataset.okKel);
-        if (!btn.closest('.ok-metin')) panel.scrollIntoView({ block: 'center' });
-      };
-
       kutu.querySelectorAll('[data-ok-sev]').forEach(btn => {
         btn.onclick = () => {
           sevFiltre = btn.dataset.okSev;
@@ -1991,7 +1845,7 @@ globalThis.studyoMotor = (() => {
           if (ilk && (sevFiltre !== 'tumu' && secili.seviye !== sevFiltre)) {
             secili = ilk; cevaplar = {}; kontrolEdildi = false;
           }
-          ciz(true);
+          ciz();
         };
       });
       kutu.querySelectorAll('[data-ok-id]').forEach(btn => {
@@ -2001,22 +1855,19 @@ globalThis.studyoMotor = (() => {
           ciz();
         };
       });
-      $('#ok-hiz', kutu).onchange = e => {
-        hiz = Number(e.target.value);
-        if (oynuyor) oynat(aktifCumle);
-      };
-      $('#ok-gizle', kutu).onclick = () => {
-        metinGizli = !metinGizli;
-        ciz();
-        $('.ok-okuyucu', kutu).scrollIntoView();
-      };
-      $('#ok-oynat', kutu).onclick = () => oynuyor ? durdur() : oynat(0);
-      kutu.querySelectorAll('[data-ok-atla]').forEach(b => {
-        b.onclick = () => oynat(Number(b.dataset.okAtla));
+      kutu.querySelectorAll('[data-ok-hiz]').forEach(btn => {
+        btn.onclick = () => { hiz = parseFloat(btn.dataset.okHiz); ciz(); };
       });
+      $('#ok-gizle', kutu).onclick = () => { metinGizli = !metinGizli; ciz(); };
+      $('#ok-oynat', kutu).onclick = () => {
+        if (oynuyor) { durdur(); return; }
+        oynuyor = true;
+        const jeton = ++oynatmaJetonu;
+        $('#ok-oynat', kutu).textContent = 'Durdur';
+        cumleCal(0, jeton);
+      };
       kutu.querySelectorAll('.ok-cumle').forEach(el => {
-        el.onclick = e => {
-          if (e.target.closest('[data-ok-kel]')) return;
+        el.onclick = () => {
           durdur();
           const i = Number(el.dataset.cIdx);
           const jeton = ++oynatmaJetonu;
@@ -2405,34 +2256,33 @@ globalThis.studyoMotor = (() => {
 
   // -------------------- 3. 3 Dakika Refleks Hız Sprinti
   function sprintModuluCiz(kutu) {
-    const aktifKartlar = D.sira.filter(k => !pasifMi(k));
+    const sessiz = globalThis.sessizModMu?.();
+    const aktifKartlar = D.sira.filter(k => !pasifMi(k) && (!sessiz || k.tur !== 'dikte'));
     const paket = sprintHavuzuSec(aktifKartlar, D.durum, 35);
     const skorlar = sprintSkorlariOku();
 
     const girisCiz = () => {
-      kutu.parentElement?.classList.add('sp-hazir');
       const kaynakAd = paket.kaynak === 'olgun' ? `${paket.olgunSayisi} olgun karttan`
         : paket.kaynak === 'olgun+genc' ? 'olgun ve genç kartlardan'
         : 'aktif ünite kartlarından';
-      kutu.innerHTML = `<div class="panel sp-giris">
+      kutu.innerHTML = `<div class="panel">
         <div class="row spread" style="margin-bottom:8px">
           <div>
-            <h2 style="margin:0 0 4px">Refleks turu</h2>
-            <p class="small muted" style="margin:0">Her soruyu <b>3 saniye içinde</b> yanıtlamaya çalış. Art arda doğru cevaplarla puanını artır. Tekrar takvimin değişmez.</p>
+            <h2 style="margin:0 0 4px">3 Dakika Refleks Hız Turu</h2>
+            <p class="small muted" style="margin:0">Hedef: <b>3 saniyenin altında</b> otomatik üretim refleksi. Hızlı doğru cevaplar kombo puanı kazandırır. FSRS takvimini değiştirmez.</p>
           </div>
           <span class="chip">${esc(kaynakAd)}</span>
         </div>
         <div class="row" style="margin:14px 0">
-          <button type="button" class="btn primary big" id="sp-basla" style="max-width:340px">3 dakikalık turu başlat</button>
+          <button type="button" class="btn primary big" id="sp-basla" style="max-width:340px">3 Dakika Sprint Başlat</button>
         </div>
         ${skorlar.length ? `<h3 class="small" style="margin:18px 0 8px">Kişisel Skor Tablosu (En İyi 10)</h3>
           <div class="sp-tablo-kapsam"><table class="sp-tablo"><thead><tr><th>#</th><th>Tarih</th><th>Puan</th><th>Doğru</th><th>&lt;3sn Refleks</th><th>Kombo</th></tr></thead><tbody>
           ${skorlar.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(String(s.tarih || '').slice(0, 10))}</td><td><b>${s.puan}</b></td><td>${s.dogru}/${s.toplam}</td><td>${s.refleks}</td><td>x${s.enIyiKombo}</td></tr>`).join('')}
-          </tbody></table></div>` : '<p class="small muted">İlk turundan sonra en iyi puanların burada görünecek.</p>'}
+          </tbody></table></div>` : '<p class="small muted">Henüz tamamlanmış sprint skorun yok. İlk rekorunu şimdi kır!</p>'}
       </div>`;
       $('#sp-basla', kutu).onclick = () => {
         if (!paket.sorular.length) return toast('Aktif ünitelerde sprint sorusu bulunamadı.');
-        kutu.parentElement?.classList.remove('sp-hazir');
         oyunBaslat();
       };
     };
@@ -2568,10 +2418,10 @@ globalThis.studyoMotor = (() => {
 
     kutu.innerHTML = `
       <section class="panel">
-        <div class="dna-baslik">
+        <div class="row spread" style="margin-bottom:8px">
           <div>
-            <h2 style="margin:0 0 4px">Son 30 gündeki hataların</h2>
-            <p class="small muted" style="margin:0">Yanlış cevapların konulara göre gruplandı. Bir konu seçip kısa bir tekrar yapabilirsin.</p>
+            <h2 style="margin:0 0 4px">Otomatik Hata DNA’sı (Son 30 Gün)</h2>
+            <p class="small muted" style="margin:0">Yanlış cevapların tarayıcıda dil bilgisi kalıplarına ayrılır. En çok kaçak veren alana tek tıkla 5 dakikalık Sniper Drill başlat.</p>
           </div>
           ${dna.toplamHata ? `<span class="chip">${dna.toplamHata} hata analiz edildi</span>` : ''}
         </div>
@@ -2581,22 +2431,22 @@ globalThis.studyoMotor = (() => {
             return `<div class="dna-satir${birincil ? ' en-buyuk' : ''}">
             <div class="dna-bilgi">
               <div class="row spread">
-                <b>${birincil ? 'Öncelikli · ' : ''}${esc(k.ad)}</b>
+                <b>${birincil ? '1. Kaçak · ' : ''}${esc(k.ad)}</b>
                 <span class="small"><b>${k.adet}</b> <span class="muted">(%${Math.round(k.oran * 100)})</span></span>
               </div>
               <div class="prog" style="margin:6px 0"><i style="width:${Math.max(4, Math.round(k.oran * 100))}%;background:${birincil ? 'var(--bad)' : 'var(--warn)'}"></i></div>
               <p class="small muted" style="margin:0">${esc(k.aciklama)}</p>
               ${k.ornekler.length ? `<div class="dna-ornekler">${k.ornekler.map(o => `<span class="dna-ornek-hap"><del lang="de">${esc(o.girdi)}</del> → <b lang="de">${esc(o.beklenen)}</b></span>`).join('')}</div>` : ''}
             </div>
-            <button type="button" class="btn ${birincil ? 'primary' : 'small'}" data-sniper="${esc(k.id)}">Kısa pratik</button>
+            <button type="button" class="btn ${birincil ? 'primary' : 'small'}" data-sniper="${esc(k.id)}">5 dk Sniper Drill</button>
           </div>`;
           }).join('')}
-        </div>` : '<p class="small muted">Şu an gösterilecek hata yok. Yanlış yanıtladığın kartlar burada görünür.</p>'}
+        </div>` : '<p class="small muted">Son 30 günde analiz edilecek hata kaydı yok. Çalıştıkça Hata DNA’n otomatik oluşur.</p>'}
       </section>
 
       <section class="panel">
         <div class="row spread" style="margin-bottom:8px">
-          <h2 style="margin:0">Çalışma önerileri</h2>
+          <h2 style="margin:0">Kişisel Koçluk Önerileri</h2>
           <span class="chip">${koc.son30Oran === null ? 'Veri birikiyor' : `30 gün doğruluk: %${Math.round(koc.son30Oran * 100)}`}</span>
         </div>
         ${koc.oneriler.length ? `<div class="koc-liste">
@@ -2671,13 +2521,12 @@ globalThis.studyoMotor = (() => {
   }
 
   function sniperDrillBaslat(katId, donus = 'ana') {
-    const sessiz = globalThis.sessizModMu?.();
-    const aktifKartlar = D.sira.filter(k => !pasifMi(k) && (!sessiz || k.tur !== 'dikte'));
+    const aktifKartlar = D.sira.filter(k => !pasifMi(k));
     const dna = hataDnaAnaliz(D.kayitlar, D.kartlar);
     const sorular = sniperDrillSorulari(katId, dna, aktifKartlar, 12);
     if (!sorular.length) return toast('Bu hata kategorisi için aktif soru bulunamadı.');
     const katBilgi = DNA_KATEGORILER.find(k => k.id === katId);
-    pratikBaslat(sorular, `Kısa pratik · ${katBilgi?.kisa || katId}`, donus);
+    pratikBaslat(sorular, `5 dk Sniper Drill · ${katBilgi?.kisa || katId}`, donus);
   }
 
   return {
