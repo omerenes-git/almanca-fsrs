@@ -33,7 +33,7 @@ const ileri=(text)=>btn('next',text+' <span aria-hidden="true">→</span>','prim
 function tasarim(t) {
   document.body.dataset.style=t;
   for(const b of document.querySelectorAll('[data-style]')) if(b.tagName==='BUTTON') b.setAttribute('aria-pressed',b.dataset.style===t);
-  yaz('hikaye-stil',t);
+  yaz('hikaye-gorunum',t);
 }
 function isik() {
   document.body.classList.toggle('night',gece);
@@ -75,7 +75,8 @@ function ana() {
     <div class="intro">
       <div class="label"><b>${ders.seviye}</b> Hikâye ${no(d)} / 08</div>
       <h1>${ders.ad}</h1>
-      <p>${ders.konu} · 5 kısa adım</p>
+      <p class="amac">${ders.hedef}</p>
+      <p class="konu">${ders.konu} · 5 kısa adım</p>
       ${ileri(basla)}
     </div>
     <div class="postal"><span>${ders.yer}</span></div>
@@ -216,7 +217,7 @@ function cevap(a,ok=dogru(kart[i],a)) {
 }
 function duzelt() {
   const {ok,a}=sonuc,k=kart[i];
-  const aciklama=i<2?k.metin:i===2?ders.adlik:i===3?'Kendi cümleni örnekle karşılaştır.':ders.kural;
+  const aciklama=i<2?k.metin:i===2?ders.adlik:i===3?'Bu adımda puanını kendin verdin.':ders.kural;
   const yanit=ok && i>=4?esc(a):k.cevap[0];
   const kelimeler=a.toLowerCase().replace(/[.,!?]/g,'').split(/\s+/);
   const isaretli=!ok&&i>=4?yanit.split(' ').map(w=>
@@ -227,7 +228,7 @@ function duzelt() {
     ${!ok?`<p class="wrong">Senin yanıtın · ${esc(a)}</p>`:''}
     <blockquote lang="de">${isaretli}</blockquote>
     <p>${aciklama}</p>
-    ${ileri(i>=4?'Kuralı keşfet':'Devam et')}
+    ${ileri(i>=4?'Kuralı incele':'Devam et')}
     ${!ok?btn('retry','Tekrar dene','text'):''}
     ${i>=4&&i<7&&!ok&&!tur?btn('extra','Başka cümle dene','text'):''}
     ${i>=4&&!ok?'<small>Yalnızca kayıtlı kalıplar otomatik tanınır. Farklı bir cümle de doğru olabilir.</small>':''}`,'duzelt');
@@ -331,6 +332,7 @@ function onizle() {
   kaydiBirak();
   tur=!tur;
   $('#tour').hidden=!tur;
+  $('#appearance').open=tur;
   $('#preview').textContent=tur?'Turdan çık':'Tasarım turu';
   $('#stories').disabled=$('#book').disabled=tur;
   if(tur) {
@@ -353,6 +355,6 @@ $('#preview').onclick=onizle;
 $('#weather').onclick=ortam;
 $('#theme').onclick=()=>{gece=!gece; yaz('hikaye-tema',gece?'dark':'light'); isik();};
 $('#styles').onclick=e=>{if(e.target.dataset.style) tasarim(e.target.dataset.style);};
-tasarim(oku('hikaye-stil')||'oda');
+tasarim(oku('hikaye-gorunum')||'sade');
 isik(); sec(d); ana();
 if(location.hash==='#tur') onizle();

@@ -842,6 +842,17 @@ span.an-r-bad:not(.an-kart),b.an-r-bad:not(.an-kart){background:none;border:0;co
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+.konu .ilk-adim h3{margin:0;font-size:1.16rem}
+.ilk-adim p{margin:12px 0}
+.ilk-adim .ders-ornek{font-size:clamp(1.25rem,3vw,1.55rem);line-height:1.4;margin:20px 0 2px;overflow-wrap:anywhere}
+.ders-ornek b,.ornek-yanit summary{color:var(--acc)}
+.ilk-adim .muted{margin-top:0}
+.ornek-yanit summary,.ders-ayrinti>summary,.unite-sayilar summary{cursor:pointer;padding:9px 0;font-weight:550}
+.ornek-yanit .ders-ornek{margin:4px 0 16px}
+.ders-ayrinti{margin:20px 0 12px;border-block:1px solid var(--line)}
+.ders-ayrinti>summary{padding:14px 0}
+.unite-sayilar{font-size:13px;color:var(--muted)}
+.unite-sayilar summary{padding:4px 0}
 .hikaye-giris{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:14px 18px;margin:14px 0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--acc);text-decoration:none}
 .hikaye-giris span{color:var(--muted)}
 .hikaye-giris:hover{border-color:var(--acc)}
@@ -1061,6 +1072,13 @@ function uniteAyristir(dosya, metin) {
     kural.ogeler.push({ ...oge, id: oid, not, satir });
   });
   u.konu = konu.join('\n').trim();
+  // Yalnız eksiksiz bir giriş varsa ayır. Diğer notlar eski biçimde okunur.
+  const adim = u.konu.match(/^### İlk adım\n\*\*Hedef\*\* (.+)\n\*\*Örnek\*\* (.+)\n\*\*Anlamı\*\* (.+)\n\*\*Kural\*\* (.+)\n\*\*Sen dene\*\* (.+)\n\*\*Örnek yanıt\*\* (.+)/);
+  if (adim) {
+    const [blok, hedef, ornek, anlam, kural, soru, yanit] = adim;
+    u.ilkAdim = { hedef, ornek, anlam, kural, soru, yanit };
+    u.konu = u.konu.slice(blok.length).trim();
+  }
   u.yazmaGorevleri = yazmaAyristir(yazma.join('\n'));
   u.kartlar = u.kartlar.filter(k => k.ogeler.length || (uyar(0, `boş kural bölümü: ${k.baslik}`), false));
   // Dikte: her kalıp cümlesi ayrıca dinlenip yazılır (Ayarlar'dan kapatılabilir).
@@ -1803,7 +1821,30 @@ function konuAc(unite, secenek = {}) {
       ${unite.yazmaGorevleri.map(g => `<div class="yazma-gorev"><h4>${esc(g.baslik)}</h4>${md(g.metin || '')}</div>`).join('')}`
     : '';
   const konuHtml = unite.konu ? md(unite.konu, { uniteId: unite.id }) : (yazmaHtml || animHtml ? '' : '<p class="muted">Bu ünitede konu anlatımı yok.</p>');
-  const m = modalAc(unite.baslik, kelimeSerit + animHtml + konuHtml + yazmaHtml, { ...secenek, uniteId: unite.id });
+  const a = unite.ilkAdim;
+  const ozet = a ? `<section class="ilk-adim">
+    <h3>${esc(a.hedef)}</h3>
+    <p class="ders-ornek" lang="de">${satirIci(a.ornek)}</p>
+    <p class="muted">${esc(a.anlam)}</p>
+    <p>${esc(a.kural)}</p>
+    <p><b>Sen dene</b> &nbsp;${esc(a.soru)}</p>
+    <details class="ornek-yanit"><summary>Örnek yanıtı gör</summary>
+      <p class="ders-ornek" lang="de">${esc(a.yanit)}</p>
+    </details>
+    ${!sessizModMu() ? '<button type="button" class="btn small" data-ders-dinle>Örneği dinle</button>' : ''}
+  </section>` : '';
+  const icerik = animHtml + konuHtml + yazmaHtml;
+  const govde = a ? ozet + `<details class="ders-ayrinti"${secenek.kuralBaslik ? ' open' : ''}>
+    <summary>Ayrıntılı anlatım${animHtml ? ' ve animasyon' : ''}</summary>${icerik}</details>` + kelimeSerit
+    : kelimeSerit + icerik;
+  const m = modalAc(unite.baslik, govde, { ...secenek, uniteId: unite.id });
+  const yanit = m?.querySelector?.('.ornek-yanit');
+  const dinle = m?.querySelector?.('[data-ders-dinle]');
+  yanit?.addEventListener('toggle', () => {
+    yanit.querySelector('summary').textContent = yanit.open ? 'Yanıtı gizle' : 'Örnek yanıtı gör';
+    if (dinle) dinle.textContent = yanit.open ? 'Yanıtı dinle' : 'Örneği dinle';
+  });
+  if (dinle) dinle.onclick = () => seslendir(yanit.open ? a.yanit : a.ornek.replaceAll('**', ''));
   m?.querySelector?.('[data-kelime-listesi]')?.addEventListener?.('click', () => {
     m.querySelector?.('[data-kapat]')?.click?.();
     kelimeListesiAc(unite.id);
@@ -1939,7 +1980,15 @@ function modalAc(baslik, govdeHtml, secenek = {}) {
   m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-kapat]')) kapat(); });
   document.addEventListener('keydown', esck, true);
   document.body.appendChild(m);
-  if (secenek?.uniteId) globalThis.animasyonOynatici?.bagla?.(m, secenek.uniteId, secenek);
+  if (secenek?.uniteId) {
+    const detay = m.querySelector?.('.ders-ayrinti');
+    const oynatici = () => {
+      if (!detay || detay.open) globalThis.animasyonOynatici?.bagla?.(m, secenek.uniteId, secenek);
+      else globalThis.animasyonOynatici?.temizle?.(m);
+    };
+    if (!detay || detay.open) oynatici();
+    detay?.addEventListener('toggle', () => { if (m.isConnected) oynatici(); });
+  }
   return m;
 }
 
@@ -2426,7 +2475,8 @@ function uniteEkran() {
     const suzulen = D.uniteler.filter(u => {
       if (uniteFiltreSeviye !== 'tumu' && uniteSeviyesi(u) !== uniteFiltreSeviye) return false;
       if (ham) {
-        const bTr = u.baslik.toLocaleLowerCase('tr-TR'), bStd = u.baslik.toLowerCase();
+        const metin = [u.baslik, u.ilkAdim?.hedef, u.ilkAdim?.ornek].join(' ').replaceAll('**','');
+        const bTr = metin.toLocaleLowerCase('tr-TR'), bStd = metin.toLowerCase();
         const idK = u.id.toLowerCase();
         if (!bTr.includes(arananTr) && !bStd.includes(arananStd) && !idK.includes(arananStd)) return false;
       }
@@ -2448,7 +2498,9 @@ function uniteEkran() {
         <input type="checkbox" data-u="${esc(u.id)}" ${aktif ? 'checked' : ''} aria-label="Aktif">
         <div class="unite-ana">
           <div class="unite-baslik-satir"><span class="sev-rozet sev-${esc(sev)}">${esc(sevAd)}</span><span class="ad">${esc(u.baslik)}</span>${vade ? `<span class="vade-rozet">vade ${vade}</span>` : ''}</div>
-          <div class="alt">kelime ${tur('kelime')}${tur('tanima') ? ` · tanıma ${tur('tanima')}` : ''} · kalıp ${tur('kalip')}${tur('dikte') ? ` · dikte ${tur('dikte')}` : ''} · kural ${tur('kural')} (${satir} egzersiz) · görüldü ${gorulen}/${n}</div>
+          ${u.ilkAdim ? `<div class="alt">${esc(u.ilkAdim.hedef)}</div>
+          <details class="unite-sayilar"><summary>${gorulen} / ${n} kart görüldü</summary>` : ''}
+          <div class="alt">kelime ${tur('kelime')}${tur('tanima') ? ` · tanıma ${tur('tanima')}` : ''} · kalıp ${tur('kalip')}${tur('dikte') ? ` · dikte ${tur('dikte')}` : ''} · kural ${tur('kural')} (${satir} egzersiz)${u.ilkAdim ? '' : ` · görüldü ${gorulen}/${n}`}</div>${u.ilkAdim ? '</details>' : ''}
           <div class="prog mini"><i style="width:${(100 * olgun / (n || 1)).toFixed(1)}%;background:var(--ok)"></i><i style="width:${(100 * (gorulen - olgun) / (n || 1)).toFixed(1)}%;background:var(--acc);opacity:.5"></i></div>
         </div>
         <span class="row unite-eylemler"><button class="btn small" data-konu="${esc(u.id)}">${IKON.kitap} Konu${globalThis.animasyonOynatici?.uniteIcinVar?.(u.id) ? ' <span class="anim-chip-mini" title="Sesli animasyon var">▶</span>' : ''}</button>

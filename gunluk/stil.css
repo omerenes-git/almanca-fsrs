@@ -186,3 +186,40 @@ summary{cursor:pointer;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rain .photo:after{display:none}}
 audio{width:100%}#model{margin-top:14px}
 mark{background:var(--wash);color:inherit;border-bottom:2px solid var(--accent)}
+/* Varsayılan görünüm, ana uygulamanın renkleri ve sistem yazısı. */
+#appearance{text-align:right;max-width:100%}
+#appearance summary{border:0;padding:10px;font-weight:500}
+#appearance #styles{flex-wrap:wrap;border:0;justify-content:end}
+#appearance #weather{display:inline-grid;vertical-align:middle}
+#appearance #styles button{padding-inline:12px}
+.intro .amac{display:none}
+body[data-style=sade]{
+ --bg:#f5f6f8;--paper:#fff;--ink:#0f172a;--dim:#4b5b73;--accent:#1b4fd8;--serif:system-ui,sans-serif;
+ width:min(860px,94%);font:16px/1.55 system-ui,sans-serif
+}
+body[data-style=sade].night{--bg:#0c1118;--paper:#151d28;--ink:#edf2fa;--dim:#a7b5c9;--accent:#95b8ff}
+[data-style=sade] :is(.brand svg,.location,.line,aside,.photo:before,.photo:after){display:none}
+[data-style=sade] header{min-height:70px}
+[data-style=sade] .brand{font:650 18px system-ui;letter-spacing:-.3px}
+[data-style=sade] :is(.hero,.work){display:block;min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:none}
+[data-style=sade] :is(.intro,article){padding:clamp(22px,5vw,48px)}
+[data-style=sade] .label{font-size:14px;letter-spacing:0;text-transform:none}
+[data-style=sade] .label b{font:inherit;padding:0;border:0}
+[data-style=sade] :is(h1,h2){font-size:clamp(24px,3.5vw,32px);line-height:1.25;letter-spacing:-.025em;font-weight:650;margin:12px 0;max-width:36ch}
+[data-style=sade] .amac{display:block;font-size:18px;margin-bottom:10px}
+[data-style=sade] .konu{font-size:15px;color:var(--dim);margin-bottom:24px}
+[data-style=sade] .primary{border-radius:10px;min-height:46px;padding:11px 18px}
+[data-style=sade] .primary span{margin-left:8px}
+[data-style=sade] .top{margin:-10px 0 22px;padding-bottom:8px}
+[data-style=sade] :is(blockquote,#words){font-size:clamp(20px,3vw,25px)}
+[data-style=sade] footer{padding-top:8px}
+@media(max-width:700px){
+ #appearance[open]{width:100%}
+ #appearance #styles button{min-width:42%}
+ [data-style=sade] footer>a{display:none}
+ [data-style=sade] footer{justify-content:end}
+ [data-style=sade] .brand span{display:block;font-size:0}
+ [data-style=sade] .brand span:before{content:"← Bugün";font-size:14px}
+ [data-style=sade] header{gap:0;font-size:14px}
+ [data-style=sade] #theme{width:36px}
+}

@@ -2,7 +2,7 @@
 // Her dersin sırası, yerel defterin kalıcı kimliğidir. Yeni dersleri sona ekle.
 const dersler = [
   {
-    ad:'Sabah telefonu', seviye:'A1', kisi:'Anna', konu:'Ayrılabilen fiiller', yer:'Prenzlauer Berg',
+    hedef:'Anna’ya anneni ne zaman arayacağını söyle.', ad:'Sabah telefonu', seviye:'A1', kisi:'Anna', konu:'Ayrılabilen fiiller', yer:'Prenzlauer Berg',
     dinle:['Guten Morgen! Wann rufst du deine Mutter an?', 'Anna neyi soruyor?', 'Annemi ne zaman arayacağımı', 'Annemin nerede olduğunu', 'Kimin aradığını'],
     oku:['Deine Mutter arbeitet bis sechs. Ruf sie bitte erst danach an.', 'Ne zaman aramalısın?', 'Altıdan sonra', 'Altıdan önce', 'Tam altıda'],
     adlik:'die Mutter', soyle:'Anna’ya anneni akşam arayacağını söyle.', yaz:'Akşamları annemi ararım. (anrufen, abends)',
@@ -14,7 +14,7 @@ const dersler = [
     ornek:[['ich','rufe','abends','meine Mutter','an'],['abends','rufe','ich','meine Mutter','an']], vurgu:[1,4]
   },
   {
-    ad:'Berlin yolculuğu', seviye:'A2', kisi:'Jonas', konu:'Perfekt · sein', yer:'Hauptbahnhof',
+    hedef:'Berlin’e nasıl geldiğini anlat.', ad:'Berlin yolculuğu', seviye:'A2', kisi:'Jonas', konu:'Perfekt · sein', yer:'Hauptbahnhof',
     dinle:['Ich bin gestern mit dem Zug nach Berlin gefahren.', 'Jonas nasıl geldi?', 'Trenle','Otobüsle','Uçakla'],
     oku:['Am Bahnhof hat mich meine Schwester abgeholt.', 'Jonas’ı kim karşıladı?', 'Kız kardeşi','Erkek kardeşi','Arkadaşı'],
     adlik:'der Bahnhof', soyle:'Dün Berlin’e gittiğini anlat. fahren kullan.', yaz:'Dün Berlin’e gittim. (fahren, Perfekt)',
@@ -26,7 +26,7 @@ const dersler = [
     ornek:[['ich','bin','gestern','nach Berlin','gefahren'],['gestern','bin','ich','nach Berlin','gefahren']], vurgu:[1,4]
   },
   {
-    ad:'Doktor randevusu', seviye:'B1', kisi:'Frau Koch', konu:'Kibar rica', yer:'Mitte',
+    hedef:'Muayenehaneden uygun bir güne randevu iste.', ad:'Doktor randevusu', seviye:'B1', kisi:'Frau Koch', konu:'Kibar rica', yer:'Mitte',
     dinle:['Praxis Dr. Roth. Am Donnerstag ist noch ein Termin frei.', 'Hangi gün boş?', 'Perşembe','Salı','Cuma'],
     oku:['Bringen Sie bitte Ihre Versichertenkarte mit.', 'Yanına ne almalısın?', 'Sigorta kartımı','Pasaportumu','Reçetemi'],
     adlik:'der Termin', soyle:'Muayenehaneden kibarca perşembe için randevu iste.', yaz:'Perşembe için bir randevu rica ediyorum. (ich hätte gern, für)',
@@ -38,7 +38,7 @@ const dersler = [
     ornek:[['ich','hätte','gern','einen Termin','für Donnerstag'],['für Donnerstag','hätte','ich','gern','einen Termin']], vurgu:[1]
   },
   {
-    ad:'Kiralık daire', seviye:'B1', kisi:'Herr Wolf', konu:'Konjunktiv II · würde', yer:'Kreuzberg',
+    hedef:'Ev sahibine daireyi ne zaman görmek istediğini söyle.', ad:'Kiralık daire', seviye:'B1', kisi:'Herr Wolf', konu:'Konjunktiv II · würde', yer:'Kreuzberg',
     dinle:['Die Wohnung kostet inklusive Heizung neunhundert Euro.', 'Isınma dahil kira ne kadar?', '900 avro','90 avro','990 avro'],
     oku:['Besichtigungen sind nur am Wochenende möglich.', 'Daire ne zaman görülebilir?', 'Hafta sonu','Hafta içi','Her akşam'],
     adlik:'die Wohnung', soyle:'Ev sahibine daireyi cumartesi görmek istediğini söyle.', yaz:'Cumartesi daireyi görmek isterim. (würde gern, besichtigen)',
@@ -50,7 +50,7 @@ const dersler = [
     ornek:[['ich','würde','die Wohnung','am Samstag','gern','besichtigen'],['am Samstag','würde','ich','die Wohnung','gern','besichtigen']], vurgu:[1,5]
   },
   {
-    ad:'İş görüşmesi', seviye:'B2', kisi:'Frau Hahn', konu:'seit ile süre', yer:'Potsdamer Platz',
+    hedef:'İş görüşmesinde deneyiminden bahset.', ad:'İş görüşmesi', seviye:'B2', kisi:'Frau Hahn', konu:'seit ile süre', yer:'Potsdamer Platz',
     dinle:['Wie lange arbeiten Sie schon im Vertrieb?', 'Hangi alandaki deneyimin soruluyor?', 'Satış','Üretim','Muhasebe'],
     oku:['Für die Stelle setzen wir mindestens zwei Jahre Berufserfahrung voraus.', 'En az kaç yıl deneyim gerekli?', 'İki','Üç','Beş'],
     adlik:'die Stelle', soyle:'Satış alanındaki üç yıllık deneyiminden bahset.', yaz:'Üç yıldır satış alanında çalışıyorum. (seit, im Vertrieb)',
@@ -62,7 +62,7 @@ const dersler = [
     ornek:[['ich','arbeite','seit drei Jahren','im Vertrieb'],['seit drei Jahren','arbeite','ich','im Vertrieb']], vurgu:[1]
   },
   {
-    ad:'Bilet değişikliği', seviye:'B1', kisi:'Leon', konu:'Modal fiil · müssen', yer:'Ostbahnhof',
+    hedef:'Gişede biletini değiştirmek istediğini söyle.', ad:'Bilet değişikliği', seviye:'B1', kisi:'Leon', konu:'Modal fiil · müssen', yer:'Ostbahnhof',
     dinle:['Der letzte Zug nach Dresden fällt leider aus.', 'Trene ne oldu?', 'İptal edildi','Erken kalktı','Yol değiştirdi'],
     oku:['Sie können Ihre Fahrkarte am Schalter umbuchen.', 'Bilet nerede değiştirilebilir?', 'Gişede','Trende','Kafede'],
     adlik:'die Fahrkarte', soyle:'Gişede biletini bugün değiştirmen gerektiğini anlat.', yaz:'Bugün biletimi değiştirmeliyim. (meine Fahrkarte, umbuchen)',
@@ -74,7 +74,7 @@ const dersler = [
     ornek:[['ich','muss','heute','meine Fahrkarte','umbuchen'],['heute','muss','ich','meine Fahrkarte','umbuchen']], vurgu:[1,4]
   },
   {
-    ad:'Resmî e-posta', seviye:'B2', kisi:'Herr Braun', konu:'weil ile gerekçe', yer:'Rathaus',
+    hedef:'Bir randevuya katılamayacağını gerekçesiyle yaz.', ad:'Resmî e-posta', seviye:'B2', kisi:'Herr Braun', konu:'weil ile gerekçe', yer:'Rathaus',
     dinle:['Bitte schicken Sie uns die fehlenden Unterlagen per E-Mail.', 'Belgeler nasıl gönderilmeli?', 'E-postayla','Postayla','Elden'],
     oku:['Die Frist endet am Freitag um zwölf Uhr.', 'Son teslim ne zaman?', 'Cuma öğlen','Cuma akşam','Perşembe öğlen'],
     adlik:'die Frist', soyle:'Hastalandığın için bugün gelemeyeceğini açıkla.', yaz:'Hasta olduğum için bugün gelemem. (weil, krank)',
@@ -86,7 +86,7 @@ const dersler = [
     ornek:[['ich','kann','heute','nicht kommen,','weil ich krank','bin'],['heute','kann','ich','nicht kommen,','weil ich krank','bin']], vurgu:[1,5]
   },
   {
-    ad:'Destek hattı', seviye:'B2', kisi:'Mira', konu:'ob ile dolaylı soru', yer:'Charlottenburg',
+    hedef:'Telefonda bağlantıyı kontrol ettiğini söyle.', ad:'Destek hattı', seviye:'B2', kisi:'Mira', konu:'ob ile dolaylı soru', yer:'Charlottenburg',
     dinle:['Kundenservice, guten Tag. Ist Ihr Internet immer noch langsam?', 'Hangi problem soruluyor?', 'İnternetin yavaşlığı','Fatura hatası','Şifre kaybı'],
     oku:['Starten Sie bitte zuerst den Router neu.', 'İlk adım ne?', 'Modemi yeniden başlatmak','Kabloyu değiştirmek','Teknisyeni aramak'],
     adlik:'der Router', soyle:'Bağlantının çalışıp çalışmadığını kontrol ettiğini söyle.', yaz:'Şimdi internetin çalışıp çalışmadığını kontrol ediyorum. (prüfen, ob)',
