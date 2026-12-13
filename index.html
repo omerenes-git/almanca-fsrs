@@ -2494,6 +2494,26 @@ function araDurumuAnaliz(kayitlar, vadeKartlar, durumHaritasi, simdi = Date.now(
   return { oner, araGun, vadeSayisi, hedefAdet, yayilimGun, siraliVade };
 }
 
+// Cihazlardan gelen kayıtlar tarih sırasıyla gelmeyebilir.
+function sonCalismaOzeti(kayitlar, kartlar) {
+  let son = null;
+  for (const k of kayitlar) {
+    if (k.ok === 'oge_biliyorum') continue;
+    const zaman = Date.parse(k.t);
+    if (!Number.isFinite(zaman) || !kartlar.has(k.c)) continue;
+    const gun = gunNo(zaman);
+    if (son && gun < son.gun) continue;
+    if (!son || gun > son.gun) son = { gun, zaman, unite:kartlar.get(k.c).unite, kartlar:new Set(), tekrar:0 };
+    if (zaman > son.zaman) {
+      son.zaman = zaman;
+      son.unite = kartlar.get(k.c).unite;
+    }
+    son.kartlar.add(k.c);
+    son.tekrar++;
+  }
+  return son;
+}
+
 function anaEkran() {
   const { yapilan, vade, yeni, toplam } = bugunIlerleme();
   const kartVar = vade + yeni > 0;
@@ -2596,9 +2616,9 @@ function anaEkran() {
   const ikincilSeritler = ['donus', 'sniper', 'ayar', 'dun'].filter(k => k !== anaKoc && seritler[k]).map(k => seritler[k]).join('') + kocSeritHtml;
   const dahaFazlaHtml = (ikincilSeritler || ikincilDugmeler) ? `<details class="daha-fazla"><summary>Daha fazla</summary>${ikincilDugmeler}${ikincilSeritler}</details>` : '';
   const ders = siradaki?.u || D.uniteler.find(u => u.no && !D.ayar.pasif.includes(u.id));
-  const parca = globalThis.okumaKutuphanesi?.uniteIcinParca?.(ders?.no);
-  const ileri = '<svg class="oda-ileri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
-  const dersBaslik = ders?.baslik?.replace(/^Ünite\s+\d+\s*[-–—:]\s*/i, '').replace(/\s*\([AB][12]\)$/, '') || '';
+  const gunluk = sonCalismaOzeti(D.kayitlar, D.kartlar);
+  const konuAdi = u => u?.baslik?.replace(/^Ünite\s+\d+\s*[-–—:]\s*/i, '').replace(/\s*\([AB][12]\)$/, '') || '';
+  const dersBaslik = konuAdi(ders);
   const gorulen = ders?.kartlar.filter(k => D.durum.has(k.id)).length || 0;
   $('#app').innerHTML = `
   <section class="bugun-panel" aria-labelledby="bugun-baslik">
@@ -2636,24 +2656,15 @@ function anaEkran() {
       </div>
     </div>
     ${sessizSeritHtml}
-    <section class="oda-masa" id="oda-masa" aria-label="Çalışma masası">
-      ${st ? `<button class="oda-okuma" type="button" data-hizli-studyo="okuma" data-parca="${esc(parca?.id || '')}">
-        <span>${IKON.okuma} Okuma ve dinleme${parca?.seviye ? ' · ' + esc(parca.seviye) : ''}</span>
-        <strong lang="de">${esc(parca?.baslik || 'Lesen und hören')}</strong>
-        <span>Metni aç ${ileri}</span>
-      </button>` : ''}
-      <div class="oda-dersler">
-        <h2>Çalışma masası</h2>
-        <button id="oda-gramer" type="button">${IKON.kitap}<span lang="de">Wo oder wohin?</span><small>3D ders</small>${ileri}</button>
-        ${st ? `<button type="button" data-hizli-studyo="konusma">${IKON.mikrofon}<span>Konuşma</span><small>${sessiz ? 'Ses gerekir' : '5 dk'}</small>${ileri}</button>
-        <button type="button" data-hizli-studyo="sprint">${IKON.sprint}<span>Refleks turu</span><small>3 dk</small>${ileri}</button>
-        <button type="button" data-hizli-studyo="yazma">${IKON.kalem}<span>Yazma</span><small>B2</small>${ileri}</button>` : ''}
-        <button id="oda-atlas" type="button">${IKON.hedef}<span>Şehirleri keşfet</span><small>Atlas</small>${ileri}</button>
-      </div>
-    </section>
-    <div class="oda-kisayol">
+    ${gunluk ? `<section class="oda-gunluk" aria-labelledby="gunluk-baslik">
+      <h2 id="gunluk-baslik">Son çalışman</h2>
+      <p>${new Date(gunluk.zaman).toLocaleDateString('tr-TR',{day:'numeric', month:'long', year:'numeric'})} · Son konu</p>
+      <strong>${esc(konuAdi(gunluk.unite))}</strong>
+      <p>Gün toplamı · ${gunluk.kartlar.size} farklı kartta ${gunluk.tekrar} tekrar</p>
+    </section>` : ''}
+    <div class="oda-ses">
       <button id="oda-yagmur" type="button" aria-pressed="false">Yağmur sesini aç</button>
-      <button id="oda-ayar" type="button">Oda ayarları</button>
+      ${globalThis.senkron ? `<span id="oda-kayit" role="status">${esc(globalThis.senkron.ozet?.() || '')}</span>` : ''}
     </div>
     ${anaKocHtml}
     ${dahaFazlaHtml}
@@ -2671,9 +2682,6 @@ function anaEkran() {
   ${D.uyarilar.length ? `<div class="panel" style="margin-top:16px"><h2>İçerik uyarısı</h2><p class="small muted">${D.uyarilar.length} satır okunamadı. Ayrıntılar Ayarlar'da.</p></div>` : ''}`;
   globalThis.berlinOda?.kur();
   $('#oda-ders')?.addEventListener('click', () => uniteSayfasiAc(ders.id));
-  $('#oda-atlas')?.addEventListener('click', () => atlasAc());
-  $('#oda-gramer')?.addEventListener('click', () => globalThis.gramerAc());
-  $('#oda-ayar')?.addEventListener('click', () => ekranGoster('ayarlar'));
   $('#basla')?.addEventListener('click', () => oturumBaslat(true));
   $('#isinma-basla')?.addEventListener('click', () => hizliIsinmaBaslat(10));
   $('#donus-basla')?.addEventListener('click', donusOturumuBaslat);
@@ -2693,9 +2701,6 @@ function anaEkran() {
   $('#bugun-sniper-kapat')?.addEventListener('click', () => { bugunSeritKapat('sniper'); anaEkran(); });
   $('#bugun-koc-ac')?.addEventListener('click', () => ekranGoster('studyo', { sekme: 'dna' }));
   $('#bugun-koc-kapat')?.addEventListener('click', () => { bugunSeritKapat('koc'); anaEkran(); });
-  document.querySelectorAll('[data-hizli-studyo]').forEach(btn => {
-    btn.onclick = () => ekranGoster('studyo', { sekme: btn.dataset.hizliStudyo, parcaId:btn.dataset.parca || undefined });
-  });
   $('#dun-pratik')?.addEventListener('click', () => pratikBaslat(zorSorular, dun.zorKonu.ad, 'ana'));
   $('#odak-sec').onclick = () => ekranGoster('odak');
   $('#zorlandiklarim').onclick = zorlandiklarimiCalis;
@@ -4913,7 +4918,8 @@ async function basla() {
       const [yeniKayitlar, yeniAyar] = await Promise.all([api('/api/tekrarlar'), api('/api/ayarlar')]);
       Object.assign(D.ayar, yeniAyar || {});
       kayitlariYukle(yeniKayitlar);
-      if (manuel || D.ekran !== 'calis') ekranGoster(D.ekran);
+      // Arka plandaki eşitleme yazıyı, ses kaydını veya süreli turu sıfırlamasın.
+      if (D.ekran !== 'studyo' && (manuel || D.ekran !== 'calis')) ekranGoster(D.ekran);
     }, D.ayar);
   } catch (e) {
     kayitHata = true;

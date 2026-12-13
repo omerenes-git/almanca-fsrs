@@ -426,7 +426,22 @@
     return Math.max(1, gonderilmemis);
   }
 
+  function ozet() {
+    if (sonDurum.durum === 'esitleniyor') return 'Kayıtlar eşitleniyor…';
+    if (!ayarOku().token) return 'Cihaza kaydediliyor · Eşitleme kapalı';
+    if (sonDurum.durum === 'hata') return 'Eşitleme hatası · Ayarlar bölümünü kontrol et';
+    if (!globalThis.navigator?.onLine) return 'Çevrimdışı';
+    if (bekleyenSayisi() > 0) return 'Eşitleme bekleniyor';
+    if (!sonDurum.zaman) return 'Henüz eşitlenmedi';
+    const zaman = new Date(sonDurum.zaman);
+    return Number.isFinite(zaman.getTime())
+      ? 'Son eşitleme · ' + zaman.toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})
+      : 'Eşitlendi';
+  }
+
   function rozetGuncelle() {
+    const ozetEl = globalThis.document?.getElementById?.('oda-kayit');
+    if (ozetEl) ozetEl.textContent = ozet();
     const rozet = globalThis.document?.getElementById?.('kayit-rozet');
     const durumEl = globalThis.document?.getElementById?.('gh-sync-durum');
     const cfg = ayarOku();
@@ -878,6 +893,7 @@
     pcAyarDamgala,
     pcKayitBildir,
     durumMesaji,
+    ozet,
     rozetGuncelle,
     ayarPaneliHtml,
     ayarPaneliBagla,

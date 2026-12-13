@@ -648,6 +648,7 @@ globalThis.studyoMotor = (() => {
   let sesDurdurucu = null;
 
   function temizle() {
+    if (globalThis.document?.body?.dataset) delete document.body.dataset.studyo;
     if (aktifZamanlayici) { clearInterval(aktifZamanlayici); aktifZamanlayici = null; }
     if (sesDurdurucu) { sesDurdurucu(); sesDurdurucu = null; }
     globalThis.yazmaEkran?.sayacDurdur?.();
@@ -666,6 +667,7 @@ globalThis.studyoMotor = (() => {
   function studyoEkran(secilenSekme = null, secenek = {}) {
     temizle();
     if (secilenSekme) aktifSekme = secilenSekme;
+    if (document.body?.dataset) document.body.dataset.studyo = aktifSekme;
     const sekmeler = [
       ['konusma', 'Konuşma ve gölgeleme'],
       ['okuma', 'Okuma ve dinleme'],
@@ -2408,6 +2410,7 @@ globalThis.studyoMotor = (() => {
     const skorlar = sprintSkorlariOku();
 
     const girisCiz = () => {
+      kutu.parentElement?.classList.add('sp-hazir');
       const kaynakAd = paket.kaynak === 'olgun' ? `${paket.olgunSayisi} olgun karttan`
         : paket.kaynak === 'olgun+genc' ? 'olgun ve genç kartlardan'
         : 'aktif ünite kartlarından';
@@ -2429,6 +2432,7 @@ globalThis.studyoMotor = (() => {
       </div>`;
       $('#sp-basla', kutu).onclick = () => {
         if (!paket.sorular.length) return toast('Aktif ünitelerde sprint sorusu bulunamadı.');
+        kutu.parentElement?.classList.remove('sp-hazir');
         oyunBaslat();
       };
     };
@@ -2564,7 +2568,7 @@ globalThis.studyoMotor = (() => {
 
     kutu.innerHTML = `
       <section class="panel">
-        <div class="row spread" style="margin-bottom:8px">
+        <div class="dna-baslik">
           <div>
             <h2 style="margin:0 0 4px">Son 30 gündeki hataların</h2>
             <p class="small muted" style="margin:0">Yanlış cevapların konulara göre gruplandı. Bir konu seçip kısa bir tekrar yapabilirsin.</p>

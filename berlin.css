@@ -79,12 +79,9 @@ body[data-sayfa=ana] main#app{max-width:none;padding:0 0 100px}
 .oda-ders progress::-webkit-progress-value{background:var(--oda-vurgu);border-radius:6px}
 .oda-ders svg{flex:none}
 .oda-ders:hover span{text-decoration:underline;text-underline-offset:.2em}
-.oda-kisayol{display:flex;flex-wrap:wrap;gap:4px 24px}
-.oda-kisayol button{background:none;border:0;display:inline-flex;align-items:center;gap:8px;font-size:18px;color:var(--acc);padding:12px 0;cursor:pointer}
-.oda-kisayol button:hover{text-decoration:underline}
-.oda-kisayol button:last-child{margin-left:auto}
-.oda-kisayol svg{width:21px;height:21px}
-.oda :focus-visible,.oda-kisayol :focus-visible{outline:3px solid currentColor;outline-offset:-5px}
+.oda-ses button{background:none;border:0;display:inline-flex;align-items:center;font-size:16px;min-height:44px;color:var(--acc);padding:12px 0;cursor:pointer}
+.oda-ses button:hover{text-decoration:underline}
+.oda :focus-visible,.oda-ses :focus-visible{outline:3px solid currentColor;outline-offset:-5px}
 #oda-lamba{position:absolute;right:.5%;bottom:24%;width:min(28vw,37vh);aspect-ratio:.8;background:none;border:none;padding:0;cursor:pointer;z-index:0}
 #oda-lamba:not(.sade)::after{content:'';position:absolute;bottom:4.7%;right:3%;width:36%;height:5%;border-radius:50%;background:#21170990;filter:blur(4px);z-index:-1}
 #oda-lamba canvas{display:block;width:100%;height:100%;position:relative}
@@ -115,8 +112,6 @@ body[data-sayfa=ana] main#app{max-width:none;padding:0 0 100px}
   .oda-ders progress{display:none}
   .oda #basla{width:100%;max-width:360px}
   #oda-lamba:not(.sade){width:min(33vw,23svh);top:51%;transform:translateY(-100%);bottom:auto;right:1%}
-  .oda-kisayol button{font-size:16px}
-  .oda-kisayol button:last-child{margin-left:0}
   header .kayit-rozet .rozet-yazi{display:none}
   body[data-sayfa=ana] header{backdrop-filter:none}
 }
@@ -156,34 +151,22 @@ body[data-sayfa=ana] main#app{max-width:none;padding:0 0 100px}
 .bugun-gunler .seri-gun i::after{content:attr(data-gun);font:500 12px var(--font-sans)}
 .bugun-gunler .seri-gun i:last-child{outline:1px solid var(--acc);outline-offset:2px}
 .bugun-gunler :is(.seri-rozet,.bugun-gunler-baslik){font-size:15px;background:none;padding:0;color:var(--muted)}
-.oda-masa{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4vw,68px);padding-block:clamp(10px,1.8vw,30px)}
-.oda-masa button{cursor:pointer;border:0;text-align:left}
-.oda-masa svg{width:1.22em;height:1.22em;flex:none}
-.oda-masa .oda-ileri{transition:transform .2s}
-.oda-masa button:hover .oda-ileri{transform:translateX(4px)}
-.oda-masa button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.oda-okuma{
-  isolation:isolate;position:relative;display:flex;justify-content:flex-end;flex-direction:column;
-  gap:14px;overflow:hidden;background:#132027;color:#fff9ee;border-radius:14px;
-  padding:clamp(22px,3vw,44px);font-size:clamp(16px,1.4vw,21px)
+.oda-gunluk{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;
+  border-top:1px solid var(--oda-cizgi);min-height:clamp(286px,27vw,395px);
+  padding:clamp(24px,3vw,46px) 51% clamp(24px,3vw,46px) 0;gap:12px
 }
-.oda-okuma::before,.oda-okuma::after{content:"";position:absolute;inset:0;z-index:-1}
-.oda-okuma::before{background:var(--oda-sokak) 44% center/cover;transition:transform .5s ease-out}
-.oda-okuma::after{background:linear-gradient(0deg,#061315f7,#071417bf 30%,transparent 91%)}
-.oda-okuma span{display:flex;align-items:center;gap:.6em}
-.oda-okuma strong{font:500 clamp(34px,3.55vw,56px)/1.05 var(--font-serif);letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
-.oda-okuma span:last-child{color:#ffda98;font-weight:550}
-.oda-dersler h2{font:var(--oda-baslik);letter-spacing:-.04em;margin:5px 0 .28em}
-.oda-dersler button{
-  display:flex;align-items:center;gap:clamp(12px,1.4vw,24px);width:100%;font:500 clamp(18px,1.9vw,26px)/1.25 var(--font-display);
-  background:none;color:var(--ink);padding:.72em 0;min-height:56px;border-bottom:1px solid var(--oda-cizgi)
+.oda-gunluk::before{
+  content:"";position:absolute;inset:0 0 0 34%;z-index:-1;
+  background:var(--oda-sokak) 50% 58%/cover;
+  mask-image:linear-gradient(to right,transparent,#000 46%);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 46%)
 }
-.oda-dersler button svg{color:var(--acc)}
-.oda-dersler .oda-ileri{width:1em}
-.oda-dersler button small{margin-left:auto;color:var(--muted);font-size:.73em;white-space:nowrap;font-weight:400}
-.oda-dersler button:hover span{text-decoration:underline;text-underline-offset:.2em}
-.oda-kisayol{border-top:1px solid var(--oda-cizgi);justify-content:space-between}
-.oda-kisayol button{font-size:16px;min-height:44px}
+.oda-gunluk h2{font:var(--oda-baslik);letter-spacing:-.036em;margin:0 0 .16em}
+.oda-gunluk p{font-size:clamp(16px,1.42vw,21px);color:var(--muted);margin:0}
+.oda-gunluk strong{font:500 clamp(24px,2.55vw,42px)/1.15 var(--font-serif);letter-spacing:-.018em;text-wrap:balance;overflow-wrap:anywhere}
+.oda-ses{border-top:1px solid var(--oda-cizgi);display:flex;align-items:center;justify-content:space-between;column-gap:16px;flex-wrap:wrap}
+#oda-kayit{font-size:15px;color:var(--muted);padding-block:6px;overflow-wrap:anywhere}
 .bugun-panel .daha-fazla>summary,.bugun-ek-panel>summary{box-shadow:none;border-width:0 0 1px;border-radius:0;background:none;font-size:17px;padding:10px 0}
 .bugun-panel .daha-fazla>summary::after{content:'＋';margin-left:auto}
 .bugun-panel .daha-fazla[open]>summary::after{content:'−'}
@@ -207,15 +190,20 @@ body[data-sayfa=ayarlar] .small,body[data-sayfa=odak] .small{font-size:15px}
 body[data-sayfa=uniteler] .unite{border-radius:0;box-shadow:none;padding-block:18px}
 body[data-sayfa=uniteler] .unite .small{font-size:15px}
 @media(max-width:700px){
-  .oda-masa{grid-template-columns:1fr;gap:24px}
-  .oda-okuma{min-height:clamp(274px,77vw,390px)}
-  .oda-dersler button{font-size:19px}
+  .oda-gunluk{padding:clamp(148px,46vw,232px) 0 26px;gap:8px}
+  .oda-gunluk::before{
+    inset:0 0 auto;height:clamp(154px,48vw,254px);background-position:50% 56%;
+    mask-image:linear-gradient(#000 45%,transparent);
+    -webkit-mask-image:linear-gradient(#000 45%,transparent)
+  }
+  #nav button{font-size:clamp(12px,3.4vw,15px);min-height:48px;border-radius:0}
+  #nav button svg{display:none}
+  #nav button.on{background:none;box-shadow:inset 0 2px var(--acc)}
   .bugun-panel .bugun-hedef{flex-wrap:wrap;gap:14px}
   .bugun-hedef .bugun-gunler{display:grid;grid-template-columns:minmax(0,1fr);width:100%;justify-items:stretch;gap:10px}
   .bugun-gunler .seri-gun{justify-content:space-between;margin:0 3px}
   .bugun-gunler .seri-gun i{width:clamp(31px,9vw,42px);height:clamp(31px,9vw,42px)}
   .bugun-hedef .halka.halka-3d{width:68px;height:68px}
-  .oda-kisayol{gap:8px}
   #oda-ayarlar label.ayar{grid-template-columns:minmax(0,1fr) minmax(0,52%)}
   #oda-ayarlar :is(input,select){padding-inline:7px}
   .oda #basla{gap:8px;padding-inline:14px}
@@ -223,9 +211,6 @@ body[data-sayfa=uniteler] .unite .small{font-size:15px}
 @media(max-width:365px){
   #oda-ayarlar label.ayar{grid-template-columns:minmax(0,1fr)}
   .oda #basla{font-size:16px}
-}
-@media(prefers-reduced-motion:no-preference) and (hover:hover){
-  .oda-okuma:hover::before{transform:scale(1.025)}
 }
 @media(min-width:701px){
   :root[data-theme=light] .oda::before{
