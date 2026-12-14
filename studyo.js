@@ -671,8 +671,22 @@ globalThis.studyoMotor = (() => {
       ['dna', 'Hata DNA & Koç'],
     ];
 
+    const planDonusHtml = (typeof D !== 'undefined' && D?.planStudyoDonus)
+      ? `<div class="sniper-serit donus-serit" id="studyo-plan-serit" role="region" aria-label="Günlük program dönüşü" style="margin-bottom:12px">
+          <div class="sniper-serit-metin">
+            <b>Günlük programdan gelen Stüdyo görevi</b>
+            <span class="small muted">FSRS kartlarına etki etmez; tamamladığında programa kaldığın yerden dönebilirsin.</span>
+          </div>
+          <div class="sniper-serit-islem">
+            <button type="button" class="btn primary small" id="studyo-plana-don">Tamamlandı · Programa dön</button>
+            <button type="button" class="btn small" id="studyo-plana-bekle">Geri dön</button>
+          </div>
+        </div>`
+      : '';
+
     $('#app').innerHTML = `
       <div class="studyo-kabuk">
+        ${planDonusHtml}
         <div class="studyo-ust">
           <div>
             <h1 class="ekran-baslik">Antrenman Stüdyosu</h1>
@@ -684,6 +698,9 @@ globalThis.studyoMotor = (() => {
         </div>
         <div id="studyo-icerik"></div>
       </div>`;
+
+    $('#studyo-plana-don')?.addEventListener('click', () => globalThis.planStudyoDonusIsle?.({ tamamlandi: true }));
+    $('#studyo-plana-bekle')?.addEventListener('click', () => globalThis.planStudyoDonusIsle?.({ tamamlandi: false }));
 
     document.querySelectorAll('[data-st-tab]').forEach(btn => {
       btn.onclick = () => {
@@ -1132,9 +1149,11 @@ globalThis.studyoMotor = (() => {
         </div>
         <div class="row" style="justify-content:center">
           <button class="btn primary" type="button" id="kon-yeniden">Yeni 5 dk Tur Başlat</button>
+          <button class="btn" type="button" id="kon-b2-defter">B2 Sprechen Defterine Kaydet</button>
         </div>
       </div>`;
       $('#kon-yeniden', kutu).onclick = () => konusmaModuluCiz(kutu);
+      $('#kon-b2-defter', kutu)?.addEventListener('click', () => ekranGoster('ilerleme', { b2Modul: 'sprechen' }));
     };
 
     const ciz = () => {
@@ -1827,8 +1846,11 @@ globalThis.studyoMotor = (() => {
             }).join('')}
           </div>
           <div class="row spread" style="margin-top:14px">
-            <button type="button" class="btn primary" id="ok-kontrol"${kontrolEdildi ? ' hidden' : ''}>Cevapları Kontrol Et</button>
-            ${kontrolEdildi ? '<button type="button" class="btn" id="ok-sifirla">Tekrar Çöz</button>' : ''}
+            <div class="row">
+              <button type="button" class="btn primary" id="ok-kontrol"${kontrolEdildi ? ' hidden' : ''}>Cevapları Kontrol Et</button>
+              ${kontrolEdildi ? '<button type="button" class="btn" id="ok-sifirla">Tekrar Çöz</button>' : ''}
+              ${kontrolEdildi ? '<button type="button" class="btn" id="ok-b2-defter">B2 Defterine Aktar</button>' : ''}
+            </div>
             <span class="small muted" id="ok-sonuc-ozet" aria-live="polite"></span>
           </div>
         </section>
@@ -1893,6 +1915,11 @@ globalThis.studyoMotor = (() => {
       });
       $('#ok-sifirla', kutu)?.addEventListener('click', () => {
         cevaplar = {}; kontrolEdildi = false; ciz();
+      });
+      $('#ok-b2-defter', kutu)?.addEventListener('click', () => {
+        const akt = globalThis.b2Performans?.okumaSkorlariniAktar?.({ okumaKutuphanesi: lib });
+        if (akt?.eklenen) toast(`${akt.eklenen} okuma sonucu B2 defterine aktarıldı`);
+        ekranGoster('ilerleme', { b2Modul: 'lesen' });
       });
     };
 
@@ -2231,12 +2258,14 @@ globalThis.studyoMotor = (() => {
         </div>
         <div class="row" style="justify-content:center;margin-top:12px">
           ${birlesikMetin ? '<button type="button" class="btn" id="aki-kopyala">Transkripti Kopyala</button>' : ''}
+          <button type="button" class="btn" id="aki-b2-defter">B2 Sprechen Defterine Kaydet</button>
           <button type="button" class="btn" id="aki-tekrar">Aynı Konuyu Tekrarla</button>
           <button type="button" class="btn primary" id="aki-sonraki-konu">Sonraki Konu</button>
         </div>
       </div>`;
 
       ortakBagla(konu);
+      $('#aki-b2-defter', kutu)?.addEventListener('click', () => ekranGoster('ilerleme', { b2Modul: 'sprechen' }));
       $('#aki-kopyala', kutu)?.addEventListener('click', async () => {
         try {
           await navigator.clipboard?.writeText?.(birlesikMetin);

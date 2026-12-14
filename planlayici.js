@@ -130,20 +130,297 @@ globalThis.planlayiciMotor = (() => {
       ? bm().kayitlariNormalizeEt(kayitlar, D?.iptalIdler)
       : (Array.isArray(kayitlar) ? kayitlar : []);
     for (const k of norm) {
-      if (!k.c || k.ok === 'biliyorum' || k.ok === 'oge_biliyorum') continue;
+      if (!k || !k.c || k.ok === 'biliyorum' || k.ok === 'oge_biliyorum') continue;
       const g = k._gun ?? gunNoAl(k.t);
+      if (g === null) continue;
       if (!ilkGorulen.has(k.c) || g < ilkGorulen.get(k.c)) ilkGorulen.set(k.c, g);
     }
-    let sayac = 0;
-    for (const g of ilkGorulen.values()) {
-      if (g === bugun) sayac++;
+    const bugunIds = new Set();
+    for (const [cid, g] of ilkGorulen.entries()) {
+      if (g === bugun) bugunIds.add(cid);
     }
-    return sayac;
+    const durum = D?.durum;
+    if (durum) {
+      const iter = typeof durum.entries === 'function' ? durum.entries() : Object.entries(durum);
+      for (const [cid, st] of iter) {
+        if (!cid || !st || st.biliyorum || ilkGorulen.has(cid)) continue;
+        const g = st.ilk !== undefined ? gunNoAl(st.ilk) : null;
+        if (g === bugun) bugunIds.add(cid);
+      }
+    }
+    return bugunIds.size;
+  }
+
+  function yukCarpaniHesapla(vadeSayisi, dunIlkDogruOrani = null) {
+    let carpan = vadeSayisi > 200 ? 0 : vadeSayisi > 120 ? 0.5 : 1;
+    if (typeof dunIlkDogruOrani === 'number' && Number.isFinite(dunIlkDogruOrani) && dunIlkDogruOrani < 0.6) {
+      carpan *= 0.5;
+    }
+    return carpan;
+  }
+
+  function dunIlkDogruOraniHesapla(kayitlar, bugun, D = null) {
+    const dun = bugun - 1;
+    const norm = bm()?.kayitlariNormalizeEt
+      ? bm().kayitlariNormalizeEt(kayitlar, D?.iptalIdler)
+      : (Array.isArray(kayitlar) ? kayitlar : []);
+    const dunku = norm
+      .filter(l => l && l.ok !== 'oge_biliyorum' && (l._gun ?? gunNoAl(l.t)) === dun)
+      .sort((a, b) => Date.parse(a.t || 0) - Date.parse(b.t || 0));
+    const ilk = new Map();
+    for (const l of dunku) {
+      if (l.c && !ilk.has(l.c)) ilk.set(l.c, l);
+    }
+    const puanli = [...ilk.values()].filter(l => l.ok);
+    if (!puanli.length) return null;
+    const dogru = puanli.filter(l => l.ok === 'dogru' || l.ok === 'biliyorum' || (l.ok === 'oz' && Number(l.r) >= 3)).length;
+    return dogru / puanli.length;
+  }
+
+  function kullanilabilirYeniKota({
+    D,
+    kayitlar = null,
+    vadeSayisi = null,
+    bugun = null,
+    simdi = Date.now(),
+    dunIlkDogruOrani = undefined,
+  } = {}) {
+    const b = bugun ?? gunNoAl(simdi);
+    const aktifKayitlar = Array.isArray(kayitlar) ? kayitlar : (Array.isArray(D?.kayitlar) ? D.kayitlar : []);
+    const kaliciYeniLimit = Math.max(0, Number(D?.ayar?.yeniLimit ?? 15));
+    const ek = Math.max(0, Math.floor(Number(D?.ayar?.ekYeni?.[b] || D?.ayar?.ekYeni?.[String(b)] || 0)));
+    const vade = (vadeSayisi !== null && Number.isFinite(Number(vadeSayisi)))
+      ? Number(vadeSayisi)
+      : vadesiGelenKartlariSec(D, b, simdi).length;
+    const dunOran = dunIlkDogruOrani === undefined
+      ? dunIlkDogruOraniHesapla(aktifKayitlar, b, D)
+      : dunIlkDogruOrani;
+    const carpan = D?.ayar?.yukKoruma === false ? 1 : yukCarpaniHesapla(vade, dunOran);
+    const tabanKota = Math.floor(kaliciYeniLimit * carpan);
+    const yapilan = bugunYeniSayisi(aktifKayitlar, b, D);
+    const kalan = Math.max(0, tabanKota + ek - yapilan);
+    return {
+      bugun: b,
+      kaliciYeniLimit,
+      carpan,
+      tabanKota,
+      ek,
+      yapilan,
+      kalan,
+      yukAzaldi: D?.ayar?.yukKoruma !== false && carpan < 1,
+    };
   }
 
   function kartOgeSec(kart) {
     if (!kart?.ogeler?.length) return null;
     return kart.ogeler[0];
+  }
+
+  const TANITIM_KELIME_MS = 18000;
+  const TANITIM_KURAL_MS = 25000;
+  const PEKISTIRME_MS = 60000;
+
+  function adimTahminiSureMs(adim, D, sureGetir) {
+    if (!adim) return 0;
+    if (adim.adimTuru === 'studyo') return Math.max(60000, Number(adim.tahminiMs) || 180000);
+    const kart = adim.kart;
+    const temelMs = Number.isFinite(Number(adim.tahminiMs)) ? Number(adim.tahminiMs) : sureGetir(kart?.tur);
+    if (adim.adimTuru === 'yeni' && kart) {
+      const gorulmedi = typeof D?.durum?.has === 'function' ? !D.durum.has(kart.id) : !D?.durum?.[kart.id];
+      if (gorulmedi) {
+        if (kart.tur === 'kural') {
+          return temelMs + TANITIM_KURAL_MS + (D?.ayar?.kuralTur !== false ? PEKISTIRME_MS : 0);
+        }
+        if (kart.tur === 'kelime' || kart.tur === 'kalip') {
+          return temelMs + (D?.ayar?.onceGoster !== false ? TANITIM_KELIME_MS : 0);
+        }
+      }
+    }
+    return temelMs;
+  }
+
+  function studyoGorevleriSec({
+    sureButcesiDk,
+    kalanMs,
+    D,
+    sessiz = false,
+    tumYeni = [],
+    tumVade = [],
+  } = {}) {
+    const okumaLib = globalThis.okumaKutuphanesi || null;
+    const studyoLib = globalThis.studyoMotor || null;
+    if (!okumaLib && !studyoLib) return [];
+    if (kalanMs < 180000) return [];
+
+    const pasifSet = new Set(D?.ayar?.pasif || []);
+    const aktifUnite = tumYeni.find(k => !pasifSet.has(k.unite?.id))?.unite
+      || tumVade.find(k => !pasifSet.has(k.unite?.id))?.unite
+      || (D?.uniteler || []).find(u => !pasifSet.has(u.id))
+      || null;
+    const aktifUniteNo = Number(aktifUnite?.no) || 1;
+    const parca = okumaLib?.uniteIcinParca ? okumaLib.uniteIcinParca(aktifUniteNo) : (okumaLib?.PARCALAR?.[0] || null);
+    const b2Parca = (okumaLib?.PARCALAR || []).find(p => p.seviye === 'B2') || parca;
+
+    const adaylar = [];
+    if (sureButcesiDk === 10) {
+      if (studyoLib) {
+        adaylar.push({
+          id: 'studyo:sprint:hiz',
+          sekme: 'sprint',
+          parcaId: null,
+          baslik: '3 dk Refleks Hız Turu',
+          aciklama: 'Kısa süreli otomatik üretim refleksi (FSRS dışı).',
+          tahminiMs: 180000,
+          yaziliEsdeger: true,
+        });
+      }
+      if (okumaLib && parca) {
+        adaylar.push({
+          id: `studyo:okuma:${parca.id}`,
+          sekme: 'okuma',
+          parcaId: parca.id,
+          baslik: sessiz ? `Kısa Okuma (${parca.seviye})` : `Kısa Okuma & Dinleme (${parca.seviye})`,
+          aciklama: `${parca.baslik} — metni incele ve 3 soruyu yanıtla.`,
+          tahminiMs: 240000,
+          yaziliEsdeger: Boolean(sessiz),
+        });
+      }
+    } else if (sureButcesiDk === 20) {
+      if (okumaLib && parca) {
+        adaylar.push({
+          id: `studyo:okuma:${parca.id}`,
+          sekme: 'okuma',
+          parcaId: parca.id,
+          baslik: sessiz ? `Okuma & Anlama (${parca.seviye})` : `Okuma & Dinleme (${parca.seviye})`,
+          aciklama: `${parca.baslik} — bağlam içinde okuma ve 3 sınav sorusu.`,
+          tahminiMs: 300000,
+          yaziliEsdeger: Boolean(sessiz),
+        });
+      }
+      if (studyoLib) {
+        adaylar.push({
+          id: 'studyo:sprint:refleks',
+          sekme: 'sprint',
+          parcaId: null,
+          baslik: '3 dk Refleks Hız Turu',
+          aciklama: 'Kısa üretim refleks pratiği (yazılı eşdeğer destekli).',
+          tahminiMs: 180000,
+          yaziliEsdeger: true,
+        });
+      }
+    } else if (sureButcesiDk === 30) {
+      if (okumaLib && parca) {
+        adaylar.push({
+          id: `studyo:okuma:${parca.id}`,
+          sekme: 'okuma',
+          parcaId: parca.id,
+          baslik: sessiz ? `Sessiz Okuma & Anlama (${parca.seviye})` : `Dinleme & Okuma (${parca.seviye})`,
+          aciklama: sessiz ? `${parca.baslik} — ses olmadan metin ve anlama soruları.` : `${parca.baslik} — cümle bazlı dinleme ve 3 sınav sorusu.`,
+          tahminiMs: 300000,
+          yaziliEsdeger: Boolean(sessiz),
+        });
+      }
+      if (studyoLib && !sessiz) {
+        adaylar.push({
+          id: 'studyo:konusma:432',
+          sekme: 'konusma',
+          parcaId: null,
+          baslik: 'Konuşma & Gölgeleme (4/3/2)',
+          aciklama: 'Sesli tekrar veya 4/3/2 akıcılık turu.',
+          tahminiMs: 300000,
+          yaziliEsdeger: false,
+        });
+      } else if (studyoLib && sessiz) {
+        adaylar.push({
+          id: 'studyo:yazma:essiz',
+          sekme: 'yazma',
+          parcaId: null,
+          baslik: 'Kısa Yazılı Üretim (Sessiz Eşdeğer)',
+          aciklama: 'Konuşma yerine yazılı cümle ve paragraf üretimi (mikrofonsuz).',
+          tahminiMs: 420000,
+          yaziliEsdeger: true,
+        });
+      }
+      if (studyoLib) {
+        adaylar.push({
+          id: 'studyo:sprint:refleks',
+          sekme: 'sprint',
+          parcaId: null,
+          baslik: '3 dk Refleks Hız Turu',
+          aciklama: 'Otomatik cümle kurma refleksi.',
+          tahminiMs: 180000,
+          yaziliEsdeger: true,
+        });
+      }
+    } else {
+      // 60 dk: yazma + süreli okuma/sınav pratiği + dinleme/konuşma + refleks
+      if (studyoLib) {
+        adaylar.push({
+          id: 'studyo:yazma:b2',
+          sekme: 'yazma',
+          parcaId: null,
+          baslik: 'B2 Yazma & Üretim Stüdyosu',
+          aciklama: 'Planlı paragraf ve Redemittel ile serbest yazma çalışması.',
+          tahminiMs: 900000,
+          yaziliEsdeger: true,
+        });
+      }
+      if (okumaLib && b2Parca) {
+        adaylar.push({
+          id: `studyo:okuma:${b2Parca.id}`,
+          sekme: 'okuma',
+          parcaId: b2Parca.id,
+          baslik: sessiz ? `Süreli Okuma Pratiği (${b2Parca.seviye})` : `Süreli Dinleme & Okuma (${b2Parca.seviye})`,
+          aciklama: `${b2Parca.baslik} — Goethe formatında anlama soruları.`,
+          tahminiMs: 420000,
+          yaziliEsdeger: Boolean(sessiz),
+        });
+      }
+      if (studyoLib && !sessiz) {
+        adaylar.push({
+          id: 'studyo:konusma:60',
+          sekme: 'konusma',
+          parcaId: null,
+          baslik: 'Konuşma & Gölgeleme (4/3/2)',
+          aciklama: 'Konuşma akıcılığı ve gölgeleme pratiği.',
+          tahminiMs: 360000,
+          yaziliEsdeger: false,
+        });
+      }
+      if (studyoLib) {
+        adaylar.push({
+          id: 'studyo:sprint:60',
+          sekme: 'sprint',
+          parcaId: null,
+          baslik: '3 dk Refleks Hız Turu',
+          aciklama: 'Hızlı üretim pekiştirmesi.',
+          tahminiMs: 180000,
+          yaziliEsdeger: true,
+        });
+      }
+    }
+
+    const secilenler = [];
+    const gorulenIds = new Set();
+    let kalan = kalanMs;
+    for (const a of adaylar) {
+      if (gorulenIds.has(a.id)) continue;
+      if (a.tahminiMs > kalan) continue;
+      gorulenIds.add(a.id);
+      secilenler.push({
+        ...a,
+        kart: null,
+        oge: null,
+        ogeId: null,
+        adimTuru: 'studyo',
+        ekPratik: true,
+        aktarim: false,
+        fsrsKayit: false,
+        konuId: null,
+      });
+      kalan -= a.tahminiMs;
+    }
+    return secilenler;
   }
 
   function gunlukPlanOlustur({
@@ -152,6 +429,7 @@ globalThis.planlayiciMotor = (() => {
     profil = null,
     simdi = Date.now(),
     yerelDurum = null,
+    depo = null,
     vadeListe = null,
     yeniListe = null,
     aktarimSorulari = null,
@@ -162,7 +440,7 @@ globalThis.planlayiciMotor = (() => {
     const sessiz = sessizParam === null || sessizParam === undefined ? sessizAcikMi(D) : Boolean(sessizParam);
     const sureButcesiDk = SURE_SECENEKLERI.includes(Number(sureDk)) ? Number(sureDk) : 10;
     const butceMs = sureButcesiDk * 60000;
-    const aktifYerel = yerelDurum || motor?.yerelDurumOku?.() || {};
+    const aktifYerel = yerelDurum || motor?.yerelDurumOku?.(depo) || {};
     const kartHaritasi = kartHaritasiYap(D);
     const kayitlar = Array.isArray(D?.kayitlar) ? D.kayitlar : [];
 
@@ -189,17 +467,25 @@ globalThis.planlayiciMotor = (() => {
     for (const k of tumVade) tumVadeSureMs += sureGetir(k.tur);
     const tahminiBitisDk = tumVade.length === 0 ? 0 : Math.max(1, Math.round(tumVadeSureMs / 60000));
 
-    // Kullanıcının kalıcı D.ayar.yeniLimit değerini ASLA değiştirmeden yoğunluk azaltımı hesapla
-    const kaliciYeniLimit = Math.max(0, Number(D?.ayar?.yeniLimit ?? 15));
-    const yapilanYeni = bugunYeniSayisi(kayitlar, bugun, D);
-    const kalanYeniKota = Math.max(0, kaliciYeniLimit - yapilanYeni);
+    // Kullanıcının kalıcı D.ayar.yeniLimit değerini ASLA değiştirmeden kullanılabilir kotayı hesapla
+    const kota = kullanilabilirYeniKota({
+      D,
+      kayitlar,
+      vadeSayisi: tumVade.length,
+      bugun,
+      simdi,
+    });
+    const kalanYeniKota = kota.kalan;
     const yogunGun = (tumVadeSureMs > butceMs * 0.75) || tumVade.length >= 25;
     let efektifYeniLimit = kalanYeniKota;
-    let yukAzaltildi = false;
+    let yukAzaltildi = kota.yukAzaldi;
     if (yogunGun && kalanYeniKota > 0) {
       yukAzaltildi = true;
-      efektifYeniLimit = tumVadeSureMs >= butceMs ? 0 : Math.min(2, kalanYeniKota);
-    } else if (sureButcesiDk === 10 && kalanYeniKota > 5) {
+      const tabanKalan = Math.max(0, kota.tabanKota - kota.yapilan);
+      const ekKalan = Math.max(0, kalanYeniKota - tabanKalan);
+      const kisitliTaban = tumVadeSureMs >= butceMs ? 0 : Math.min(2, tabanKalan);
+      efektifYeniLimit = tumVadeSureMs >= butceMs ? 0 : Math.min(kalanYeniKota, kisitliTaban + ekKalan);
+    } else if (sureButcesiDk === 10 && kota.ek === 0 && kalanYeniKota > 5) {
       efektifYeniLimit = Math.min(5, kalanYeniKota);
     }
 
@@ -270,13 +556,16 @@ globalThis.planlayiciMotor = (() => {
       }
     }
 
-    // 3. Süre kaldıysa ve tekrar yükü izin veriyorsa yeni kartları yerleştir
+    // 3. Süre kaldıysa ve tekrar yükü izin veriyorsa yeni kartları yerleştir (tanıtım & pekiştirme süreleri dahil)
+    const adayYeniSirali = (sureButcesiDk === 20 && !Array.isArray(yeniListe))
+      ? [...tumYeni].sort((a, b) => (b.tur === 'kural' ? 1 : 0) - (a.tur === 'kural' ? 1 : 0))
+      : tumYeni;
     let eklenenYeni = 0;
     if (kalanTekrar === 0 && efektifYeniLimit > 0) {
-      for (const kart of tumYeni) {
+      for (const kart of adayYeniSirali) {
         if (eklenenYeni >= efektifYeniLimit) break;
         if (secilenKartIds.has(kart.id)) continue;
-        const kartMs = sureGetir(kart.tur);
+        const kartMs = adimTahminiSureMs({ kart, adimTuru: 'yeni' }, D, sureGetir);
         if (adimlar.length > 0 && harcananMs + kartMs > butceMs) break;
         const oge = kartOgeSec(kart);
         const konuEs = motor?.kartKonuBul?.(kart, oge?.id) || {};
@@ -297,10 +586,51 @@ globalThis.planlayiciMotor = (() => {
       }
     }
 
-    // 4. Süre hâlâ elveriyorsa aktarım / üretim ek pratiği (FSRS dışı)
+    // 4. Süre hâlâ elveriyorsa somut hata kalıcılık kontrolleri (+1/+7/+30 gün, FSRS dışı) ve aktarım pratiği
     const kalanMs = butceMs - harcananMs;
+    const eklenenKalicilikKeys = new Set();
+    let kalicilikBilgi = { kontroller: [], yetersizler: [] };
+    if (kalanTekrar === 0 && kalanMs >= 30000 && !Array.isArray(aktarimSorulari)) {
+      kalicilikBilgi = vadesiGelenHataKontrolleri({
+        D,
+        kayitlar,
+        yerelDurum: aktifYerel,
+        depo,
+        simdi,
+        adet: sureButcesiDk >= 30 ? 3 : 2,
+      });
+      const kalicilikMs = sureGetir('aktarim');
+      for (const k of kalicilikBilgi.kontroller || []) {
+        const s = k?.soru;
+        if (!s?.kart || !s?.oge) continue;
+        if (sessiz && s.kart.tur === 'dikte') continue;
+        if (harcananMs + kalicilikMs > butceMs) break;
+        const anahtar = `${s.kart.id}#${s.oge.id}`;
+        eklenenKalicilikKeys.add(anahtar);
+        adimlar.push({
+          id: `kalicilik:${k.kalipAnahtar}:${k.asama}`,
+          kart: s.kart,
+          oge: s.oge,
+          ogeId: s.oge.id,
+          adimTuru: 'kalicilik',
+          ekPratik: true,
+          aktarim: true,
+          fsrsKayit: false,
+          kalipAnahtar: k.kalipAnahtar,
+          kalicilikAsama: k.asama,
+          kalicilikEtiket: k.asamaEtiketi,
+          kural: k.kural,
+          dongu: k.dongu,
+          tahminiMs: kalicilikMs,
+          konuId: k.konuId || null,
+        });
+        harcananMs += kalicilikMs;
+      }
+    }
+
+    const aktarimKalanMs = butceMs - harcananMs;
     let aktarimBilgi = null;
-    if (kalanTekrar === 0 && kalanMs >= 45000 && (Array.isArray(aktarimSorulari) || kayitlar.length > 0)) {
+    if (kalanTekrar === 0 && aktarimKalanMs >= 45000 && (Array.isArray(aktarimSorulari) || kayitlar.length > 0)) {
       let adayAktarim = Array.isArray(aktarimSorulari) ? aktarimSorulari : [];
       if (!Array.isArray(aktarimSorulari)) {
         const aktarimKonu = p30?.ozet?.gucluKonular?.[0]?.id || oneriKonu?.id || null;
@@ -311,6 +641,7 @@ globalThis.planlayiciMotor = (() => {
             kayitlar,
             simdi,
             adet: sureButcesiDk >= 30 ? 3 : 2,
+            haricOgeAnahtarlari: eklenenKalicilikKeys,
           });
           adayAktarim = aktarimBilgi.sorular || [];
         }
@@ -319,6 +650,7 @@ globalThis.planlayiciMotor = (() => {
       for (const s of adayAktarim) {
         if (!s?.kart || !s?.oge) continue;
         if (sessiz && s.kart.tur === 'dikte') continue;
+        if (eklenenKalicilikKeys.has(`${s.kart.id}#${s.oge.id}`)) continue;
         if (harcananMs + aktarimMs > butceMs) break;
         adimlar.push({
           id: `aktarim:${s.kart.id}#${s.oge.id}`,
@@ -336,11 +668,30 @@ globalThis.planlayiciMotor = (() => {
       }
     }
 
+    // 4b. Süreye uygun Stüdyo görevleri (okuma/dinleme, konuşma, yazma, refleks — FSRS dışı)
+    if (adimlar.length > 0 && kalanTekrar === 0 && (butceMs - harcananMs) >= 180000) {
+      const studyoGorevler = studyoGorevleriSec({
+        sureButcesiDk,
+        kalanMs: butceMs - harcananMs,
+        D,
+        sessiz,
+        tumYeni,
+        tumVade,
+      });
+      for (const g of studyoGorevler) {
+        if (harcananMs + g.tahminiMs > butceMs) break;
+        adimlar.push(g);
+        harcananMs += g.tahminiMs;
+      }
+    }
+
     // 5. Özet ve kuyruk TEK KAYNAKTAN (adimlar dizisinden) üretilir
     let tekrarSayisi = 0;
     let yeniSayisi = 0;
     let destekSayisi = 0;
     let aktarimSayisi = 0;
+    let kalicilikSayisi = 0;
+    let studyoSayisi = 0;
     let dinlemeSayisi = 0;
     let uretimSayisi = 0;
     let ekPratikSayisi = 0;
@@ -349,20 +700,32 @@ globalThis.planlayiciMotor = (() => {
       if (adim.adimTuru === 'tekrar') tekrarSayisi++;
       else if (adim.adimTuru === 'yeni') yeniSayisi++;
       else if (adim.adimTuru === 'destek') destekSayisi++;
+      else if (adim.adimTuru === 'kalicilik') kalicilikSayisi++;
       else if (adim.adimTuru === 'aktarim') aktarimSayisi++;
+      else if (adim.adimTuru === 'studyo') studyoSayisi++;
       if (adim.kart?.tur === 'dikte') dinlemeSayisi++;
-      if (['kural', 'kalip', 'yazma'].includes(adim.kart?.tur)) uretimSayisi++;
+      if (['kural', 'kalip', 'yazma'].includes(adim.kart?.tur) || adim.sekme === 'yazma' || adim.sekme === 'konusma') uretimSayisi++;
       if (adim.ekPratik) ekPratikSayisi++;
       else fsrsSayisi++;
     }
 
     const oturumTahminiDk = adimlar.length === 0 ? 0 : Math.max(1, Math.round(harcananMs / 60000));
+    let kisaPlanNedeni = '';
+    if (adimlar.length > 0 && harcananMs < butceMs * 0.7 && (sureButcesiDk - oturumTahminiDk) >= 2) {
+      if (kalanYeniKota === 0 && tumVade.length === 0) {
+        kisaPlanNedeni = `Günlük yeni kart sınırın (${kota.kaliciYeniLimit}) tamamlandığı ve bekleyen ek uygun görev kalmadığı için program ${oturumTahminiDk} dk sürüyor; sınır artırılmadı ve kart tekrarlanmadı.`;
+      } else if (eklenenYeni >= adayYeniSirali.length) {
+        kisaPlanNedeni = `Aktif ünitelerdeki uygun yeni kartlar bittiği ve kart tekrarı yapılmadığı için program ${oturumTahminiDk} dk ile sınırlı kaldı.`;
+      } else {
+        kisaPlanNedeni = `Günlük yeni kart sınırın (${kota.kaliciYeniLimit}) korunduğu ve uygun ek görev bulunmadığı için seçilen ${sureButcesiDk} dk bütçenin ${oturumTahminiDk} dk'sı planlandı.`;
+      }
+    }
 
     // Veriye dayalı tek kısa gerekçe
     let gerekce = '';
     if (!kayitlar.length) {
       gerekce = adimlar.length
-        ? `İlk oturumun için ${sureButcesiDk} dk bütçeye ${yeniSayisi} temel kart yerleştirildi.`
+        ? `İlk oturumun için ${sureButcesiDk} dk bütçeye ${yeniSayisi} temel kart${studyoSayisi ? ` ve ${studyoSayisi} Stüdyo görevi` : ''} yerleştirildi.`
         : 'Şu anda aktif ünitelerde çalışılacak kart yok.';
     } else if (kalanTekrar > 0) {
       gerekce = `${tumVade.length} vadesi gelen tekrardan ${tekrarSayisi} tanesi ${sureButcesiDk} dk içine alındı (${kalanTekrar} tekrar kaldı).${yukAzaltildi ? ' Tekrarlar biriktiği için yeni kart yükü bugün azaltıldı.' : ''}`;
@@ -376,8 +739,10 @@ globalThis.planlayiciMotor = (() => {
       const parcalar = [];
       if (tekrarSayisi) parcalar.push(`${tekrarSayisi} tekrar`);
       if (yeniSayisi) parcalar.push(`${yeniSayisi} yeni kart`);
+      if (kalicilikSayisi) parcalar.push(`${kalicilikSayisi} kalıcılık kontrolü`);
       if (aktarimSayisi) parcalar.push(`${aktarimSayisi} aktarım`);
-      gerekce = `${sureButcesiDk} dk bütçe için ${parcalar.join(', ')} planlandı${sessiz ? ' (sessiz mod: dinleme hariç).' : '.'}`;
+      if (studyoSayisi) parcalar.push(`${studyoSayisi} Stüdyo görevi`);
+      gerekce = `${sureButcesiDk} dk bütçe için ${parcalar.join(', ')} planlandı${sessiz ? ' (sessiz mod: yazılı eşdeğer).' : '.'}`;
     } else {
       gerekce = p30?.genel?.yeterli
         ? 'Bugünkü vadesi gelen tekrarların ve hedeflerin tamamı temiz.'
@@ -392,6 +757,7 @@ globalThis.planlayiciMotor = (() => {
           ? `${tumYeni[0].unite?.ad || tumYeni[0].unite?.baslik || 'Sıradaki ünite'} kartlarına devam etmek`
           : 'Mevcut konuları pekiştirmek';
 
+    const tabanKalanGun = Math.max(0, kota.tabanKota - kota.yapilan);
     return {
       surum: 1,
       gun: bugun,
@@ -402,6 +768,11 @@ globalThis.planlayiciMotor = (() => {
       tumVadeSureMs,
       yukAzaltildi,
       efektifYeniLimit,
+      kalanYeniKota,
+      ekYeni: kota.ek,
+      ekYeniKullanildi: Math.max(0, eklenenYeni - tabanKalanGun),
+      oturumDisiKalanYeni: Math.max(0, kalanYeniKota - eklenenYeni),
+      kisaPlanNedeni,
       sessizMod: sessiz,
       sesVeyaMikrofonZorunlu: false,
       ozet: {
@@ -409,7 +780,9 @@ globalThis.planlayiciMotor = (() => {
         tekrarSayisi,
         yeniSayisi,
         destekSayisi,
+        kalicilikSayisi,
         aktarimSayisi,
+        studyoSayisi,
         dinlemeSayisi,
         uretimSayisi,
         ekPratikSayisi,
@@ -423,6 +796,7 @@ globalThis.planlayiciMotor = (() => {
       oneriAnahtar: kullanilanOneriAnahtar,
       sonrakiHedef,
       aktarimNotu: aktarimBilgi && !aktarimBilgi.bulundu ? aktarimBilgi.mesaj : '',
+      kalicilikUyarilari: kalicilikBilgi.yetersizler || [],
     };
   }
 
@@ -452,27 +826,170 @@ globalThis.planlayiciMotor = (() => {
     return bulunan;
   }
 
+  const DATIV_ISARETCI = new Set([
+    'mir', 'dir', 'ihm', 'ihr', 'uns', 'euch', 'ihnen',
+    'dem', 'der', 'den', 'einem', 'einer', 'keinem', 'keiner', 'keinen',
+    'meinem', 'meiner', 'meinen', 'deinem', 'deiner', 'deinen',
+    'seinem', 'seiner', 'seinen', 'ihrem', 'ihrer', 'ihren',
+    'unserem', 'unserer', 'unseren', 'eurem', 'eurer', 'euren',
+    'diesem', 'dieser', 'diesen', 'welchem', 'welcher', 'welchen',
+  ]);
+  const YARDIMCI_FIIL_SET = new Set(['habe', 'hast', 'hat', 'haben', 'habt', 'bin', 'bist', 'ist', 'sind', 'seid']);
+  const KALICILIK_ASAMALAR = [
+    { ad: 'gun1', etiket: '+1 gün', gecikme: 1, pencere: 3 },
+    { ad: 'gun7', etiket: '+7 gün', gecikme: 7, pencere: 11 },
+    { ad: 'gun30', etiket: '+30 gün', gecikme: 30, pencere: 45 },
+  ];
+  const KALICILIK_DURUM_ETIKET = {
+    takipte: 'Takipte',
+    kalici_duzeldi: 'Kalıcı olarak düzeldi',
+    yeniden_takip: 'Yeniden takipte',
+    havuz_yetersiz: 'Uygun soru havuzu yetersiz',
+  };
+  const ASAMA_DURUM_ETIKET = {
+    bekliyor: 'Bekliyor',
+    yardimsiz_dogru: 'Yardımsız doğru',
+    ipucuyla_dogru: 'İpucuyla doğru',
+    yanlis: 'Yanlış',
+    kacirildi: 'Kaçırıldı (yanlış sayılmaz)',
+  };
+
+  function konuIdFromKalip(kalipAnahtar, motor = bm()) {
+    if (!kalipAnahtar || typeof kalipAnahtar !== 'string') return null;
+    if (kalipAnahtar.startsWith('dativ_fiil:')) return 'dativ';
+    if (kalipAnahtar === 'perfekt:yardimci_fiil') return 'perfekt_sein';
+    if (kalipAnahtar === 'sozdizimi:yan_cumle') return 'yan_cumle_temel';
+    if (kalipAnahtar === 'sozdizimi:v2') return 'temel_soz_dizimi';
+    if (kalipAnahtar.startsWith('konu:')) return kalipAnahtar.slice(5);
+    if (kalipAnahtar.startsWith('edat:')) {
+      const edat = kalipAnahtar.slice(5);
+      if (motor?.DATIV_EDAT?.has?.(edat)) return 'dativ';
+      if (motor?.AKK_EDAT?.has?.(edat)) return 'akkusativ';
+      if (motor?.WECHSEL_EDAT?.has?.(edat)) return 'wechselpraposition';
+      if (motor?.GEN_EDAT?.has?.(edat)) return 'genitiv';
+    }
+    return null;
+  }
+
+  function ogeTamMetin(oge) {
+    if (!oge) return '';
+    if (Array.isArray(oge.tamlar) && oge.tamlar[0]) return String(oge.tamlar[0]);
+    if (typeof oge.soru === 'string' && /\{[^{}]+\}/.test(oge.soru)) return oge.soru.replace(/\{([^{}]*)\}/g, '$1');
+    return String(oge.cevap || '');
+  }
+
+  function ogeBoslukParcalari(oge) {
+    if (!oge) return [];
+    const cikti = [];
+    if (Array.isArray(oge.bosluklar) && oge.bosluklar.length) {
+      for (const b of oge.bosluklar) {
+        if (Array.isArray(b)) for (const v of b) cikti.push(String(v).toLowerCase());
+      }
+      return cikti;
+    }
+    if (typeof oge.soru === 'string' && /\{[^{}]+\}/.test(oge.soru)) {
+      const esles = [...oge.soru.matchAll(/\{([^{}]+)\}/g)];
+      for (const m of esles) for (const v of m[1].split('|')) cikti.push(v.trim().toLowerCase());
+      return cikti;
+    }
+    if (oge.tip === 'bosluk' && Array.isArray(oge.parcalar)) {
+      for (let idx = 0; idx < oge.parcalar.length; idx++) {
+        const p = oge.parcalar[idx];
+        if (p && typeof p === 'object' && typeof p.cevap === 'string') cikti.push(p.cevap.toLowerCase());
+        else if (idx % 2 === 1 && typeof p === 'string') cikti.push(p.toLowerCase());
+      }
+    }
+    return cikti;
+  }
+
+  function kelimelereBol(metin) {
+    return String(metin || '').toLowerCase().replace(/[^a-zäöüß\s]/gi, ' ').trim().split(/\s+/).filter(Boolean);
+  }
+
+  function hedefKalipOgeUygunMu(kart, oge, kalipAnahtar, motor = bm()) {
+    if (!kalipAnahtar || !oge) return true;
+    const tam = ogeTamMetin(oge);
+    const tamKelimeler = kelimelereBol(tam);
+    const boslukParcalari = ogeBoslukParcalari(oge);
+    const boslukKelimeler = boslukParcalari.flatMap(kelimelereBol);
+    const boslukMu = boslukParcalari.length > 0;
+
+    if (kalipAnahtar.startsWith('dativ_fiil:')) {
+      const lemma = kalipAnahtar.slice('dativ_fiil:'.length);
+      const fiilListesi = motor?.DATIV_FIILLER || [{ lemma: 'helfen', formlar: ['helfe', 'hilfst', 'hilft', 'helft', 'helfen', 'half', 'halfst', 'halfen', 'geholfen'] }];
+      const fiil = fiilListesi.find(f => f.lemma === lemma);
+      const formlar = fiil ? fiil.formlar : [lemma];
+      const fiilVar = tamKelimeler.some(w => formlar.includes(w)) || (lemma === 'weh tun' && tamKelimeler.includes('weh'));
+      if (!fiilVar) return false;
+      const dativTamVar = tamKelimeler.some(w => DATIV_ISARETCI.has(w));
+      if (!dativTamVar) return false;
+      if (boslukMu) {
+        return boslukKelimeler.some(w => DATIV_ISARETCI.has(w));
+      }
+      return true;
+    }
+
+    if (kalipAnahtar.startsWith('edat:')) {
+      const edat = kalipAnahtar.slice(5);
+      if (!tamKelimeler.includes(edat)) return false;
+      if (boslukMu) {
+        return boslukKelimeler.includes(edat) || boslukKelimeler.some(w => DATIV_ISARETCI.has(w) || ['den', 'die', 'das', 'einen', 'eine', 'ein', 'im', 'ins', 'am', 'ans', 'zum', 'zur', 'vom', 'beim', 'mich', 'dich', 'ihn'].includes(w));
+      }
+      return true;
+    }
+
+    if (kalipAnahtar === 'perfekt:yardimci_fiil') {
+      const auxVar = tamKelimeler.some(w => YARDIMCI_FIIL_SET.has(w));
+      if (!auxVar) return false;
+      if (boslukMu) return boslukKelimeler.some(w => YARDIMCI_FIIL_SET.has(w));
+      return true;
+    }
+
+    if (kalipAnahtar === 'sozdizimi:yan_cumle') {
+      return /\b(weil|dass|obwohl|wenn|als|ob|nachdem|bevor|während)\b/i.test(tam);
+    }
+
+    if (kalipAnahtar.startsWith('artikel:')) {
+      const isim = kalipAnahtar.slice('artikel:'.length);
+      if (isim && !tamKelimeler.includes(isim)) return false;
+      if (boslukMu) return boslukKelimeler.some(w => DATIV_ISARETCI.has(w) || ['der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'einem', 'einer'].includes(w));
+      return true;
+    }
+
+    const hedefKonu = konuIdFromKalip(kalipAnahtar, motor);
+    if (hedefKonu && motor?.kartKonuBul) {
+      const es = motor.kartKonuBul(kart, oge.id);
+      return es?.konuId === hedefKonu || (es?.ikincilKonular || []).includes(hedefKonu);
+    }
+    return true;
+  }
+
   function aktarimSorulariSec({
-    konuId,
+    konuId = null,
+    kalipAnahtar = null,
     D,
     kayitlar = null,
     simdi = Date.now(),
     adet = 3,
+    haricOgeAnahtarlari = null,
   } = {}) {
     const motor = bm();
-    if (!konuId || !D || !motor?.konuIcinOgeler) {
+    const hedefKonuId = konuId || konuIdFromKalip(kalipAnahtar, motor);
+    if ((!hedefKonuId && !kalipAnahtar) || !D) {
       return {
         bulundu: false,
-        konuId: konuId || null,
+        konuId: hedefKonuId || null,
+        kalipAnahtar: kalipAnahtar || null,
         sorular: [],
         farkliBaglamSayisi: 0,
+        eksikNedeni: 'parametre_eksik',
         mesaj: 'Son 7 günde görülmemiş farklı bağlamda uygun aktarım sorusu bulunamadı.',
       };
     }
 
     const bugun = gunNoAl(simdi);
     const aktifKayitlar = Array.isArray(kayitlar) ? kayitlar : (Array.isArray(D.kayitlar) ? D.kayitlar : []);
-    const norm = motor.kayitlariNormalizeEt
+    const norm = motor?.kayitlariNormalizeEt
       ? motor.kayitlariNormalizeEt(aktifKayitlar, D?.iptalIdler)
       : aktifKayitlar;
 
@@ -485,10 +1002,10 @@ globalThis.planlayiciMotor = (() => {
     for (const k of norm) {
       const gun = k._gun ?? gunNoAl(k.t);
       if (gun === null || gun < bugun - 6 || gun > bugun) continue;
-      const ogeId = motor.kayitOgeDegeri ? motor.kayitOgeDegeri(k) : String(k.i ?? k.oge ?? '0');
+      const ogeId = motor?.kayitOgeDegeri ? motor.kayitOgeDegeri(k) : String(k.i ?? k.oge ?? '0');
       son7Gorulen.add(`${k.c}#${ogeId}`);
-      const es = motor.kartKonuBul?.(kartMap.get(k.c), ogeId);
-      if (es?.konuId === konuId || (es?.ikincilKonular || []).includes(konuId)) {
+      const es = motor?.kartKonuBul?.(kartMap.get(k.c), ogeId);
+      if (hedefKonuId && (es?.konuId === hedefKonuId || (es?.ikincilKonular || []).includes(hedefKonuId))) {
         gorulenKartIds.add(k.c);
         const kart = kartMap.get(k.c);
         const oge = kart?.ogeler?.find(x => String(x.id) === String(ogeId));
@@ -499,35 +1016,67 @@ globalThis.planlayiciMotor = (() => {
       }
     }
 
-    const adaylar = motor.konuIcinOgeler(konuId, D, { pasifDahil: false })
-      .filter(({ kart, oge }) => {
-        if (!kart || !oge || !oge.soru || !oge.cevap) return false;
-        return !son7Gorulen.has(`${kart.id}#${oge.id}`);
-      });
+    const haricSet = new Set(haricOgeAnahtarlari instanceof Set ? haricOgeAnahtarlari : (Array.isArray(haricOgeAnahtarlari) ? haricOgeAnahtarlari : []));
+    const pasifSet = new Set(D?.ayar?.pasif || []);
+    const havuz = [];
+    const gorulenAday = new Set();
+
+    if (hedefKonuId && motor?.konuIcinOgeler) {
+      for (const item of motor.konuIcinOgeler(hedefKonuId, D, { pasifDahil: false })) {
+        const key = `${item.kart?.id}#${item.oge?.id}`;
+        if (!gorulenAday.has(key)) {
+          gorulenAday.add(key);
+          havuz.push({ ...item, konuUyumlu: true });
+        }
+      }
+    }
+    if (kalipAnahtar) {
+      for (const kart of D?.sira || []) {
+        if (!kart || pasifSet.has(kart.unite?.id)) continue;
+        if (kart.tur !== 'kural' && kart.tur !== 'kalip') continue;
+        for (const oge of kart.ogeler || []) {
+          const key = `${kart.id}#${oge.id}`;
+          if (gorulenAday.has(key)) continue;
+          gorulenAday.add(key);
+          havuz.push({ kart, oge, konuUyumlu: false });
+        }
+      }
+    }
+
+    const adaylar = havuz.filter(({ kart, oge }) => {
+      if (!kart || !oge || !oge.soru || !oge.cevap) return false;
+      const key = `${kart.id}#${oge.id}`;
+      if (son7Gorulen.has(key) || haricSet.has(key)) return false;
+      if (kalipAnahtar && !hedefKalipOgeUygunMu(kart, oge, kalipAnahtar, motor)) return false;
+      return true;
+    });
 
     if (!adaylar.length) {
       return {
         bulundu: false,
-        konuId,
+        konuId: hedefKonuId,
+        kalipAnahtar: kalipAnahtar || null,
         sorular: [],
         farkliBaglamSayisi: 0,
-        mesaj: 'Son 7 günde görülmemiş farklı bağlamda uygun aktarım sorusu bulunamadı.',
+        eksikNedeni: 'havuz_yetersiz',
+        mesaj: 'Son 7 günde görülmemiş farklı bağlamda uygun aktarım sorusu bulunamadı (uygun havuz örneği yetersiz).',
       };
     }
 
-    const puanli = adaylar.map(({ kart, oge }) => {
-      let baglamSkor = 0;
+    const puanli = adaylar.map(({ kart, oge, konuUyumlu }) => {
+      let baglamSkor = konuUyumlu ? 1 : 0;
       const farklar = [];
       if (!gorulenKartIds.has(kart.id)) {
         baglamSkor += 3;
         farklar.push('farkli_havuz');
       }
-      const kisiler = kisiZamirTespiti(oge.cevap);
+      const tam = ogeTamMetin(oge);
+      const kisiler = kisiZamirTespiti(tam);
       if ([...kisiler].some(p => !gorulenKisi.has(p))) {
         baglamSkor += 2;
         farklar.push('farkli_kisi');
       }
-      const zamanlar = zamanYapiTespiti(oge.cevap);
+      const zamanlar = zamanYapiTespiti(tam);
       if ([...zamanlar].some(z => !gorulenZaman.has(z))) {
         baglamSkor += 2;
         farklar.push('farkli_zaman');
@@ -558,7 +1107,8 @@ globalThis.planlayiciMotor = (() => {
             secilenler.push({
               kart: item.kart,
               oge: item.oge,
-              konuId,
+              konuId: hedefKonuId,
+              kalipAnahtar: kalipAnahtar || null,
               ekPratik: true,
               aktarim: true,
               fsrsKayit: false,
@@ -575,10 +1125,341 @@ globalThis.planlayiciMotor = (() => {
     const farkliBaglamSayisi = secilenler.filter(x => x.baglamFarki.length > 0).length;
     return {
       bulundu: secilenler.length > 0,
-      konuId,
+      konuId: hedefKonuId,
+      kalipAnahtar: kalipAnahtar || null,
       sorular: secilenler,
       farkliBaglamSayisi,
       mesaj: `${secilenler.length} yeni bağlam aktarım sorusu hazırlandı.`,
+    };
+  }
+
+  function kalicilikTakipGorunum(takip, bugun) {
+    const asamalar = {};
+    let basariliSayisi = 0;
+    let kacirilanSayisi = 0;
+    let yanlisSayisi = 0;
+    const farkliOgeler = new Set();
+    for (const def of KALICILIK_ASAMALAR) {
+      const a = takip.asamalar?.[def.ad] || { vadeGun: takip.tespitGun + def.gecikme, sonGun: takip.tespitGun + def.pencere, durum: 'bekliyor', ogeAnahtar: null, sonucGun: null, yardimsiz: null };
+      let durum = a.durum;
+      if (durum === 'bekliyor' && Number.isFinite(bugun) && bugun > a.sonGun) {
+        durum = 'kacirildi';
+      }
+      if (durum === 'yardimsiz_dogru') {
+        basariliSayisi++;
+        if (a.ogeAnahtar) farkliOgeler.add(a.ogeAnahtar);
+      } else if (durum === 'kacirildi') kacirilanSayisi++;
+      else if (durum === 'yanlis') yanlisSayisi++;
+      asamalar[def.ad] = {
+        ...a,
+        durum,
+        etiket: ASAMA_DURUM_ETIKET[durum] || durum,
+        asamaEtiketi: def.etiket,
+      };
+    }
+    const kaliciDuzeldi = basariliSayisi === 3 && farkliOgeler.size >= 3;
+    const durum = kaliciDuzeldi ? 'kalici_duzeldi' : (takip.durum || 'takipte');
+    return {
+      ...takip,
+      durum,
+      durumEtiketi: KALICILIK_DURUM_ETIKET[durum] || KALICILIK_DURUM_ETIKET.takipte,
+      asamalar,
+      basariliSayisi,
+      kacirilanSayisi,
+      yanlisSayisi,
+      donguSayisi: takip.dongu || 1,
+      oncekiDonguler: Array.isArray(takip.gecmis) ? takip.gecmis : [],
+    };
+  }
+
+  function asamalarOlustur(tespitGun) {
+    const out = {};
+    for (const def of KALICILIK_ASAMALAR) {
+      out[def.ad] = {
+        vadeGun: tespitGun + def.gecikme,
+        sonGun: tespitGun + def.pencere,
+        durum: 'bekliyor',
+        ogeAnahtar: null,
+        sonucGun: null,
+        yardimsiz: null,
+      };
+    }
+    return out;
+  }
+
+  function hataTakipleriniGuncelle({
+    D,
+    kayitlar = null,
+    yerelDurum = null,
+    depo = null,
+    simdi = Date.now(),
+    minTekrar = 2,
+  } = {}) {
+    const motor = bm();
+    const bugun = gunNoAl(simdi);
+    const baz = yerelDurum || motor?.yerelDurumOku?.(depo) || { surum: 2, hataKalicilik: {} };
+    const aktifYerel = motor?.yerelDurumTemizle ? motor.yerelDurumTemizle(baz) : { ...baz, hataKalicilik: { ...(baz.hataKalicilik || {}) } };
+    if (!aktifYerel.hataKalicilik || typeof aktifYerel.hataKalicilik !== 'object') aktifYerel.hataKalicilik = {};
+    aktifYerel.surum = Math.max(2, Number(aktifYerel.surum) || 2);
+
+    // 1) Mevcut takiplerde penceresi geçmiş bekleyen aşamaları kaçırıldı olarak işaretle (yanlış sayılmaz)
+    for (const takip of Object.values(aktifYerel.hataKalicilik)) {
+      for (const def of KALICILIK_ASAMALAR) {
+        const a = takip.asamalar?.[def.ad];
+        if (a && a.durum === 'bekliyor' && Number.isFinite(bugun) && bugun > a.sonGun) {
+          a.durum = 'kacirildi';
+        }
+      }
+    }
+
+    // 2) Somut tekrarlayan hataları grupla
+    const aktifKayitlar = Array.isArray(kayitlar) ? kayitlar : (Array.isArray(D?.kayitlar) ? D.kayitlar : []);
+    const norm = motor?.kayitlariNormalizeEt
+      ? motor.kayitlariNormalizeEt(aktifKayitlar, D?.iptalIdler)
+      : aktifKayitlar;
+    const kartMap = kartHaritasiYap(D);
+    const gruplar = new Map();
+
+    for (const k of norm) {
+      if (!k || k.ok === 'biliyorum' || k.ok === 'oge_biliyorum' || k.ok === 'geri') continue;
+      if (k.y && k.y !== 'yok') continue;
+      const tam = k.ok === 'dogru' || (k.ok === 'oz' && Number(k.r) >= 3);
+      if (tam || !k.girdi) continue;
+      const kart = kartMap.get(k.c);
+      if (!kart) continue;
+      const ogeId = motor?.kayitOgeDegeri ? motor.kayitOgeDegeri(k) : String(k.i ?? k.oge ?? '0');
+      const oge = kart.ogeler?.find(x => String(x.id) === String(ogeId)) || kart.ogeler?.[0];
+      if (!oge?.cevap) continue;
+      const detay = motor?.hataAcikla?.(k.girdi, oge.cevap, kart, oge);
+      if (!detay?.kalipAnahtar || detay.kalipAnahtar === 'genel:fark') continue;
+      const gun = k._gun ?? gunNoAl(k.t);
+      if (gun === null || gun > bugun) continue;
+      if (!gruplar.has(detay.kalipAnahtar)) {
+        gruplar.set(detay.kalipAnahtar, { detay, hatalar: [] });
+      }
+      gruplar.get(detay.kalipAnahtar).hatalar.push({
+        gun,
+        tMs: k._tMs ?? Date.parse(k.t || 0),
+        ogeAnahtar: `${kart.id}#${oge.id}`,
+      });
+    }
+
+    for (const [kalipAnahtar, { detay, hatalar }] of gruplar.entries()) {
+      hatalar.sort((a, b) => a.gun - b.gun || a.tMs - b.tMs);
+      const mevcut = aktifYerel.hataKalicilik[kalipAnahtar];
+      if (!mevcut) {
+        if (hatalar.length < minTekrar) continue;
+        const ilkHata = hatalar[minTekrar - 1];
+        const ornekKaynaklar = [...new Set(hatalar.map(h => h.ogeAnahtar))].slice(-20);
+        aktifYerel.hataKalicilik[kalipAnahtar] = {
+          kalipAnahtar,
+          konuId: detay.konuId || konuIdFromKalip(kalipAnahtar, motor),
+          kural: detay.kural || kalipAnahtar,
+          neden: detay.neden || '',
+          baslik: detay.baslik || detay.kural || kalipAnahtar,
+          tespitGun: ilkHata.gun,
+          dongu: 1,
+          durum: 'takipte',
+          hataSayisi: hatalar.length,
+          sonHataGun: hatalar[hatalar.length - 1].gun,
+          ornekKaynaklar,
+          sonKontrolGun: null,
+          sonKontrolAsama: null,
+          havuzYetersizMesaji: '',
+          asamalar: asamalarOlustur(ilkHata.gun),
+          gecmis: [],
+        };
+      } else {
+        // Önceki döngü kalıcı düzeldikten veya bir aşama yanlış olduktan sonra yeni tekrarlayan hata gelirse eski geçmişi saklayıp yeniden takibe al
+        const nuksEsikGun = Math.max(mevcut.tespitGun, mevcut.sonKontrolGun || 0, mevcut.sonHataGun || 0);
+        const birAsamaYanlis = Object.values(mevcut.asamalar || {}).some(a => a?.durum === 'yanlis');
+        const yeniHatalar = hatalar.filter(h => h.gun > nuksEsikGun);
+        if ((mevcut.durum === 'kalici_duzeldi' || birAsamaYanlis) && yeniHatalar.length >= minTekrar) {
+          const bitis = mevcut.sonKontrolGun || bugun;
+          const arsiv = {
+            dongu: mevcut.dongu || 1,
+            tespitGun: mevcut.tespitGun,
+            durum: mevcut.durum,
+            bitisGun: bitis,
+            asamalar: {
+              gun1: { ...mevcut.asamalar.gun1 },
+              gun7: { ...mevcut.asamalar.gun7 },
+              gun30: { ...mevcut.asamalar.gun30 },
+            },
+          };
+          const yeniTespit = yeniHatalar[minTekrar - 1].gun;
+          mevcut.gecmis = [...(mevcut.gecmis || []), arsiv].slice(-10);
+          mevcut.dongu = (mevcut.dongu || 1) + 1;
+          mevcut.durum = 'yeniden_takip';
+          mevcut.tespitGun = yeniTespit;
+          mevcut.hataSayisi = yeniHatalar.length;
+          mevcut.sonHataGun = yeniHatalar[yeniHatalar.length - 1].gun;
+          mevcut.sonKontrolGun = null;
+          mevcut.sonKontrolAsama = null;
+          mevcut.havuzYetersizMesaji = '';
+          mevcut.ornekKaynaklar = [...new Set([...(mevcut.ornekKaynaklar || []), ...yeniHatalar.map(h => h.ogeAnahtar)])].slice(-30);
+          mevcut.asamalar = asamalarOlustur(yeniTespit);
+        }
+      }
+    }
+
+    if (yerelDurum && typeof yerelDurum === 'object') {
+      yerelDurum.surum = aktifYerel.surum;
+      yerelDurum.hataKalicilik = aktifYerel.hataKalicilik;
+    }
+    if (depo || !yerelDurum) {
+      motor?.yerelDurumYaz?.(aktifYerel, depo);
+    }
+    return aktifYerel;
+  }
+
+  function hataKalicilikSonucKaydet({
+    kalipAnahtar,
+    asama,
+    sonuc,
+    ogeAnahtar = null,
+    simdi = Date.now(),
+    yerelDurum = null,
+    depo = null,
+  } = {}) {
+    const motor = bm();
+    const bugun = gunNoAl(simdi);
+    const baz = yerelDurum || motor?.yerelDurumOku?.(depo) || { surum: 2, hataKalicilik: {} };
+    const aktifYerel = motor?.yerelDurumTemizle ? motor.yerelDurumTemizle(baz) : { ...baz, hataKalicilik: { ...(baz.hataKalicilik || {}) } };
+    const takip = aktifYerel.hataKalicilik?.[kalipAnahtar];
+    if (!takip) return { kaydedildi: false, neden: 'takip_yok', takip: null };
+    const asamaObj = takip.asamalar?.[asama];
+    if (!asamaObj) return { kaydedildi: false, neden: 'asama_gecersiz', takip: kalicilikTakipGorunum(takip, bugun) };
+
+    if (asamaObj.durum !== 'bekliyor' && asamaObj.durum !== 'kacirildi') {
+      return { kaydedildi: false, neden: 'ilk_sonuc_korundu', takip: kalicilikTakipGorunum(takip, bugun) };
+    }
+    if (takip.sonKontrolGun !== null && takip.sonKontrolGun === bugun) {
+      return { kaydedildi: false, neden: 'ayni_gun_cift_kayit', takip: kalicilikTakipGorunum(takip, bugun) };
+    }
+
+    const normSonuc = ['yardimsiz_dogru', 'ipucuyla_dogru', 'yanlis'].includes(sonuc) ? sonuc : 'yanlis';
+    asamaObj.durum = normSonuc;
+    if (ogeAnahtar) {
+      asamaObj.ogeAnahtar = String(ogeAnahtar);
+      if (!takip.ornekKaynaklar.includes(String(ogeAnahtar))) {
+        takip.ornekKaynaklar = [...takip.ornekKaynaklar, String(ogeAnahtar)].slice(-30);
+      }
+    }
+    asamaObj.sonucGun = bugun;
+    asamaObj.yardimsiz = normSonuc === 'yardimsiz_dogru';
+    takip.sonKontrolGun = bugun;
+    takip.sonKontrolAsama = asama;
+
+    const ucuYardimsiz = KALICILIK_ASAMALAR.every(d => takip.asamalar[d.ad]?.durum === 'yardimsiz_dogru');
+    const farkliOgeler = new Set(KALICILIK_ASAMALAR.map(d => takip.asamalar[d.ad]?.ogeAnahtar).filter(Boolean));
+    if (ucuYardimsiz && farkliOgeler.size >= 3) {
+      takip.durum = 'kalici_duzeldi';
+    }
+
+    if (yerelDurum && typeof yerelDurum === 'object') {
+      yerelDurum.surum = aktifYerel.surum;
+      yerelDurum.hataKalicilik = aktifYerel.hataKalicilik;
+    }
+    if (depo || !yerelDurum) {
+      motor?.yerelDurumYaz?.(aktifYerel, depo);
+    }
+    return {
+      kaydedildi: true,
+      sonuc: normSonuc,
+      takip: kalicilikTakipGorunum(takip, bugun),
+      yerelDurum: aktifYerel,
+    };
+  }
+
+  function vadesiGelenHataKontrolleri({
+    D,
+    kayitlar = null,
+    yerelDurum = null,
+    depo = null,
+    simdi = Date.now(),
+    adet = 3,
+  } = {}) {
+    const motor = bm();
+    const bugun = gunNoAl(simdi);
+    const aktifYerel = hataTakipleriniGuncelle({ D, kayitlar, yerelDurum, depo, simdi });
+    const kontroller = [];
+    const yetersizler = [];
+
+    for (const takip of Object.values(aktifYerel.hataKalicilik || {})) {
+      if (kontroller.length >= adet) break;
+      if (takip.durum === 'kalici_duzeldi') continue;
+      if (takip.sonKontrolGun === bugun) continue;
+
+      const bekleyen = KALICILIK_ASAMALAR.find(def => {
+        const a = takip.asamalar?.[def.ad];
+        return a && a.durum === 'bekliyor' && bugun >= a.vadeGun && bugun <= a.sonGun;
+      });
+      if (!bekleyen) continue;
+
+      const haric = [
+        ...(takip.ornekKaynaklar || []),
+        ...KALICILIK_ASAMALAR.map(d => takip.asamalar?.[d.ad]?.ogeAnahtar).filter(Boolean),
+      ];
+      const secim = aktarimSorulariSec({
+        konuId: takip.konuId,
+        kalipAnahtar: takip.kalipAnahtar,
+        D,
+        kayitlar,
+        simdi,
+        adet: 1,
+        haricOgeAnahtarlari: haric,
+      });
+
+      if (secim.bulundu && secim.sorular.length) {
+        takip.havuzYetersizMesaji = '';
+        kontroller.push({
+          kalipAnahtar: takip.kalipAnahtar,
+          konuId: takip.konuId,
+          kural: takip.kural,
+          asama: bekleyen.ad,
+          asamaEtiketi: bekleyen.etiket,
+          dongu: takip.dongu || 1,
+          soru: secim.sorular[0],
+        });
+      } else {
+        takip.havuzYetersizMesaji = secim.mesaj;
+        yetersizler.push({
+          kalipAnahtar: takip.kalipAnahtar,
+          kural: takip.kural,
+          asama: bekleyen.ad,
+          mesaj: secim.mesaj,
+        });
+      }
+    }
+
+    if (yerelDurum && typeof yerelDurum === 'object') {
+      yerelDurum.hataKalicilik = aktifYerel.hataKalicilik;
+    }
+    if (depo || !yerelDurum) {
+      motor?.yerelDurumYaz?.(aktifYerel, depo);
+    }
+    return { kontroller, yetersizler, yerelDurum: aktifYerel };
+  }
+
+  function hataKalicilikOzeti({
+    yerelDurum = null,
+    depo = null,
+    simdi = Date.now(),
+  } = {}) {
+    const motor = bm();
+    const bugun = gunNoAl(simdi);
+    const aktifYerel = yerelDurum || motor?.yerelDurumOku?.(depo) || {};
+    const liste = Object.values(aktifYerel.hataKalicilik || {})
+      .map(t => kalicilikTakipGorunum(t, bugun))
+      .sort((a, b) => b.sonHataGun - a.sonHataGun);
+    return {
+      surum: 2,
+      cihazYerelNotu: 'Hata kalıcılık takibi yalnızca bu cihazda saklanır; kart tekrar takvimini ve hikâyeleri değiştirmez.',
+      kayitSayisi: liste.length,
+      kaliciDuzelenSayisi: liste.filter(x => x.durum === 'kalici_duzeldi').length,
+      takipteSayisi: liste.filter(x => x.durum !== 'kalici_duzeldi').length,
+      kayitlar: liste,
     };
   }
 
@@ -619,6 +1500,34 @@ globalThis.planlayiciMotor = (() => {
     return null;
   }
 
+  const VARSAYILAN_HIKAYE_ADLARI = [
+    'Sabah telefonu',
+    'Berlin yolculuğu',
+    'Doktor randevusu',
+    'Kiralık daire',
+    'İş görüşmesi',
+    'Bilet değişikliği',
+    'Resmî e-posta',
+    'Destek hattı',
+  ];
+
+  function hikayeKimlikAl(d) {
+    if (d === null || d === undefined) return null;
+    if (typeof d === 'number') {
+      return Number.isInteger(d) && d >= 0 ? String(d) : null;
+    }
+    if (typeof d === 'string') {
+      const s = d.trim();
+      if (!s) return null;
+      if (/^-?\d+$/.test(s)) {
+        const n = Number(s);
+        return Number.isInteger(n) && n >= 0 ? String(n) : null;
+      }
+      return s;
+    }
+    return null;
+  }
+
   function kalicilikAnalizi({
     hikayeKayitlar = null,
     simdi = Date.now(),
@@ -644,16 +1553,20 @@ globalThis.planlayiciMotor = (() => {
     const bugun = gunNoAl(simdi);
     const dersHarita = new Map();
     if (Array.isArray(dersler)) {
-      for (const h of dersler) if (h?.id) dersHarita.set(h.id, h.ad || h.baslik || h.id);
+      for (const h of dersler) {
+        if (h?.id !== undefined && h?.id !== null) dersHarita.set(String(h.id), h.ad || h.baslik || String(h.id));
+      }
     }
 
     const gruplar = new Map();
     for (const r of liste) {
-      if (!r || typeof r !== 'object' || !r.d) continue;
-      if (!gruplar.has(r.d)) gruplar.set(r.d, { 4: null, 5: null, 6: null });
+      if (!r || typeof r !== 'object') continue;
+      const hid = hikayeKimlikAl(r.d);
+      if (hid === null) continue;
+      if (!gruplar.has(hid)) gruplar.set(hid, { 4: null, 5: null, 6: null });
       const idx = Number(r.i);
-      if (idx === 4 || idx === 5 || idx === 6) {
-        gruplar.get(r.d)[idx] = r;
+      if ((idx === 4 || idx === 5 || idx === 6) && !gruplar.get(hid)[idx]) {
+        gruplar.get(hid)[idx] = r;
       }
     }
 
@@ -702,9 +1615,13 @@ globalThis.planlayiciMotor = (() => {
       if (gunSonrasi.durum === 'yardimsiz_dogru' || gunSonrasi.durum === 'destekli_dogru') gunSonrasiDogru++;
       if (gun30.durum === 'yardimsiz_dogru' || gun30.durum === 'destekli_dogru') gun30Dogru++;
 
+      const varsayilanAd = (/^\d+$/.test(id) && Number(id) < VARSAYILAN_HIKAYE_ADLARI.length)
+        ? VARSAYILAN_HIKAYE_ADLARI[Number(id)]
+        : id;
+
       hikayeler.push({
         id,
-        ad: dersHarita.get(id) || id,
+        ad: dersHarita.get(id) || varsayilanAd,
         gun1,
         gunSonrasi,
         gun30,
@@ -755,11 +1672,14 @@ globalThis.planlayiciMotor = (() => {
     const oncekiBas = bugun - 14;
     const oncekiBit = bugun - 8;
 
+    const aktifIptal = iptalIdler || D?.iptalIdler || null;
+    const kanitEsik = motor?.KANIT_ESIK || { minOrnek: 5, minFarkliOge: 3, minGun: 2 };
+
     const aktifProfil = profil || motor?.profilOlustur?.({
       kayitlar: aktifKayitlar,
       durum: D,
       simdi,
-      iptalIdler,
+      iptalIdler: aktifIptal,
       yerelDurum: aktifYerel,
     }) || null;
 
@@ -767,7 +1687,7 @@ globalThis.planlayiciMotor = (() => {
       kayitlar: aktifKayitlar,
       durum: D,
       simdi,
-      iptalIdler,
+      iptalIdler: aktifIptal,
       yerelDurum: aktifYerel,
       ozelPencere: { baslangicGun: sonBas, bitisGun: sonBit },
     })?.ozel || null;
@@ -776,7 +1696,7 @@ globalThis.planlayiciMotor = (() => {
       kayitlar: aktifKayitlar,
       durum: D,
       simdi,
-      iptalIdler,
+      iptalIdler: aktifIptal,
       yerelDurum: aktifYerel,
       ozelPencere: { baslangicGun: oncekiBas, bitisGun: oncekiBit },
     })?.ozel || null;
@@ -789,17 +1709,19 @@ globalThis.planlayiciMotor = (() => {
     const yeterliOnceki = Boolean(onceki7Pencere?.genel?.yeterli);
     const karsilastirilabilir = yeterliSon && yeterliOnceki;
 
+    let enIyiKonuGelisim = null;
+    let enKotulenKonu = null;
     let gelisim = {
+      durum: 'yetersiz',
       dogrulandi: false,
       karsilastirilabilir,
       farkPuan: null,
       konuId: null,
       baslik: 'Karşılaştırılabilir yeterli veri yok',
-      aciklama: 'Her iki 7 günlük tamamlanmış dönem de asgari kanıt eşiğini (en az 5 yardımsız ilk deneme, 3 farklı öğe, 2 gün) doldurduğunda gelişim karşılaştırması yapılır.',
+      aciklama: `Her iki 7 günlük tamamlanmış dönem de asgari kanıt eşiğini (en az ${kanitEsik.minOrnek} yardımsız ilk deneme, ${kanitEsik.minFarkliOge} farklı öğe, ${kanitEsik.minGun} gün) doldurduğunda gelişim karşılaştırması yapılır.`,
     };
 
     if (karsilastirilabilir) {
-      let enIyiKonuGelisim = null;
       for (const [kid, kSon] of Object.entries(son7Pencere.konular || {})) {
         const kOnc = onceki7Pencere.konular?.[kid];
         if (!kSon?.yeterli || !kOnc?.yeterli || kSon.oran === null || kOnc.oran === null) continue;
@@ -811,6 +1733,19 @@ globalThis.planlayiciMotor = (() => {
             farkPuan: fark,
             oncekiYuzde: kOnc.yuzde,
             sonYuzde: kSon.yuzde,
+            sonDeneme: kSon.yardimsiz,
+            sonDogru: kSon.yardimsizDogru,
+          };
+        }
+        if (fark <= -5 && (!enKotulenKonu || fark < enKotulenKonu.farkPuan)) {
+          enKotulenKonu = {
+            konuId: kid,
+            etiket: kSon.etiket,
+            farkPuan: fark,
+            oncekiYuzde: kOnc.yuzde,
+            sonYuzde: kSon.yuzde,
+            sonDeneme: kSon.yardimsiz,
+            sonDogru: kSon.yardimsizDogru,
           };
         }
       }
@@ -818,8 +1753,43 @@ globalThis.planlayiciMotor = (() => {
         ? Math.round((son7Pencere.genel.oran - onceki7Pencere.genel.oran) * 100)
         : 0;
 
-      if (enIyiKonuGelisim) {
+      if ((enIyiKonuGelisim && enKotulenKonu) || (enIyiKonuGelisim && genelFark <= -3) || (enKotulenKonu && genelFark >= 3)) {
         gelisim = {
+          durum: 'celiskili',
+          dogrulandi: false,
+          karsilastirilabilir: true,
+          farkPuan: genelFark,
+          konuId: enKotulenKonu?.konuId || enIyiKonuGelisim?.konuId || null,
+          baslik: enIyiKonuGelisim && enKotulenKonu
+            ? `Çelişkili sonuçlar: ${enIyiKonuGelisim.etiket} (+${enIyiKonuGelisim.farkPuan}) / ${enKotulenKonu.etiket} (${enKotulenKonu.farkPuan})`
+            : `Çelişkili sonuçlar (%${oncekiYuzde} → %${sonYuzde})`,
+          aciklama: enIyiKonuGelisim && enKotulenKonu
+            ? `${enIyiKonuGelisim.etiket} %${enIyiKonuGelisim.oncekiYuzde}→%${enIyiKonuGelisim.sonYuzde} yükselirken ${enKotulenKonu.etiket} %${enKotulenKonu.oncekiYuzde}→%${enKotulenKonu.sonYuzde} geriledi.`
+            : 'Bir konuda belirgin artış görülürken genel başarı aynı yönde ilerlemedi; gerileyen yapıya odaklanmak gerekir.',
+        };
+      } else if (enKotulenKonu) {
+        gelisim = {
+          durum: 'gerileme',
+          dogrulandi: false,
+          karsilastirilabilir: true,
+          farkPuan: enKotulenKonu.farkPuan,
+          konuId: enKotulenKonu.konuId,
+          baslik: `${enKotulenKonu.etiket}: ${enKotulenKonu.farkPuan} puan gerileme`,
+          aciklama: `Yardımsız ilk deneme başarısı %${enKotulenKonu.oncekiYuzde} düzeyinden %${enKotulenKonu.sonYuzde} düzeyine düştü.`,
+        };
+      } else if (genelFark <= -3) {
+        gelisim = {
+          durum: 'gerileme',
+          dogrulandi: false,
+          karsilastirilabilir: true,
+          farkPuan: genelFark,
+          konuId: null,
+          baslik: `Genel başarıda gerileme: ${genelFark} puan (%${oncekiYuzde} → %${sonYuzde})`,
+          aciklama: `Önceki haftadaki %${oncekiYuzde} seviyesinden son 7 günde %${sonYuzde} seviyesine geriledi; aşağıdaki öncelikli konuya odaklanmak gerekir.`,
+        };
+      } else if (enIyiKonuGelisim) {
+        gelisim = {
+          durum: 'ilerleme',
           dogrulandi: true,
           karsilastirilabilir: true,
           farkPuan: enIyiKonuGelisim.farkPuan,
@@ -829,6 +1799,7 @@ globalThis.planlayiciMotor = (() => {
         };
       } else if (genelFark >= 3) {
         gelisim = {
+          durum: 'ilerleme',
           dogrulandi: true,
           karsilastirilabilir: true,
           farkPuan: genelFark,
@@ -838,29 +1809,138 @@ globalThis.planlayiciMotor = (() => {
         };
       } else {
         gelisim = {
+          durum: 'denge',
           dogrulandi: false,
           karsilastirilabilir: true,
           farkPuan: genelFark,
           konuId: null,
           baslik: `Genel denge (%${oncekiYuzde} → %${sonYuzde})`,
-          aciklama: 'Bu hafta belirgin bir puan artışı ölçülmedi; aşağıdaki öncelikli konuya odaklanmak yararlı olur.',
+          aciklama: 'Bu hafta belirgin bir puan artışı veya düşüşü ölçülmedi; aşağıdaki öncelikli konuya odaklanmak yararlı olur.',
         };
       }
     }
 
-    // Öncelikli ihtiyaç ve çalışılabilir sonraki adım aynı profil/plan hesabından gelir
+    const kalicilik = kalicilikAnalizi({ hikayeKayitlar, simdi, depo });
+    const hataKalicilik = hataKalicilikOzeti({ yerelDurum: aktifYerel, depo, simdi });
+
+    // Bağlam ayrımı: genel (kart ilk denemeleri) vs farklı bağlam (aktarım/kalıcılık + hikâye i=5,6 yardımsız)
+    const baglamTopla = (pencereBas) => {
+      let dogru = 0;
+      let toplam = 0;
+      for (const h of kalicilik.hikayeler || []) {
+        for (const a of [h.gunSonrasi, h.gun30]) {
+          if (!a || (a.durum !== 'yardimsiz_dogru' && a.durum !== 'yanlis') || a.destekli) continue;
+          if (a.gun !== null && (a.gun < pencereBas || a.gun > sonBit)) continue;
+          toplam++;
+          if (a.durum === 'yardimsiz_dogru') dogru++;
+        }
+      }
+      for (const t of Object.values(aktifYerel?.hataKalicilik || {})) {
+        if (!t || typeof t !== 'object') continue;
+        const asamalar = [t.asamalar?.gun1, t.asamalar?.gun7, t.asamalar?.gun30];
+        for (const g of [...(Array.isArray(t.gecmis) ? t.gecmis : []), ...(Array.isArray(t.sonGecmis) ? t.sonGecmis : [])]) {
+          if (g?.asamalar && typeof g.asamalar === 'object') asamalar.push(g.asamalar.gun1, g.asamalar.gun7, g.asamalar.gun30);
+          else if (g && typeof g === 'object') asamalar.push(g.gun1, g.gun7, g.gun30);
+        }
+        for (const a of asamalar) {
+          if (!a) continue;
+          const d = a.durum || a.sonuc;
+          const dogruMu = d === 'yardimsiz_dogru' || d === 'dogru';
+          const yanlisMu = d === 'yanlis' && a.yardimsiz !== false;
+          if (!dogruMu && !yanlisMu) continue;
+          const sg = Number.isFinite(Number(a.sonucGun)) ? Number(a.sonucGun) : null;
+          if (sg !== null && (sg < pencereBas || sg > sonBit)) continue;
+          toplam++;
+          if (dogruMu) dogru++;
+        }
+      }
+      return { dogru, toplam };
+    };
+    const baglam7 = baglamTopla(sonBas);
+    const baglamSec = baglam7.toplam >= 3 ? { ...baglam7, pencere: 'Son 7 gün' } : { ...baglamTopla(bugun - 30), pencere: 'Son 30 gün' };
+    const baglamYeterli = baglamSec.toplam >= 3;
+    const baglamAyrimi = {
+      genelYuzde: yeterliSon ? sonYuzde : null,
+      genelOrnek: sonOrnek,
+      genelYeterli: yeterliSon,
+      farkliBaglamYuzde: baglamYeterli ? Math.round((baglamSec.dogru / baglamSec.toplam) * 100) : null,
+      farkliBaglamOrnek: baglamSec.toplam,
+      farkliBaglamDogru: baglamSec.dogru,
+      yeterli: baglamYeterli,
+      pencere: baglamSec.pencere,
+      aciklama: baglamYeterli
+        ? `Genel başarı ${yeterliSon ? `%${sonYuzde} (${sonOrnek} deneme)` : 'yetersiz veri'} · Farklı bağlamda başarı %${Math.round((baglamSec.dogru / baglamSec.toplam) * 100)} (${baglamSec.dogru}/${baglamSec.toplam} yardımsız, ${baglamSec.pencere}).`
+        : `Farklı bağlamda henüz yeterli yardımsız örnek yok (${baglamSec.toplam}/3; uydurma oran gösterilmez).`,
+    };
+
+    // Öncelikli ihtiyaç, güçlü/zorlanılan yapı ve çalışılabilir en fazla 1 öncelikli öneri
     const plan = gunlukPlanOlustur({
       sureDk: [10, 20, 30, 60].includes(aktifYerel?.secilenSureDk) ? aktifYerel.secilenSureDk : 10,
       D,
       profil: aktifProfil,
       simdi,
       yerelDurum: aktifYerel,
+      depo,
     });
 
     const p7 = aktifProfil?.pencereler?.[7];
     const p30 = aktifProfil?.pencereler?.[30];
-    const ihtiyacKonu = p7?.ozet?.zayifKonular?.[0] || p30?.ozet?.zayifKonular?.[0] || null;
-    const darIhtiyac = !ihtiyacKonu ? (p7?.darHatalar?.[0] || p30?.darHatalar?.[0] || null) : null;
+    const gucluSec = (konular) => Object.values(konular || {})
+      .filter(k => k?.yeterli && k.yuzde !== null && k.yuzde >= 75)
+      .sort((a, b) => b.yuzde - a.yuzde || b.yardimsiz - a.yardimsiz)[0] || null;
+    const gucluK = gucluSec(son7Pencere?.konular) || gucluSec(p7?.konular) || gucluSec(p30?.konular) || null;
+    const gucluYapi = gucluK
+      ? {
+          konuId: gucluK.id,
+          baslik: gucluK.etiket,
+          yuzde: gucluK.yuzde,
+          denemeSayisi: gucluK.yardimsiz,
+          dogruSayisi: gucluK.yardimsizDogru,
+          aciklama: `${gucluK.etiket}: %${gucluK.yuzde} (${gucluK.yardimsizDogru}/${gucluK.yardimsiz} yardımsız ilk deneme).`,
+        }
+      : null;
+
+    // Aday zayıf konuları ve dar kalıp hatalarını atlama durumuna göre filtrele
+    const adayKonular = [];
+    const gorulenKonu = new Set();
+    for (const k of [...(p7?.ozet?.zayifKonular || []), ...(p30?.ozet?.zayifKonular || []), ...(enKotulenKonu ? [p7?.konular?.[enKotulenKonu.konuId] || p30?.konular?.[enKotulenKonu.konuId]].filter(Boolean) : [])]) {
+      if (!k?.id || gorulenKonu.has(k.id)) continue;
+      if (motor?.oneriAtlandiMi?.(`konu:${k.id}`, bugun, 7, aktifYerel)) continue;
+      gorulenKonu.add(k.id);
+      adayKonular.push(k);
+    }
+    const adayDarlar = [...(p7?.darHatalar || []), ...(p30?.darHatalar || [])]
+      .filter(d => d?.kalipAnahtar && !motor?.oneriAtlandiMi?.(`kalip:${d.kalipAnahtar}`, bugun, 7, aktifYerel));
+
+    const ihtiyacKonu = adayKonular[0] || null;
+    const darIhtiyac = !ihtiyacKonu ? (adayDarlar[0] || null) : null;
+
+    const zorKonuHam = enKotulenKonu
+      ? (p7?.konular?.[enKotulenKonu.konuId] || p30?.konular?.[enKotulenKonu.konuId] || {
+          id: enKotulenKonu.konuId,
+          etiket: enKotulenKonu.etiket,
+          yuzde: enKotulenKonu.sonYuzde,
+          yardimsiz: enKotulenKonu.sonDeneme,
+          yardimsizDogru: enKotulenKonu.sonDogru,
+        })
+      : (ihtiyacKonu || Object.values(p7?.konular || {}).filter(k => k?.yeterli && k.yuzde !== null && k.yuzde < 70).sort((a, b) => a.yuzde - b.yuzde)[0] || null);
+    const zorlanilanYapi = zorKonuHam
+      ? {
+          konuId: zorKonuHam.id,
+          baslik: zorKonuHam.etiket,
+          yuzde: zorKonuHam.yuzde,
+          denemeSayisi: zorKonuHam.yardimsiz,
+          hataSayisi: Math.max(0, (zorKonuHam.yardimsiz || 0) - (zorKonuHam.yardimsizDogru || 0)),
+          aciklama: `${zorKonuHam.etiket}: ${zorKonuHam.yardimsiz} yardımsız ilk denemede ${Math.max(0, (zorKonuHam.yardimsiz || 0) - (zorKonuHam.yardimsizDogru || 0))} hata (%${zorKonuHam.yuzde}).`,
+        }
+      : (darIhtiyac ? {
+          konuId: darIhtiyac.konuId || null,
+          baslik: darIhtiyac.kural,
+          yuzde: null,
+          denemeSayisi: darIhtiyac.sayi,
+          hataSayisi: darIhtiyac.sayi,
+          aciklama: `${darIhtiyac.kural}: ${darIhtiyac.sayi} kez görülen dar kalıp hatası.`,
+        } : null);
 
     let oncelikliIhtiyac = {
       konuId: null,
@@ -868,31 +1948,67 @@ globalThis.planlayiciMotor = (() => {
       neden: plan.gerekce,
       yeterliVeri: Boolean(aktifProfil?.yeterliVeriVarMi),
     };
+    let oncelikliOneri = null;
     if (ihtiyacKonu) {
+      const hataSayisi = Math.max(0, (ihtiyacKonu.yardimsiz || 0) - (ihtiyacKonu.yardimsizDogru || 0));
+      const denemeSayisi = ihtiyacKonu.yardimsiz || 0;
+      const yarinDakika = hataSayisi >= 4 ? 10 : 5;
       oncelikliIhtiyac = {
         konuId: ihtiyacKonu.id,
         baslik: ihtiyacKonu.etiket,
-        neden: `${ihtiyacKonu.yardimsiz} yardımsız ilk denemede %${ihtiyacKonu.yuzde} başarı (${ihtiyacKonu.yardimsiz - ihtiyacKonu.yardimsizDogru} hata).`,
+        neden: `${denemeSayisi} yardımsız ilk denemede %${ihtiyacKonu.yuzde} başarı (${hataSayisi} hata).`,
         yeterliVeri: true,
       };
+      oncelikliOneri = {
+        atlamaAnahtar: `konu:${ihtiyacKonu.id}`,
+        konuId: ihtiyacKonu.id,
+        baslik: ihtiyacKonu.etiket,
+        hataSayisi,
+        denemeSayisi,
+        basariYuzde: ihtiyacKonu.yuzde,
+        yarinKonu: ihtiyacKonu.etiket,
+        yarinDakika,
+        neden: `${ihtiyacKonu.etiket} yapısında ${denemeSayisi} yardımsız ilk denemede ${hataSayisi} hata (%${ihtiyacKonu.yuzde} başarı); yarın ${yarinDakika} dk doğrudan pratik ve kısa destek ayrılacak.`,
+      };
     } else if (darIhtiyac) {
+      const yarinDakika = darIhtiyac.sayi >= 4 ? 10 : 5;
       oncelikliIhtiyac = {
         konuId: darIhtiyac.konuId || null,
         baslik: darIhtiyac.kural,
         neden: `${darIhtiyac.sayi} kez görülen dar kalıp hatası.`,
         yeterliVeri: true,
       };
+      oncelikliOneri = {
+        atlamaAnahtar: `kalip:${darIhtiyac.kalipAnahtar}`,
+        konuId: darIhtiyac.konuId || null,
+        baslik: darIhtiyac.kural,
+        hataSayisi: darIhtiyac.sayi,
+        denemeSayisi: darIhtiyac.sayi,
+        basariYuzde: null,
+        yarinKonu: darIhtiyac.kural,
+        yarinDakika,
+        neden: `${darIhtiyac.kural} kalıbı ${darIhtiyac.sayi} denemede tekrarlandı; yarın ${yarinDakika} dk hedefli pratik önerilir.`,
+      };
     }
 
-    const hedefKonuId = oncelikliIhtiyac.konuId;
+    const ilkAktifKart = (D?.sira || []).find(k => !(D?.ayar?.pasif || []).includes(k.unite?.id)) || D?.sira?.[0] || null;
+    const ilkKonuEs = ilkAktifKart ? (motor?.kartKonuBul?.(ilkAktifKart, ilkAktifKart.ogeler?.[0]?.id) || {}) : {};
+    const olcumOnerisi = oncelikliOneri ? null : {
+      konuId: ilkKonuEs.konuId || null,
+      yarinKonu: ilkKonuEs.etiket || (ilkAktifKart?.unite?.baslik || 'Aktif ünite temel kartları'),
+      yarinDakika: 10,
+      neden: `Sağlam ölçüm için en az ${kanitEsik.minGun} farklı günde ${kanitEsik.minOrnek} yardımsız ilk deneme ve ${kanitEsik.minFarkliOge} farklı öğe tamamla; yarın 10 dk karışık çalışma yap.`,
+    };
+
+    const hedefKonuId = oncelikliOneri?.konuId || oncelikliIhtiyac.konuId;
     const aktifOgeler = (hedefKonuId && motor?.konuIcinOgeler)
       ? motor.konuIcinOgeler(hedefKonuId, D, { pasifDahil: false })
       : [];
-    const sonrakiAdim = aktifOgeler.length > 0
+    const sonrakiAdim = (oncelikliOneri && aktifOgeler.length > 0)
       ? {
           tur: 'konu_pratik',
           konuId: hedefKonuId,
-          baslik: `${oncelikliIhtiyac.baslik} — 5 kısa soru`,
+          baslik: `${oncelikliOneri.baslik} — ${Math.min(5, aktifOgeler.length)} kısa soru`,
           adet: Math.min(5, aktifOgeler.length),
           etiket: `Şimdi çalış (${Math.min(5, aktifOgeler.length)} soru)`,
         }
@@ -904,10 +2020,8 @@ globalThis.planlayiciMotor = (() => {
           etiket: plan.ozet.toplamAdim > 0 ? `Günlük programı başlat (${plan.sureButcesiDk} dk)` : 'Bugün ekranına dön',
         };
 
-    const kalicilik = kalicilikAnalizi({ hikayeKayitlar, simdi, depo });
-
     return {
-      surum: 1,
+      surum: 2,
       bugun,
       cevrimdisiUygun: true,
       hariciServisGerekmez: true,
@@ -938,9 +2052,15 @@ globalThis.planlayiciMotor = (() => {
       },
       karsilastirilabilir,
       gelisim,
+      baglamAyrimi,
+      gucluYapi,
+      zorlanilanYapi,
+      oncelikliOneri,
+      olcumOnerisi,
       oncelikliIhtiyac,
       sonrakiAdim,
       kalicilik,
+      hataKalicilik,
     };
   }
 
@@ -948,13 +2068,26 @@ globalThis.planlayiciMotor = (() => {
     SURE_SECENEKLERI,
     DURAKLATMA_ESIK_MS,
     VARSAYILAN_SURE_MS,
+    VARSAYILAN_HIKAYE_ADLARI,
+    hikayeKimlikAl,
     medyan,
     aktifKartSuresiMs,
+    adimTahminiSureMs,
+    studyoGorevleriSec,
     vadesiGelenKartlariSec,
     yeniKartlariSec,
+    bugunYeniSayisi,
+    yukCarpaniHesapla,
+    dunIlkDogruOraniHesapla,
+    kullanilabilirYeniKota,
     gunlukPlanOlustur,
     aktarimSorulariSec,
+    hedefKalipOgeUygunMu,
     aktarimHedefYapiUygunMu,
+    hataTakipleriniGuncelle,
+    hataKalicilikSonucKaydet,
+    vadesiGelenHataKontrolleri,
+    hataKalicilikOzeti,
     kalicilikAnalizi,
     haftalikOgretmenRaporu,
   };

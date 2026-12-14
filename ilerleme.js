@@ -349,7 +349,7 @@ const ilerlemeEkran = (() => {
     return Number.isInteger(deger) && deger >= alt && deger <= ust ? deger : varsayilan;
   }
 
-  const f = function ilerlemeEkran() {
+  const f = function ilerlemeEkran(secenek = {}) {
     stilleriYukle();
     const hedef = SEVIYELER.includes(D.ayar.ilerlemeHedefi) ? D.ayar.ilerlemeHedefi : 'B2';
     const hedefSira = SEVIYELER.indexOf(hedef);
@@ -445,28 +445,122 @@ const ilerlemeEkran = (() => {
     }).join('');
 
     const pm = globalThis.planlayiciMotor;
+    const yerelDepo = typeof localStorage !== 'undefined' ? localStorage : null;
     const rapor = D.ayar?.kisiselProgram !== false && pm?.haftalikOgretmenRaporu
       ? pm.haftalikOgretmenRaporu({
           D,
           profil: typeof kisiselProfilAl === 'function' ? kisiselProfilAl() : null,
           kayitlar: D.kayitlar,
+          iptalIdler: D.iptalIdler,
           simdi: Date.now(),
+          depo: yerelDepo,
         })
       : null;
+    const raporDurumEtiketi = {
+      ilerleme: 'İlerleme',
+      gerileme: 'Gerileme',
+      celiskili: 'Çelişkili',
+      denge: 'Denge',
+      yetersiz: 'Veri birikiyor',
+    };
     const raporHtml = rapor ? `<section class="panel" id="haftalik-ogretmen-raporu">
-      <div class="row spread" style="margin-bottom:6px"><h2 style="margin:0">Haftalık öğretmen raporu</h2><span class="chip">Bugün hariç · ayrık 7 gün</span></div>
+      <div class="row spread" style="margin-bottom:6px"><h2 style="margin:0">Haftalık öğretmen raporu</h2><span class="chip">${esc(raporDurumEtiketi[rapor.gelisim.durum] || 'Bugün hariç')} · bugün hariç</span></div>
       <div class="ilr-ozet">
-        <div><b>${esc(rapor.donemler.onceki7.yuzde === null ? '—' : '%' + rapor.donemler.onceki7.yuzde)}</b><span class="small muted">${esc(rapor.donemler.onceki7.baslangicTarih)} .. ${esc(rapor.donemler.onceki7.bitisTarih)} (${rapor.donemler.onceki7.ornekSayisi} yardımsız)</span></div>
-        <div><b>${esc(rapor.donemler.son7.yuzde === null ? '—' : '%' + rapor.donemler.son7.yuzde)}</b><span class="small muted">${esc(rapor.donemler.son7.baslangicTarih)} .. ${esc(rapor.donemler.son7.bitisTarih)} (${rapor.donemler.son7.ornekSayisi} yardımsız)</span></div>
+        <div><b>${esc(rapor.donemler.onceki7.yuzde === null ? '—' : '%' + rapor.donemler.onceki7.yuzde)}</b><span class="small muted">${esc(rapor.donemler.onceki7.baslangicTarih)} .. ${esc(rapor.donemler.onceki7.bitisTarih)} (${rapor.donemler.onceki7.ornekSayisi} yardımsız${!rapor.donemler.onceki7.yeterli && rapor.donemler.onceki7.ornekSayisi > 0 ? ' · az veri' : ''})</span></div>
+        <div><b>${esc(rapor.donemler.son7.yuzde === null ? '—' : '%' + rapor.donemler.son7.yuzde)}</b><span class="small muted">${esc(rapor.donemler.son7.baslangicTarih)} .. ${esc(rapor.donemler.son7.bitisTarih)} (${rapor.donemler.son7.ornekSayisi} yardımsız${!rapor.donemler.son7.yeterli && rapor.donemler.son7.ornekSayisi > 0 ? ' · az veri' : ''})</span></div>
       </div>
       <p class="small"><b>Gelişim:</b> ${esc(rapor.gelisim.baslik)} — <span class="muted">${esc(rapor.gelisim.aciklama)}</span></p>
-      <p class="small"><b>Öncelikli ihtiyaç:</b> ${esc(rapor.oncelikliIhtiyac.baslik)} — <span class="muted">${esc(rapor.oncelikliIhtiyac.neden)}</span></p>
-      ${rapor.kalicilik.hikayeSayisi ? `<p class="small muted">Hikâye kalıcılığı (kartlardan ayrı · cihaz yerel): 1. gün ${rapor.kalicilik.ozet.gun1Dogru} · +1 gün ${rapor.kalicilik.ozet.gunSonrasiDogru} · 30. gün ${rapor.kalicilik.ozet.gun30Dogru} doğru (bekleyen ${rapor.kalicilik.ozet.bekleyenSayisi}, kaçırılan ${rapor.kalicilik.ozet.kacirilanSayisi}). ${esc(rapor.kalicilik.cihazYerelNotu)}</p>` : ''}
+      ${rapor.baglamAyrimi ? `<p class="small"><b>Genel ve farklı bağlam ayrımı:</b> <span class="muted">${esc(rapor.baglamAyrimi.aciklama)}</span></p>` : ''}
+      ${rapor.gucluYapi ? `<p class="small"><b>Güçlü yapı:</b> <span class="muted">${esc(rapor.gucluYapi.aciklama)}</span></p>` : ''}
+      ${rapor.zorlanilanYapi ? `<p class="small"><b>Zorlanılan yapı:</b> <span class="muted">${esc(rapor.zorlanilanYapi.aciklama)}</span></p>` : ''}
+      ${rapor.oncelikliOneri
+        ? `<p class="small" id="rapor-oncelik-metin"><b>Tek öncelikli öneri (${esc(rapor.oncelikliOneri.yarinKonu)} · yarın ${rapor.oncelikliOneri.yarinDakika} dk):</b> <span class="muted">${esc(rapor.oncelikliOneri.neden)}</span></p>`
+        : `<p class="small" id="rapor-oncelik-metin"><b>Ölçüm önerisi (yarın ${rapor.olcumOnerisi?.yarinDakika || 10} dk):</b> <span class="muted">${esc(rapor.olcumOnerisi?.neden || rapor.oncelikliIhtiyac.neden)}</span></p>`}
+      ${rapor.kalicilik.hikayeSayisi ? `<div class="small" style="margin-top:8px">
+        <p class="small muted" style="margin:0 0 6px">Hikâye kalıcılığı (kartlardan ayrı · cihaz yerel): 1. gün ${rapor.kalicilik.ozet.gun1Dogru} · +1 gün ${rapor.kalicilik.ozet.gunSonrasiDogru} · 30. gün ${rapor.kalicilik.ozet.gun30Dogru} doğru (bekleyen ${rapor.kalicilik.ozet.bekleyenSayisi}, kaçırılan ${rapor.kalicilik.ozet.kacirilanSayisi}). ${esc(rapor.kalicilik.cihazYerelNotu)}</p>
+        <ul class="ilr-zayif" id="hikaye-kalicilik-liste">${rapor.kalicilik.hikayeler.map(h => `<li><span><b>${esc(h.ad)}</b></span><span class="small muted">1. gün: ${esc(h.gun1.etiket)} · +1 gün: ${esc(h.gunSonrasi.etiket)} · 30. gün: ${esc(h.gun30.etiket)}</span></li>`).join('')}</ul>
+      </div>` : ''}
+      ${rapor.hataKalicilik?.kayitSayisi ? `<div class="small" style="margin-top:8px">
+        <p class="small muted" style="margin:0 0 6px"><b>Somut hata kalıcılık takibi</b> (${rapor.hataKalicilik.kaliciDuzelenSayisi}/${rapor.hataKalicilik.kayitSayisi} kalıcı düzeldi · cihaz yerel): ${esc(rapor.hataKalicilik.cihazYerelNotu)}</p>
+        <ul class="ilr-zayif" id="hata-kalicilik-liste">${rapor.hataKalicilik.kayitlar.map(t => `<li><span><b>${esc(t.kural)}</b> <span class="chip">${esc(t.durumEtiketi)}</span>${t.donguSayisi > 1 ? ` <span class="chip">Döngü ${t.donguSayisi}</span>` : ''}</span><span class="small muted">+1g: ${esc(t.asamalar.gun1.etiket)} · +7g: ${esc(t.asamalar.gun7.etiket)} · +30g: ${esc(t.asamalar.gun30.etiket)}${t.havuzYetersizMesaji ? ' · Havuz yetersiz' : ''}</span></li>`).join('')}</ul>
+      </div>` : ''}
       <div class="row">
         <button class="btn primary" id="rapor-pratik-basla" data-rapor-pratik="1" type="button">${esc(rapor.sonrakiAdim.etiket)}</button>
+        ${rapor.oncelikliOneri ? `<button class="btn" id="rapor-oneri-atla" data-rapor-atla="${esc(rapor.oncelikliOneri.atlamaAnahtar)}" type="button">Öneriyi atla</button>` : ''}
         ${globalThis.yzMotoru?.etkinMi?.() ? '<button class="btn" id="rapor-yz-ozet" data-rapor-yz="1" type="button">YZ haftalık geri bildirim</button>' : ''}
       </div>
       ${globalThis.yzMotoru?.etkinMi?.() ? '<div id="rapor-yz-cikti" class="small muted" style="margin-top:8px" role="status"></div>' : ''}
+    </section>` : '';
+
+    const b2 = globalThis.b2Performans;
+    const b2SeciliModul = b2?.MODULLER?.[secenek?.b2Modul] ? secenek.b2Modul : 'lesen';
+    const b2Ozet = b2?.genelOzet?.({ depo: yerelDepo }) || null;
+    const b2ModBilgi = b2?.MODULLER?.[b2SeciliModul] || null;
+    const b2BugunStr = new Date().toISOString().slice(0, 10);
+    const b2OlcutHtml = (m) => (m?.olcutler?.length
+      ? `<p class="small muted" style="margin:4px 0 0">Ölçüt bazlı değerlendirme (${esc(m.ad)}): ${m.olcutler.map(esc).join(' · ')}</p>`
+      : '<p class="small muted" style="margin:4px 0 0">Cevap anahtarı puanına dayalı kayıt (kelime sayısı veya konuşma süresinden puan türetilmez).</p>');
+    const b2Html = b2Ozet ? `<section class="panel" id="b2-performans-bolumu">
+      <div class="row spread" style="margin-bottom:6px">
+        <div>
+          <h2 style="margin:0">Goethe-Zertifikat B2 Performans Takibi</h2>
+          <p class="small muted" style="margin:4px 0 0">Dört modül ayrı izlenir; birleşik sınav puanı veya geçme garantisi verilmez.</p>
+        </div>
+        <span class="chip">Hedef: ${esc(b2Ozet.hedefTarih)}</span>
+      </div>
+      <p class="small muted" style="margin:0 0 8px">${esc(b2Ozet.cihazYerelNotu)} ${esc(b2Ozet.resmiKaynak.not)}</p>
+      <div class="b2-modul-izgara">
+        ${Object.values(b2Ozet.moduller).map(m => `<article class="b2-modul-kart" data-b2-modul-kart="${esc(m.modulId)}">
+          <div class="row spread"><h3 style="margin:0">${esc(m.modul.ad)}</h3><span class="chip">${m.olculdu ? (m.tamDenemeSayisi ? `${m.tamDenemeSayisi} tam` : `${m.kisaPratikSayisi} kısa`) : '0 kayıt'}</span></div>
+          <p class="small muted" style="margin:0">${esc(m.modul.altBaslik)}</p>
+          <p class="small" style="margin:2px 0"><b>Son durum:</b> ${esc(m.durumEtiketi)}</p>
+          <p class="small muted" style="margin:0">Son tarih: <b>${esc(m.sonKayit?.tarih || '—')}</b> · Tam deneme: ${m.tamDenemeSayisi} · Kısa pratik: ${m.kisaPratikSayisi}${m.modul.olcumTipi === 'olcut_bazli' ? ` · Öz: ${m.kaynakSayilari.oz_degerlendirme} / Öğretmen: ${m.kaynakSayilari.ogretmen}` : ''}</p>
+          <p class="small muted" style="margin:0">${esc(m.degisimAciklama)}</p>
+          <p class="small" style="margin:0"><b>Öneri:</b> <span class="muted">${esc(m.oneri)}</span></p>
+          <div class="row" style="margin-top:4px">
+            <button type="button" class="btn small" data-b2-studyo="${esc(m.modul.studyoSekme)}">Stüdyo’da çalış</button>
+            <button type="button" class="btn small" data-b2-form-modul="${esc(m.modulId)}">Sonuç ekle</button>
+          </div>
+        </article>`).join('')}
+      </div>
+      <p class="small muted" style="margin:6px 0 8px">Resmî kaynak (${esc(b2Ozet.resmiKaynak.tarih)}): ${b2Ozet.resmiKaynak.baglantilar.map(b => `<a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.ad)}</a>`).join(' · ')}</p>
+      <div class="row" style="margin-bottom:8px">
+        <button type="button" class="btn small" id="b2-okuma-aktar" data-b2-aktar="1">Uygulama içi okuma skorlarını aktar</button>
+        <span class="small muted" id="b2-aktar-durum" role="status"></span>
+      </div>
+      <form class="b2-kayit-form" id="b2-kayit-form">
+        <input type="hidden" id="b2-duzenle-id" value="">
+        <div class="row spread"><b id="b2-form-baslik">Yeni B2 Deneme / Pratik Kaydı</b><button type="button" class="btn small" id="b2-iptal-btn" hidden>Düzenlemeyi iptal et</button></div>
+        <div class="b2-form-izgara">
+          <label>Modül <select id="b2-modul">${Object.values(b2.MODULLER).map(m => `<option value="${esc(m.id)}"${m.id === b2SeciliModul ? ' selected' : ''}>${esc(m.ad)}</option>`).join('')}</select></label>
+          <label>Tarih <input type="date" id="b2-tarih" value="${b2BugunStr}" required></label>
+          <label>Deneme / kaynak adı <input type="text" id="b2-ad" maxlength="120" placeholder="Örn. Goethe Modellsatz 1" required></label>
+          <label>Ölçüm türü <select id="b2-tur"><option value="tam_deneme">Tam deneme</option><option value="kisa_pratik">Kısa pratik</option></select></label>
+          <label>Kaynak <select id="b2-kaynak">${Object.entries(b2.KAYNAKLAR).map(([k, v]) => `<option value="${esc(k)}"${k === b2ModBilgi?.varsayilanKaynak ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
+          <label>Alınan puan <input type="number" id="b2-alinan" min="0" step="0.5" value="0" required></label>
+          <label>Mümkün puan <input type="number" id="b2-mumkun" min="1" step="0.5" value="${b2ModBilgi?.varsayilanMumkun || 30}" required></label>
+          <label>Not (isteğe bağlı) <input type="text" id="b2-not" maxlength="400" placeholder="Ölçüt veya hata notu…"></label>
+        </div>
+        <div id="b2-olcut-rehber">${b2OlcutHtml(b2ModBilgi)}</div>
+        <div class="row">
+          <button type="submit" class="btn primary small" id="b2-kaydet-btn">Kaydı Deftere Ekle</button>
+          <span class="small muted" id="b2-form-durum" role="status"></span>
+        </div>
+      </form>
+      <div id="b2-kayit-kapsam">
+        ${b2Ozet.kayitlar.length
+          ? `<ul class="b2-kayit-liste" id="b2-kayit-liste">${b2Ozet.kayitlar.map(k => `<li class="b2-kayit-satir" data-b2-id="${esc(k.id)}">
+              <div>
+                <div><b>${esc(b2.MODULLER[k.modul]?.ad || k.modul)}</b> · ${esc(k.ad)} <span class="chip">${esc(b2.TURLER[k.tur] || k.tur)}</span> <span class="chip">${esc(b2.KAYNAKLAR[k.kaynak] || k.kaynak)}</span></div>
+                <div class="small muted">${esc(k.tarih)} · <b>${k.alinanPuan} / ${k.mumkunPuan} (%${k.yuzde})</b>${k.not ? ` · ${esc(k.not)}` : ''}</div>
+              </div>
+              <div class="row" data-b2-eylem="${esc(k.id)}">
+                <button type="button" class="btn small" data-b2-duzenle="${esc(k.id)}">Düzenle</button>
+                <button type="button" class="btn small" data-b2-sil="${esc(k.id)}">Sil</button>
+              </div>
+            </li>`).join('')}</ul>`
+          : '<p class="small muted" id="b2-kayit-liste" style="margin:6px 0 0">Henüz kayıtlı B2 denemesi veya kısa pratiği yok.</p>'}
+      </div>
     </section>` : '';
 
     $('#app').innerHTML = `<div id="ilerleme-sayfasi">
@@ -485,6 +579,7 @@ const ilerlemeEkran = (() => {
         <p class="small muted">Bir ünitenin bütün kartlarını en az bir kez gördüğünde ünite <b>Tamamlandı</b> olur. Kartlarının en az %80'i olgunlaştığında (tekrar aralığı 3 haftayı geçtiğinde) <b>Pekişti</b> olur.</p>
       </section>
       ${raporHtml}
+      ${b2Html}
       ${aktiviteHtml}
       ${dagilimHtml}
       <section class="panel"><h2>Seviyeler</h2>${seviyeHtml}</section>
@@ -593,10 +688,119 @@ const ilerlemeEkran = (() => {
         : esc(kaynakNotu);
     };
     const sayfa = $('#ilerleme-sayfasi');
+    const b2Form = b2 ? $('#b2-kayit-form') : null;
+    const b2ModulSec = b2 ? $('#b2-modul') : null;
+    const b2VarsayilanAyarla = (mId) => {
+      const m = b2?.MODULLER?.[mId];
+      if (!m) return;
+      const duzenleId = $('#b2-duzenle-id')?.value;
+      if (!duzenleId) {
+        if ($('#b2-mumkun')) $('#b2-mumkun').value = String(m.varsayilanMumkun);
+        if ($('#b2-kaynak')) $('#b2-kaynak').value = m.varsayilanKaynak;
+      }
+      const rehber = $('#b2-olcut-rehber');
+      if (rehber) rehber.innerHTML = b2OlcutHtml(m);
+    };
+    if (b2ModulSec && typeof b2ModulSec === 'object') {
+      b2ModulSec.onchange = () => b2VarsayilanAyarla(b2ModulSec.value);
+    }
+    if (b2Form && typeof b2Form === 'object') {
+      b2Form.onsubmit = e => {
+        e?.preventDefault?.();
+        const duzenleId = $('#b2-duzenle-id')?.value?.trim() || '';
+        const girdi = {
+          modul: $('#b2-modul')?.value || 'lesen',
+          tarih: $('#b2-tarih')?.value || b2BugunStr,
+          ad: $('#b2-ad')?.value || '',
+          tur: $('#b2-tur')?.value || 'tam_deneme',
+          kaynak: $('#b2-kaynak')?.value || 'cevap_anahtari',
+          alinanPuan: $('#b2-alinan')?.value,
+          mumkunPuan: $('#b2-mumkun')?.value,
+          not: $('#b2-not')?.value || '',
+        };
+        const r = duzenleId
+          ? b2.kayitGuncelle(duzenleId, girdi, { depo: yerelDepo })
+          : b2.kayitEkle(girdi, { depo: yerelDepo });
+        if (!r.ok) {
+          const durumEl = $('#b2-form-durum');
+          if (durumEl) durumEl.textContent = r.hata || 'Kayıt doğrulanamadı.';
+          return;
+        }
+        toast(duzenleId ? 'B2 kaydı güncellendi' : 'B2 kaydı deftere eklendi');
+        ilerlemeEkran({ b2Modul: girdi.modul });
+      };
+    }
+    if (secenek?.b2Modul && b2?.MODULLER?.[secenek.b2Modul]) {
+      try { $('#b2-performans-bolumu')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }); } catch {}
+    }
+
     sayfa.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.raporPratik) raporAdimBaslat();
+      else if (b.dataset.raporAtla) {
+        globalThis.beceriMotoru?.oneriAtla?.(b.dataset.raporAtla, rapor?.bugun, 'rapor', yerelDepo);
+        toast('Öneri atlandı');
+        ilerlemeEkran();
+      }
       else if (b.dataset.raporYz) raporYzGetir();
+      else if (b.dataset.b2Studyo) ekranGoster('studyo', { sekme: b.dataset.b2Studyo });
+      else if (b.dataset.b2FormModul && b2) {
+        if ($('#b2-duzenle-id')) $('#b2-duzenle-id').value = '';
+        if ($('#b2-form-baslik')) $('#b2-form-baslik').textContent = 'Yeni B2 Deneme / Pratik Kaydı';
+        if ($('#b2-kaydet-btn')) $('#b2-kaydet-btn').textContent = 'Kaydı Deftere Ekle';
+        if ($('#b2-iptal-btn')) $('#b2-iptal-btn').hidden = true;
+        if ($('#b2-modul')) $('#b2-modul').value = b.dataset.b2FormModul;
+        b2VarsayilanAyarla(b.dataset.b2FormModul);
+        $('#b2-ad')?.focus?.();
+      }
+      else if (b.dataset.b2Aktar && b2) {
+        const sonuc = b2.okumaSkorlariniAktar({ depo: yerelDepo, okumaKutuphanesi: globalThis.okumaKutuphanesi });
+        toast(sonuc.eklenen ? `${sonuc.eklenen} okuma sonucu B2 defterine aktarıldı` : 'Aktarılacak yeni okuma sonucu yok');
+        ilerlemeEkran({ b2Modul: 'lesen' });
+      }
+      else if (b.dataset.b2Duzenle && b2) {
+        const kayit = b2Ozet?.kayitlar?.find(x => x.id === b.dataset.b2Duzenle);
+        if (!kayit) return;
+        if ($('#b2-duzenle-id')) $('#b2-duzenle-id').value = kayit.id;
+        if ($('#b2-form-baslik')) $('#b2-form-baslik').textContent = 'B2 Kaydını Düzenle';
+        if ($('#b2-kaydet-btn')) $('#b2-kaydet-btn').textContent = 'Değişiklikleri Kaydet';
+        if ($('#b2-iptal-btn')) $('#b2-iptal-btn').hidden = false;
+        if ($('#b2-modul')) $('#b2-modul').value = kayit.modul;
+        if ($('#b2-tarih')) $('#b2-tarih').value = kayit.tarih;
+        if ($('#b2-ad')) $('#b2-ad').value = kayit.ad;
+        if ($('#b2-tur')) $('#b2-tur').value = kayit.tur;
+        if ($('#b2-kaynak')) $('#b2-kaynak').value = kayit.kaynak;
+        if ($('#b2-alinan')) $('#b2-alinan').value = String(kayit.alinanPuan);
+        if ($('#b2-mumkun')) $('#b2-mumkun').value = String(kayit.mumkunPuan);
+        if ($('#b2-not')) $('#b2-not').value = kayit.not || '';
+        const rehber = $('#b2-olcut-rehber');
+        if (rehber) rehber.innerHTML = b2OlcutHtml(b2.MODULLER[kayit.modul]);
+        $('#b2-ad')?.focus?.();
+      }
+      else if (b.id === 'b2-iptal-btn') {
+        ilerlemeEkran({ b2Modul: $('#b2-modul')?.value || 'lesen' });
+      }
+      else if (b.dataset.b2Sil) {
+        const kId = b.dataset.b2Sil;
+        const kutu = document.querySelector?.(`[data-b2-eylem="${kId}"]`);
+        if (kutu) {
+          kutu.innerHTML = `<button type="button" class="btn small danger" data-b2-sil-onay="${esc(kId)}">Silmeyi onayla</button><button type="button" class="btn small" data-b2-sil-iptal="${esc(kId)}">Vazgeç</button>`;
+        }
+      }
+      else if (b.dataset.b2SilIptal) {
+        const kId = b.dataset.b2SilIptal;
+        const kutu = document.querySelector?.(`[data-b2-eylem="${kId}"]`);
+        if (kutu) {
+          kutu.innerHTML = `<button type="button" class="btn small" data-b2-duzenle="${esc(kId)}">Düzenle</button><button type="button" class="btn small" data-b2-sil="${esc(kId)}">Sil</button>`;
+        }
+      }
+      else if (b.dataset.b2SilOnay && b2) {
+        const s = b2.kayitSil(b.dataset.b2SilOnay, { onayli: true, depo: yerelDepo });
+        if (s.ok) {
+          toast('B2 kaydı silindi');
+          ilerlemeEkran({ b2Modul: $('#b2-modul')?.value || 'lesen' });
+        }
+      }
       else if (b.dataset.konu) konuAc(D.uniteler.find(u => u.id === b.dataset.konu));
       else if (b.dataset.ilrSniper) st?.sniperDrillBaslat?.(b.dataset.ilrSniper, 'ilerleme');
       else if (b.dataset.ilrStudyo) ekranGoster('studyo', { sekme: b.dataset.ilrStudyo });

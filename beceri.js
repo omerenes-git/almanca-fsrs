@@ -331,12 +331,72 @@ globalThis.beceriMotoru = (() => {
 
   function varsayilanYerelDurum() {
     return {
-      surum: 1,
+      surum: 2,
       secilenSureDk: 10,
       hataDuzeltmeler: {},
       atlananOneriler: {},
       destekGecmisi: [],
       yarimOturum: null,
+      hataKalicilik: {},
+    };
+  }
+
+  const GECERLI_KALICILIK_ASAMA_DURUMLARI = new Set(['bekliyor', 'yardimsiz_dogru', 'ipucuyla_dogru', 'yanlis', 'kacirildi']);
+
+  function asamaTemizle(ham) {
+    if (!ham || typeof ham !== 'object') return null;
+    const vadeGun = Number(ham.vadeGun);
+    const sonGun = Number(ham.sonGun);
+    if (!Number.isFinite(vadeGun) || !Number.isFinite(sonGun)) return null;
+    return {
+      vadeGun: Math.floor(vadeGun),
+      sonGun: Math.floor(sonGun),
+      durum: GECERLI_KALICILIK_ASAMA_DURUMLARI.has(ham.durum) ? ham.durum : 'bekliyor',
+      ogeAnahtar: typeof ham.ogeAnahtar === 'string' && ham.ogeAnahtar ? ham.ogeAnahtar : null,
+      sonucGun: Number.isFinite(Number(ham.sonucGun)) ? Math.floor(Number(ham.sonucGun)) : null,
+      yardimsiz: typeof ham.yardimsiz === 'boolean' ? ham.yardimsiz : null,
+    };
+  }
+
+  function hataKalicilikKaydiTemizle(anahtar, deger) {
+    if (!anahtar || !deger || typeof deger !== 'object' || Array.isArray(deger)) return null;
+    const tespitGun = Number(deger.tespitGun);
+    if (!Number.isFinite(tespitGun)) return null;
+    const a = deger.asamalar && typeof deger.asamalar === 'object' ? deger.asamalar : {};
+    const gun1 = asamaTemizle(a.gun1) || { vadeGun: tespitGun + 1, sonGun: tespitGun + 3, durum: 'bekliyor', ogeAnahtar: null, sonucGun: null, yardimsiz: null };
+    const gun7 = asamaTemizle(a.gun7) || { vadeGun: tespitGun + 7, sonGun: tespitGun + 11, durum: 'bekliyor', ogeAnahtar: null, sonucGun: null, yardimsiz: null };
+    const gun30 = asamaTemizle(a.gun30) || { vadeGun: tespitGun + 30, sonGun: tespitGun + 45, durum: 'bekliyor', ogeAnahtar: null, sonucGun: null, yardimsiz: null };
+    const gecerliDurum = new Set(['takipte', 'kalici_duzeldi', 'yeniden_takip', 'havuz_yetersiz']);
+    const gecmis = Array.isArray(deger.gecmis)
+      ? deger.gecmis.filter(g => g && typeof g === 'object' && Number.isFinite(Number(g.tespitGun))).slice(-10).map(g => ({
+          dongu: Math.max(1, Math.floor(Number(g.dongu) || 1)),
+          tespitGun: Math.floor(Number(g.tespitGun)),
+          durum: typeof g.durum === 'string' ? g.durum : 'takipte',
+          bitisGun: Number.isFinite(Number(g.bitisGun)) ? Math.floor(Number(g.bitisGun)) : null,
+          asamalar: g.asamalar && typeof g.asamalar === 'object' ? {
+            gun1: asamaTemizle(g.asamalar.gun1),
+            gun7: asamaTemizle(g.asamalar.gun7),
+            gun30: asamaTemizle(g.asamalar.gun30),
+          } : {},
+        }))
+      : [];
+    return {
+      kalipAnahtar: String(anahtar),
+      konuId: typeof deger.konuId === 'string' && deger.konuId ? deger.konuId : null,
+      kural: typeof deger.kural === 'string' ? deger.kural : String(anahtar),
+      neden: typeof deger.neden === 'string' ? deger.neden : '',
+      baslik: typeof deger.baslik === 'string' ? deger.baslik : '',
+      tespitGun: Math.floor(tespitGun),
+      dongu: Math.max(1, Math.floor(Number(deger.dongu) || 1)),
+      durum: gecerliDurum.has(deger.durum) ? deger.durum : 'takipte',
+      hataSayisi: Math.max(0, Math.floor(Number(deger.hataSayisi) || 0)),
+      sonHataGun: Number.isFinite(Number(deger.sonHataGun)) ? Math.floor(Number(deger.sonHataGun)) : Math.floor(tespitGun),
+      ornekKaynaklar: Array.isArray(deger.ornekKaynaklar) ? deger.ornekKaynaklar.filter(x => typeof x === 'string' && x).slice(-30) : [],
+      sonKontrolGun: Number.isFinite(Number(deger.sonKontrolGun)) ? Math.floor(Number(deger.sonKontrolGun)) : null,
+      sonKontrolAsama: typeof deger.sonKontrolAsama === 'string' ? deger.sonKontrolAsama : null,
+      havuzYetersizMesaji: typeof deger.havuzYetersizMesaji === 'string' ? deger.havuzYetersizMesaji : '',
+      asamalar: { gun1, gun7, gun30 },
+      gecmis,
     };
   }
 
@@ -388,9 +448,37 @@ globalThis.beceriMotoru = (() => {
         kalanAdimlar: Array.isArray(y.kalanAdimlar) ? y.kalanAdimlar.slice(0, 120) : [],
         yapilan: Math.max(0, Number(y.yapilan) || 0),
         dogru: Math.max(0, Number(y.dogru) || 0),
+        yardimsizToplam: Math.max(0, Number(y.yardimsizToplam) || 0),
+        tanitildi: Array.isArray(y.tanitildi) ? y.tanitildi.filter(x => typeof x === 'string' && x).slice(0, 200) : [],
+        sonrakiHedef: typeof y.sonrakiHedef === 'string' ? y.sonrakiHedef : '',
       };
     }
+    if (ham.hataKalicilik && typeof ham.hataKalicilik === 'object' && !Array.isArray(ham.hataKalicilik)) {
+      for (const [anahtar, deger] of Object.entries(ham.hataKalicilik)) {
+        const kayit = hataKalicilikKaydiTemizle(anahtar, deger);
+        if (kayit) temiz.hataKalicilik[anahtar] = kayit;
+      }
+    }
     return temiz;
+  }
+
+  function yerelDurumBirlestir(yerel, disari) {
+    const a = yerelDurumTemizle(yerel);
+    const b = yerelDurumTemizle(disari);
+    const birlesik = {
+      ...a,
+      hataDuzeltmeler: { ...a.hataDuzeltmeler, ...b.hataDuzeltmeler },
+      atlananOneriler: { ...a.atlananOneriler, ...b.atlananOneriler },
+      destekGecmisi: [...a.destekGecmisi, ...b.destekGecmisi].slice(-30),
+      hataKalicilik: { ...a.hataKalicilik },
+    };
+    for (const [k, tkB] of Object.entries(b.hataKalicilik || {})) {
+      const tkA = birlesik.hataKalicilik[k];
+      if (!tkA || (tkB.dongu > tkA.dongu) || (tkB.dongu === tkA.dongu && (tkB.sonKontrolGun || 0) > (tkA.sonKontrolGun || 0))) {
+        birlesik.hataKalicilik[k] = tkB;
+      }
+    }
+    return birlesik;
   }
 
   function depoAl(depo) {
@@ -634,8 +722,15 @@ globalThis.beceriMotoru = (() => {
   }
 
   function hataAcikla(girdi, hedef, kart = null, oge = null, secenek = {}) {
-    const hamGirdi = typeof girdi === 'string' ? girdi.trim() : '';
-    if (!hamGirdi || !hedef) return null;
+    const hamGirdiHam = typeof girdi === 'string' ? girdi.trim() : '';
+    if (!hamGirdiHam || !hedef) return null;
+    const tekBoslukTam = (oge?.tip === 'bosluk' && Array.isArray(oge.parcalar) && oge.parcalar.length === 3
+      && typeof oge.parcalar[0] === 'string' && typeof oge.parcalar[2] === 'string'
+      && metinKelimeleri(hamGirdiHam).length < metinKelimeleri(String(oge.cevap || hedef)).length - 1
+      && (!oge.parcalar[0].trim() || !hamGirdiHam.toLowerCase().startsWith(oge.parcalar[0].trim().toLowerCase())))
+      ? `${oge.parcalar[0]}${hamGirdiHam}${oge.parcalar[2]}`.replace(/\s+/g, ' ').trim()
+      : hamGirdiHam;
+    const hamGirdi = tekBoslukTam;
     const seciliHedef = enYakinHedefiSec(hamGirdi, hedef);
     if (!seciliHedef || hamGirdi === seciliHedef) return null;
 
@@ -1583,6 +1678,12 @@ globalThis.beceriMotoru = (() => {
     YEREL_DURUM_ANAHTAR,
     KANIT_ESIK,
     PENCERELER,
+    DATIV_FIILLER,
+    DATIV_EDAT,
+    AKK_EDAT,
+    WECHSEL_EDAT,
+    GEN_EDAT,
+    dativFiilBul,
     haritaYukle,
     haritaHazirla,
     haritaAl,
@@ -1598,6 +1699,8 @@ globalThis.beceriMotoru = (() => {
     gunKisaEtiketi,
     yerelDurumOku,
     yerelDurumYaz,
+    yerelDurumTemizle,
+    yerelDurumBirlestir,
     kayitAnahtariYerel,
     kayitOgeDegeri,
     kayitlariNormalizeEt,

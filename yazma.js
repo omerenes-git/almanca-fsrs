@@ -164,6 +164,7 @@ const yazmaEkran = (() => {
             <div class="row">
               <button class="btn small" type="button" id="yz-indir">.md indir</button>
               <button class="btn small" type="button" id="yz-kopyala">Kopyala</button>
+              <button class="btn small" type="button" id="yz-b2-defter">B2 Defterine Kaydet</button>
             </div>
             ${pwa ? '' : '<button class="btn primary" type="button" id="yz-kaydet">yazilar/ klasörüne kaydet</button>'}
           </div>
@@ -311,6 +312,10 @@ const yazmaEkran = (() => {
         toast('Panoya kopyalanamadı');
       }
     };
+
+    $('#yz-b2-defter', kapsayici)?.addEventListener('click', () => {
+      globalThis.ekranGoster?.('ilerleme', { b2Modul: 'schreiben' });
+    });
 
     $('#yz-indir', kapsayici).onclick = () => {
       const metin = alan.value.trim();
