@@ -2329,10 +2329,15 @@
     function oynatBaslat() {
       if (!audio || calismaModu !== 'sesli') return;
       videoDurdur();
-      audio.muted = Boolean(globalThis.sessizModMu?.());
+      // Sesli Anlatım'da Oynat'a basmak açık bir dinleme isteğidir: sessiz mod yalnız otomatik sesi engeller.
+      audio.muted = false;
       saatSifirla((audio.currentTime || 0) * 1000);
       const p = audio.play?.();
-      if (p && typeof p.catch === 'function') p.catch(() => {});
+      if (p && typeof p.catch === 'function') p.catch((hata) => {
+        if (yokEdildi || hata?.name === 'AbortError') return;
+        svgDurdur();
+        globalThis.toast?.('Ses başlatılamadı. Cihazın sesini ve bağlantıyı kontrol edip yeniden dene.', 3600);
+      });
       if (oynatBtn) oynatBtn.textContent = '⏸ Duraklat';
       if (!rafId && globalThis.requestAnimationFrame) rafId = globalThis.requestAnimationFrame(dongu);
     }
