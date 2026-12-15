@@ -1,6 +1,6 @@
 // Otomatik üretildi — Almanca FSRS PWA Service Worker
 const CACHE_PREFIX = "almanca-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "0c665e730b79";
+const CACHE_NAME = CACHE_PREFIX + "cbab8016866e";
 const SES_CACHE = "almanca-ses-v1";
 const MEDYA_CACHE = "almanca-medya-v1";
 const SES_PREFIXES = [

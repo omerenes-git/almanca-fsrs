@@ -2158,6 +2158,9 @@
     let adimIdx = 0;
     let sonAudioMs = 0;
     let oynatIstendi = false;
+    let akisTimer = 0;
+    let blobDenendi = false;
+    let blobUrl = '';
     let sonPerfMs = 0;
     let sahneler = [];
     let segmentler = [];
@@ -2185,6 +2188,7 @@
       if (rafId && globalThis.cancelAnimationFrame) globalThis.cancelAnimationFrame(rafId);
       rafId = 0;
       if (devamTimer) { clearTimeout(devamTimer); devamTimer = 0; }
+      if (akisTimer) { clearTimeout(akisTimer); akisTimer = 0; }
       if (audio && !audio.paused) audio.pause?.();
       if (oynatBtn) oynatBtn.textContent = '▶ Oynat';
     };
@@ -2345,6 +2349,54 @@
       });
       if (oynatBtn) oynatBtn.textContent = '⏸ Duraklat';
       if (!rafId && globalThis.requestAnimationFrame) rafId = globalThis.requestAnimationFrame(dongu);
+      akisIzle();
+    }
+
+    // Animasyon saati ses öğesinden gelir; bazı cihazlarda ses hata vermeden hiç ilerlemez (animasyon da donar).
+    // İlerlemezse bir kez dosyayı tam indirip bellekten (blob) çalmayı dener; o da olmazsa durumu ekranda gösterir.
+    function akisIzle() {
+      if (akisTimer) clearTimeout(akisTimer);
+      const baslangic = audio.currentTime || 0;
+      akisTimer = setTimeout(() => {
+        akisTimer = 0;
+        if (yokEdildi || audio.paused || audio.ended || calismaModu !== 'sesli') return;
+        if ((audio.currentTime || 0) > baslangic + 0.05) return;
+        if (!blobDenendi) { blobDenendi = true; void blobYedegi(baslangic); return; }
+        svgDurdur();
+        const hata = audio.error?.code ? `, hata ${audio.error.code}` : '';
+        globalThis.toast?.(`Ses başlamadı (hazır ${audio.readyState}, ağ ${audio.networkState}${hata}). Bu bilgiyi geliştiriciye ilet.`, 6000);
+      }, 2200);
+    }
+
+    async function blobYedegi(konumSn) {
+      try {
+        const yanit = await globalThis.fetch(audio.getAttribute?.('src') || kayit.mp3);
+        if (!yanit.ok) throw new Error('HTTP ' + yanit.status);
+        const tampon = await yanit.arrayBuffer();
+        if (yokEdildi) return;
+        if (blobUrl) globalThis.URL.revokeObjectURL(blobUrl);
+        blobUrl = globalThis.URL.createObjectURL(new globalThis.Blob([tampon], { type: 'audio/mpeg' }));
+        const hiz = audio.playbackRate || 1;
+        audio.addEventListener('loadedmetadata', () => {
+          try { audio.currentTime = konumSn; } catch {}
+          audio.playbackRate = hiz;
+        }, { once: true });
+        audio.src = blobUrl;
+        audio.load?.();
+        audio.muted = false;
+        saatSifirla(konumSn * 1000);
+        const p = audio.play?.();
+        if (p && typeof p.catch === 'function') p.catch((hata) => {
+          if (yokEdildi || hata?.name === 'AbortError') return;
+          svgDurdur();
+          globalThis.toast?.(`Ses başlatılamadı (${hata?.name || 'bilinmiyor'}). Cihazın sesini kontrol et.`, 4200);
+        });
+        akisIzle();
+      } catch (hata) {
+        if (yokEdildi) return;
+        svgDurdur();
+        globalThis.toast?.(`Ses dosyası indirilemedi (${hata?.message || 'bilinmiyor'}). Bağlantıyı kontrol edip yeniden dene.`, 4200);
+      }
     }
 
     const oynatDuraklat = () => {
@@ -2633,6 +2685,7 @@
         document.removeEventListener?.('keydown', klavyeOk);
         videoDurdur();
         svgDurdur();
+        if (blobUrl) { try { globalThis.URL.revokeObjectURL(blobUrl); } catch {} blobUrl = ''; }
       },
       konumaGit,
     };
