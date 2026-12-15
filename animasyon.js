@@ -2027,7 +2027,7 @@
           <input type="range" min="0" max="${k.sureMs}" value="0" step="20" data-s-zaman aria-label="Zaman çubuğu">
           <span class="small muted mono" data-s-sure>0:00 / ${sureBicimle(k.sureMs)}</span>
         </div>
-        <div class="small muted mono" data-s-tani aria-live="polite" hidden></div>
+        <div class="small muted mono" data-s-tani aria-live="polite" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" hidden></div>
 
         <div class="anim-bolumler" data-bolum-bar>
           ${bolumler.map((s, idx) => `<button type="button" class="anim-hap${idx === 0 ? ' on' : ''}" data-s-git="${s.startMs}">${esc(s.baslik)}</button>`).join('')}
@@ -2160,6 +2160,7 @@
     let sonAudioMs = 0;
     let oynatIstendi = false;
     let akisTimer = 0;
+    let enYuksekSahne = 0;
     let blobDenendi = false;
     let blobUrl = '';
     let sonPerfMs = 0;
@@ -2262,6 +2263,11 @@
           svgSahneGuncelle(aktifRefs, ms);
         }
       }
+      // Sahne yüksekliği yalnız artar: farklı yükseklikte sahneler arası geçişte alttaki oynatıcı kaymasın.
+      if (tuval?.offsetHeight > enYuksekSahne) {
+        enYuksekSahne = tuval.offsetHeight;
+        tuval.style.minHeight = `${enYuksekSahne}px`;
+      }
       haplar.forEach((h, i) => h.classList.toggle('on', i === bulunan.indeks));
       if (calismaModu === 'adim') {
         if (oncekiBtn) oncekiBtn.disabled = adimIdx <= 0;
@@ -2277,9 +2283,11 @@
         ornekBtn.textContent = `🔊 ${bulunan.sahne.ornekDe}`;
       }
       if (altBant) {
-        if (svgAltyaziAcik && alt) {
+        // Bant hep yerinde kalır (boşken yalnız yazı silinir); aksi hâlde her cümlede alttaki oynatıcı kayar.
+        if (svgAltyaziAcik) {
           altBant.hidden = false;
-          altBant.textContent = alt.text;
+          const yazi = alt ? alt.text : '';
+          if (altBant.textContent !== yazi) altBant.textContent = yazi;
         } else {
           altBant.hidden = true;
         }
