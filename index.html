@@ -2037,8 +2037,14 @@ function modalAc(baslik, govdeHtml, secenek = {}) {
       if (!detay || detay.open) globalThis.animasyonOynatici?.bagla?.(m, secenek.uniteId, secenek);
       else globalThis.animasyonOynatici?.temizle?.(m);
     };
-    if (!detay || detay.open) oynatici();
-    detay?.addEventListener('toggle', () => { if (m.isConnected) oynatici(); });
+    // <details open> eklenince tarayıcı bir toggle olayı daha gönderir; durum değişmediyse oynatıcıyı yeniden kurma.
+    let sonAcik = !detay || detay.open;
+    if (sonAcik) oynatici();
+    detay?.addEventListener('toggle', () => {
+      if (!m.isConnected || detay.open === sonAcik) return;
+      sonAcik = detay.open;
+      oynatici();
+    });
   }
   return m;
 }
