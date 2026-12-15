@@ -2157,6 +2157,7 @@
     let aktifSahneIdx = 0;
     let adimIdx = 0;
     let sonAudioMs = 0;
+    let oynatIstendi = false;
     let sonPerfMs = 0;
     let sahneler = [];
     let segmentler = [];
@@ -2331,12 +2332,16 @@
       videoDurdur();
       // Sesli Anlatım'da Oynat'a basmak açık bir dinleme isteğidir: sessiz mod yalnız otomatik sesi engeller.
       audio.muted = false;
+      oynatIstendi = true;
+      // Ön yükleme kopmuşsa öğe hata durumunda takılı kalır; yeniden yükleyip bir kez daha dene.
+      if (audio.error) { try { audio.load?.(); } catch {} }
       saatSifirla((audio.currentTime || 0) * 1000);
       const p = audio.play?.();
       if (p && typeof p.catch === 'function') p.catch((hata) => {
         if (yokEdildi || hata?.name === 'AbortError') return;
         svgDurdur();
-        globalThis.toast?.('Ses başlatılamadı. Cihazın sesini ve bağlantıyı kontrol edip yeniden dene.', 3600);
+        const kod = audio.error?.code ? ` · medya hatası ${audio.error.code}` : '';
+        globalThis.toast?.(`Ses başlatılamadı (${hata?.name || 'bilinmiyor'}${kod}). Bağlantıyı kontrol edip yeniden dene.`, 4200);
       });
       if (oynatBtn) oynatBtn.textContent = '⏸ Duraklat';
       if (!rafId && globalThis.requestAnimationFrame) rafId = globalThis.requestAnimationFrame(dongu);
@@ -2515,6 +2520,17 @@
       else if (e.key === 'ArrowLeft') { e.preventDefault(); adimaGit(adimIdx - 1); }
     };
     document.addEventListener?.('keydown', klavyeOk);
+
+    // Medya yüklenemezse (ağ/çözümleme) sessizce takılmak yerine hata kodunu göster. <source> hataları kabarmaz, bu yüzden yakalama aşaması.
+    audio?.addEventListener('error', () => {
+      if (yokEdildi || !oynatIstendi) return;
+      svgDurdur();
+      globalThis.toast?.(`Ses dosyası yüklenemedi (medya hatası ${audio.error?.code ?? '?'}). Bağlantıyı kontrol edip yeniden dene.`, 4200);
+    }, true);
+    video?.addEventListener('error', () => {
+      if (yokEdildi || !vPanel || vPanel.hidden) return;
+      globalThis.toast?.(`Video yüklenemedi (medya hatası ${video.error?.code ?? '?'}). Bağlantıyı kontrol edip yeniden dene.`, 4200);
+    }, true);
 
     audio?.addEventListener('ended', () => {
       svgDurdur();
