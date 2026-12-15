@@ -2027,6 +2027,7 @@
           <input type="range" min="0" max="${k.sureMs}" value="0" step="20" data-s-zaman aria-label="Zaman çubuğu">
           <span class="small muted mono" data-s-sure>0:00 / ${sureBicimle(k.sureMs)}</span>
         </div>
+        <div class="small muted mono" data-s-tani aria-live="polite" hidden></div>
 
         <div class="anim-bolumler" data-bolum-bar>
           ${bolumler.map((s, idx) => `<button type="button" class="anim-hap${idx === 0 ? ' on' : ''}" data-s-git="${s.startMs}">${esc(s.baslik)}</button>`).join('')}
@@ -2399,14 +2400,32 @@
       }
     }
 
+    // Oynat'a her basışta durum satırı: tablette sessiz kalan bir basışın nedenini ekranda gösterir.
+    const taniYaz = (not) => {
+      const el = kok.querySelector('[data-s-tani]');
+      if (!el) return;
+      el.hidden = false;
+      const a = audio;
+      el.textContent = `[Oynat] mod:${calismaModu} ses:${a ? (a.paused ? 'duru' : 'çalıyor') : 'yok'} t:${a ? (a.currentTime || 0).toFixed(1) : '-'} hazır:${a?.readyState ?? '-'} ağ:${a?.networkState ?? '-'}${a?.error ? ' hata:' + a.error.code : ''}${a?.muted ? ' sessiz' : ''}${not ? ' · ' + not : ''}`;
+    };
+    if (audio) ['playing', 'pause', 'stalled', 'waiting', 'error', 'ended'].forEach((o) =>
+      audio.addEventListener?.(o, () => { if (oynatIstendi) taniYaz(o); }, true));
+
     const oynatDuraklat = () => {
-      if (calismaModu === 'adim') {
-        adimaGit(adimIdx + 1);
-        return;
+      try {
+        if (calismaModu === 'adim') {
+          taniYaz('adım modu: ses yok, sonraki adıma geçildi');
+          adimaGit(adimIdx + 1);
+          return;
+        }
+        if (calismaModu !== 'sesli' || !audio) { taniYaz('ses modu değil/ses yok'); return; }
+        taniYaz(audio.paused ? 'başlatılıyor' : 'duraklatılıyor');
+        if (audio.paused) oynatBaslat();
+        else svgDurdur();
+      } catch (hata) {
+        taniYaz('HATA ' + (hata?.message || hata));
+        globalThis.toast?.('Oynat hatası: ' + (hata?.message || hata), 6000);
       }
-      if (calismaModu !== 'sesli' || !audio) return;
-      if (audio.paused) oynatBaslat();
-      else svgDurdur();
     };
 
     const calismaModuSec = (mod) => {
