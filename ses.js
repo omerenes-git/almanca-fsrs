@@ -390,6 +390,24 @@
     return piperSession;
   }
 
+  // Piper ç ve genizsi ünlüyü harf + birleşen işaret (kimlik 140/141) olarak üretir. Eva modelinde bu
+  // işaretler yoktur; oldukları gibi verilirse çıkarım hata verir ve "ich" geçen her cümle susar.
+  const SEDIL_KIMLIK = 140;
+  function fonemUyarla(kimlikler, harita) {
+    if (!harita) return kimlikler;
+    const gecerli = new Set(Object.values(harita).flat());
+    const bosluk = harita._?.[0] ?? 0;
+    const cikti = [];
+    for (let i = 0; i < kimlikler.length; i++) {
+      const k = kimlikler[i];
+      if (gecerli.has(k)) { cikti.push(k); continue; }
+      const son = cikti.at(-1) === bosluk ? cikti.length - 2 : cikti.length - 1;
+      if (k === SEDIL_KIMLIK && harita['ç'] && cikti[son] === harita.c?.[0]) cikti[son] = harita['ç'][0];
+      if (kimlikler[i + 1] === bosluk) i++;
+    }
+    return cikti;
+  }
+
   async function dahiliSentezle(metin, modelAnahtar, sira) {
     if (sira !== undefined && sira !== konusmaSira) return null;
     if (typeof dahiliSentezOverride === 'function') return dahiliSentezOverride(metin, modelAnahtar, sira);
@@ -405,7 +423,7 @@
       if (wavLru.has(lruAnahtar)) return wavLru.get(lruAnahtar);
       const { ort, ortSession, modelConfig, piperWasmUrl, piperDataUrl } = await piperOturumHazirla(modelAnahtar);
       const giris = JSON.stringify([{ text: metin.trim() }]);
-      const phonemeIds = await new Promise((resolve, reject) => {
+      const hamKimlikler = await new Promise((resolve, reject) => {
         Promise.resolve(piperPhonemize({
           print: out => {
             try { resolve(JSON.parse(out).phoneme_ids); }
@@ -417,6 +435,7 @@
           mod.callMain(['-l', modelConfig.espeak?.voice || 'de', '--input', giris, '--espeak_data', '/espeak-ng-data']);
         }).catch(reject);
       });
+      const phonemeIds = fonemUyarla(hamKimlikler, modelConfig.phoneme_id_map);
       const feeds = {
         input: new ort.Tensor('int64', BigInt64Array.from(phonemeIds, x => BigInt(x)), [1, phonemeIds.length]),
         input_lengths: new ort.Tensor('int64', BigInt64Array.from([BigInt(phonemeIds.length)]), [1]),
@@ -826,6 +845,7 @@
     pcm2wavBuffer,
     _ic: {
       sesSec,
+      fonemUyarla,
       ortWasmDosyaAdi,
       modelDosyalari,
       durumSifirla: () => {

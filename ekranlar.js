@@ -167,8 +167,11 @@ function sesSec() {
   return almancaSes;
 }
 if ('speechSynthesis' in window) { sesSec(); speechSynthesis.onvoiceschanged = sesSec; }
+const SES_KISALTMA = { jdn: 'jemanden', jdm: 'jemandem', jds: 'jemandes', etw: 'etwas' };
 function sesMetniTemizle(metin) {
   let s = alternatifler(String(metin ?? '').replace(/[{}]/g, '')).shift() || '';
+  s = s.split('→').pop(); // "kochen → Das Kochen …": yalnız cevap cümlesi okunur
+  s = s.replace(/(^|[^\p{L}])(jdn|jdm|jds|etw)\./gu, (_, bas, k) => bas + SES_KISALTMA[k]);
   s = s.replace(/\s*\([^()]*\)\s*$/, '');
   if (s.includes('/') || /[()]/.test(s)) {
     const temiz = varyantlar(s).find(v => !v.includes('/') && !/[()]/.test(v));
