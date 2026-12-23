@@ -170,6 +170,8 @@ if ('speechSynthesis' in window) { sesSec(); speechSynthesis.onvoiceschanged = s
 const SES_KISALTMA = { jdn: 'jemanden', jdm: 'jemandem', jds: 'jemandes', etw: 'etwas' };
 function sesMetniTemizle(metin) {
   let s = alternatifler(String(metin ?? '').replace(/[{}]/g, '')).shift() || '';
+  s = s.replace(/\s*\([^()]*→[^()]*\)/g, ''); // "(gut → best-)": ipucu okunmaz
+  s = s.replace(/(?:Yazılı|Konuşma):\s*/g, '');
   s = s.split('→').pop(); // "kochen → Das Kochen …": yalnız cevap cümlesi okunur
   s = s.replace(/(^|[^\p{L}])(jdn|jdm|jds|etw)\./gu, (_, bas, k) => bas + SES_KISALTMA[k]);
   s = s.replace(/\s*\([^()]*\)\s*$/, '');
