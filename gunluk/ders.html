@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob: data: https://api.github.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Berlin’de bir gün · Almanca</title>
 <link rel="stylesheet" href="stil.css">
 <link rel="icon" href="../icon-192.png">
@@ -36,6 +37,7 @@
 </footer>
 <div id="notice" role="status"></div>
 <dialog aria-labelledby="title"><button id="close" aria-label="Kapat">×</button><section id="dialogContent"></section></dialog>
+<script src="../ortak.js"></script>
 <script src="../ses.js"></script>
 <script src="dersler.js"></script>
 <script src="akis.js"></script>

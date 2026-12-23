@@ -338,6 +338,7 @@ globalThis.beceriMotoru = (() => {
       destekGecmisi: [],
       yarimOturum: null,
       hataKalicilik: {},
+      studyoGun: null, // { gun, sekmeler }: bugün yapılan Stüdyo görevleri
     };
   }
 
@@ -459,6 +460,9 @@ globalThis.beceriMotoru = (() => {
         if (kayit) temiz.hataKalicilik[anahtar] = kayit;
       }
     }
+    if (Number.isFinite(ham.studyoGun?.gun) && Array.isArray(ham.studyoGun.sekmeler)) {
+      temiz.studyoGun = { gun: ham.studyoGun.gun, sekmeler: ham.studyoGun.sekmeler.filter(x => typeof x === 'string').slice(0, 10) };
+    }
     return temiz;
   }
 
@@ -514,26 +518,21 @@ globalThis.beceriMotoru = (() => {
     return temiz;
   }
 
+  function studyoYapilanlar(gun = gunNoYerel(Date.now()), depo = null) {
+    const s = yerelDurumOku(depo).studyoGun;
+    return new Set(s?.gun === gun ? s.sekmeler : []);
+  }
+  function studyoYapildiYaz(sekme, gun = gunNoYerel(Date.now()), depo = null) {
+    const d = yerelDurumOku(depo);
+    d.studyoGun = { gun, sekmeler: [...studyoYapilanlar(gun, depo).add(sekme)] };
+    return yerelDurumYaz(d, depo);
+  }
+
   function kayitOgeDegeri(k) {
     if (k && k.i !== undefined && k.i !== null && k.i !== '') return String(k.i);
     if (k && k.oge !== undefined && k.oge !== null && k.oge !== '') return String(k.oge);
     if (k && k.ogeId !== undefined && k.ogeId !== null && k.ogeId !== '') return String(k.ogeId);
     return '0';
-  }
-
-  function kayitAnahtariYerel(k, simdi = null) {
-    if (typeof k === 'string') return k;
-    if (!k || typeof k !== 'object') return '';
-    if (k.id) return String(k.id);
-    const c = k.c || k.kartId || k.kart?.id || '';
-    const gun = Number.isFinite(k._gun)
-      ? k._gun
-      : Number.isFinite(k.gun)
-        ? k.gun
-        : gunNoYerel(k.t ?? simdi ?? Date.now());
-    const ogeId = kayitOgeDegeri(k);
-    if (!c || gun === null) return '';
-    return `${gun}:${c}:${ogeId}`;
   }
 
   function kayitGunOgeAnahtari(k, simdi = null) {
@@ -1601,7 +1600,9 @@ globalThis.beceriMotoru = (() => {
     }
 
     const adaylar = konuIcinOgeler(secilenKonuId, D, { pasifDahil: false })
-      .filter(({ kart, oge }) => oge?.soru && oge?.cevap && !haricSet.has(`${kart.id}#${oge.id}`));
+      .filter(({ kart, oge }) => oge?.soru && oge?.cevap && !haricSet.has(`${kart.id}#${oge.id}`)
+        // "Bu soruyu biliyorum" ile havuzdan çıkarılan soru ek pratikte de gelmez.
+        && !D?.ogeBilinen?.get?.(kart.id)?.has?.(oge.id) && !D?.durum?.get?.(kart.id)?.kapali);
 
     // Farklı kural havuzlarından çeşitlilik sağlayarak en çok hedefAdet (2-5) seç
     const havuzGruplari = new Map();
@@ -1699,9 +1700,10 @@ globalThis.beceriMotoru = (() => {
     gunKisaEtiketi,
     yerelDurumOku,
     yerelDurumYaz,
+    studyoYapilanlar,
+    studyoYapildiYaz,
     yerelDurumTemizle,
     yerelDurumBirlestir,
-    kayitAnahtariYerel,
     kayitOgeDegeri,
     kayitlariNormalizeEt,
     hataSinifDuzelt,

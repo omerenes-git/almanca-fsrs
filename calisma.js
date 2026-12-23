@@ -7,6 +7,7 @@
    4. Kelime kartlarında mevcut korpustan otomatik örnek cümle
    5. Tarayıcı Web Speech API ile mikrofon desteği kontrolü */
 globalThis.calismaYardim = (() => {
+  const ORTAK = globalThis.ortak || (typeof require === 'function' ? require('./ortak.js') : null);
   const GIRIS_MODU_ANAHTAR = 'almanca-giris-modu';
   const GECERLI_MODLAR = new Set(['klavye', 'kademeli', 'tas', 'mezuniyet']);
 
@@ -34,6 +35,7 @@ globalThis.calismaYardim = (() => {
     ['darauf', 'dafür', 'dagegen', 'damit', 'daran', 'darüber', 'davon', 'dazu', 'worauf', 'wofür', 'womit', 'wovon'],
   ];
 
+  const ARTIKEL_UCLU = ['der', 'die', 'das'];
   const CELDIRICI_HARITA = new Map();
   for (const grup of CELDIRICI_GRUPLAR) {
     for (const k of grup) {
@@ -44,6 +46,452 @@ globalThis.calismaYardim = (() => {
         }
       }
     }
+  }
+
+  /* Biçim aileleri: taş seçenekleri sorunun ölçtüğü kuraldan (artikel, hâl, kişi, zaman, sıfat eki) gelsin diye.
+     Satır başı işareti türü belirler:
+       s kökler        sıfat (klein → kleine kleinen kleiner kleines kleinem); isimleşmiş sıfatlar da buradadır
+       v kökler        düzenli fiil (mach → mache machst macht machen; gemacht → machen macht mache)
+       = a b c         karşılıklı aile
+       f a b c         karşılıklı aile; çekimli fiil (sıra notu fiilin yerini bununla bulur)
+       ~ a: b c d      yalnız boşlukta, a için bu seçenekler (öteki ailelerin yerine geçer)
+       > a: b c d      her yerde a için bu seçenekler; ailede başka doğru cevap olabilecek kelimeler için
+                       („über/auf den Besuch freuen" gibi ikisi de doğru olan karşılıklar listeye konmaz) */
+  const BICIM_AILELERI = `
+s klein alt groß neu nett jung rot gut süß schön schwarz blau braun fleißig weiß warm hell grün ruhig lang kalt stark besser wichtig billig heiß spannend interessant italienisch lieb befreundet frisch sauber günstig schlecht rein bequem best nächst größer größt billiger höchst jünger jüngst älter ältest schöner schönst kleiner kleinst teuer teurer teuerst schneller schnellst interessanter günstiger letzt erst zweit dritt viel wenig ander eigen gelb grau rund kurz breit hoh dick dünn schnell langsam leicht schwer voll leer deutsch türkisch englisch müde krank gesund arm reich bekannt fremd verwandt angestellt verletzt erwachsen reisend studierend vorgesetzt auszubildend beschäftigt arbeitslos interessiert leck lustig besonder geehrt wartend arbeitend mitarbeitend sprechend teilnehmend verschickt genehmigt eingereicht angekommen gesammelt steigend passend schlafend fallend kommend repariert geplant verloren getroffen eingeführt gespart nachhaltig langfristig täglich importiert bezahlbar sozial spät früh modern berühmt freundlich glücklich traurig faul klug toll wunderbar gemütlich praktisch
+v mach lern wohn arbeit kauf spiel koch hör frag antwort sag zeig such brauch glaub bezahl zahl öffn rechn red bad dusch wander kost regn schnei wart leg stell setz häng steck pack putz räum hol bring denk kenn nenn besuch erklär verkauf erzähl bestell reparier studier telefonier fotografier passier funktionier diskutier versuch benutz miet mein freu ärger interessier treib schreib bleib steig lieb träum lach wein tanz reis plan spar füll schick schmeck dank wünsch gratulier hoff rauch buch üb wiederhol verdien gehör heirat entschuldig bemerk erreich verlänger beantwort erinner beschwer kümmer bewerb schließ trink sing find komm geh steh lieg sitz ruf zieh flieg bieg schwimm beginn gewinn genieß unterschreib einig sorg teil kontrollier
+= der die das den dem des
+= ein eine einen einem einer eines
+= kein keine keinen keinem keiner
+= mein meine meinen meinem meiner meines
+= dein deine deinen deinem deiner deines
+= sein seine seinen seinem seiner seines
+= ihr ihre ihren ihrem ihrer ihres
+= unser unsere unseren unserem unserer unseres
+= euer eure euren eurem eurer
+= dieser diese dieses diesen diesem
+= jeder jede jedes jeden jedem
+= welcher welche welches welchen welchem
+f bin bist ist sind seid
+f war warst waren wart
+f wäre wärst wären wärt
+f habe hast hat haben habt
+f hatte hattest hatten hattet
+f hätte hättest hätten hättet
+f werde wirst wird werden werdet
+f wurde wurdest wurden wurdet
+f würde würdest würden würdet
+f kann kannst können könnt
+f muss musst müssen müsst
+f will willst wollen wollt
+f soll sollst sollen sollt
+f darf darfst dürfen dürft
+f mag magst mögen mögt
+f möchte möchtest möchten möchtet
+f konnte konntest konnten konntet
+f könnte könntest könnten könntet
+f musste musstest mussten musstet
+f müsste müsstest müssten
+f durfte durftest durften durftet
+f dürfte dürftest dürften
+f wollte wolltest wollten wolltet
+f sollte solltest sollten solltet
+f mochte mochtest mochten mochtet
+f heiße heißt heißen
+f weiß weißt wissen wisst
+f gebe gibst gibt geben gebt
+f nehme nimmst nimmt nehmen nehmt
+f esse isst essen esst
+f sehe siehst sieht sehen seht
+f lese liest lesen lest
+f spreche sprichst spricht sprechen sprecht
+f treffe triffst trifft treffen trefft
+f helfe hilfst hilft helfen helft
+f vergesse vergisst vergessen vergesst
+f fahre fährst fährt fahren fahrt
+f schlafe schläfst schläft schlafen schlaft
+f trage trägst trägt tragen tragt
+f wasche wäschst wäscht waschen wascht
+f laufe läufst läuft laufen lauft
+f lasse lässt lassen lasst lass
+f fange fängst fängt fangen fangt
+f halte hältst hält halten haltet
+f falle fällst fällt fallen fallt
+f gefalle gefällst gefällt gefallen
+f empfehle empfiehlst empfiehlt empfehlen
+f verspreche versprichst verspricht versprechen
+f verstehe verstehst versteht verstehen
+f bekomme bekommst bekommt bekommen
+f lade lädst lädt laden ladet
+f rufe rufst ruft rufen
+f tue tust tut tun
+f trete trittst tritt treten
+f übernehme übernimmst übernimmt übernehmen
+f berge birgst birgt bergen
+f biete bietest bietet bieten
+f finde findest findet finden
+f wette wettest wettet wetten
+= herr herrn herren
+= kollege kollegen kollegin
+= name namen namens
+= junge jungen junges
+= nachbar nachbarn nachbars
+= student studenten studentin
+= tourist touristen touristin
+= mensch menschen menschlich
+= kunde kunden kundin
+= polizist polizisten polizistin
+= experte experten expertin
+= pilot piloten pilotin
+= präsident präsidenten präsidentin
+= architekt architekten architektin
+= patient patienten patientin
+= löwe löwen löwin
+= praktikant praktikanten praktikantin
+= jahr jahre jahren jahres
+= tag tage tagen tages
+= monat monate monaten monats
+= woche wochen wöchentlich
+= kind kinder kindern kindes
+= groß größer größten größte
+= klein kleiner kleinsten kleinste
+= alt älter ältesten älteste
+= jung jünger jüngsten jüngste
+= kalt kälter kältesten kälteste
+= warm wärmer wärmsten wärmste
+= lang länger längsten längste
+= kurz kürzer kürzesten kürzeste
+= hoch höher höchsten höchste
+= teuer teurer teuersten teuerste
+= schön schöner schönsten schönste
+= schnell schneller schnellsten schnellste
+= billig billiger billigsten billigste
+= gut besser besten beste
+= viel mehr meisten viele
+= gern lieber liebsten gerne
+= nah näher nächsten nächste
+> meinen: mein meine meinem meiner meines
+> mich: mir sich mein
+> mir: mich mein sich
+> dich: dir sich dein
+> dir: dich dein sich
+> uns: unser wir sich
+> euch: euer sich ihr
+> ihn: ihm sein er
+> ihm: ihn sein er
+> ihnen: sie ihren ihre
+> sich: ihn ihm sein
+> sie: ihnen ihre ihrem
+> es: ihm sein ihn
+> ihm: ihn sein er
+> dessen: deren denen dem
+> deren: dessen denen die
+> denen: deren dessen den
+> wo: wohin woher wem
+> wohin: wo woher wen
+> woher: wo wohin wer
+> wer: wen wem wessen
+> wen: wer wem wessen
+> wem: wer wen wessen
+> was: wer das wen
+> wie: wer wo als
+> zum: zur im am
+> zur: zum im am
+> im: ins am um
+> ins: im am beim
+> am: im um ins
+> beim: ins zur um
+> vom: zur ins im
+> in: um für nach
+> an: um für von
+> auf: um für von
+> über: an für von
+> für: an von zu
+> von: an für in
+> aus: in nach um
+> mit: für um an
+> nach: für um in
+> zu: um für in
+> bei: für um nach
+> vor: um für gegen
+> seit: für um gegen
+> um: an in zu
+> bis: seit ob als
+> ab: um in aus
+> neben: um für durch
+> gegenüber: um durch für
+> zwischen: um für durch
+> unter: um für durch
+> hinter: um für durch
+> durch: mit aus bei
+> gegen: mit von zu
+> ohne: nicht aus bei
+> wegen: weil denn deshalb
+> trotz: trotzdem obwohl weil
+> während: dann wegen bei
+> statt: stattdessen sondern nicht
+> aufgrund: weil deshalb denn
+> weil: denn deshalb trotzdem
+> denn: weil deshalb dass
+> da: denn deshalb dass
+> dass: das als denn
+> ob: dass als denn
+> obwohl: trotzdem deshalb denn
+> trotzdem: obwohl weil denn
+> dennoch: obwohl weil denn
+> deshalb: weil denn trotzdem
+> daher: weil denn trotzdem
+> deswegen: weil denn trotzdem
+> wenn: wann dass als
+> wann: wenn als dass
+> als: wie wenn dass
+> falls: dass als denn
+> aber: sondern weil dass
+> sondern: aber denn weil
+> doch: ja nein nicht
+> bevor: vor vorher seit
+> nachdem: nach danach dann
+> sobald: bald dann ob
+> solange: lange dann ob
+> damit: um dass deshalb
+> zwar: aber weil denn
+> darauf: daran dafür darin
+> daran: darauf dafür darin
+> dafür: darauf daran darin
+> davon: darauf dafür daran
+> dazu: darauf davon daran
+> davor: darauf dafür daran
+> darin: darauf dafür davon
+> darüber: daran dafür darin
+> worauf: woran wofür womit
+> woran: worauf wofür womit
+> wofür: worauf woran wovon
+> wovon: worauf wofür woran
+> womit: worauf wofür woran
+> worüber: woran wofür womit
+> wovor: worauf wofür woran
+> worum: worauf wofür woran
+> woraus: worauf wofür woran
+> nicht: kein keine nichts
+> nichts: nicht kein niemand
+> jemand: niemanden jemanden etwas
+> niemanden: niemand jemand nichts
+> man: mann wir jemand
+> sehr: viel viele mehr
+> viel: viele sehr mehr
+~ um: damit zu ohne
+~ zu: um für nach
+~ damit: um darauf weil
+~ kein: nicht keine keinen
+~ gesprochen: sprechen spricht sprach
+~ gefahren: fahren fährt fuhr
+~ verloren: verlieren verliert verlor
+~ gefunden: finden findet fand
+~ gegessen: essen isst aß
+~ gegangen: gehen geht ging
+~ gelesen: lesen liest las
+~ aufgewacht: aufwachen wacht wachte
+~ aufgestanden: aufstehen steht stand
+~ eingeschlafen: einschlafen schläft schlief
+~ verstanden: verstehen versteht verstand
+~ gekommen: kommen kommt kam
+~ angekommen: ankommen kommt kam
+~ angefangen: anfangen fängt fing
+~ getrunken: trinken trinkt trank
+~ gesehen: sehen sieht sah
+~ gebracht: bringen bringt brachte
+~ geworden: werden wird wurde
+~ worden: werden wurde geworden
+~ geflogen: fliegen fliegt flog
+~ besucht: besuchen besuchst besuchte
+~ geblieben: bleiben bleibt blieb
+~ vergessen: vergisst vergaß vergesse
+~ gelaufen: laufen läuft lief
+~ geschrieben: schreiben schreibt schrieb
+~ studiert: studieren studierst studierte
+~ eingeladen: einladen lädt lud
+~ geholfen: helfen hilft half
+~ genommen: nehmen nimmt nahm
+~ übersetzt: übersetzen übersetze übersetzte
+~ unterschrieben: unterschreiben unterschreibt unterschrieb
+~ repariert: reparieren repariere reparierte
+~ geschlossen: schließen schließt schloss
+~ geöffnet: öffnen öffnet öffnete
+~ beachtet: beachten beachte beachtete
+~ bezahlt: bezahlen bezahle bezahlte
+~ ausgefüllt: ausfüllen füllt füllte
+~ aufgeräumt: aufräumen räumt räumte
+~ serviert: servieren serviere servierte
+~ gelöst: lösen löst löste
+~ geparkt: parken parkt parkte
+~ gelagert: lagern lagert lagerte
+~ gab: gibt geben gegeben
+~ bemerkten: bemerken bemerkte bemerkt
+~ ergriffen: ergreifen ergreift ergriff
+~ geübt: üben übt übte
+~ aufgenommen: aufnehmen nimmt nahm
+~ abgesagt: absagen sagt sagte
+~ misslungen: misslingen misslingt misslang
+~ zerstört: zerstören zerstöre zerstörte
+~ umfahren: umgefahren umzufahren fahren
+~ umgefahren: umfahren umzufahren fahren
+~ anzurufen: anrufen ruft angerufen
+~ aufzustehen: aufstehen steht aufgestanden
+~ umzuziehen: umziehen zieht umgezogen
+~ einzukaufen: einkaufen kauft eingekauft
+~ auszuruhen: ausruhen ruht ausgeruht
+~ abzubauen: abbauen baut abgebaut
+~ anrufen: anzurufen angerufen ruft
+~ umziehen: umzuziehen umgezogen zieht
+~ abbauen: abzubauen abgebaut baut
+~ regnen: regnet geregnet regnete
+~ schneien: schneit geschneit schneite
+~ regnet: regnen geregnet regne
+~ schneit: schneien geschneit schneie
+~ donnert: donnern gedonnert donner
+~ kochen: gekocht kocht zu
+~ auch: auf aus ob
+~ englisch: england engländer englische
+~ ledig: verheiratet ledige familie
+~ pünktlich: pünktliche punkt spät
+~ jetzt: gestern damals nie
+~ mittwoch: montag mittag mittwochs
+~ halb: viertel hälfte halbe
+~ dreißig: dreizehn dreißigste drei
+~ zwei: zwölf zweite zweimal
+~ bitte: danke bitten bittet
+~ geradeaus: links rechts gerade
+~ links: rechts geradeaus linke
+~ weit: nah weiter weite
+~ scheint: scheinen scheine schien
+~ wolkig: sonnig wolke wolken
+~ windig: neblig wind windige
+~ neblig: windig nebel neblige
+~ heiß: kalt heiße hitze
+~ heute: gestern morgen heutige
+~ grad: grade graden stunden
+~ leg: stell steh lieg
+~ abholt: abzuholen holt abgeholt
+~ leckeres: lecker leckere leckeren
+~ außerdem: deshalb nämlich obwohl
+~ nämlich: deshalb weil denn
+~ schließlich: nämlich obwohl deshalb
+~ jedoch: nämlich weil sondern
+~ übrigens: deshalb nämlich trotzdem
+~ mal: denn nicht eigentlich
+~ eben: denn mal eigentlich
+~ eigentlich: mal eben halt
+~ schon: denn mal eigentlich
+~ ja: doch denn eigentlich
+~ nein: doch nicht kein
+~ zusammenfassend: zusammengefasst zusammenfassung zusammenfassen
+~ lesbar: lesend gelesen leserin
+~ leserlich: gelesen leserin lesend
+~ druckbar: gedruckt druckend drucker
+~ verschiebbar: verschoben verschiebend verschiebung
+~ reparierbar: repariert reparierend reparatur
+~ nachvollziehbar: nachvollzogen nachvollziehend nachvollziehen
+~ trinkbar: getrunken trinkend betrunken
+~ überprüfbar: überprüft überprüfend überprüfung
+~ lösbar: gelöst lösend lösung
+~ vergleichbar: verglichen vergleichend vergleich
+~ verständlich: verstanden verständnis verstehend
+~ wiederverwendbar: wiederverwendet wiederverwendung wiederverwendend
+~ umsetzbar: umgesetzt umsetzend umsetzung
+~ unerträglich: ertragen erträglich ertragend
+~ recycelbar: recycelt recycelnd recyceln
+~ vorhersehbar: vorhergesehen vorhersage vorhersehend
+~ vermeidbar: vermieden vermeidend vermeidung
+~ unvermeidbar: vermieden vermeidbar vermeidung
+~ austauschbar: ausgetauscht austauschend austausch
+~ befahrbar: befahren befahrend fahrbahn
+~ erreichbar: erreicht erreichend erreichen
+~ entscheidung: entscheiden entscheidend entschieden
+~ freundlichkeit: freundlich freundschaft freunde
+~ gesundheit: gesund gesunde gesünder
+~ freundschaft: freundlich freundlichkeit freunde
+~ erfolglos: erfolg erfolgreich erfolge
+~ unrealistisch: realistisch realität realist
+~ möglichkeit: möglich möglichst unmöglich
+~ bestätigen: bestätigung bestätigt bestätige
+~ wissenschaft: wissen wissenschaftlich wissenschaftler
+~ sicherheit: sicher sicherlich versicherung
+~ gefährlich: gefahr gefahren gefährdet
+~ arbeitslos: arbeit arbeiter arbeitslosigkeit
+~ schwierigkeit: schwierig schwieriger schwierigen
+~ nehmend: nehmen genommen nimmt
+~ angeben: angibt angegeben anzugeben
+~ hinterfragen: hinterfragt hinterfragte gefragt
+~ meinung: meinungen meinen gemeint
+~ ansicht: ansichten ansehen absicht
+~ ausreden: ausredet ausgeredet auszureden
+~ bewahren: bewahrt bewahrte bewahrung
+~ fördern: fördert gefördert förderte
+~ begeistern: begeistert begeisterte begeisterung
+~ entlasten: entlastet entlastete entlastung
+~ fernverkehr: fernverkehrs fernsehen verkehrsmittel
+~ schienenverkehr: schienen schienenverkehrs verkehrsmittel
+~ elektromobilität: elektroauto elektrisch mobil
+~ verkehrswende: verkehrsmittel verkehrszeichen verkehrs
+~ werbestrategien: werbestrategie werbung werben
+~ rabattaktionen: rabatt rabattaktion aktion
+~ anhand: hand handlich handeln
+~ mittels: mitte mit mittel
+~ gemäß: durch wegen obwohl
+~ zumal: obwohl denn trotzdem
+~ nichtsdestotrotz: obwohl weil deshalb
+~ vielmehr: viel mehr obwohl
+~ wodurch: wofür woran worüber
+~ woraufhin: worauf wofür woran
+`;
+  const { AILE: BICIM_AILE, OZEL: BICIM_OZEL, BOSLUK: BICIM_BOSLUK, SIFAT: BICIM_SIFAT, FIIL: BICIM_FIIL } = (() => {
+    const AILE = new Map(), OZEL = new Map(), BOSLUK = new Map(), SIFAT = new Set(), FIIL = new Set();
+    const ekle = (liste, adaylar = liste) => {
+      for (const k of liste) {
+        const v = AILE.get(k) || AILE.set(k, []).get(k);
+        for (const a of adaylar) if (a !== k && !v.includes(a)) v.push(a);
+      }
+    };
+    for (const satir of BICIM_AILELERI.split('\n')) {
+      const [tur, ...parca] = satir.trim().split(/\s+/);
+      if (tur === 's') {
+        for (const kok of parca) {
+          const k = kok === 'teuer' ? 'teur' : kok;
+          const bicimler = (k.endsWith('e') ? ['', 'n', 'r', 's', 'm'] : ['e', 'en', 'er', 'es', 'em']).map(e => k + e);
+          ekle(bicimler);
+          bicimler.forEach(b => SIFAT.add(b));
+        }
+      } else if (tur === 'v') {
+        for (const p of parca) {
+          const kok = p.split(':').pop();
+          const ara = /(?:[td]|chn|ffn|gn)$/.test(kok) ? 'e' : '';
+          const st = /(?:s|ß|z|x)$/.test(kok) ? 't' : `${ara}st`;
+          const kisi = [`${kok}e`, kok + st, `${kok}${ara}t`, /(?:er|el)$/.test(kok) ? `${kok}n` : `${kok}en`];
+          ekle([...new Set(kisi)]);
+          kisi.forEach(b => FIIL.add(b));
+          ekle([`ge${kok}${ara}t`], [kisi[3], kisi[2], kisi[0]]);
+        }
+      } else if (tur === '=' || tur === 'f') {
+        ekle(parca);
+        if (tur === 'f') parca.forEach(b => FIIL.add(b));
+      } else if (tur === '>' || tur === '~') {
+        (tur === '>' ? OZEL : BOSLUK).set(parca[0].slice(0, -1), parca.slice(1));
+      }
+    }
+    return { AILE, OZEL, BOSLUK, SIFAT, FIIL };
+  })();
+
+  // Kelimenin aynı kuraldan öteki biçimleri (kleine → kleinen, kleiner; geht → gehe, gehst).
+  function bicimAilesi(kelime, { bosluk = false } = {}) {
+    const k = String(kelime || '').toLowerCase();
+    return (bosluk && BICIM_BOSLUK.get(k)) || BICIM_OZEL.get(k) || BICIM_AILE.get(k) || [];
+  }
+  function sifatMi(kelime) {
+    return BICIM_SIFAT.has(String(kelime || '').toLowerCase());
+  }
+
+  function fiilMi(kelime) {
+    return BICIM_FIIL.has(String(kelime || '').toLowerCase());
   }
 
   let ornekDizini = new Map(); // küçük-harf kelime → [{ cumle, anlam, uniteNo }]
@@ -192,7 +640,7 @@ globalThis.calismaYardim = (() => {
     const tokenlar = tokenlaraBol(hedef);
     const mod = tokenlar.length === 1 ? 'tek' : 'cumle';
     const yasak = yasakliKumeKur(oge, tokenlar);
-    const tabanCeldirici = mod === 'tek' ? 3 : Math.min(3, Math.max(2, Math.floor(tokenlar.length / 3) + 1));
+    const tabanCeldirici = mod === 'tek' || oge?.tip === 'bosluk' ? 3 : Math.min(3, Math.max(2, Math.floor(tokenlar.length / 3) + 1));
     let hedefCeldirici = zor ? tabanCeldirici + 2 : tabanCeldirici;
 
     const celdiriciler = [];
@@ -207,6 +655,16 @@ globalThis.calismaYardim = (() => {
       celdiriciler.push(ornek ? basHarfUydur(temiz, ornek) : temiz);
       return true;
     };
+
+    // Düzeltme ve dönüştürme sorusunda cümledeki eski biçim önce çeldirici olur;
+    // yoksa cevap "cümlede görünmeyen tek taşı seç" oyununa döner ve kural ölçülmez.
+    if (kart?.tur === 'kural' && ['duzelt', 'donustur'].includes(kuralOgeTuru(oge, kart))) {
+      const soruGovde = String(oge.soru || '').replace(/^✗\s*/, '').replace(/\([^()]*\)/g, ' ');
+      const soruTok = tokenlaraBol(soruGovde);
+      const hatalilar = (soruTok.length < 3 || /[→+/]/.test(soruGovde) ? [] : soruTok).filter(t => !TURKCE_HARF.test(t) && !yasak.has(t.toLowerCase()));
+      const hataSinir = hedefCeldirici + Math.min(2, hatalilar.length);
+      for (const t of hatalilar) dene(t, null, hataSinir);
+    }
 
     const isimArt = kart?.tur === 'kelime' ? isimArtikeli(oge) : null;
     const artikelliIsimMi = Boolean(
@@ -295,7 +753,21 @@ globalThis.calismaYardim = (() => {
       }
       for (const w of YEDEK_KELIMELER) dene(w, null);
     } else {
-      // Kural, kalıp ve dikte: 1. dil bilgisi çeldirici grupları
+      // Önce ölçülen kuralın biçimleri: her kelimeden sırayla birer tane (kleine → kleinen, kleiner, kleines).
+      const karisik = (liste, ad) => liste.slice().sort((a, b) => fnvYerel(`${tohum}:${ad}:${a}`) - fnvYerel(`${tohum}:${ad}:${b}`));
+      const bosluk = oge?.tip === 'bosluk';
+      const aileler = karisik([...new Set(tokenlar)], 'b')
+        .map(tok => {
+          const liste = karisik(bicimAilesi(tok, { bosluk }), tok);
+          // Artikel boşluğunda der, die ve das her zaman birlikte seçenektir.
+          const once = bosluk && ARTIKEL_UCLU.includes(tok.toLowerCase()) ? ARTIKEL_UCLU : [];
+          return { tok, adaylar: [...liste.filter(a => once.includes(a)), ...liste.filter(a => !once.includes(a))] };
+        })
+        .filter(x => x.adaylar.length);
+      while (celdiriciler.length < hedefCeldirici && aileler.some(x => x.adaylar.length)) {
+        for (const x of aileler) while (x.adaylar.length && !dene(x.adaylar.shift(), x.tok));
+      }
+      // Kural, kalıp ve dikte: 2. dil bilgisi çeldirici grupları
       for (const tok of tokenlar) {
         const grup = CELDIRICI_HARITA.get(tok.toLowerCase());
         if (!grup) continue;
@@ -318,11 +790,15 @@ globalThis.calismaYardim = (() => {
           }
         }
         const adayKelimeler = [];
-        for (const x of havuzOgeler.slice(0, 25)) {
+        for (const x of (bosluk ? havuzOgeler.filter(x => x.tip === 'bosluk') : havuzOgeler.slice(0, 25))) {
           const met = x.tip === 'bosluk' ? (x.dolgular?.[0] || '') : (x.cevap || '');
           for (const w of tokenlaraBol(metinTemizle(met))) adayKelimeler.push(w);
         }
-        adayKelimeler.sort((a, b) => fnvYerel(`${tohum}:h:${a}`) - fnvYerel(`${tohum}:h:${b}`));
+        // Boşlukta isim yerine isim, fiil/sıfat yerine küçük harfli kelime önerilir; sıra soruya göre değişir.
+        const buyuk = w => /^\p{Lu}/u.test(w);
+        const tur = w => (bosluk && (buyuk(w) !== buyuk(tokenlar[0]) || /\d/.test(w)) ? 1 : 0);
+        const sira = w => fnvYerel(`${tohum}:h:${bosluk ? oge.id : ''}:${w}`);
+        adayKelimeler.sort((a, b) => tur(a) - tur(b) || sira(a) - sira(b));
         for (const w of adayKelimeler) dene(w, tokenlar[0]);
       }
 
@@ -420,9 +896,10 @@ globalThis.calismaYardim = (() => {
     const tok = tokenlaraBol(cumle);
     if (tok.length < 3 || tok.length > 14) return;
     const anahtarCumle = cumle.toLowerCase();
-    if (gorulenCumle.has(anahtarCumle)) return;
-    gorulenCumle.add(anahtarCumle);
+    const onceki = gorulenCumle.get(anahtarCumle);
+    if (onceki) { if (!onceki.anlam && anlam) onceki.anlam = anlam; return; }
     const kayit = { cumle, anlam: anlam || '', uniteNo: uniteNo || 0, uzunluk: tok.length };
+    gorulenCumle.set(anahtarCumle, kayit);
     const eklenen = new Set();
     for (const w of tok) {
       const lw = w.toLowerCase();
@@ -433,17 +910,26 @@ globalThis.calismaYardim = (() => {
     }
   }
 
+  // Örnek cümlenin Türkçesi: düzeltme/dönüştürme sorusunun metni çeviri değildir, gösterilmez.
+  function ornekAnlami(kart, oge) {
+    if (oge.tip !== 'cift' || !oge.soru) return '';
+    if (kart.tur === 'kalip') return oge.soru;
+    if (kuralOgeTuru(oge, kart) !== 'cevir') return '';
+    const metin = ORTAK.soruMetniTemizle(oge.soru);
+    const diyalogCevabi = metin.match(/^—.*—\s*\((.+)\)$/);
+    return diyalogCevabi ? diyalogCevabi[1] : metin.replace(/\s*\([^()]*\)$/, '');
+  }
+
   function ornekCumleIndeksiKur(uniteler, okumaParcalari = null) {
     const dizin = new Map();
-    const gorulenCumle = new Set();
+    const gorulenCumle = new Map();
     for (const u of uniteler || []) {
       const uniteNo = u.no || 0;
       for (const k of u.kartlar || []) {
         if (k.tur !== 'kalip' && k.tur !== 'kural') continue;
         for (const oge of k.ogeler || []) {
           const ham = oge.cevaplar?.[0] || oge.cevap || '';
-          const anlam = oge.tip === 'cift' && oge.soru ? oge.soru : '';
-          ornekDizineEkle(dizin, gorulenCumle, ham, anlam, uniteNo);
+          ornekDizineEkle(dizin, gorulenCumle, ham, ornekAnlami(k, oge), uniteNo);
         }
       }
       if (typeof u.konu === 'string' && u.konu) {
@@ -587,6 +1073,50 @@ globalThis.calismaYardim = (() => {
     return { asama: 2, tur: 'uretim', S, etiket: 'Aşama 2/2 · Üretim (TR → DE)', sonrakiGun: null };
   }
 
+  // Anlam kartlarında (DE → anlam) Almanca yazı önce gizlenir, kart sesle açılır.
+  function onceDinleAcikMi({ ozMod = false, ayar = {}, sessiz = false } = {}) {
+    return Boolean(ozMod) && ayar?.onceDinle !== false && !sessiz;
+  }
+
+  // Kural sorusunun türü: boşluk, düzeltme, dönüştürme ya da Türkçeden çeviri.
+  const TURKCE_HARF = /[ıİğĞşŞçÇ]/;
+  // Türkçede ayrı sözcük olarak geçmeyen Almanca işlev sözcükleri (der, er, an, in, am bilerek yok).
+  const ALMANCA_ISLEV = new Set(['ich', 'du', 'wir', 'sie', 'ihr', 'es', 'ist', 'sind', 'bin', 'bist', 'hat', 'habe', 'haben', 'das', 'die', 'den', 'dem', 'ein', 'eine', 'einen', 'einem', 'und', 'nicht', 'kein', 'keine', 'mit', 'auf', 'zu', 'von', 'mein', 'meine', 'wo', 'was', 'wie', 'wer', 'wenn', 'man', 'wird', 'werden', 'wurde', 'war', 'für', 'nach']);
+  const sozcukler = metin => String(metin || '').toLowerCase().replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+  const almancaMi = metin => /[äß]/i.test(metin) || /^der \p{Lu}/u.test(metin) || sozcukler(metin).some(w => ALMANCA_ISLEV.has(w));
+  function kuralOgeTuru(oge, kart = null) {
+    if (!oge) return null;
+    if (oge.tip === 'bosluk') return 'bosluk';
+    const soru = String(oge.soru || '').trim();
+    if (/^✗/.test(soru) || /hata düzelt/i.test(kart?.baslik || '')) return 'duzelt';
+    const govde = ORTAK.soruMetniTemizle(soru).replace(/\([^()]*\)/g, ' ').trim();
+    if (!/\p{L}/u.test(govde) || /[→+]|\s\/|\/\s/.test(govde) || almancaMi(govde)) return 'donustur';
+    // Türkçe harf ya da özel ada kesme işaretiyle ek (Berlin'e) Türkçe cümle işaretidir.
+    if (TURKCE_HARF.test(govde) || /\p{L}['’]\p{L}/u.test(govde)) return 'cevir';
+    const cevapSoz = new Set((oge.cevaplar?.length ? oge.cevaplar : [oge.cevap]).flatMap(sozcukler));
+    const soz = sozcukler(govde);
+    return (soz.length > 1 || /[.!?]$/.test(govde)) && !soz.some(w => w.length > 2 && cevapSoz.has(w)) ? 'cevir' : 'donustur';
+  }
+
+  const OGE_YONERGESI = {
+    duzelt: 'Bu Almanca cümlede bir hata var; doğrusunu yaz.',
+    donustur: 'Verilen Almanca biçimi istenen yapıya dönüştür.',
+    cevir: 'Türkçe cümleyi Almancaya çevir.',
+    bosluk: 'Boşluğu doğru biçimle doldur.',
+  };
+  // Havuzun kendi yönergesi yeterliyse '' döner. Karma havuzda ("tamamla ya da çevir") bu sorunun kendi türü söylenir.
+  function kuralOgeYonergesi(oge, kart = null, { gizli = false } = {}) {
+    const tur = kuralOgeTuru(oge, kart);
+    if (!gizli) {
+      const turler = new Set((kart?.ogeler || []).map(o => kuralOgeTuru(o, kart)));
+      // Düzeltme havuzunun yönergesi "bazı cümleler zaten doğru olabilir" der; o not korunur.
+      if (kart?.talimat?.length && (turler.size < 2 || tur === 'duzelt')) return '';
+      if (tur === 'donustur') return '';
+    }
+    if (tur === 'cevir' && /\([^()]+\)/.test(String(oge?.soru || ''))) return 'Türkçe cümleyi Almancaya çevir; parantezdeki ipucuna uy.';
+    return OGE_YONERGESI[tur] || '';
+  }
+
   function sesleYazmaDestegi() {
     return typeof window !== 'undefined' && Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
   }
@@ -598,6 +1128,9 @@ globalThis.calismaYardim = (() => {
     zorlukKademesi,
     tasUygunMu,
     karttaTasAcikMi,
+    bicimAilesi,
+    sifatMi,
+    fiilMi,
     taslariUret,
     isimArtikeli,
     artikelEkleMetin,
@@ -610,5 +1143,8 @@ globalThis.calismaYardim = (() => {
     ornekCumleBul,
     kelimeAsamasi,
     sesleYazmaDestegi,
+    onceDinleAcikMi,
+    kuralOgeTuru,
+    kuralOgeYonergesi,
   };
 })();

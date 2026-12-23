@@ -8,6 +8,7 @@
    5. Goethe B2 Yazma Stüdyosu (yazma.js ile entegre)
    6. Kişisel Koçluk & FSRS-6 Parametre Kalibrasyonu */
 globalThis.studyoMotor = (() => {
+  const ORTAK = globalThis.ortak || (typeof require === 'function' ? require('./ortak.js') : null);
   const SPRINT_SKOR_ANAHTAR = 'almanca-sprint-skorlar';
   const FSRS_KAL_ANAHTAR = 'almanca-fsrs-kalibrasyon';
   const GUN_MS = 86400000;
@@ -107,15 +108,22 @@ globalThis.studyoMotor = (() => {
     const ga = temizKelimeler(g);
     const ha = temizKelimeler(hedef);
 
-    // 2. Fiil konumu / söz dizimi: aynı kelimelerin çoğu var ama sıra farklı
-    if (ga.length >= 3 && ha.length >= 3) {
-      const haSet = new Set(ha);
-      const ortak = ga.filter(w => haSet.has(w)).length;
-      if (ortak >= Math.min(ga.length, ha.length) - 1 && ga.join(' ') !== ha.join(' ')) {
-        const siraFarkli = ga.filter((w, idx) => ha[idx] && ha[idx] !== w).length >= 2;
-        if (siraFarkli) return 'fiil_konum';
-      }
-    }
+    // 2. Fiil konumu / söz dizimi: ortak kelimeler farklı sırada. Yalnız eksik ya da fazla kelime sıra hatası sayılmaz.
+    const kalanH = new Map();
+    for (const w of ha) kalanH.set(w, (kalanH.get(w) || 0) + 1);
+    const ortakG = ga.filter(w => {
+      const n = kalanH.get(w) || 0;
+      if (n) kalanH.set(w, n - 1);
+      return n > 0;
+    });
+    const kalanG = new Map();
+    for (const w of ga) kalanG.set(w, (kalanG.get(w) || 0) + 1);
+    const ortakH = ha.filter(w => {
+      const n = kalanG.get(w) || 0;
+      if (n) kalanG.set(w, n - 1);
+      return n > 0;
+    });
+    if (ga.length >= 3 && ha.length >= 3 && ortakG.length >= Math.min(ga.length, ha.length) - 1 && ortakG.join(' ') !== ortakH.join(' ')) return 'fiil_konum';
 
     // 3. Partizip II / haben-sein / fiil çekimi (isim veya "gegen" gibi ge- kelimeleri hariç)
     const farkG = ga.filter(w => !ha.includes(w));
@@ -351,13 +359,7 @@ globalThis.studyoMotor = (() => {
       else if (S >= 7) genc.push(paket);
       else diger.push(paket);
     }
-    const karistir = arr => {
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
-      return arr;
-    };
+    const karistir = arr => ORTAK.karistir(arr);
     const kaynak = olgun.length >= 6 ? 'olgun' : (olgun.length + genc.length) >= 6 ? 'olgun+genc' : 'karma';
     const birlesik = [...karistir(olgun), ...karistir(genc), ...karistir(diger)].slice(0, adet);
     return { kaynak, sorular: birlesik, olgunSayisi: olgun.length };
@@ -397,7 +399,7 @@ globalThis.studyoMotor = (() => {
       const t = Date.parse(l.t);
       if (!(t >= sinir30) || l.ok === 'biliyorum') continue;
       son30Yanit++;
-      if (l.ok === 'dogru' || l.ok === 'harf' || (l.ok === 'oz' && l.r >= 3)) son30Dogru++;
+      if (globalThis.ortak.basariliMi(l)) son30Dogru++;
       if (l.ok === 'bos') son30Bos++;
     }
 
@@ -561,85 +563,23 @@ globalThis.studyoMotor = (() => {
     };
   }
 
-  // FSRS-6 hafif koordinat inişi (≥1000 tekrarda kişisel w parametrelerini log-loss'a göre iyileştirir).
-  function fsrsOptimizeEt(kayitlar, temelW, gunNoFn) {
-    const sirali = (kayitlar || [])
-      .filter(l => l && l.ok !== 'oge_biliyorum' && l.ok !== 'biliyorum' && l.r >= 1 && l.r <= 4 && Number.isFinite(Date.parse(l.t)))
-      .slice()
-      .sort((a, b) => Date.parse(a.t) - Date.parse(b.t));
-    if (sirali.length < 1000 || !Array.isArray(temelW) || temelW.length < 21) {
-      return { basarili: false, sebep: 'En az 1.000 gerçek tekrar gerekli.' };
+  // Kişisel kalibrasyon, Ayarlar'daki düğmeyle aynı motoru (yontem.js, çapraz doğrulamalı) kullanır;
+  // burada yalnız sonuç gösterilir, ağırlıklar Ayarlar → Kişisel FSRS ağırlıkları bölümünden uygulanır.
+  function fsrsOptimizeEt(kayitlar, gunNoFn) {
+    const YMf = globalThis.yontemMotoru;
+    if (!YMf?.fsrsOptimizeEtAsenkron || typeof VARSAYILAN_W === 'undefined') {
+      return Promise.resolve({ ok: false, neden: 'FSRS ayar motoru yüklenemedi.' });
     }
+    return YMf.fsrsOptimizeEtAsenkron({ kayitlar, w: VARSAYILAN_W, gunNoFn, kartVarMi: id => D.kartlar.has(id) });
+  }
 
-    const logLossHesapla = w => {
-      const DECAY = -w[20], FACTOR = Math.pow(0.9, 1 / DECAY) - 1;
-      const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-      const R = (t, S) => Math.pow(1 + FACTOR * t / S, DECAY);
-      const ilkS = g => Math.max(w[g - 1], 0.001);
-      const hamD = g => w[4] - Math.exp(w[5] * (g - 1)) + 1;
-      const ilkD = g => clamp(hamD(g), 1, 10);
-      const sonrakiD = (D, g) => clamp(w[7] * hamD(4) + (1 - w[7]) * (D + (-w[6] * (g - 3)) * (10 - D) / 9), 1, 10);
-      const kisaS = (S, g) => { let inc = Math.exp(w[17] * (g - 3 + w[18])) * Math.pow(S, -w[19]); if (g >= 3) inc = Math.max(inc, 1); return Math.max(S * inc, 0.001); };
-      const hatirlaS = (D, S, r, g) => S * (1 + Math.exp(w[8]) * (11 - D) * Math.pow(S, -w[9]) * (Math.exp((1 - r) * w[10]) - 1) * (g === 2 ? w[15] : 1) * (g === 4 ? w[16] : 1));
-      const unutS = (D, S, r) => Math.max(Math.min(w[11] * Math.pow(D, -w[12]) * (Math.pow(S + 1, w[13]) - 1) * Math.exp((1 - r) * w[14]), S / Math.exp(w[17] * w[18])), 0.001);
-
-      const durum = new Map();
-      let ll = 0, n = 0;
-      for (const l of sirali) {
-        const t = Date.parse(l.t);
-        const st = durum.get(l.c);
-        if (!st) {
-          durum.set(l.c, { S: ilkS(l.r), D: ilkD(l.r), son: t });
-        } else {
-          const gecen = Math.max(0, gunNoFn(t) - gunNoFn(st.son));
-          if (gecen >= 1) {
-            const r = Math.min(0.999, Math.max(0.001, R(gecen, st.S)));
-            const y = l.r === 1 ? 0 : 1;
-            ll += -(y * Math.log(r) + (1 - y) * Math.log(1 - r));
-            n++;
-            const S = l.r === 1 ? unutS(st.D, st.S, r) : hatirlaS(st.D, st.S, r, l.r);
-            durum.set(l.c, { S, D: sonrakiD(st.D, l.r), son: t });
-          } else {
-            durum.set(l.c, { S: kisaS(st.S, l.r), D: sonrakiD(st.D, l.r), son: t });
-          }
-        }
-      }
-      return n ? ll / n : Infinity;
-    };
-
-    const enIyiW = [...temelW];
-    const onceki = logLossHesapla(enIyiW);
-    let mevcut = onceki;
-    const hedefler = [
-      { i: 0, min: 0.05, max: 5, adim: 0.15 },
-      { i: 1, min: 0.2, max: 10, adim: 0.3 },
-      { i: 2, min: 0.5, max: 20, adim: 0.5 },
-      { i: 3, min: 1.5, max: 40, adim: 1.2 },
-      { i: 8, min: 0.4, max: 3.5, adim: 0.2 },
-      { i: 11, min: 0.2, max: 4.0, adim: 0.2 },
-    ];
-    for (let tur = 0; tur < 2; tur++) {
-      for (const h of hedefler) {
-        const d = h.adim / (tur + 1);
-        for (const yon of [-1, 1]) {
-          const aday = [...enIyiW];
-          aday[h.i] = Math.min(h.max, Math.max(h.min, aday[h.i] + yon * d));
-          if (h.i <= 3 && !(aday[0] <= aday[1] && aday[1] <= aday[2] && aday[2] <= aday[3])) continue;
-          const l = logLossHesapla(aday);
-          if (l + 1e-4 < mevcut) {
-            mevcut = l;
-            enIyiW[h.i] = Math.round(aday[h.i] * 10000) / 10000;
-          }
-        }
-      }
-    }
-    return {
-      basarili: true,
-      oncekiLogLoss: Math.round(onceki * 1000) / 1000,
-      yeniLogLoss: Math.round(mevcut * 1000) / 1000,
-      iyilesme: Math.round((onceki - mevcut) * 1000) / 1000,
-      w: enIyiW,
-    };
+  function kalibrasyonMetni(r) {
+    if (!r?.ok || r.testOnce == null) return '';
+    const tarih = r.tarih ? ` (${String(r.tarih).slice(0, 10)})` : '';
+    const kayip = `görülmemiş kayıtlarda kayıp ${r.testOnce.toFixed(3)} → ${r.testSonra.toFixed(3)}, ${r.gozlem} gözlem`;
+    return r.iyilesti
+      ? `Son kalibrasyon${tarih}: kişisel ağırlıklar tahmini iyileştiriyor (${kayip}). Uygulamak için Ayarlar → Kişisel FSRS ağırlıkları → Kayıtlarıma göre hesapla.`
+      : `Son kalibrasyon${tarih}: varsayılan FSRS-6 ağırlıkları sana uygun (${kayip}).`;
   }
 
   // ------------------------------------------------------------ Stüdyo Arayüzü
@@ -668,7 +608,7 @@ globalThis.studyoMotor = (() => {
       ['okuma', 'Okuma & Dinleme'],
       ['sprint', '3 dk Refleks'],
       ['yazma', 'B2 Yazma'],
-      ['dna', 'Hata DNA & Koç'],
+      ['dna', 'Hatalarım ve öneriler'],
     ];
 
     const planDonusHtml = (typeof D !== 'undefined' && D?.planStudyoDonus)
@@ -1113,15 +1053,268 @@ globalThis.studyoMotor = (() => {
     return { kelimeSayisi, kelimeDk };
   }
 
-  // -------------------- 1. Konuşma & Gölgeleme Antrenörü (5 dk)
+  function sesKayitDestegi(ortam = globalThis) {
+    return Boolean(ortam?.navigator?.mediaDevices?.getUserMedia && typeof ortam?.MediaRecorder === 'function');
+  }
+
+  function sesKayitYoneticiOlustur({ ortam = globalThis, onDurum = null, onDegisti = null } = {}) {
+    let recorder = null;
+    let stream = null;
+    let parcalar = [];
+    let kayitUrl = '';
+    let oynatici = null;
+    let kaydediyor = false;
+    let sira = 0;
+
+    const bildir = msg => { try { onDurum?.(msg || ''); } catch {} };
+    const degisti = () => { try { onDegisti?.({ kaydediyor, kayitli: Boolean(kayitUrl) }); } catch {} };
+
+    const akisDurdur = () => {
+      if (stream) {
+        try { stream.getTracks?.().forEach(t => { try { t.stop?.(); } catch {} }); } catch {}
+        stream = null;
+      }
+    };
+
+    const oynatmaDurdur = () => {
+      if (oynatici) {
+        try { oynatici.onended = null; oynatici.onerror = null; oynatici.pause?.(); } catch {}
+        oynatici = null;
+      }
+    };
+
+    const urlIptal = () => {
+      if (kayitUrl) {
+        try { ortam?.URL?.revokeObjectURL?.(kayitUrl); } catch {}
+        kayitUrl = '';
+      }
+    };
+
+    const hataMesaji = e => {
+      const ad = e?.name || '';
+      if (ad === 'NotAllowedError' || ad === 'PermissionDeniedError') {
+        return 'Mikrofon izni verilmedi. Tarayıcı ayarlarından izin verip tekrar deneyebilirsin.';
+      }
+      if (ad === 'NotFoundError' || ad === 'DevicesNotFoundError') {
+        return 'Bağlı bir mikrofon bulunamadı.';
+      }
+      return 'Ses kaydı başlatılamadı.';
+    };
+
+    const baslat = async () => {
+      if (!sesKayitDestegi(ortam)) {
+        bildir('Bu tarayıcı ses kaydını (MediaRecorder) desteklemiyor.');
+        return false;
+      }
+      const aktifSira = ++sira;
+      oynatmaDurdur();
+      if (recorder && kaydediyor) {
+        try { recorder.stop?.(); } catch {}
+      }
+      akisDurdur();
+      urlIptal();
+      parcalar = [];
+      let yeniAkis = null;
+      try {
+        yeniAkis = await ortam.navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (e) {
+        if (aktifSira !== sira) return false;
+        kaydediyor = false;
+        bildir(hataMesaji(e));
+        degisti();
+        return false;
+      }
+      if (aktifSira !== sira) {
+        try { yeniAkis?.getTracks?.().forEach(t => { try { t.stop?.(); } catch {} }); } catch {}
+        return false;
+      }
+      try {
+        const mime = typeof ortam.MediaRecorder?.isTypeSupported === 'function'
+          ? (['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(m => ortam.MediaRecorder.isTypeSupported(m)) || '')
+          : '';
+        const rec = mime ? new ortam.MediaRecorder(yeniAkis, { mimeType: mime }) : new ortam.MediaRecorder(yeniAkis);
+        stream = yeniAkis;
+        recorder = rec;
+        kaydediyor = true;
+        rec.ondataavailable = ev => {
+          if (aktifSira !== sira) return;
+          if (ev?.data && (ev.data.size === undefined || ev.data.size > 0)) parcalar.push(ev.data);
+        };
+        rec.onstop = () => {
+          const kapatan = recorder === rec;
+          if (kapatan) recorder = null;
+          akisDurdur();
+          if (aktifSira !== sira) return;
+          kaydediyor = false;
+          if (parcalar.length && typeof ortam.Blob === 'function' && typeof ortam.URL?.createObjectURL === 'function') {
+            const blob = new ortam.Blob(parcalar, { type: rec.mimeType || mime || 'audio/webm' });
+            urlIptal();
+            kayitUrl = ortam.URL.createObjectURL(blob);
+            bildir('Ses kaydın hazır (yalnız bu cihazda bellekte tutulur).');
+          } else {
+            bildir('Kayıt alınamadı; biraz daha uzun konuşup tekrar dene.');
+          }
+          degisti();
+        };
+        rec.onerror = () => {
+          if (aktifSira !== sira) return;
+          recorder = null;
+          kaydediyor = false;
+          akisDurdur();
+          bildir('Ses kaydı sırasında bir hata oluştu.');
+          degisti();
+        };
+        rec.start();
+        bildir('Kayıt sürüyor… Bitirmek için Kaydı Durdur düğmesine bas.');
+        degisti();
+        return true;
+      } catch (e) {
+        try { yeniAkis?.getTracks?.().forEach(t => { try { t.stop?.(); } catch {} }); } catch {}
+        recorder = null;
+        stream = null;
+        kaydediyor = false;
+        bildir(hataMesaji(e));
+        degisti();
+        return false;
+      }
+    };
+
+    const durdur = () => {
+      if (!recorder || !kaydediyor) return false;
+      const rec = recorder;
+      try {
+        rec.stop();
+        return true;
+      } catch {
+        recorder = null;
+        kaydediyor = false;
+        akisDurdur();
+        degisti();
+        return false;
+      }
+    };
+
+    const kendiCal = () => {
+      if (!kayitUrl || typeof ortam.Audio !== 'function') return false;
+      oynatmaDurdur();
+      const a = new ortam.Audio(kayitUrl);
+      oynatici = a;
+      bildir('Kendi kaydın oynatılıyor…');
+      a.onended = () => {
+        if (oynatici !== a) return;
+        oynatici = null;
+        bildir('Kendi kaydın bitti.');
+      };
+      a.onerror = () => {
+        if (oynatici !== a) return;
+        oynatici = null;
+        bildir('Kayıt oynatılamadı.');
+      };
+      try {
+        const p = a.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {
+          if (oynatici === a) { oynatici = null; bildir('Kayıt oynatılamadı.'); }
+        });
+        return true;
+      } catch {
+        oynatici = null;
+        bildir('Kayıt oynatılamadı.');
+        return false;
+      }
+    };
+
+    const yanYanaCal = modelOynatFn => {
+      if (!kayitUrl || typeof modelOynatFn !== 'function') return false;
+      oynatmaDurdur();
+      const aktifSira = ++sira;
+      bildir('Önce model ses çalıyor…');
+      try {
+        modelOynatFn(() => {
+          if (aktifSira !== sira || !kayitUrl) return;
+          bildir('Şimdi kendi kaydın çalıyor…');
+          kendiCal();
+        });
+        return true;
+      } catch {
+        bildir('Model ses oynatılamadı.');
+        return false;
+      }
+    };
+
+    const sil = () => {
+      sira++;
+      oynatmaDurdur();
+      if (recorder) {
+        const rec = recorder;
+        recorder = null;
+        try { rec.ondataavailable = null; rec.onstop = null; rec.onerror = null; rec.stop?.(); } catch {}
+      }
+      akisDurdur();
+      parcalar = [];
+      kaydediyor = false;
+      urlIptal();
+      bildir('Kayıt silindi.');
+      degisti();
+    };
+
+    const temizle = () => {
+      sira++;
+      oynatmaDurdur();
+      if (recorder) {
+        const rec = recorder;
+        recorder = null;
+        try { rec.ondataavailable = null; rec.onstop = null; rec.onerror = null; rec.stop?.(); } catch {}
+      }
+      akisDurdur();
+      parcalar = [];
+      kaydediyor = false;
+      urlIptal();
+    };
+
+    return {
+      baslat,
+      durdur,
+      kendiCal,
+      yanYanaCal,
+      sil,
+      temizle,
+      kaydediyorMu: () => kaydediyor,
+      kayitliMi: () => Boolean(kayitUrl),
+      url: () => kayitUrl,
+    };
+  }
+
   function konusmaModuluCiz(kutu) {
     const aktifKartlar = D.sira.filter(k => !pasifMi(k));
     const mikVar = Boolean(globalThis.calismaYardim?.sesleYazmaDestegi?.());
-    let mod = 'golgeleme'; // 'golgeleme' | 'kur' | 'akicilik'
+    const kayitDestek = sesKayitDestegi();
+    let mod = 'golgeleme';
     let havuz = konusmaHavuzuSec(aktifKartlar, D.durum, 12, mod);
     let sira = 0, hiz = 1.0, metinGizli = false, kalanSn = 300, sayacAcik = false;
     let skorlar = [];
     let aktifRec = null;
+    let kayitDurumMetni = '';
+    const kayitDurumGuncelle = () => {
+      const btn = $('#kon-kayit', kutu);
+      const dinleBtn = $('#kon-kayit-dinle', kutu);
+      const yanBtn = $('#kon-yan-yana', kutu);
+      const silBtn = $('#kon-kayit-sil', kutu);
+      const durumEl = $('#kon-kayit-durum', kutu);
+      const kay = kayitYon.kaydediyorMu();
+      const varMi = kayitYon.kayitliMi();
+      if (btn) {
+        btn.setAttribute('aria-pressed', kay ? 'true' : 'false');
+        btn.textContent = kay ? 'Kaydı Durdur' : 'Sesini Kaydet';
+      }
+      if (dinleBtn) dinleBtn.disabled = !varMi || kay;
+      if (yanBtn) yanBtn.disabled = !varMi || kay;
+      if (silBtn) silBtn.disabled = !varMi || kay;
+      if (durumEl) durumEl.textContent = kayitDurumMetni;
+    };
+    const kayitYon = sesKayitYoneticiOlustur({
+      onDurum: msg => { kayitDurumMetni = msg; kayitDurumGuncelle(); },
+      onDegisti: () => kayitDurumGuncelle(),
+    });
 
     const bitirRec = () => {
       if (aktifRec) {
@@ -1133,10 +1326,16 @@ globalThis.studyoMotor = (() => {
         try { if (typeof rec.abort === 'function') rec.abort(); else rec.stop(); } catch {}
       }
     };
-    sesDurdurucu = bitirRec;
+    const kayitTemizle = () => {
+      kayitYon.temizle();
+      kayitDurumMetni = '';
+      try { globalThis.sesMotoru?.durdur?.(); } catch {}
+    };
+    sesDurdurucu = () => { bitirRec(); kayitTemizle(); };
 
     const turOzetiCiz = (sebep = 'Tamamlandı') => {
       bitirRec();
+      kayitTemizle();
       if (aktifZamanlayici) { clearInterval(aktifZamanlayici); aktifZamanlayici = null; }
       const calisilan = Math.max(skorlar.filter(x => typeof x === 'number').length, Math.min(sira, havuz.length));
       const gecerli = skorlar.filter(x => typeof x === 'number');
@@ -1227,6 +1426,13 @@ globalThis.studyoMotor = (() => {
             <button type="button" class="btn primary-soft" id="kon-dinle">${SES_SVG} ${mod === 'golgeleme' ? 'Dinle (Model Ses)' : 'Modeli Dinle'}</button>
             ${mikVar ? '<button type="button" class="btn primary mik-btn" id="kon-mik">Mikrofonla Konuş</button>' : ''}
           </div>
+          <div class="kon-kayit-satir" aria-label="Kendi ses kaydı karşılaştırması">
+            <button type="button" class="btn small" id="kon-kayit" aria-pressed="false"${kayitDestek ? '' : ' disabled'}>Sesini Kaydet</button>
+            <button type="button" class="btn small" id="kon-kayit-dinle" disabled>Kendi Kaydını Dinle</button>
+            <button type="button" class="btn small" id="kon-yan-yana" disabled>Model → Kendi Kaydım</button>
+            <button type="button" class="btn small" id="kon-kayit-sil" disabled>Kaydı Sil</button>
+          </div>
+          <p class="small muted" id="kon-kayit-durum" role="status" style="margin:6px 0 0">${kayitDestek ? '' : 'Bu tarayıcı ses kaydını (MediaRecorder) desteklemiyor.'}</p>
           ${!mikVar ? '<p class="small muted" style="margin:10px 0 0">Bu tarayıcıda Web Speech mikrofonu bulunmuyor; cümleyi yüksek sesle söyleyip aşağıya yazarak ya da dinleyerek kontrol edebilirsin.</p>' : ''}
           <div class="row" style="margin-top:12px">
             <input class="giris" id="kon-girdi" style="font-size:16px;padding:10px 12px;flex:1" lang="de" autocomplete="off" spellcheck="false" placeholder="${mikVar ? 'Mikrofondan gelen metin burada görünür (istersen elle de yazabilirsin)…' : 'Yüksek sesle söyleyip buraya yazabilirsin…'}">
@@ -1259,6 +1465,7 @@ globalThis.studyoMotor = (() => {
         b.onclick = () => {
           if (mod === b.dataset.konMod) return;
           bitirRec();
+          kayitTemizle();
           if (aktifZamanlayici) { clearInterval(aktifZamanlayici); aktifZamanlayici = null; sayacAcik = false; }
           mod = b.dataset.konMod;
           if (mod === 'akicilik') {
@@ -1286,6 +1493,16 @@ globalThis.studyoMotor = (() => {
       $('#kon-sesli-ac', kutu)?.addEventListener('click', () => globalThis.sessizModAyarla?.(false));
       $('#kon-gizle', kutu)?.addEventListener('click', () => { metinGizli = !metinGizli; ciz(); });
       $('#kon-dinle', kutu).onclick = () => seslendir(oge.de, hiz);
+      $('#kon-kayit', kutu)?.addEventListener('click', () => {
+        if (kayitYon.kaydediyorMu()) kayitYon.durdur();
+        else void kayitYon.baslat();
+      });
+      $('#kon-kayit-dinle', kutu)?.addEventListener('click', () => kayitYon.kendiCal());
+      $('#kon-yan-yana', kutu)?.addEventListener('click', () => {
+        kayitYon.yanYanaCal(bittiCb => seslendir(oge.de, hiz, { onBitti: bittiCb }));
+      });
+      $('#kon-kayit-sil', kutu)?.addEventListener('click', () => kayitYon.sil());
+      kayitDurumGuncelle();
 
       const sonucCiz = metin => {
         const res = konusmaKarsilastir(metin, oge.de);
@@ -1351,8 +1568,8 @@ globalThis.studyoMotor = (() => {
         };
       }
 
-      $('#kon-onceki', kutu).onclick = () => { if (sira > 0) { sira--; ciz(); } };
-      $('#kon-sonraki', kutu).onclick = () => { sira++; ciz(); };
+      $('#kon-onceki', kutu).onclick = () => { if (sira > 0) { kayitTemizle(); sira--; ciz(); } };
+      $('#kon-sonraki', kutu).onclick = () => { kayitTemizle(); sira++; ciz(); };
     };
 
     ciz();
@@ -1714,9 +1931,12 @@ globalThis.studyoMotor = (() => {
     const lib = globalThis.okumaKutuphanesi;
     if (!lib) { kutu.innerHTML = '<div class="panel"><p class="muted">Okuma kütüphanesi yüklenemedi.</p></div>'; return; }
     const liste = lib.parcalar();
-    let secili = (baslangicParcaId && liste.find(p => p.id === baslangicParcaId)) || liste[0];
-    let sevFiltre = 'tumu';
-    let hiz = 1.0, metinGizli = false, oynuyor = false, aktifCumle = -1, oynatmaJetonu = 0;
+    const varsayilanSev = globalThis.ilerlemeEkran?.yardimci?.siradakiUnite?.()?.sv || 'A1';
+    let secili = baslangicParcaId
+      ? (liste.find(p => p.id === baslangicParcaId) || liste[0])
+      : (liste.find(p => p.seviye === varsayilanSev) || liste[0]);
+    let sevFiltre = baslangicParcaId ? (secili?.seviye || 'tumu') : varsayilanSev;
+    let hiz = 1.0, metinGizli = false, oynuyor = false, oynatmaJetonu = 0;
     let beklemeTimer = null, bekciTimer = null;
     let cevaplar = {}, kontrolEdildi = false;
 
@@ -1728,7 +1948,6 @@ globalThis.studyoMotor = (() => {
     const durdur = () => {
       oynatmaJetonu++;
       oynuyor = false;
-      aktifCumle = -1;
       zamanTemizle();
       try { globalThis.sesMotoru?.durdur?.(); } catch {}
       try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
@@ -1744,7 +1963,6 @@ globalThis.studyoMotor = (() => {
         if (jeton === oynatmaJetonu) durdur();
         return;
       }
-      aktifCumle = idx;
       kutu.querySelectorAll('.ok-cumle').forEach((el, i) => el.classList.toggle('aktif', i === idx));
       const metin = secili.cumleler[idx];
       let ilerledi = false;
@@ -1823,7 +2041,7 @@ globalThis.studyoMotor = (() => {
             ${secili.kelimeler.map(k => `<span class="ok-kel-hap"><b lang="de">${esc(k.de)}</b> <span class="muted">— ${esc(k.tr)}</span></span>`).join('')}
           </div>` : ''}
           <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-          <h3>Goethe Anlama Soruları (3 Soru)</h3>
+          <h3>Anlama soruları</h3>
           <div class="ok-sorular">
             ${secili.sorular.map((s, qi) => {
               const secim = cevaplar[qi];
@@ -2437,16 +2655,14 @@ globalThis.studyoMotor = (() => {
     );
     let kayitliKal = null;
     try { kayitliKal = JSON.parse(localStorage.getItem(FSRS_KAL_ANAHTAR) || 'null'); } catch {}
-    const kayitliKalMetin = kayitliKal?.basarili
-      ? `Son kalibrasyon (${String(kayitliKal.tarih || '').slice(0, 10)}): Log-Loss ${kayitliKal.oncekiLogLoss} → ${kayitliKal.yeniLogLoss} (${kayitliKal.iyilesme > 0 ? '-' + kayitliKal.iyilesme + ' iyileşme' : 'varsayılan FSRS-6 zaten optimal'}).`
-      : '';
+    const kayitliKalMetin = kalibrasyonMetni(kayitliKal);
 
     kutu.innerHTML = `
       <section class="panel">
         <div class="row spread" style="margin-bottom:8px">
           <div>
-            <h2 style="margin:0 0 4px">Otomatik Hata DNA’sı (Son 30 Gün)</h2>
-            <p class="small muted" style="margin:0">Yanlış cevapların tarayıcıda dil bilgisi kalıplarına ayrılır. En çok kaçak veren alana tek tıkla 5 dakikalık Sniper Drill başlat.</p>
+            <h2 style="margin:0 0 4px">Son 30 günün hataları</h2>
+            <p class="small muted" style="margin:0">Yanlış cevapların tarayıcıda Almanca dil bilgisi kalıplarına ayrılır. En sık hata yaptığın alana tek tıkla 5 dakikalık hata çalışması başlat.</p>
           </div>
           ${dna.toplamHata ? `<span class="chip">${dna.toplamHata} hata analiz edildi</span>` : ''}
         </div>
@@ -2456,17 +2672,17 @@ globalThis.studyoMotor = (() => {
             return `<div class="dna-satir${birincil ? ' en-buyuk' : ''}">
             <div class="dna-bilgi">
               <div class="row spread">
-                <b>${birincil ? '1. Kaçak · ' : ''}${esc(k.ad)}</b>
+                <b>${birincil ? 'En sık hata · ' : ''}${esc(k.ad)}</b>
                 <span class="small"><b>${k.adet}</b> <span class="muted">(%${Math.round(k.oran * 100)})</span></span>
               </div>
               <div class="prog" style="margin:6px 0"><i style="width:${Math.max(4, Math.round(k.oran * 100))}%;background:${birincil ? 'var(--bad)' : 'var(--warn)'}"></i></div>
               <p class="small muted" style="margin:0">${esc(k.aciklama)}</p>
               ${k.ornekler.length ? `<div class="dna-ornekler">${k.ornekler.map(o => `<span class="dna-ornek-hap"><del lang="de">${esc(o.girdi)}</del> → <b lang="de">${esc(o.beklenen)}</b></span>`).join('')}</div>` : ''}
             </div>
-            <button type="button" class="btn ${birincil ? 'primary' : 'small'}" data-sniper="${esc(k.id)}">5 dk Sniper Drill</button>
+            <button type="button" class="btn ${birincil ? 'primary' : 'small'}" data-sniper="${esc(k.id)}">5 dk hata çalışması</button>
           </div>`;
           }).join('')}
-        </div>` : '<p class="small muted">Son 30 günde analiz edilecek hata kaydı yok. Çalıştıkça Hata DNA’n otomatik oluşur.</p>'}
+        </div>` : '<p class="small muted">Son 30 günde analiz edilecek hata kaydı yok. Çalıştıkça hata özetin otomatik oluşur.</p>'}
       </section>
 
       <section class="panel">
@@ -2535,12 +2751,19 @@ globalThis.studyoMotor = (() => {
         dnaKocModuluCiz(kutu);
       };
     });
-    $('#fsrs-opt-btn', kutu)?.addEventListener('click', () => {
-      const sonuc = fsrsOptimizeEt(D.kayitlar, W, gunNo);
+    $('#fsrs-opt-btn', kutu)?.addEventListener('click', async e => {
+      const btn = e.currentTarget;
       const out = $('#fsrs-opt-sonuc', kutu);
-      if (!sonuc.basarili) { if (out) out.textContent = sonuc.sebep; return; }
-      try { localStorage.setItem(FSRS_KAL_ANAHTAR, JSON.stringify({ tarih: new Date().toISOString(), ...sonuc })); } catch {}
-      if (out) out.textContent = `Kalibrasyon tamamlandı: Log-Loss ${sonuc.oncekiLogLoss} → ${sonuc.yeniLogLoss} (${sonuc.iyilesme > 0 ? '-' + sonuc.iyilesme + ' iyileşme' : 'varsayılan FSRS-6 zaten optimal'}).`;
+      if (btn.disabled) return;
+      btn.disabled = true;
+      if (out) out.textContent = 'Hesaplanıyor…';
+      let sonuc;
+      try { sonuc = await fsrsOptimizeEt(D.kayitlar, gunNo); } catch { sonuc = { ok: false, neden: 'Hesaplama tamamlanamadı.' }; }
+      btn.disabled = false;
+      if (!sonuc.ok) { if (out) out.textContent = sonuc.neden; return; }
+      const kayit = { tarih: new Date().toISOString(), ok: true, gozlem: sonuc.gozlem, testOnce: sonuc.testOnce, testSonra: sonuc.testSonra, iyilesti: sonuc.iyilesti };
+      try { localStorage.setItem(FSRS_KAL_ANAHTAR, JSON.stringify(kayit)); } catch {}
+      if (out) out.textContent = kalibrasyonMetni(kayit);
       toast('FSRS-6 kalibrasyon analizi tamamlandı');
     });
   }
@@ -2551,7 +2774,7 @@ globalThis.studyoMotor = (() => {
     const sorular = sniperDrillSorulari(katId, dna, aktifKartlar, 12);
     if (!sorular.length) return toast('Bu hata kategorisi için aktif soru bulunamadı.');
     const katBilgi = DNA_KATEGORILER.find(k => k.id === katId);
-    pratikBaslat(sorular, `5 dk Sniper Drill · ${katBilgi?.kisa || katId}`, donus);
+    pratikBaslat(sorular, `5 dk hata çalışması · ${katBilgi?.kisa || katId}`, donus);
   }
 
   return {
@@ -2568,6 +2791,8 @@ globalThis.studyoMotor = (() => {
     sniperDrillBaslat,
     konusmaKarsilastir,
     konusmaHavuzuSec,
+    sesKayitDestegi,
+    sesKayitYoneticiOlustur,
     sprintHavuzuSec,
     sprintSkorlariOku,
     sprintSkorKaydet,

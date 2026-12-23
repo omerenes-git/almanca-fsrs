@@ -1,6 +1,6 @@
 // Otomatik üretildi — Almanca FSRS PWA Service Worker
 const CACHE_PREFIX = "almanca-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "ca8509e61d54";
+const CACHE_NAME = CACHE_PREFIX + "97dca350de41";
 const SES_CACHE = "almanca-ses-v1";
 const MEDYA_CACHE = "almanca-medya-v1";
 const SES_PREFIXES = [
@@ -8,7 +8,7 @@ const SES_PREFIXES = [
   "https://cdn.jsdelivr.net/npm/@diffusionstudio/",
   "https://huggingface.co/diffusionstudio/piper-voices/resolve/main/de/de_DE/",
 ];
-const ASSETS = ["./", "./index.html", "./icerik.json", "./ses.js", "./animasyon.js", "./alt-konular.json", "./baglam.json", "./beceri-haritasi.json", "./beceri.js", "./planlayici.js", "./b2_performans.js", "./yz.js", "./sozluk.js", "./calisma.js", "./okuma.js", "./yazma.js", "./studyo.js", "./ilerleme.js", "./senkron.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./gunluk/akis.js", "./gunluk/aksam.webp", "./gunluk/berlin-aksam.webp", "./gunluk/berlin.webp", "./gunluk/caveat-OFL.txt", "./gunluk/caveat-latin.woff2", "./gunluk/ders.html", "./gunluk/dersler.js", "./gunluk/jost-OFL.txt", "./gunluk/jost-latin.woff2", "./gunluk/masa-gun.webp", "./gunluk/masa.webp", "./gunluk/newsreader-OFL.txt", "./gunluk/newsreader-latin.woff2", "./gunluk/oda.webp", "./gunluk/stil.css", "./gunluk/tramvay-aksam.webp", "./gunluk/tramvay.webp"];
+const ASSETS = ["./", "./index.html", "./icerik.json", "./stil.css", "./ortak.js", "./cekirdek.js", "./ekranlar.js", "./oturum.js", "./ses.js", "./animasyon.js", "./alt-konular.json", "./baglam.json", "./beceri-haritasi.json", "./beceri.js", "./yontem.js", "./planlayici.js", "./b2_performans.js", "./yz.js", "./koc.js", "./koc_icerik.js", "./sozluk.js", "./calisma.js", "./cevap.js", "./yoklama.js", "./okuma.js", "./yazma.js", "./studyo.js", "./ilerleme.js", "./senkron.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./gunluk/akis.js", "./gunluk/aksam.webp", "./gunluk/berlin-aksam.webp", "./gunluk/berlin.webp", "./gunluk/caveat-OFL.txt", "./gunluk/caveat-latin.woff2", "./gunluk/ders.html", "./gunluk/dersler.js", "./gunluk/jost-OFL.txt", "./gunluk/jost-latin.woff2", "./gunluk/masa-gun.webp", "./gunluk/masa.webp", "./gunluk/newsreader-OFL.txt", "./gunluk/newsreader-latin.woff2", "./gunluk/oda.webp", "./gunluk/stil.css", "./gunluk/tramvay-aksam.webp", "./gunluk/tramvay.webp"];
 
 async function medyaYaniti(req, url) {
   const tamIstek = new Request(url.origin + url.pathname);
@@ -43,7 +43,7 @@ async function medyaYaniti(req, url) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()),
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()),
   );
 });
 
@@ -80,31 +80,10 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (req.mode === "navigate" && !url.pathname.endsWith("/gunluk/ders.html")) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put("./index.html", copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match("./index.html").then((r) => r || caches.match("./"))),
-    );
-    return;
-  }
-
+  const sayfa = req.mode === "navigate" && !url.pathname.endsWith("/gunluk/ders.html");
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-        }
-        return res;
-      });
-    }),
+    caches.open(CACHE_NAME)
+      .then((c) => c.match(sayfa ? "./index.html" : req, { ignoreSearch: true }))
+      .then((r) => r || fetch(req)),
   );
 });

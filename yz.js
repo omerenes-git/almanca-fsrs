@@ -113,6 +113,14 @@
       return { seviye: gelenSeviye, ozet, odakOnerisi, fsrsEtki: false };
     }
 
+    if (tur === 'durum_geri_bildirim') {
+      const geriBildirim = String(ham.geriBildirim || '').trim();
+      const duzeltilmis = String(ham.duzeltilmis || '').trim();
+      const dahaDogal = String(ham.dahaDogal || '').trim();
+      if (geriBildirim.length < 10 || geriBildirim.length > 500 || duzeltilmis.length > 600 || dahaDogal.length > 600) return null;
+      return { seviye: gelenSeviye, geriBildirim, duzeltilmis, dahaDogal, kesinTaniDegil: true, fsrsEtki: false };
+    }
+
     return null;
   }
 
@@ -135,6 +143,9 @@
         oncelikBaslik: String(oz.oncelikBaslik || '').slice(0, 120),
         oncelikKonuId: String(oz.oncelikKonuId || '').slice(0, 64),
       };
+    } else if (tur === 'durum_geri_bildirim') {
+      temel.senaryo = String(yuk?.senaryo || '').slice(0, 300);
+      temel.metin = String(yuk?.metin || '').slice(0, 600);
     } else {
       temel.soru = String(yuk?.soru || '').slice(0, 240);
       temel.girdi = String(yuk?.girdi || '').slice(0, 200);

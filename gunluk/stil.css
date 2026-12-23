@@ -198,7 +198,8 @@ body[data-style=sade]{
  width:min(860px,94%);font:16px/1.55 system-ui,sans-serif
 }
 body[data-style=sade].night{--bg:#0c1118;--paper:#151d28;--ink:#edf2fa;--dim:#a7b5c9;--accent:#95b8ff}
-[data-style=sade] :is(.brand svg,.location,.line,aside,.photo:before,.photo:after){display:none}
+[data-style=sade] :is(.brand svg,.location,.line,aside){display:none}
+[data-style=sade] .photo::before,[data-style=sade] .photo::after{display:none}
 [data-style=sade] header{min-height:70px}
 [data-style=sade] .brand{font:650 18px system-ui;letter-spacing:-.3px}
 [data-style=sade] :is(.hero,.work){display:block;min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:none}

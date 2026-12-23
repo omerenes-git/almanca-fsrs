@@ -3,6 +3,7 @@
 // Almanca FSRS — Çift Modlu PWA (IndexedDB) + Özel GitHub Repo CRDT Senkronu
 // DİKKAT: api.github.com CORS whitelist'inde Cache-Control yoktur — asla Cache-Control başlığı gönderme.
 (() => {
+  const ORTAK = globalThis.ortak || (typeof require === 'function' ? require('./ortak.js') : null);
   const UYGULAMA = 'almanca-fsrs';
   const IDB_ADI = 'almanca-fsrs-idb';
   const IDB_DEPO = 'kv';
@@ -15,7 +16,9 @@
 
   const SKALER_ALANLAR = [
     'yeniLimit', 'hedef', 'sesOto', 'yeniSira', 'dikte', 'onceGoster',
-    'kuralTur', 'yukKoruma', 'ciftAsama', 'kisiselProgram', 'ilerlemeHedefi', 'tahminYeniGunluk', 'calismaGunleri',
+    'kuralTur', 'yukKoruma', 'ciftAsama', 'kisiselProgram',
+    'ilerlemeHedefi', 'tahminYeniGunluk', 'calismaGunleri', 'onceDinle', 'konusmaGorevi',
+    'yontemAdimlari', 'hizOnerisi', 'fsrsW', 'yildizKelime',
   ];
 
   const VARSAYILAN_AYAR = {
@@ -38,7 +41,7 @@
 
   const cihazTemizle = s => String(s || '').trim().replace(/[^A-Za-z0-9_-]/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'tablet';
   const kisaId = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID().replace(/-/g, '').slice(0, 6) : Math.random().toString(36).slice(2, 8));
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = ORTAK.esc;
 
   function toBase64Utf8(str) {
     const bytes = new TextEncoder().encode(str);
@@ -219,6 +222,20 @@
     return ts;
   }
 
+  // Koçun konuları: konu bazında en yeni kayıt kalır; eşitlikte silme kazanır.
+  function kocKartBirlestir(...depolar) {
+    const out = {};
+    for (const depo of depolar) {
+      if (!depo || typeof depo !== 'object') continue;
+      for (const [id, k] of Object.entries(depo)) {
+        if (!/^[a-z0-9]{1,40}$/.test(id) || !k || !Number.isInteger(k.t)) continue;
+        const eski = Object.hasOwn(out, id) ? out[id] : null;
+        if (!eski || k.t > eski.t || (k.t === eski.t && k.sil)) out[id] = k;
+      }
+    }
+    return out;
+  }
+
   function damgaliAyarSec(ayar, ts) {
     const out = { _ts: ts };
     for (const k of SKALER_ALANLAR) {
@@ -226,6 +243,7 @@
     }
     if ((ts.pasif || 0) > 0 && Array.isArray(ayar.pasif)) out.pasif = [...ayar.pasif];
     if (ayar.ekYeni && Object.keys(ayar.ekYeni).length) out.ekYeni = { ...ayar.ekYeni };
+    if (ayar.kocKart && Object.keys(ayar.kocKart).length) out.kocKart = { ...ayar.kocKart };
     return out;
   }
 
@@ -241,7 +259,7 @@
         if (t >= bestTs) { bestTs = t; bestVal = doc[k]; }
       }
       if (bestVal !== undefined) {
-        out[k] = bestVal;
+        out[k] = Array.isArray(bestVal) ? [...bestVal] : bestVal;
         if (bestTs > 0) ts[k] = bestTs;
       }
     }
@@ -268,6 +286,8 @@
       }
     }
     out.ekYeni = ek;
+    const kocKart = kocKartBirlestir(...docs.map(d => d?.kocKart));
+    if (Object.keys(kocKart).length) out.kocKart = kocKart;
     return { ayarlar: out, ts };
   }
 
@@ -526,7 +546,7 @@
           if (Array.isArray(diskAyar.pasif)) tsMap.pasif = 1;
           try { globalThis.localStorage?.setItem(AYAR_TS_ANAHTAR, JSON.stringify(tsMap)); } catch {}
         }
-        const yerelAyarDok = diskAyar && (Object.keys(tsMap).length > 0 || Object.keys(diskAyar.ekYeni || {}).length > 0)
+        const yerelAyarDok = diskAyar && (Object.keys(tsMap).length > 0 || Object.keys(diskAyar.ekYeni || {}).length > 0 || Object.keys(diskAyar.kocKart || {}).length > 0)
           ? damgaliAyarSec(diskAyar, tsMap) : null;
         if (yerelAyarDok) {
           yerelDosyalar.push({ yol: `ayarlar-${dev}.json`, icerik: JSON.stringify(yerelAyarDok, null, 1), birlestir: ayarJsonBirlestir });
@@ -660,6 +680,17 @@
 
     try { void globalThis.navigator?.storage?.persist?.(); } catch {}
     if (globalThis.navigator?.serviceWorker && !['localhost', '127.0.0.1'].includes(globalThis.location?.hostname || '')) {
+      // Yeni sürüm devreye girince (eski önbellekten servis edilen dosyalar kalmasın diye) sayfayı bir kez yenile.
+      try {
+        const sw = globalThis.navigator.serviceWorker;
+        const kontrolcuVardi = Boolean(sw.controller);
+        let yenilendi = false;
+        sw.addEventListener('controllerchange', () => {
+          if (!kontrolcuVardi || yenilendi) return;
+          yenilendi = true;
+          try { globalThis.location.reload(); } catch {}
+        });
+      } catch {}
       globalThis.window?.addEventListener?.('load', () => {
         globalThis.navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
@@ -778,6 +809,8 @@
       if (yeni.length) ps.ownEntries = [...ps.ownEntries, ...yeni];
       if (govde.ayarlariAl && y.ayarlar && typeof y.ayarlar === 'object') {
         const birlesik = { ...mevcutAyar, ...y.ayarlar };
+        const kocKart = kocKartBirlestir(mevcutAyar.kocKart, y.ayarlar.kocKart);
+        if (Object.keys(kocKart).length) birlesik.kocKart = kocKart;
         const ts = ayarFarkiDamgala(mevcutAyar, birlesik, aktifAyarTs);
         aktifAyar = birlesik;
         aktifAyarTs = ts;
@@ -905,7 +938,6 @@
 
   const senkron = {
     pwaModu: () => mod === 'pwa',
-    yerelModu: () => mod === 'yerel',
     baslat,
     yerelApi,
     esitle,
@@ -920,7 +952,7 @@
     ayarPaneliBagla,
     _ic: {
       toBase64Utf8, fromBase64Utf8, satirlariBirlestir, geriAlmalariBirlestir,
-      ayarlariBirlestirVeTs, ayarFarkiDamgala, ayarJsonBirlestir, tekrarOnar,
+      ayarlariBirlestirVeTs, ayarFarkiDamgala, ayarJsonBirlestir, damgaliAyarSec, tekrarOnar,
       githubEsitleCekirdek,
       durumSifirla: (yeniMod = 'pwa') => {
         mod = yeniMod; yerelPc = ''; pwaDurum = bosPwaDurum();

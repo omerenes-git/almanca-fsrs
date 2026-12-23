@@ -2,6 +2,7 @@
 
 // Almanca FSRS — Çift Katmanlı Ses Motoru (Sağlam Tarayıcı TTS + Çevrimdışı Dahili Piper WASM)
 (() => {
+  const ORTAK = globalThis.ortak || (typeof require === 'function' ? require('./ortak.js') : null);
   const TERCIH_ANAHTAR = 'almanca-ses-tercih';
   const CACHE_ADI = 'almanca-ses-v1';
   const ORT_JS = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/+esm';
@@ -31,8 +32,8 @@
   const SESSIZ_WAV_URI = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
   const MAX_WAV_ONBELLEK = 64;
 
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const esc = ORTAK.esc;
+  const clamp = ORTAK.clamp;
   const toastBildir = (msg, ms) => { try { globalThis.toast?.(msg, ms); } catch {} };
 
   let tumSesler = [];

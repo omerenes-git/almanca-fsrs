@@ -5,6 +5,7 @@
    çekirdek temel sözlükten dizin kurar; YALNIZ kartın kendi Almanca çözümünde
    (oge.cevaplar) doğrulanan karşılıkları tıklanabilir yapar. */
 globalThis.kelimeIpucu = (() => {
+  const ORTAK = globalThis.ortak || (typeof require === 'function' ? require('./ortak.js') : null);
   const trKucuk = s => String(s || '').normalize('NFC')
     .replace(/I/g, 'ı').replace(/İ/g, 'i').replace(/i\u0307/g, 'i')
     .replace(/[âÂ]/g, 'a').replace(/[îÎ]/g, 'i').replace(/[ûÛ]/g, 'u')
@@ -1184,7 +1185,8 @@ globalThis.kelimeIpucu = (() => {
 
   function parcalaraAyir(kart, oge) {
     if (!oge || oge.tip !== 'cift' || (kart?.tur !== 'kalip' && kart?.tur !== 'kural')) return null;
-    const { govde, ipucu } = ipucuAyir(oge.soru);
+    const { govde: hamGovde, ipucu } = ipucuAyir(oge.soru);
+    const govde = ORTAK.soruMetniTemizle(hamGovde);
     if (govde.includes('→')) return null;
     const toplamKelime = (govde.match(TR_KELIME_RX) || []).length;
     if (toplamKelime < 2) return null;
