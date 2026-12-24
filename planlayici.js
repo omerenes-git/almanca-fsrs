@@ -1496,13 +1496,14 @@ globalThis.planlayiciMotor = (() => {
       if (!k || k.ok === 'biliyorum' || k.ok === 'oge_biliyorum' || k.ok === 'geri') continue;
       if (k.y && k.y !== 'yok') continue;
       const tam = k.ok === 'dogru' || (k.ok === 'oz' && Number(k.r) >= 3);
-      if (tam || !k.girdi) continue;
+      const girdiMetin = typeof k.g === 'string' && k.g.trim() ? k.g : (typeof k.girdi === 'string' ? k.girdi : '');
+      if (tam || !girdiMetin) continue;
       const kart = kartMap.get(k.c);
       if (!kart) continue;
       const ogeId = motor?.kayitOgeDegeri ? motor.kayitOgeDegeri(k) : String(k.i ?? k.oge ?? '0');
       const oge = kart.ogeler?.find(x => String(x.id) === String(ogeId)) || kart.ogeler?.[0];
       if (!oge?.cevap) continue;
-      const detay = motor?.hataAcikla?.(k.girdi, oge.cevap, kart, oge);
+      const detay = motor?.hataAcikla?.(girdiMetin, oge.cevap, kart, oge);
       if (!detay?.kalipAnahtar || detay.kalipAnahtar === 'genel:fark') continue;
       const gun = k._gun ?? gunNoAl(k.t);
       if (gun === null || gun > bugun) continue;

@@ -688,7 +688,12 @@
         sw.addEventListener('controllerchange', () => {
           if (!kontrolcuVardi || yenilendi) return;
           yenilendi = true;
-          try { globalThis.location.reload(); } catch {}
+          // Stüdyo alıştırmasının süresi ve puanı yalnız bellektedir; Stüdyo'dan çıkılınca yenile. Kart oturumu kayıtlıdır, sürer.
+          const yenile = () => {
+            if (globalThis.D?.ekran === 'studyo') { setTimeout(yenile, 2000); return; }
+            try { globalThis.location.reload(); } catch {}
+          };
+          yenile();
         });
       } catch {}
       globalThis.window?.addEventListener?.('load', () => {

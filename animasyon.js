@@ -2161,6 +2161,7 @@
     let oynatIstendi = false;
     let akisTimer = 0;
     let enYuksekSahne = 0;
+    let enYuksekAltyazi = 0;
     let blobDenendi = false;
     let blobUrl = '';
     let sonPerfMs = 0;
@@ -2289,7 +2290,14 @@
         if (svgAltyaziAcik) {
           altBant.hidden = false;
           const yazi = alt ? alt.text : '';
-          if (altBant.textContent !== yazi) altBant.textContent = yazi;
+          if (altBant.textContent !== yazi) {
+            altBant.textContent = yazi;
+            // Dar ekranda uzun cümle kesilmesin; bant yalnız büyür ki alttaki oynatıcı her cümlede kaymasın.
+            if (altBant.offsetHeight > enYuksekAltyazi) {
+              enYuksekAltyazi = altBant.offsetHeight;
+              altBant.style.minHeight = `${enYuksekAltyazi}px`;
+            }
+          }
         } else {
           altBant.hidden = true;
         }
@@ -2303,6 +2311,8 @@
       if (aktifRefs) aktifRefs.tahminDuraklatildi = false;
       saatSifirla(hedef);
       svgCiz(hedef);
+      // Çalarken konum değişti: bekçi ilerlemeyi yeni konumdan ölçsün.
+      if (akisTimer) akisIzle();
     };
 
     const adimaGit = (yeniIdx) => {
@@ -2372,19 +2382,22 @@
         akisTimer = 0;
         if (yokEdildi || audio.paused || audio.ended || calismaModu !== 'sesli') return;
         if ((audio.currentTime || 0) > baslangic + 0.05) return;
-        if (!blobDenendi) { blobDenendi = true; void blobYedegi(baslangic); return; }
+        if (!blobDenendi) { blobDenendi = true; void blobYedegi(); return; }
         svgDurdur();
         const hata = audio.error?.code ? `, hata ${audio.error.code}` : '';
         globalThis.toast?.(`Ses başlamadı (hazır ${audio.readyState}, ağ ${audio.networkState}${hata}). Bu bilgiyi geliştiriciye ilet.`, 6000);
       }, 2200);
     }
 
-    async function blobYedegi(konumSn) {
+    async function blobYedegi() {
       try {
         const yanit = await globalThis.fetch(audio.getAttribute?.('src') || kayit.mp3);
         if (!yanit.ok) throw new Error('HTTP ' + yanit.status);
         const tampon = await yanit.arrayBuffer();
         if (yokEdildi) return;
+        // İndirme sürerken duraklatıldıysa ya da başka moda geçildiyse ses başlatma; sonraki Oynat yeniden dener.
+        if (audio.paused || calismaModu !== 'sesli') { blobDenendi = false; return; }
+        const konumSn = audio.currentTime || 0;
         if (blobUrl) globalThis.URL.revokeObjectURL(blobUrl);
         blobUrl = globalThis.URL.createObjectURL(new globalThis.Blob([tampon], { type: 'audio/mpeg' }));
         const hiz = audio.playbackRate || 1;

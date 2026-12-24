@@ -760,7 +760,7 @@ code{font-size:inherit;background:var(--panel-2);border-radius:4px;padding:1px 5
 .sv-tik{stroke:var(--ok);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
 .sv-parlama-ok{fill:none;stroke:var(--ok);stroke-width:3.5}
 .anim-ornek-btn{margin-left:auto;font-weight:600}
-.anim-altyazi-bant{padding:9px 12px;background:color-mix(in srgb,var(--bg-subtle) 85%,var(--panel));border-top:1px solid var(--line);font-size:13.5px;line-height:1.35;font-weight:600;text-align:center;color:var(--ink);height:4.6em;box-sizing:border-box;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.anim-altyazi-bant{padding:9px 12px;background:color-mix(in srgb,var(--bg-subtle) 85%,var(--panel));border-top:1px solid var(--line);font-size:13.5px;line-height:1.35;font-weight:600;text-align:center;color:var(--ink);min-height:4.6em;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
 .anim-scrubber{display:flex;align-items:center;gap:10px}
 .anim-scrubber input[type="range"]{flex:1;min-width:80px;accent-color:var(--acc)}
 .anim-bolumler{display:flex;flex-wrap:wrap;gap:6px}

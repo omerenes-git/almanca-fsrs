@@ -475,6 +475,7 @@
   async function dahiliCal(metin, hiz, secenek = {}) {
     const modelAnahtar = tercihOku().model;
     const sira = secenek.sira ?? konusmaSira;
+    konusmaSustur();
     try {
       const wavUrl = await dahiliSentezle(metin, modelAnahtar, sira);
       if (!wavUrl || sira !== konusmaSira) return;
@@ -512,24 +513,32 @@
     if (bekciZamanlayici) { clearTimeout(bekciZamanlayici); bekciZamanlayici = null; }
   }
 
-  function durdur() {
-    konusmaSira++;
+  // Yeni istek gelince çalan kaydı hemen sustur; tarayıcı konuşmasını tarayiciCal kendi sırasıyla iptal eder.
+  function oynaticiSustur() {
+    try {
+      if (!oynatici) return;
+      oynatici.onended = null;
+      oynatici.onerror = null;
+      if (!oynatici.paused) {
+        oynatici.pause();
+        oynatici.currentTime = 0;
+      }
+    } catch {}
+  }
+
+  function konusmaSustur() {
     zamanlayicilariTemizle();
     aktifKonusma = null;
     try {
       const synth = globalThis.speechSynthesis;
       if (synth && (synth.speaking || synth.pending)) synth.cancel();
     } catch {}
-    try {
-      if (oynatici) {
-        oynatici.onended = null;
-        oynatici.onerror = null;
-        if (!oynatici.paused) {
-          oynatici.pause();
-          oynatici.currentTime = 0;
-        }
-      }
-    } catch {}
+  }
+
+  function durdur() {
+    konusmaSira++;
+    konusmaSustur();
+    oynaticiSustur();
   }
 
   function tarayiciCal(metin, hiz, secenek = {}, dahiliYedekVar = false) {
@@ -657,6 +666,7 @@
     }
     const sira = ++konusmaSira;
     const sec = { ...secenek, sira, _bittiBildirildi: false };
+    oynaticiSustur();
     if (!sec.oto) oynaticiKilitAc();
     const t = tercihOku();
 

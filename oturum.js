@@ -2306,7 +2306,7 @@ function kisaDestekBaslat(asilAktif, kontrol) {
     const gEl = $('#destek-girdi');
     gEl?.focus();
     const yanitla = () => {
-      const r = bm.cevapKarsilastir(gEl?.value || '', curr.oge.cevap);
+      const r = bm.cevapKarsilastir(gEl?.value || '', curr.oge.cevaplar || curr.oge.cevap);
       durum.yanitlandi = true;
       durum.sonuc = r;
       if (r.dogru) durum.dogruSayisi++;
@@ -2618,9 +2618,6 @@ function puanla(g) {
   D.kayitlar.push(kayit);
   kayitUygula(kayit);
   kaydet(kayit);
-  if (kayit.y === 'yok' && kayit.ok !== 'dogru' && kayit.girdi && globalThis.planlayiciMotor?.hataTakipleriniGuncelle) {
-    globalThis.planlayiciMotor.hataTakipleriniGuncelle({ D, kayitlar: D.kayitlar, simdi: Date.now(), depo: typeof localStorage !== 'undefined' ? localStorage : null });
-  }
   o.yapilan++;
   const ilkKod = a.sonuc.kod === 'oz' ? (g >= 3 ? 'dogru' : 'yanlis') : a.itiraz ? 'dogru' : a.sonuc.kod;
   if (!o.ilkCevaplar.has(a.kart.id)) o.ilkCevaplar.set(a.kart.id, { kart: a.kart, oge: a.oge, kod: ilkKod });

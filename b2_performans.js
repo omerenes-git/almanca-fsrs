@@ -100,6 +100,20 @@ globalThis.b2Performans = (() => {
     return `${onEk}_${Date.now().toString(36)}_${r}`;
   }
 
+  // Eşik kararı yuvarlanmamış puanla verilir: 59,5/100 ekranda %60'a yuvarlanıp geçmiş sayılmasın.
+  function esikAltiMi(k) {
+    return k.alinanPuan * 100 < RESMI_KAYNAK.esikYuzde * k.mumkunPuan;
+  }
+
+  function ondalikYaz(n) {
+    return String(Math.round(n * 10) / 10).replace('.', ',');
+  }
+
+  function yuzdeYaz(k) {
+    if (k.yuzde < RESMI_KAYNAK.esikYuzde || !esikAltiMi(k)) return String(k.yuzde);
+    return ondalikYaz(Math.floor(k.alinanPuan * 1000 / k.mumkunPuan) / 10);
+  }
+
   function sayiOku(v) {
     if (v === '' || v === null || v === undefined || typeof v === 'boolean') return Number.NaN;
     return Number(v);
@@ -367,17 +381,18 @@ globalThis.b2Performans = (() => {
     let durumEtiketi = '';
     if (sonKayit.tur === 'kisa_pratik') {
       durumEtiketi = `Yalnızca kısa pratik: %${sonKayit.yuzde} (${sonKayit.alinanPuan}/${sonKayit.mumkunPuan})`;
-    } else if (sonKayit.yuzde >= RESMI_KAYNAK.esikYuzde) {
+    } else if (!esikAltiMi(sonKayit)) {
       durumEtiketi = `%${sonKayit.yuzde} (${sonKayit.alinanPuan}/${sonKayit.mumkunPuan} · resmî %60 eşiği üstünde)`;
     } else {
-      durumEtiketi = `%${sonKayit.yuzde} (${sonKayit.alinanPuan}/${sonKayit.mumkunPuan} · resmî %60 eşiği altı)`;
+      durumEtiketi = `%${yuzdeYaz(sonKayit)} (${sonKayit.alinanPuan}/${sonKayit.mumkunPuan} · resmî %60 eşiği altı)`;
     }
 
     let oneri = modul.onerilenAciklama;
     if (!sonTamDeneme) {
       oneri = `${modul.ad} için henüz tam deneme kaydı yok; sadece kısa pratikler mevcut.`;
-    } else if (sonTamDeneme.yuzde < RESMI_KAYNAK.esikYuzde) {
-      oneri = `Son tam deneme %${sonTamDeneme.yuzde} (%60 eşiğinin ${RESMI_KAYNAK.esikYuzde - sonTamDeneme.yuzde} puan altında); Stüdyo’da ${modul.ad} odaklı çalışma önerilir.`;
+    } else if (esikAltiMi(sonTamDeneme)) {
+      const yazi = yuzdeYaz(sonTamDeneme);
+      oneri = `Son tam deneme %${yazi} (%60 eşiğinin ${ondalikYaz(RESMI_KAYNAK.esikYuzde - Number(yazi.replace(',', '.')))} puan altında); Stüdyo’da ${modul.ad} odaklı çalışma önerilir.`;
     } else if (degisimPuan !== null && degisimPuan < 0) {
       oneri = `Son tam denemede ${Math.abs(degisimPuan)} puan düşüş var; yanlış yapılan soruların nedenini inceleyip tekrar dene.`;
     } else {
