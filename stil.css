@@ -547,7 +547,8 @@ details.ayrinti + #sonraki{margin-top:12px}
 .sonuc-diger{margin-top:8px}
 .sonuc-diger>summary{cursor:pointer;font-size:13.5px;color:var(--muted);padding:4px 2px;user-select:none}
 .sonuc-diger-ic{margin-top:6px}
-.puan{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.puan{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+#rakam-giris{position:absolute;inset:auto auto 0 0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none}
 .puan button{border:1px solid var(--line-strong);border-bottom-width:3px;background:var(--panel);border-radius:var(--radius);padding:11px 6px;cursor:pointer;line-height:1.25;transition:transform .12s var(--ease-out),border-color .16s var(--ease-out),background-color .16s var(--ease-out),box-shadow .16s var(--ease-out)}
 .puan button:hover:not(:disabled){background:var(--panel-2)}
 .puan button:active:not(:disabled){transform:translateY(1px);border-bottom-width:2px}
@@ -569,6 +570,8 @@ details.ayrinti + #sonraki{margin-top:12px}
 kbd{font:11.5px ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--bg-subtle);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink)}
 .btn.primary kbd{background:color-mix(in srgb,var(--acc) 82%,var(--ink));border-color:color-mix(in srgb,var(--acc-ink) 32%,transparent);color:var(--acc-ink)}
 @media (hover:none){kbd,.klavye{display:none}}
+/* Tablette takılı klavyenin rakamları işe yarar; dar telefonda yer yok. */
+@media (hover:none) and (min-width:600px){.puan .klavye{display:inline}:is(.puan .klavye,#bildim,#bilemedim,[data-secenek],[data-art],[data-yoklama-sec]) kbd{display:inline-block}}
 .panel.kart :is(.talimat,textarea,.sonuc,.dinle-satir,.dinle-secenekler,.row,#sonraki) + :is(.talimat,textarea,.sonuc,.dinle-satir,.dinle-secenekler,.row,#sonraki){margin-top:12px}
 .panel.kart > .small.muted + .row{margin-top:12px}
 #once-dinle-metin:not([hidden]){display:block;margin-top:10px}

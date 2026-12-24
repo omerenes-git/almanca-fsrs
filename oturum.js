@@ -1763,7 +1763,7 @@ async function itirazEt(a, btn) {
   });
   const uyariEl = $('.bos-uyari');
   if (uyariEl && !ikinciye) { uyariEl.hidden = true; uyariEl.remove?.(); }
-  $('.puan .oneri')?.focus({ preventScroll: true });
+  puanaOdaklan(a);
 }
 
 function benzerSoruyuSec(a) {
@@ -1931,6 +1931,19 @@ function puanSiniri(a) {
   return { maks, sebep };
 }
 
+// Ekran klavyesi görünür alanı küçültür; yakınlaştırma da küçülttüğü için ayrıca elenir.
+function ekranKlavyesiAcikMi() {
+  const v = window.visualViewport;
+  return Boolean(v && v.scale <= 1.01 && document.documentElement.clientHeight - v.height > 150);
+}
+
+// Ekran klavyesi açıksa odak görünmez rakam alanına gider: klavye kapanmaz, 1–4 puan verir.
+function puanaOdaklan(a) {
+  if (!a.rakamla || !ekranKlavyesiAcikMi()) return $('.puan .oneri')?.focus({ preventScroll: true });
+  $('#rakam-giris')?.focus({ preventScroll: true });
+  $('.puan')?.scrollIntoView?.({ block: 'nearest' });
+}
+
 function sonucuGoster(o, a, sesAc = true) {
   kelimeIpucuKapat();
   const { sonuc, oge } = a;
@@ -1960,14 +1973,15 @@ function sonucuGoster(o, a, sesAc = true) {
   const sesMetni = tanima ? oge.soru : a.anlamaAsamasi ? ilkCevap(oge) : oge.tip === 'dikte' ? dikteMetni(oge) : gosterilen;
   const benzer = o.benzer || o.pratik || a.ekPratik ? null : benzerSoruyuSec(a);
   const puanlama = !o.pratik && !o.benzer && !a.ekPratik;
+  a.rakamla = puanlama && ekranKlavyesiAcikMi();
   const aralikList = puanlama ? [1, 2, 3, 4].map(g => sureYaz(onizle(a.kart, g))) : [];
   let altlik;
   const puanAdlari = ozMod ? ['Bilemedim', 'Zorlandım', 'Bildim', 'Çok kolay'] : ['Tekrar', 'Zor', 'İyi', 'Kolay'];
   if (puanlama) altlik = `<div class="puan">
-      ${puanAdlari.map((ad, i) => `<button class="k${i + 1} ${a.oneri === i + 1 ? 'oneri' : ''}" data-g="${i + 1}"${(i + 1) > maksPuan ? ` disabled title="${kilitUnvan}"` : ''}><b>${ad}</b><span>${aralikList[i]}<span class="klavye"> · <kbd>${i + 1}</kbd></span></span></button>`).join('')}
+      ${puanAdlari.map((ad, i) => `<button class="k${i + 1} ${a.oneri === i + 1 ? 'oneri' : ''}" data-g="${i + 1}"${(i + 1) > maksPuan ? ` disabled title="${kilitUnvan}"` : ''}><b>${ad}</b><span>${aralikList[i]}<span class="klavye"> · <kbd>${i + 1}</kbd></span></span></button>`).join('')}${a.rakamla ? '<input id="rakam-giris" type="text" inputmode="numeric" autocomplete="off" tabindex="-1" aria-label="Puan: 1–4 arası rakam yaz">' : ''}
     </div>
     ${kilitUyariHtml}`;
-  else if (tanima && (o.pratik || a.ekPratik)) altlik = `<div class="row"><button class="btn primary" id="bildim">Bildim <kbd>Enter</kbd></button><button class="btn" id="bilemedim">Bilemedim</button></div>`;
+  else if (tanima && (o.pratik || a.ekPratik)) altlik = `<div class="row"><button class="btn primary" id="bildim">Bildim <kbd>3</kbd></button><button class="btn" id="bilemedim">Bilemedim <kbd>1</kbd></button></div>`;
   else altlik = `<button class="btn primary" id="sonraki">${o.benzer?.tur ? 'Sonraki soru' : o.benzer ? 'Asıl karta dön' : a.ekPratik ? (o.kuyruk.length === 1 ? 'Sonucu gör' : 'Sonraki adım') : o.kuyruk.length === 1 ? 'Sonucu gör' : 'Sonraki soru'} <kbd>Enter</kbd></button>`;
   const kuralSonuc = a.kart?.tur === 'kural';
   const yildizUygun = typeof a.kart?.id === 'string' && Boolean(TUR_AD[a.kart.tur]);
@@ -2134,7 +2148,13 @@ function sonucuGoster(o, a, sesAc = true) {
   document.querySelectorAll('.puan button').forEach(b => b.onclick = () => puanla(+b.dataset.g));
   $('#ses').onclick = () => seslendir(sesMetni);
   if (sesAc && D.ayar.sesOto && !tanima) seslendir(sesMetni, 0.95, { oto: true });
-  (puanlama ? $('.puan .oneri') : $('#sonraki') || $('#bildim'))?.focus({ preventScroll: true });
+  $('#rakam-giris')?.addEventListener('input', e => {
+    const alan = e?.target || $('#rakam-giris'), rakam = alan.value.match(/[1-4]/)?.[0];
+    alan.value = '';
+    if (rakam) puanla(+rakam);
+  });
+  if (puanlama) puanaOdaklan(a);
+  else ($('#sonraki') || $('#bildim'))?.focus({ preventScroll: true });
 }
 
 let _kisiselProfilOnbellek = { imza: '', simdi: 0, profil: null };
@@ -2990,6 +3010,8 @@ document.addEventListener('keydown', e => {
     e.preventDefault(); $('#ses')?.click(); return;
   }
   if (o.pratik || o.benzer || a.ekPratik) {
+    const ozDugme = e.repeat ? null : e.key === '1' ? $('#bilemedim') : e.key === '3' ? $('#bildim') : null;
+    if (ozDugme) { e.preventDefault(); ozDugme.click(); return; }
     if (e.key === 'Enter' && !e.repeat && !e.target.closest?.('button, summary')) {
       e.preventDefault();
       if (o.benzer) benzerdenDon();
