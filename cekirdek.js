@@ -239,7 +239,8 @@ function uniteAyristir(dosya, metin) {
     let oid = fnv(anahtar.toLowerCase().replace(/\s+/g, ' ')), n = 2;
     while (kural.ogeIdler.has(oid)) oid = oid + '~' + n++;
     kural.ogeIdler.add(oid);
-    kural.ogeler.push({ ...oge, id: oid, not, satir });
+    const virgulDuyarli = /kommasetzung|virgül/i.test(kural.baslik || '');
+    kural.ogeler.push({ ...oge, id: oid, not, satir, ...(virgulDuyarli ? { virgulDuyarli: true } : {}) });
   });
   u.konu = konu.join('\n').trim();
   // Yalnız eksiksiz bir giriş varsa ayır. Diğer notlar eski biçimde okunur.
@@ -277,9 +278,10 @@ function dikteMetni(oge) {
 }
 const uniteEtiketi = u => u.no ? 'Ünite ' + u.no : u.baslik.replace(/\s*\([^()]*\)\s*$/, '');
 const sesVar = () => Boolean('speechSynthesis' in window || globalThis.sesMotoru?.sesVar?.());
-function artikelRenklendir(metin) {
+function artikelRenklendir(metin, not = '') {
+  const plMi = /\(Pl\.\)|\(çoğul\)/i.test(String(metin || '')) || /\b(?:sadece çoğul|yalnız çoğul|çoğul ad|çoğul isim|Pl\.)/i.test(String(not || ''));
   return esc(metin).replace(/(^|\s|\/|\()((?:der|die|das))(?=\s+[A-ZÄÖÜ])/g,
-    (m, on, art) => `${on}<span class="art art-${art}">${art}</span>`);
+    (m, on, art) => `${on}<span class="art art-${plMi && art === 'die' ? 'pl' : art}">${art}</span>`);
 }
 
 // ------------------------------------------------------------ cevap denetimi
@@ -287,6 +289,19 @@ const N = s => String(s).normalize('NFC')
   .replace(/[ıİ]/g, 'i').replace(/i\u0307/g, 'i')
   .replace(/[’‘`´]/g, "'").replace(/[„“”«»"]/g, ' ').replace(/[–—]/g, '-')
   .replace(/[.,!?;:()…¿¡\[\]]/g, ' ').replace(/(^|\s)-(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
+// Virgül/noktalı virgül duyarlı normalleştirme (Kommasetzung alıştırmaları için).
+const NV = s => String(s).normalize('NFC')
+  .replace(/[ıİ]/g, 'i').replace(/i\u0307/g, 'i')
+  .replace(/[’‘`´]/g, "'").replace(/[„“”«»"]/g, ' ').replace(/[–—]/g, '-')
+  .replace(/[.!?:()…¿¡\[\]]/g, ' ')
+  .replace(/(^|\s)-(?=\s|$)/g, ' ')
+  .replace(/\s*([,;])\s*/g, '$1 ')
+  .replace(/\s+/g, ' ')
+  .trim()
+  .replace(/\s+([,;])/g, '$1');
+function virgulKonumlari(s) {
+  return NV(s).split(' ').filter(Boolean).map(p => (p.match(/[,;]+$/)?.[0] || '')).join('|');
+}
 const ilkKucuk = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const katla = s => s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
 const aksansiz = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
@@ -461,13 +476,25 @@ function denetle(oge, girdi) {
   let en = { kod: 'yanlis', hedef: oge.cevap, tam: oge.cevap };
   let mesafe = Infinity;
   for (const { h, tam } of hedefler) {
-    const kod = karsilastir(girdi, h);
+    let kod = karsilastir(girdi, h);
+    let virgulHatasi = false;
+    if (oge.virgulDuyarli && kod !== 'yanlis' && kod !== 'bos' && virgulKonumlari(girdi) !== virgulKonumlari(h)) {
+      kod = 'yanlis';
+      virgulHatasi = true;
+    }
     if (kod === 'dogru') return { kod, hedef: h, tam };
     if (SIRA[kod] > SIRA[en.kod]) continue;
     const fark = lev(yazi.slice(0, 240), N(h).toLowerCase().slice(0, 240));
-    if (SIRA[kod] < SIRA[en.kod] || fark < mesafe) {
-      en = { kod, hedef: h, tam };
+    if (SIRA[kod] < SIRA[en.kod] || fark < mesafe || (fark === mesafe && virgulHatasi && !en.virgulHatasi)) {
+      en = virgulHatasi ? { kod, hedef: h, tam, virgulHatasi: true } : { kod, hedef: h, tam };
       mesafe = fark;
+    }
+  }
+  if (en.kod === 'yanlis' && !oge.virgulDuyarli && oge.tip === 'cift' && globalThis.cevapYardim?.gecerliSiraEsdegeriMi) {
+    for (const { h, tam } of hedefler) {
+      if (globalThis.cevapYardim.gecerliSiraEsdegeriMi(girdi, h)) {
+        return { kod: 'dogru', hedef: h, tam, esdegerSira: true };
+      }
     }
   }
   return en;
@@ -478,9 +505,9 @@ const SONUC_YAZI = {
   yazim: ['mid', 'Neredeyse — küçük yazım hatası'], umlautEksik: ['bad', 'Yanlış — umlaut eksik'], yanlis: ['bad', 'Yanlış'], bos: ['bad', 'Cevap'], oz: ['ok', 'Anlamı'],
 };
 // kelime düzeyinde fark: girdideki fazlalar <del>, doğru cevaptaki eksikler <ins>
-function farkHtml(girdi, hedef) {
+function farkHtml(girdi, hedef, virgulDuyarli = false) {
   const a = girdi.trim().split(/\s+/).filter(Boolean), b = hedef.trim().split(/\s+/).filter(Boolean);
-  const k = x => N(x).toLowerCase();
+  const k = virgulDuyarli ? x => NV(x).toLowerCase() : x => N(x).toLowerCase();
   const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
   for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--)
     L[i][j] = k(a[i]) === k(b[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);

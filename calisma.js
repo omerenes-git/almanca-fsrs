@@ -183,10 +183,36 @@ f wette wettest wettet wetten
 > sich: ihn ihm sein
 > sie: ihnen ihre ihrem
 > es: ihm sein ihn
-> ihm: ihn sein er
 > dessen: deren denen dem
 > deren: dessen denen die
 > denen: deren dessen den
+> nicht: kein keine keinen
+> kein: nicht keine keinen
+> keine: nicht kein keinen
+> keinen: nicht kein keine
+> weiß: kenne kennt weißt
+> weißt: kennst weiß wisst
+> kenne: weiß kennt weißt
+> kennst: weißt kenne wissen
+> kennt: weiß kennen weißt
+> als: wenn wann ob
+> wenn: als wann falls
+> wann: wenn als wo
+> liegen: legen liegt legt
+> legen: liegen legt liegt
+> liegt: legt lag legte
+> legt: liegt legte lag
+> lag: legte liegt legt
+> legte: lag legt liegt
+> gelegen: gelegt gestanden gestellt
+> gelegt: gelegen gestellt gestanden
+> stehen: stellen steht stellt
+> stellen: stehen stellt steht
+> stellt: steht stellte stand
+> gestanden: gestellt gelegen gelegt
+> gestellt: gestanden gelegt gelegen
+> gehangen: gehängt hing hängte
+> gehängt: gehangen hängte hing
 > wo: wohin woher wem
 > wohin: wo woher wen
 > woher: wo wohin wer
@@ -538,14 +564,14 @@ f wette wettest wettet wetten
   function girisModuOku() {
     try {
       const d = globalThis.localStorage?.getItem(GIRIS_MODU_ANAHTAR);
-      return GECERLI_MODLAR.has(d) ? d : 'tas';
+      return GECERLI_MODLAR.has(d) ? d : 'mezuniyet';
     } catch {
-      return 'tas';
+      return 'mezuniyet';
     }
   }
 
   function girisModuYaz(deger) {
-    const temiz = GECERLI_MODLAR.has(deger) ? deger : 'tas';
+    const temiz = GECERLI_MODLAR.has(deger) ? deger : 'mezuniyet';
     try { globalThis.localStorage?.setItem(GIRIS_MODU_ANAHTAR, temiz); } catch {}
     return temiz;
   }
@@ -583,7 +609,7 @@ f wette wettest wettet wetten
 
   function tasUygunMu(kart, oge) {
     if (!kart || !oge) return false;
-    if (kart.tur === 'tanima' || oge.tip === 'tanima') return false;
+    if (kart.tur === 'tanima' || oge.tip === 'tanima' || oge.virgulDuyarli) return false;
     return tokenlaraBol(kanonikCevap(oge)).length > 0;
   }
 
@@ -600,11 +626,19 @@ f wette wettest wettet wetten
     return { kademe: 'olgun', S, tekrar, etiket: `Mezun (S: ${Math.round(S)}g) · Sıfırdan üretim`, sonrakiGun: null };
   }
 
-  function karttaTasAcikMi(kart, oge, durumHaritasi) {
+  function karttaTasAcikMi(kart, oge, durumHaritasi, secenek = {}) {
     if (!tasUygunMu(kart, oge)) return false;
+    if (kart.tur === 'dikte' || oge.tip === 'dikte') return false;
+    if (secenek?.tasYasak || ['kalicilik', 'aktarim', 'hiz', 'kontrol'].includes(secenek?.adimTuru)) return false;
     const mod = girisModuOku();
     if (mod === 'tas') return true;
-    if (mod === 'mezuniyet') return zorlukKademesi(kart, durumHaritasi).kademe !== 'olgun';
+    if (mod === 'mezuniyet') {
+      const st = durumHaritasi?.get?.(kart?.id);
+      const S = Number.isFinite(st?.S) ? st.S : 0;
+      const tekrar = st?.tekrar || 0;
+      if ((kart?.unite?.no || 0) >= 25 && (tekrar >= 1 || S >= 3)) return false;
+      return zorlukKademesi(kart, durumHaritasi).kademe !== 'olgun';
+    }
     if (mod === 'kademeli') return (durumHaritasi?.get?.(kart.id)?.tekrar || 0) < 2;
     return false;
   }
@@ -971,6 +1005,34 @@ f wette wettest wettet wetten
 
   const AYRILABILIR_ONEKLER = /^(ab|an|auf|aus|bei|ein|fern|her|hin|los|mit|nach|vor|weg|zu|zurück)([a-zäöüß]{3,})$/;
 
+  const DUZENSIZ_FIIL_KOK = {
+    gehen: ['gehe', 'gehst', 'geht', 'ging', 'gingen', 'gegangen'],
+    fahren: ['fahre', 'fährst', 'fährt', 'fuhr', 'fuhren', 'gefahren'],
+    kommen: ['komme', 'kommst', 'kommt', 'kam', 'kamen', 'gekommen'],
+    sehen: ['sehe', 'siehst', 'sieht', 'sah', 'sahen', 'gesehen'],
+    sprechen: ['spreche', 'sprichst', 'spricht', 'sprach', 'gesprochen'],
+    lesen: ['lese', 'liest', 'las', 'lasen', 'gelesen'],
+    schreiben: ['schreibe', 'schreibst', 'schreibt', 'schrieb', 'geschrieben'],
+    nehmen: ['nehme', 'nimmst', 'nimmt', 'nahm', 'genommen'],
+    geben: ['gebe', 'gibst', 'gibt', 'gab', 'gegeben'],
+    essen: ['esse', 'isst', 'aß', 'aßen', 'gegessen'],
+    trinken: ['trinke', 'trinkst', 'trinkt', 'trank', 'getrunken'],
+    finden: ['finde', 'findest', 'findet', 'fand', 'gefunden'],
+    bleiben: ['bleibe', 'bleibst', 'bleibt', 'blieb', 'geblieben'],
+    treffen: ['treffe', 'triffst', 'trifft', 'traf', 'getroffen'],
+    helfen: ['helfe', 'hilfst', 'hilft', 'half', 'geholfen'],
+    wissen: ['weiß', 'weißt', 'wisst', 'wusste', 'gewusst'],
+    denken: ['denke', 'denkst', 'denkt', 'dachte', 'gedacht'],
+    bringen: ['bringe', 'bringst', 'bringt', 'brachte', 'gebracht'],
+    liegen: ['liege', 'liegst', 'liegt', 'lag', 'gelegen'],
+    stehen: ['stehe', 'stehst', 'steht', 'stand', 'gestanden'],
+    sitzen: ['sitze', 'sitzt', 'saß', 'gesessen'],
+    schlafen: ['schlafe', 'schläfst', 'schläft', 'schlief', 'geschlafen'],
+    tragen: ['trage', 'trägst', 'trägt', 'trug', 'getragen'],
+    laufen: ['laufe', 'läufst', 'läuft', 'lief', 'gelaufen'],
+    vergessen: ['vergesse', 'vergisst', 'vergaß', 'vergessen'],
+  };
+
   function cekimAdaylariBul(kelime) {
     const adaylar = [];
     const lw = String(kelime || '').toLowerCase();
@@ -981,6 +1043,13 @@ f wette wettest wettet wetten
         if (xs?.length) adaylar.push(...xs);
       }
       return adaylar;
+    }
+    const duzensiz = globalThis.sozlukMotoru?.duzensizCekimler?.(lw) || DUZENSIZ_FIIL_KOK[lw];
+    if (Array.isArray(duzensiz)) {
+      for (const f of duzensiz) {
+        const xs = ornekDizini.get(String(f).toLowerCase());
+        if (xs?.length) adaylar.push(...xs);
+      }
     }
     if (/(?:en|eln|ern)$/.test(lw) && lw.length >= 5) {
       const kok = lw.endsWith('eln') || lw.endsWith('ern') ? lw.slice(0, -1) : lw.slice(0, -2);
@@ -1121,6 +1190,73 @@ f wette wettest wettet wetten
     return typeof window !== 'undefined' && Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
   }
 
+  function ogrenmeAsamasi(kart, oge, durumHaritasi, secenek = {}) {
+    if (secenek?.tanitim) return { no: 1, kod: 'ornek', etiket: '1/8 · Örnek' };
+    const adimTuru = secenek?.adimTuru || null;
+    if (adimTuru === 'kalicilik' || adimTuru === 'kontrol') {
+      return { no: 8, kod: 'gecikmeli_kontrol', etiket: '8/8 · Gecikmeli kontrol' };
+    }
+    if (adimTuru === 'durum' || adimTuru === 'konusma' || adimTuru === 'diyalog') {
+      return { no: 7, kod: 'gercek_konusma', etiket: '7/8 · Gerçek konuşma' };
+    }
+    if (adimTuru === 'aktarim' || adimTuru === 'baglam' || adimTuru === 'ayirt') {
+      return { no: 6, kod: 'yeni_baglam', etiket: '6/8 · Yeni bağlam' };
+    }
+    if (kart?.tur === 'tanima' || oge?.tip === 'tanima' || secenek?.anlamaAsamasi) {
+      return { no: 2, kod: 'anlama', etiket: '2/8 · Anlama' };
+    }
+    if (adimTuru === 'eslestir' || adimTuru === 'dinle_anla' || secenek?.tasModu === true) {
+      return { no: 3, kod: 'secenekli', etiket: '3/8 · Seçenekli' };
+    }
+    if (secenek?.tasModu === undefined && karttaTasAcikMi(kart, oge, durumHaritasi, secenek)) {
+      return { no: 3, kod: 'secenekli', etiket: '3/8 · Seçenekli' };
+    }
+    if (oge?.tip === 'bosluk') {
+      return { no: 4, kod: 'bosluk', etiket: '4/8 · Seçeneksiz boşluk' };
+    }
+    return { no: 5, kod: 'bagimsiz_uretim', etiket: '5/8 · Bağımsız üretim' };
+  }
+
+  function kelimeBilgisiAyristir(de, not = '') {
+    const d = String(de || '').trim();
+    const n = String(not || '').trim();
+    const artM = d.match(/^(der|die|das)\s+/i);
+    const cogulM = n.match(/(?:çoğul|Pl\.?)\s*[:：]?\s*([^·;,\n]+)/i);
+    const telaffuzM = n.match(/telaffuz\s*[:：]\s*([^·;\n]+)/i);
+    const cekimM = n.match(/((?:hat|ist|wird)\s+[a-zäöüß]+(?:\s+[a-zäöüß]+)?)/i)
+      || n.match(/Partizip II\s*[:：]\s*([^·;\n]+)/i)
+      || n.match(/([a-zäöüß]+t,\s*[a-zäöüß]+t(?:e|en)?,\s*(?:hat|ist)\s+[a-zäöüß]+)/i);
+    const edatM = n.match(/((?:über|für|auf|an|in|mit|von|vor|nach|zu|bei|aus|um|gegen|unter|zwischen)\s*\+\s*(?:Akk|Dat|Gen)\.?|\+\s*(?:Dat|Akk|Gen)(?:\s*\+\s*(?:Dat|Akk))?)/i);
+    const yardimci = /\bist\s+[a-zäöüß]*(?:ge)?[a-zäöüß]+(?:en|t)\b/i.test(n) || /\bsein\s+yardımcı/i.test(n)
+      ? 'sein'
+      : (/\bhat\s+[a-zäöüß]*(?:ge)?[a-zäöüß]+(?:en|t)\b/i.test(n) ? 'haben' : null);
+    const ayrilabilir = /\bayrılabilir\b/i.test(n);
+    const donuslu = /^sich\s+/i.test(d) || /\bdönüşlü\b/i.test(n);
+    const nDekl = /N-Deklination/i.test(n);
+    const etiketler = [];
+    if (artM) etiketler.push(artM[1].toLowerCase());
+    if (cogulM) etiketler.push(`çoğul: ${cogulM[1].trim()}`);
+    if (nDekl) etiketler.push('N-Deklination');
+    if (cekimM) etiketler.push(cekimM[1].trim());
+    else if (yardimci) etiketler.push(`Perfekt: ${yardimci}`);
+    if (ayrilabilir) etiketler.push('ayrılabilir');
+    if (donuslu) etiketler.push('dönüşlü');
+    if (edatM) etiketler.push(edatM[1].trim());
+    if (telaffuzM) etiketler.push(`telaffuz: ${telaffuzM[1].trim()}`);
+    return {
+      artikel: artM ? artM[1].toLowerCase() : null,
+      cogul: cogulM ? cogulM[1].trim() : null,
+      nDeklination: nDekl,
+      cekim: cekimM ? cekimM[1].trim() : null,
+      yardimci,
+      ayrilabilir,
+      donuslu,
+      edat: edatM ? edatM[1].trim() : null,
+      telaffuz: telaffuzM ? telaffuzM[1].trim() : null,
+      etiketler,
+    };
+  }
+
   return {
     GIRIS_MODU_ANAHTAR,
     girisModuOku,
@@ -1142,6 +1278,8 @@ f wette wettest wettet wetten
     ornekCumleIndeksiKur,
     ornekCumleBul,
     kelimeAsamasi,
+    ogrenmeAsamasi,
+    kelimeBilgisiAyristir,
     sesleYazmaDestegi,
     onceDinleAcikMi,
     kuralOgeTuru,

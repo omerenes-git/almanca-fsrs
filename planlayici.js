@@ -113,6 +113,18 @@ globalThis.planlayiciMotor = (() => {
       if (gecB !== gecA) return gecB - gecA;
       return (Number(da.vade) || 0) - (Number(db.vade) || 0);
     });
+    // Aynı ünite ve türden 2'den fazla kart art arda gelirse hafifçe serpiştir (en acil kart sabit).
+    const anahtar = k => `${k?.unite?.id || ''}:${k?.tur || ''}`;
+    for (let i = 2; i < liste.length; i++) {
+      const a0 = anahtar(liste[i - 2]);
+      if (a0 === anahtar(liste[i - 1]) && a0 === anahtar(liste[i])) {
+        const j = liste.findIndex((x, idx) => idx > i && anahtar(x) !== a0);
+        if (j > i) {
+          const [sec] = liste.splice(j, 1);
+          liste.splice(i, 0, sec);
+        }
+      }
+    }
     return liste;
   }
 
@@ -178,7 +190,7 @@ globalThis.planlayiciMotor = (() => {
   } = {}) {
     const b = bugun ?? gunNoAl(simdi);
     const aktifKayitlar = Array.isArray(kayitlar) ? kayitlar : (Array.isArray(D?.kayitlar) ? D.kayitlar : []);
-    const kaliciYeniLimit = Math.max(0, Number(D?.ayar?.yeniLimit ?? 15));
+    const kaliciYeniLimit = Math.max(0, Number(D?.ayar?.yeniLimit ?? 20));
     const ek = Math.max(0, Math.floor(Number(D?.ayar?.ekYeni?.[b] || D?.ayar?.ekYeni?.[String(b)] || 0)));
     const vade = (vadeSayisi !== null && Number.isFinite(Number(vadeSayisi)))
       ? Number(vadeSayisi)
@@ -678,8 +690,17 @@ globalThis.planlayiciMotor = (() => {
       const destekAtlandi = motor.oneriAtlandiMi?.(`konu:${oneriKonu.id}`, bugun, 7, aktifYerel) ||
         motor.oneriAtlandiMi?.(`plan:${oneriKonu.id}`, bugun, 7, aktifYerel);
       if (!destekAtlandi) {
+        const onKosulKontrol = motor.onKosulKontroluGerekliMi?.({
+          konuId: oneriKonu.id,
+          profil: aktifProfil,
+          D,
+          tekrarlayanHata: Boolean(oneriKonu.dar || oneriKonu.darHata),
+        }) || null;
+        const onKosulKonuId = onKosulKontrol?.onKosulKonuId || null;
         const destekPlan = motor.kisaDestekPlaniHazirla({
           hedefKonuId: oneriKonu.id,
+          onKosulKonuId,
+          ayirtEtmeDogruMu: !onKosulKonuId || !onKosulKontrol?.ayirtEtmeGerekli,
           D,
           adet: sureButcesiDk >= 30 ? 4 : 2,
           haricOgeler: ekDinlenen,
@@ -747,8 +768,7 @@ globalThis.planlayiciMotor = (() => {
       }
     }
 
-    // 4. Süre hâlâ elveriyorsa somut hata kalıcılık kontrolleri (+1/+7/+30 gün, FSRS dışı) ve aktarım pratiği
-    // Yeni kelime/kalıp paketleri: paketin son yeni kartının hemen arkasına eşleştirme adımı eklenir.
+    // 4. Yeni kelime/kalıp paketleri: paketin son yeni kartının hemen arkasına eşleştirme adımı eklenir.
     const paketler = yontem?.kelimePaketleriKur?.(adimlar, { sesli: !sessiz }) || [];
     for (const p of [...paketler].reverse()) {
       if (harcananMs + p.adim.tahminiMs <= butceMs) {
@@ -758,15 +778,38 @@ globalThis.planlayiciMotor = (() => {
       }
     }
 
-    // Öğrenme yöntemlerinin kalanı: tekrarlar bittiyse kalan süreye eklenir.
-    if (yontemListeler && kalanTekrar === 0 && adimlar.length > 0) {
-      for (const tur of ['zor', 'ayirt', 'baglam', 'dinle_anla', 'hiz', 'durum']) yontemEkle(adimlar, yontemListeler[tur]);
+    // 4:1 serpiştirme (tekrar → yeni): her eşleştirme adımı kendi paketindeki yeni kartların hemen arkasında kalır.
+    const tekrarHavuz = adimlar.filter(a => a.adimTuru === 'tekrar');
+    const yeniHavuz = adimlar.filter(a => a.adimTuru === 'yeni' || a.adimTuru === 'eslestir' || a.adimTuru === 'ontahmin');
+    const digerHavuz = adimlar.filter(a => a.adimTuru !== 'tekrar' && a.adimTuru !== 'yeni' && a.adimTuru !== 'eslestir' && a.adimTuru !== 'ontahmin');
+    if (tekrarHavuz.length >= 4 && yeniHavuz.length > 0) {
+      const yeniBloklar = [];
+      let aktifBlok = [];
+      for (const item of yeniHavuz) {
+        aktifBlok.push(item);
+        if (item.adimTuru === 'yeni' || item.adimTuru === 'eslestir') {
+          yeniBloklar.push(aktifBlok);
+          aktifBlok = [];
+        }
+      }
+      if (aktifBlok.length) yeniBloklar.push(aktifBlok);
+      // Yalnızca eslestir bloğunu bozmadan: tekrarlar arasında 4'te 1 yeni öğe/blok yerleştir.
+      const karisik = [];
+      let ti = 0, yi = 0;
+      while (ti < tekrarHavuz.length || yi < yeniBloklar.length) {
+        for (let k = 0; k < 4 && ti < tekrarHavuz.length; k++) karisik.push(tekrarHavuz[ti++]);
+        if (yi < yeniBloklar.length) {
+          const blk = yeniBloklar[yi++];
+          for (const b of blk) karisik.push(b);
+        }
+      }
+      adimlar.splice(0, adimlar.length, ...karisik, ...digerHavuz);
     }
 
-    const kalanMs = butceMs - harcananMs;
+    // 4a. Vadesi gelen somut hata kalıcılık kontrollerine (+1/+7/+30) isteğe bağlı yöntemlerden önce bütçenin %10'unu ayır.
     const eklenenKalicilikKeys = new Set();
     let kalicilikBilgi = { kontroller: [], yetersizler: [] };
-    if (kalanTekrar === 0 && kalanMs >= 30000 && !Array.isArray(aktarimSorulari)) {
+    if (kalanTekrar === 0 && (butceMs - harcananMs) >= 30000 && !Array.isArray(aktarimSorulari)) {
       kalicilikBilgi = vadesiGelenHataKontrolleri({
         D,
         kayitlar,
@@ -776,11 +819,12 @@ globalThis.planlayiciMotor = (() => {
         adet: sureButcesiDk >= 30 ? 3 : 2,
       });
       const kalicilikMs = sureGetir('aktarim');
+      const kalicilikSinir = Math.min(butceMs, harcananMs + Math.max(kalicilikMs, Math.round(butceMs * 0.10)));
       for (const k of kalicilikBilgi.kontroller || []) {
         const s = k?.soru;
         if (!s?.kart || !s?.oge) continue;
         if (sessiz && s.kart.tur === 'dikte') continue;
-        if (harcananMs + kalicilikMs > butceMs) break;
+        if (harcananMs + kalicilikMs > kalicilikSinir) break;
         const anahtar = `${s.kart.id}#${s.oge.id}`;
         eklenenKalicilikKeys.add(anahtar);
         adimlar.push({
@@ -804,12 +848,23 @@ globalThis.planlayiciMotor = (() => {
       }
     }
 
+    // Öğrenme yöntemlerinin kalanı: kalıcılık rezervi ayrıldıktan sonra kalan süreye eklenir.
+    if (yontemListeler && kalanTekrar === 0 && adimlar.length > 0) {
+      for (const tur of ['zor', 'ayirt', 'baglam', 'dinle_anla', 'hiz', 'durum']) yontemEkle(adimlar, yontemListeler[tur]);
+    }
+
     const aktarimKalanMs = butceMs - harcananMs;
     let aktarimBilgi = null;
     if (kalanTekrar === 0 && aktarimKalanMs >= 45000 && (Array.isArray(aktarimSorulari) || kayitlar.length > 0)) {
       let adayAktarim = Array.isArray(aktarimSorulari) ? aktarimSorulari : [];
       if (!Array.isArray(aktarimSorulari)) {
-        const aktarimKonu = p30?.ozet?.gucluKonular?.[0]?.id || oneriKonu?.id || null;
+        const adayKonular = [
+          ...(p30?.ozet?.gucluKonular || []).map(x => x.id),
+          ...(p30?.ozet?.gelisenKonular || []).map(x => x.id),
+          ...(oneriKonu?.id ? [oneriKonu.id] : []),
+        ].filter((v, i, arr) => v && arr.indexOf(v) === i);
+        const gecmis = Array.isArray(aktifYerel?.aktarimGecmisi) ? aktifYerel.aktarimGecmisi : [];
+        const aktarimKonu = adayKonular.find(id => !gecmis.slice(-2).includes(id)) || adayKonular[0] || null;
         if (aktarimKonu) {
           aktarimBilgi = aktarimSorulariSec({
             konuId: aktarimKonu,
@@ -820,6 +875,11 @@ globalThis.planlayiciMotor = (() => {
             haricOgeAnahtarlari: new Set([...eklenenKalicilikKeys, ...ekDinlenen]),
           });
           adayAktarim = aktarimBilgi.sorular || [];
+          if (adayAktarim.length && depo && motor?.yerelDurumYaz) {
+            const yeniGecmis = [...gecmis.filter(x => x !== aktarimKonu), aktarimKonu].slice(-8);
+            aktifYerel.aktarimGecmisi = yeniGecmis;
+            motor.yerelDurumYaz(aktifYerel, depo);
+          }
         }
       }
       const aktarimMs = sureGetir('aktarim');

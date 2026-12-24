@@ -51,9 +51,34 @@ const REDEMITTEL_GRUPLARI = [
     ad: 'Öneri, Koşul & Sonuç',
     ornek: 'Zusammenfassend lässt sich sagen, dass … / Es wäre sinnvoll, …',
     ekle: 'Zusammenfassend lässt sich sagen, dass ',
-    desen: /\b(zusammenfassend|alles in allem|abschließend|ich schlage vor|es wäre sinnvoll|als alternative|man sollte|mit freundlichen grüßen|ich bitte um|vielen dank im voraus)\b/i,
+    desen: /\b(zusammenfassend|alles in allem|abschließend|ich schlage vor|es wäre sinnvoll|als alternative|man sollte|ich bitte um|vielen dank im voraus)\b|mit freundlichen grüßen(?!\s*,)/i,
   },
 ];
+
+const EPOSTA_REDEMITTEL = [
+  {
+    id: 'eposta-hitap',
+    ad: 'Resmî Hitap',
+    ekle: 'Sehr geehrte Damen und Herren,\n',
+    ornek: 'Sehr geehrte Damen und Herren,',
+  },
+  {
+    id: 'eposta-neden',
+    ad: 'Başvuru / Şikâyet Nedeni',
+    ekle: 'Ich wende mich an Sie, weil ',
+    ornek: 'Ich wende mich an Sie, weil …',
+  },
+  {
+    id: 'eposta-kapanis',
+    ad: 'Kapanış (virgülsüz!)',
+    ekle: 'Mit freundlichen Grüßen\n',
+    ornek: 'Mit freundlichen Grüßen (virgül YOK)',
+  },
+];
+
+function epostaKapanisHatasiVarMi(metin) {
+  return /mit freundlichen grüßen\s*,/i.test(String(metin || ''));
+}
 
 function redemittelKontrol(metin) {
   const s = String(metin || '');
@@ -65,12 +90,40 @@ function redemittelKontrol(metin) {
   return { sonuclar, tamamSayisi, toplam: sonuclar.length };
 }
 
+function sprechenGoreviMi(g) {
+  if (!g) return false;
+  const uniteNo = g.unite?.no;
+  const baslik = String(g.baslik || '');
+  if (uniteNo === 56 && /\b(vortrag|diskussion|sprechen|sunum|tartışma)\b/i.test(baslik)) return true;
+  return /\bsprechen\s*teil\b|\bvortrag\s*\(\s*~?\d+\s*dk/i.test(baslik);
+}
+
+function yazmaSuresiBul(g) {
+  const b = `${g?.baslik || ''} ${g?.metin || ''}`;
+  if (/\b(e-?mail|e-?posta|teil\s*2|beschwerde|bitte|entschuldigung)\b/i.test(b) && !/forum|teil\s*1/i.test(b)) return 25;
+  if (/\b(forum|teil\s*1|beitrag|meinung)\b/i.test(b)) return 50;
+  return 75;
+}
+
 const yazmaEkran = (() => {
   const TASLAK = 'almanca-yazi-taslak';
-  const SINAV_SN = 30 * 60;
+  const ARSIV = 'almanca-yazi-arsiv-v1';
+  const SINAV_SN = 75 * 60;
   const kelimeSay = s => (String(s || '').match(/[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu) || []).length;
   const taslakOku = () => { try { return JSON.parse(localStorage.getItem(TASLAK) || 'null'); } catch { return null; } };
   const taslakYaz = v => { try { v ? localStorage.setItem(TASLAK, JSON.stringify(v)) : localStorage.removeItem(TASLAK); } catch {} };
+  const arsivOku = () => {
+    try {
+      const a = JSON.parse(localStorage.getItem(ARSIV) || '[]');
+      return Array.isArray(a) ? a : [];
+    } catch { return []; }
+  };
+  const arsivEkle = kayit => {
+    try {
+      const yeni = [kayit, ...arsivOku()].slice(0, 30);
+      localStorage.setItem(ARSIV, JSON.stringify(yeni));
+    } catch {}
+  };
   const sureBicim = sn => `${String(Math.floor(sn / 60)).padStart(2, '0')}:${String(sn % 60).padStart(2, '0')}`;
   let sayacInterval = null;
 
@@ -103,11 +156,31 @@ const yazmaEkran = (() => {
     return parcalar.join('\n');
   }
 
+  function gorevIcerikHtml(metin) {
+    const ham = md(metin || '');
+    let idx = 0;
+    return ham.replace(/<li>\s*\[\s\]\s*([\s\S]*?)<\/li>/g, (_, ic) =>
+      `<li><label class="yz-rubrik-satir"><input type="checkbox" data-yz-kontrol="${idx++}"> <span>${ic}</span></label></li>`
+    );
+  }
+
   async function listeyiGoster(kapsayici) {
     const kutu = $('#yz-liste', kapsayici);
     if (!kutu) return;
     if (globalThis.senkron?.pwaModu?.()) {
-      kutu.innerHTML = '<p class="small muted">Çevrimdışı PWA modunda metnini <b>.md indir</b> düğmesiyle indirip bilgisayardaki <code>yazilar/</code> klasörüne bırakabilirsin.</p>';
+      const arsiv = arsivOku();
+      if (!arsiv.length) {
+        kutu.innerHTML = '<p class="small muted">Çevrimdışı PWA modunda metnini <b>.md indir</b> ile indirip <code>yazilar/</code> klasörüne bırakabilir ya da <b>Arşive ekle</b> ile bu cihazda saklayabilirsin.</p>';
+        return;
+      }
+      kutu.innerHTML = `<ul class="yz-liste yz-arsiv">${arsiv.map((y, i) => `<li>
+        <span><b>${esc(y.baslik)}</b> <span class="small muted">· ${esc(y.tarih)} · ${y.kelime} kel.</span></span>
+        <button class="btn small" type="button" data-yazi-arsiv="${i}">Aç</button></li>`).join('')}</ul>`;
+      kutu.onclick = e => {
+        const b = e.target.closest('[data-yazi-arsiv]'); if (!b) return;
+        const y = arsiv[+b.dataset.yaziArsiv];
+        if (y) modalAc(y.baslik, `<pre class="yz-arsiv-metin" lang="de">${esc(y.metin)}</pre>`);
+      };
       return;
     }
     let yazilar;
@@ -129,18 +202,31 @@ const yazmaEkran = (() => {
   const f = function yazmaEkran(hedefEl = null) {
     sayacDurdur();
     const kapsayici = hedefEl || $('#app');
-    const gorevler = D.uniteler.flatMap(u => u.yazmaGorevleri.map(g => ({ ...g, unite: u })));
+    const gorevler = D.uniteler
+      .flatMap(u => (u.yazmaGorevleri || []).map(g => ({ ...g, unite: u })))
+      .filter(g => !sprechenGoreviMi(g));
     const taslak = taslakOku() || {};
     const pwa = Boolean(globalThis.senkron?.pwaModu?.());
+    const olcutAdlari = globalThis.b2Performans?.MODULLER?.schreiben?.olcutler || [
+      'İçerik ve görevin yerine getirilmesi (Erfüllung)',
+      'Metin bütünlüğü ve bağlaçlar (Kohärenz)',
+      'Kelime dağarcığı (Wortschatz)',
+      'Dilbilgisi ve yapılar (Strukturen)',
+    ];
 
     kapsayici.innerHTML = `<div class="panel yz-studyo-panel">
-      <div class="row spread" style="margin-bottom:10px">
+      <div class="row spread" style="margin-bottom:10px;flex-wrap:wrap;gap:8px">
         <div>
           <h2 style="margin:0 0 4px">Goethe B2 Yazma Stüdyosu</h2>
-          <p class="small muted" style="margin:0">30 dk sınav sayacı, canlı 150+ kelime hedefi ve otomatik Redemittel kontrol listesi.</p>
+          <p class="small muted" style="margin:0">Resmî süreler: Teil 1 Forum 50 dk (≥150 kel., %60) · Teil 2 E-Posta 25 dk (≥100 kel., %40) · Tam B2 75 dk.</p>
         </div>
         <div class="yz-sayac-kutu" id="yz-timer-kutu">
-          <span class="yz-timer-rakam" id="yz-timer" aria-live="off">30:00</span>
+          <select id="yz-sure-sec" aria-label="Yazma süresi">
+            <option value="25">25 dk (Teil 2)</option>
+            <option value="50">50 dk (Teil 1)</option>
+            <option value="75" selected>75 dk (Tam B2)</option>
+          </select>
+          <span class="yz-timer-rakam" id="yz-timer" aria-live="off">75:00</span>
           <button class="btn small" type="button" id="yz-timer-btn">Başlat</button>
           <button class="btn small" type="button" id="yz-timer-sifirla" aria-label="Sayacı sıfırla" title="Sayacı sıfırla">Sıfırla</button>
         </div>
@@ -160,15 +246,27 @@ const yazmaEkran = (() => {
           <div class="prog" style="margin-bottom:10px" role="progressbar" aria-label="Kelime hedefi" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0" id="yz-prog"><i id="yz-prog-i" style="width:0%;background:var(--acc)"></i></div>
           <textarea id="yz-yazi" class="giris yz-alan" rows="11" lang="de" spellcheck="false" autocapitalize="sentences" placeholder="In diesem Beitrag möchte ich auf das Thema … eingehen…"></textarea>
           <div class="umlaut" id="yz-umlaut">${['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map(c => `<button tabindex="-1" type="button" data-c="${c}">${c}</button>`).join('')}</div>
-          <div class="row spread">
-            <div class="row">
+          <div class="row spread" style="flex-wrap:wrap;gap:6px">
+            <div class="row" style="flex-wrap:wrap;gap:6px">
               <button class="btn small" type="button" id="yz-indir">.md indir</button>
               <button class="btn small" type="button" id="yz-kopyala">Kopyala</button>
-              <button class="btn small" type="button" id="yz-b2-defter">B2 Defterine Kaydet</button>
+              ${globalThis.kocMotoru ? '<button class="btn small" type="button" id="yz-koc-incele">Koça İncelet</button>' : ''}
+              <button class="btn small" type="button" id="yz-b2-defter">B2 Defterine Git</button>
             </div>
-            ${pwa ? '' : '<button class="btn primary" type="button" id="yz-kaydet">yazilar/ klasörüne kaydet</button>'}
+            ${pwa ? '<button class="btn primary small" type="button" id="yz-arsiv-kaydet">Cihaz arşivine kaydet</button>' : '<button class="btn primary" type="button" id="yz-kaydet">yazilar/ klasörüne kaydet</button>'}
           </div>
           <p class="small muted" id="yz-durum" role="status"></p>
+          <details class="yz-rubrik" id="yz-rubrik">
+            <summary class="small"><b>Goethe B2 4 Ölçütlü Öz Değerlendirme (0–25 × 4)</b></summary>
+            <p class="small muted" style="margin:6px 0">Kelime sayısı tek başına sınav puanı değildir; metnini resmî dört ölçüte göre puanlayıp B2 defterine kaydedebilirsin.</p>
+            <div class="b2-form-izgara">
+              ${olcutAdlari.map((ad, i) => `<label class="small">${esc(ad)}<input type="number" min="0" max="25" step="1" value="15" data-yz-olcut="${i}"></label>`).join('')}
+            </div>
+            <div class="row" style="margin-top:8px">
+              <button type="button" class="btn small primary-soft" id="yz-rubrik-kaydet">Schreiben Puanını Kaydet</button>
+              <span class="small muted" id="yz-rubrik-durum" role="status"></span>
+            </div>
+          </details>
         </div>
         <aside class="yz-redemittel" aria-label="Goethe B2 Redemittel Kontrol Listesi">
           <div class="row spread" style="margin-bottom:8px">
@@ -177,6 +275,14 @@ const yazmaEkran = (() => {
           </div>
           <p class="small muted" style="margin:0 0 10px">Metinde kullandıkça otomatik yeşil tiklenir. Tıklayarak kalıp ekle:</p>
           <ul class="yz-rm-liste" id="yz-rm-liste"></ul>
+          <div class="yz-eposta-serit">
+            <b class="small">Teil 2 Resmî E-Posta</b>
+            <p class="small muted" style="margin:3px 0 6px">Kapanışta virgül konmaz (<span lang="de">Mit freundlichen Grüßen</span>).</p>
+            <div class="row" style="gap:5px;flex-wrap:wrap">
+              ${EPOSTA_REDEMITTEL.map(r => `<button type="button" class="btn small" data-eposta-ekle="${esc(r.ekle)}">${esc(r.ad)}</button>`).join('')}
+            </div>
+            <p class="small yz-eposta-uyari" id="yz-eposta-uyari" role="alert" hidden>Almanca resmî e-postalarda <span lang="de">„Mit freundlichen Grüßen“</span> sonrasında virgül konmaz!</p>
+          </div>
         </aside>
       </div>
     </div>
@@ -187,19 +293,26 @@ const yazmaEkran = (() => {
     const progEl = $('#yz-prog', kapsayici), progI = $('#yz-prog-i', kapsayici);
     const rmListe = $('#yz-rm-liste', kapsayici), rmSkor = $('#yz-rm-skor', kapsayici);
     const timerEl = $('#yz-timer', kapsayici), timerBtn = $('#yz-timer-btn', kapsayici), timerKutu = $('#yz-timer-kutu', kapsayici);
+    const sureSec = $('#yz-sure-sec', kapsayici);
 
-    let kalanSn = SINAV_SN, calisiyor = false;
+    let seciliSn = SINAV_SN, kalanSn = SINAV_SN, calisiyor = false;
     const timerGuncelle = () => {
       if (!timerEl?.isConnected) { sayacDurdur(); return; }
       timerEl.textContent = sureBicim(kalanSn);
       timerKutu?.classList?.toggle('uyari', kalanSn <= 300 && kalanSn > 60);
       timerKutu?.classList?.toggle('kritik', kalanSn <= 60);
     };
+    const sureAyarla = dk => {
+      seciliSn = Math.max(60, Number(dk) * 60);
+      if (sureSec) sureSec.value = String(dk);
+      if (!calisiyor) { kalanSn = seciliSn; timerGuncelle(); }
+    };
+    if (sureSec) sureSec.onchange = () => { calisiyor = false; sayacDurdur(); timerBtn.textContent = 'Başlat'; sureAyarla(Number(sureSec.value) || 75); };
     timerBtn.onclick = () => {
       if (calisiyor) {
         calisiyor = false; sayacDurdur(); timerBtn.textContent = 'Devam';
       } else {
-        if (kalanSn <= 0) kalanSn = SINAV_SN;
+        if (kalanSn <= 0) kalanSn = seciliSn;
         calisiyor = true; timerBtn.textContent = 'Duraklat';
         sayacInterval = setInterval(() => {
           if (!timerEl?.isConnected) { sayacDurdur(); return; }
@@ -207,27 +320,28 @@ const yazmaEkran = (() => {
           timerGuncelle();
           if (kalanSn === 0) {
             calisiyor = false; sayacDurdur(); timerBtn.textContent = 'Süre doldu';
-            toast('30 dakikalık sınav süresi tamamlandı!');
+            toast(`${Math.round(seciliSn / 60)} dakikalık yazma süresi tamamlandı!`);
           }
         }, 1000);
       }
     };
     $('#yz-timer-sifirla', kapsayici).onclick = () => {
-      calisiyor = false; sayacDurdur(); kalanSn = SINAV_SN; timerBtn.textContent = 'Başlat'; timerGuncelle();
+      calisiyor = false; sayacDurdur(); kalanSn = seciliSn; timerBtn.textContent = 'Başlat'; timerGuncelle();
     };
 
     const hedefKelimeBul = () => {
       const g = gorevler[secim.value];
       const m = g?.metin.match(/(\d{2,3})\s*(?:kelime|Wörter)/i)?.[1];
-      return m ? Math.max(80, Number(m)) : 150;
+      return m ? Math.max(20, Number(m)) : 150;
     };
 
     const gorevGoster = () => {
       const g = gorevler[secim.value];
       const metinEl = $('#yz-metin', kapsayici);
-      metinEl.innerHTML = g ? md(g.metin) : '';
+      metinEl.innerHTML = g ? gorevIcerikHtml(g.metin) : '';
       metinEl.hidden = !g;
       $('#yz-serbest-etiket', kapsayici).hidden = !!g;
+      if (g) sureAyarla(yazmaSuresiBul(g));
     };
 
     const redemittelKur = () => {
@@ -239,7 +353,22 @@ const yazmaEkran = (() => {
       </li>`).join('');
       rmListe.querySelectorAll('[data-ekle]').forEach(btn => {
         btn.onclick = () => {
-          const parca = btn.dataset.ekle.trim() + ' ';
+          const parca = btn.dataset.ekle.trim() + (btn.dataset.ekle.endsWith('\n') ? '\n' : ' ');
+          const s = alan.selectionStart ?? alan.value.length, e = alan.selectionEnd ?? s;
+          const on = alan.value.slice(0, s);
+          const bosluk = on && !/\s$/.test(on) ? ' ' : '';
+          alan.value = on + bosluk + parca + alan.value.slice(e);
+          const pos = (on + bosluk + parca).length;
+          alan.setSelectionRange?.(pos, pos);
+          alan.focus();
+          sayacGuncelle();
+          taslakKaydet();
+        };
+      });
+      kapsayici.querySelectorAll('[data-eposta-ekle]').forEach(btn => {
+        btn.onclick = () => {
+          const raw = btn.dataset.epostaEkle || '';
+          const parca = raw.endsWith('\n') ? raw : raw + ' ';
           const s = alan.selectionStart ?? alan.value.length, e = alan.selectionEnd ?? s;
           const on = alan.value.slice(0, s);
           const bosluk = on && !/\s$/.test(on) ? ' ' : '';
@@ -264,6 +393,8 @@ const yazmaEkran = (() => {
         const tik = li.querySelector?.('.yz-rm-tik');
         if (tik) tik.textContent = r.tamam ? '✓' : '○';
       }
+      const uyariEl = $('#yz-eposta-uyari', kapsayici);
+      if (uyariEl) uyariEl.hidden = !epostaKapanisHatasiVarMi(alan.value);
     };
 
     const sayacGuncelle = () => {
@@ -313,8 +444,57 @@ const yazmaEkran = (() => {
       }
     };
 
+    $('#yz-koc-incele', kapsayici)?.addEventListener('click', () => {
+      const metin = alan.value.trim();
+      if (!metin) return toast('Önce inceletmek istediğin metni yaz.');
+      const istem = kocIncelemeIstemi(metin);
+      try { navigator.clipboard?.writeText?.(istem); } catch {}
+      if (globalThis.kocMotoru?.ac) globalThis.kocMotoru.ac(istem);
+      else toast('Koç modülü bu ekranda kullanılamıyor.');
+    });
+
     $('#yz-b2-defter', kapsayici)?.addEventListener('click', () => {
       globalThis.ekranGoster?.('ilerleme', { b2Modul: 'schreiben' });
+    });
+
+    $('#yz-rubrik-kaydet', kapsayici)?.addEventListener('click', () => {
+      const olcutler = {};
+      let toplam = 0;
+      kapsayici.querySelectorAll('[data-yz-olcut]').forEach(inp => {
+        const v = Math.max(0, Math.min(25, Number(inp.value) || 0));
+        const ad = olcutAdlari[Number(inp.dataset.yzOlcut)];
+        if (ad) olcutler[ad] = v;
+        toplam += v;
+      });
+      const g = gorevler[secim.value];
+      const ad = g ? `Yazma: ${g.baslik}` : (serbest.value.trim() || 'Yazma Stüdyosu (Öz Değerlendirme)');
+      const r = globalThis.b2Performans?.kayitEkle?.({
+        modul: 'schreiben',
+        tarih: new Date().toISOString().slice(0, 10),
+        ad: ad.slice(0, 120),
+        tur: 'kisa_pratik',
+        kaynak: 'oz_degerlendirme',
+        alinanPuan: toplam,
+        mumkunPuan: 100,
+        olcutler,
+        not: `${kelimeSay(alan.value)} kelime · 4 ölçütlü öz değerlendirme.`,
+      });
+      const rDurum = $('#yz-rubrik-durum', kapsayici);
+      if (rDurum) rDurum.textContent = r?.ok ? `Kaydedildi: ${toplam}/100` : (r?.hata || 'Kaydedilemedi');
+    });
+
+    $('#yz-arsiv-kaydet', kapsayici)?.addEventListener('click', () => {
+      const metin = alan.value.trim();
+      if (kelimeSay(metin) < 5) { durum.textContent = 'Kaydetmek için en az 5 kelime yaz.'; return; }
+      const g = gorevler[secim.value];
+      arsivEkle({
+        baslik: g ? g.baslik : (serbest.value.trim() || 'Serbest B2 Yazısı'),
+        tarih: new Date().toISOString().slice(0, 10),
+        kelime: kelimeSay(metin),
+        metin,
+      });
+      durum.textContent = 'Cihaz arşivine kaydedildi (en fazla 30 yazı saklanır).';
+      listeyiGoster(kapsayici);
     });
 
     $('#yz-indir', kapsayici).onclick = () => {
@@ -362,10 +542,19 @@ const yazmaEkran = (() => {
     listeyiGoster(kapsayici);
   };
 
+  function kocIncelemeIstemi(metin) {
+    return `Bu Almanca metnimi Goethe B2 ölçütlerine göre düzeltip hataları açıkla:\n\n${String(metin || '').trim()}`;
+  }
+
   f.sayacDurdur = sayacDurdur;
   f.kelimeSay = kelimeSay;
   f.redemittelKontrol = redemittelKontrol;
+  f.sprechenGoreviMi = sprechenGoreviMi;
+  f.yazmaSuresiBul = yazmaSuresiBul;
   f.REDEMITTEL_GRUPLARI = REDEMITTEL_GRUPLARI;
+  f.EPOSTA_REDEMITTEL = EPOSTA_REDEMITTEL;
+  f.epostaKapanisHatasiVarMi = epostaKapanisHatasiVarMi;
+  f.kocIncelemeIstemi = kocIncelemeIstemi;
   return f;
 })();
 globalThis.yazmaEkran = yazmaEkran;

@@ -42,6 +42,12 @@ globalThis.yontemMotoru = (() => {
     { a: /^Direkte → Indirekte/, b: /^Çoğul → Konjunktiv II yedek/, etiket: 'Konjunktiv I mi, Konjunktiv II yedeği mi?' },
     { a: /^İşlem mi durum mu/, b: /^Edilgen alternatif/, etiket: 'werden/sein mi, sich lassen / sein zu mu?' },
     { a: /^Modal fiille tahmin — şimdiki/, b: /^Modal fiille tahmin — geçmiş/, etiket: 'Şimdiye mi, geçmişe mi dair tahmin?' },
+    { a: /^nicht mi, kein mi\?/, b: /^Çoğul üret/, etiket: 'İsim mi (kein), fiil/sıfat/belirli artikel mi (nicht)?' },
+    { a: /^wissen mi, kennen mi\?/, b: /^Dativ şahıs zamiri/, etiket: 'Bilgi/olgu mu (wissen), kişi/yer tanımak mı (kennen)?' },
+    { a: /^als mı, wenn mi, wann mı\?/, b: /^Dolaylı W-sorusu/, etiket: 'Geçmiş tek sefer (als), koşul/tekrar (wenn) mı, soru (wann) mı?' },
+    { a: /^liegen\/legen ve stehen\/stellen/, b: /^Cümleyi tamamla — “Wo\?” veya “Wohin\?”/, etiket: 'Duruş mu (liegen/stehen + Dat), koyuş mu (legen/stellen + Akk)?' },
+    { a: /^obwohl veya trotzdem/, b: /^trotzdem ile karşıt cümle kur/, etiket: 'obwohl (fiil sonda) mı, trotzdem (fiil 2. sırada) mı?' },
+    { a: /^Wechselpräposition \+ Akk veya Dat/, b: /^stellen \/ legen \/ hängen \/ setzen/, etiket: 'Alan içi hareket (Wo? Dat) mi, hedefe geçiş (Wohin? Akk) mi?' },
   ];
   const KARMA_BASLIK = /Karma|Sentez|Bütünle|Hata Filtresi|Hata Düzeltme|Final|Tuzak|sık hata|Sık Tuzak|hatası/i;
 

@@ -1,0 +1,444 @@
+{
+  "surum": 1,
+  "laboratuvarlar": {
+    "unite-07": {
+      "uniteId": "unite-07",
+      "baslik": "nicht mi, kein mi? — Olumsuzlama",
+      "seviye": "A1",
+      "ozet": "Belirsiz/artikelsiz isimlerde kein, fiil/sıfat/belirli artikel ve iyeliklerde nicht kullanılır.",
+      "sema": {
+        "baslik": "Hangi olumsuzluk?",
+        "kutular": [
+          { "etiket": "kein(e/en)", "renk": "der", "kural": "ein/eine veya artikelsiz isim", "ornek": "Ich habe kein Auto." },
+          { "etiket": "nicht", "renk": "die", "kural": "fiil · sıfat · zarf · yer", "ornek": "Ich komme heute nicht." },
+          { "etiket": "nicht + belirli", "renk": "das", "kural": "der/die/das/mein + isim", "ornek": "Das ist nicht mein Buch." }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Cümleyi olumsuzla",
+        "secenekler": [
+          { "id": "belirsiz", "etiket": "ein Auto (belirsiz)", "cumle": "Ich habe kein Auto.", "not": "ein/artikelsiz eril isim → kein (Akk: keinen, ör. Ich sehe keinen Hund.)" },
+          { "id": "belirli", "etiket": "das Auto (belirli)", "cumle": "Ich kaufe das Auto nicht.", "not": "Belirli artikel (das) olduğu için nicht gelir." },
+          { "id": "sifat", "etiket": "teuer (sıfat)", "cumle": "Das Zimmer ist nicht teuer.", "not": "Sıfatlardan önce her zaman nicht kullanılır." },
+          { "id": "artikelsiz", "etiket": "Zeit (artikelsiz)", "cumle": "Wir haben heute keine Zeit.", "not": "die Zeit artikelsiz kullanıldığında → keine Zeit." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "Hast du ___ Geschwister?", "secenekler": ["nicht", "keine", "kein"], "dogru": 1, "aciklama": "Çoğul artikelsiz isim → keine Geschwister." },
+        { "soru": "Er findet den Film ___ interessant.", "secenekler": ["kein", "nicht", "keinen"], "dogru": 1, "aciklama": "Sıfat (interessant) olumsuzlanırken nicht kullanılır." },
+        { "soru": "Das ist ___ meine Tasche.", "secenekler": ["keine", "nicht", "kein"], "dogru": 1, "aciklama": "İyelik zamiri (meine) ile birlikte nicht gelir." }
+      ]
+    },
+    "unite-12": {
+      "uniteId": "unite-12",
+      "baslik": "wissen mi, kennen mi?",
+      "seviye": "A1",
+      "ozet": "wissen olgu ve yan cümle bildirir; kennen kişi, yer, eser veya kavram tanımayı anlatır.",
+      "sema": {
+        "baslik": "Bilmek vs Tanımak",
+        "kutular": [
+          { "etiket": "wissen", "renk": "der", "kural": "dass / ob / W-soru / es, das, nichts", "ornek": "Ich weiß, wann der Zug fährt." },
+          { "etiket": "kennen", "renk": "die", "kural": "kişi, şehir, film, restoran (+ Akk)", "ornek": "Ich kenne Berlin sehr gut." }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Nesne türüne göre fiil seçimi",
+        "secenekler": [
+          { "id": "olgu", "etiket": "dass yan cümlesi", "cumle": "Er weiß, dass die Prüfung morgen ist.", "not": "Tekil çekime dikkat: ich weiß, du weißt, er/sie/es weiß." },
+          { "id": "kisi", "etiket": "kişi (+ Akk)", "cumle": "Kennst du meinen Bruder?", "not": "Kişi tanımak her zaman kennen + Akkusativ." },
+          { "id": "soru", "etiket": "dolaylı W-soru", "cumle": "Wisst ihr, wie spät es ist?", "not": "Dolaylı soru (wie spät) → wissen (ihr wisst)." },
+          { "id": "yer", "etiket": "yer / mekân", "cumle": "Ich kenne dieses Restaurant leider nicht.", "not": "Mekân/şehir/film → kennen." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "___ Sie Herrn Weber?", "secenekler": ["Wissen", "Kennen", "Weiß"], "dogru": 1, "aciklama": "Kişi tanımak → Kennen Sie …?" },
+        { "soru": "Ich ___ nicht, ob er heute kommt.", "secenekler": ["kenne", "weiß", "weißt"], "dogru": 1, "aciklama": "ob yan cümlesi → ich weiß." },
+        { "soru": "___ du schon, wann der Kurs beginnt?", "secenekler": ["Kennst", "Weißt", "Wissen"], "dogru": 1, "aciklama": "Dolaylı soru yan cümlesi (wann …) yalnız wissen ile kurulur → Weißt du …?" }
+      ]
+    },
+    "unite-15": {
+      "uniteId": "unite-15",
+      "baslik": "als mı, wenn mi, wann mı?",
+      "seviye": "A2",
+      "ozet": "als geçmişte tek seferlik, wenn şimdiki/gelecek/şart/tekrarlı, wann ise soru kelimesidir.",
+      "sema": {
+        "baslik": "Üç zaman kelimesi",
+        "kutular": [
+          { "etiket": "als", "renk": "der", "kural": "Geçmişte TEK olay (fiil sonda)", "ornek": "Als ich klein war, wohnte ich in Izmir." },
+          { "etiket": "wenn", "renk": "die", "kural": "Tekrarlı (her …-dığında) / şart (fiil sonda)", "ornek": "Immer wenn es regnet, lese ich." },
+          { "etiket": "wann", "renk": "das", "kural": "Doğrudan veya dolaylı soru (ne zaman?)", "ornek": "Ich frage mich, wann der Bus kommt." }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Zaman yapısını dönüştür",
+        "secenekler": [
+          { "id": "tek", "etiket": "Geçmişte tek olay", "cumle": "Als ich nach Berlin kam, war es sehr kalt.", "not": "Bir kez gerçekleşmiş geçmiş olay → als." },
+          { "id": "tekrar", "etiket": "Geçmişte/bugün tekrar", "cumle": "Immer wenn ich nach Berlin fahre, besuche ich das Museum.", "not": "Tekrarlanan eylem → (immer) wenn." },
+          { "id": "sart", "etiket": "Şart cümlesi", "cumle": "Wenn du Zeit hast, können wir telefonieren.", "not": "Koşul/gelecek → wenn." },
+          { "id": "soru", "etiket": "Dolaylı soru", "cumle": "Weißt du, wann das Konzert beginnt?", "not": "Ne zaman? sorusu (dolaylı da olsa) → wann." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "___ ich ein Kind war, hatte ich einen Hund.", "secenekler": ["Wenn", "Als", "Wann"], "dogru": 1, "aciklama": "Çocukluk dönemi geçmişte tek bir zaman dilimi → Als." },
+        { "soru": "Können Sie mir sagen, ___ der Zug abfährt?", "secenekler": ["als", "wenn", "wann"], "dogru": 2, "aciklama": "Dolaylı soru ('ne zaman?') → wann." },
+        { "soru": "___ ich früher nach Hause komme, koche ich selbst.", "secenekler": ["Als", "Wenn", "Wann"], "dogru": 1, "aciklama": "Tekrarlı/koşullu durum → Wenn." }
+      ]
+    },
+    "unite-22": {
+      "uniteId": "unite-22",
+      "baslik": "Wechselpräpositionen: im Park ↔ in den Park",
+      "seviye": "A2",
+      "ozet": "Belirleyici ölçüt 'hareket' değil, yer değişimi (Wohin? + Akk) ile konum/alan içi eylem (Wo? + Dat) ayrımıdır.",
+      "sema": {
+        "baslik": "Alan içi hareket vs Yer değişimi",
+        "kutular": [
+          { "etiket": "Wo? → Dativ", "renk": "die", "kural": "Konum VEYA aynı alan içinde hareket (stehen/liegen/laufen)", "ornek": "Ich laufe im Park." },
+          { "etiket": "Wohin? → Akkusativ", "renk": "der", "kural": "Bir yerden diğerine geçiş (stellen/legen/laufen)", "ornek": "Ich laufe in den Park." },
+          { "etiket": "Fiil çiftleri", "renk": "das", "kural": "duruş (düzensiz, Dat) ↔ koyuş (düzenli, Akk)", "ornek": "liegt / legt · steht / stellt" }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Aynı fiille Wo? ve Wohin? farkı",
+        "secenekler": [
+          { "id": "im_park", "etiket": "laufen — parkın içinde (Wo?)", "cumle": "Ich laufe jeden Morgen im Park.", "not": "Parkın sınırları içinde koşmak = alan içi etkinlik → Dativ (im = in dem)." },
+          { "id": "in_den_park", "etiket": "laufen — parkın içine (Wohin?)", "cumle": "Ich laufe jetzt in den Park.", "not": "Dışarıdan parkın içine doğru yönelme = yer değişimi → Akkusativ (in den)." },
+          { "id": "liegen", "etiket": "liegen — duruş (Wo?)", "cumle": "Das Buch liegt auf dem Tisch.", "not": "liegen (düzensiz: lag, gelegen) durum bildirir → Dativ." },
+          { "id": "legen", "etiket": "legen — koyuş (Wohin?)", "cumle": "Ich lege das Buch auf den Tisch.", "not": "legen (düzenli: legte, gelegt) yönelme bildirir → Akkusativ." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "Die Kinder spielen und rennen ___ Garten. (bahçenin içinde)", "secenekler": ["in den", "im", "ins"], "dogru": 1, "aciklama": "Koşsalar da aynı alanın içindedirler (Wo?) → im Garten." },
+        { "soru": "Stell die Flasche bitte ___ Kühlschrank!", "secenekler": ["im", "in dem", "in den"], "dogru": 2, "aciklama": "stellen + yer değişimi (Wohin?) → in den Kühlschrank." },
+        { "soru": "Das Bild hat lange an der Wand ___.", "secenekler": ["gehängt", "gehangen", "gelegen"], "dogru": 1, "aciklama": "Duvar üzerinde durmak (Wo?) → düzensiz hängen: hat gehangen." }
+      ]
+    },
+    "unite-25": {
+      "uniteId": "unite-25",
+      "baslik": "Passiv — Edilgen Çatı Atölyesi",
+      "seviye": "B1",
+      "ozet": "Vorgangspassiv (werden + Partizip II) süreci, Zustandspassiv (sein + Partizip II) sonucu anlatır.",
+      "sema": {
+        "baslik": "Passiv Yapıları",
+        "kutular": [
+          { "etiket": "Präsens Passiv", "renk": "der", "kural": "werden + Partizip II", "ornek": "Das Haus wird gebaut." },
+          { "etiket": "Präteritum Passiv", "renk": "die", "kural": "wurde + Partizip II", "ornek": "Das Haus wurde gebaut." },
+          { "etiket": "Zustandspassiv", "renk": "das", "kural": "sein + Partizip II (sonuç)", "ornek": "Das Haus ist fertig gebaut." }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Aynı cümleyi farklı Passiv zamanlarına çevir",
+        "secenekler": [
+          { "id": "aktiv", "etiket": "Aktif (man)", "cumle": "Man repariert die Straße.", "not": "Aktifteki Akkusativ nesne (die Straße), Passiv'de Nominativ özne olur." },
+          { "id": "pras", "etiket": "Präsens Passiv", "cumle": "Die Straße wird repariert.", "not": "Şu an veya genelde yapılan süreç." },
+          { "id": "prat", "etiket": "Präteritum Passiv", "cumle": "Die Straße wurde gestern repariert.", "not": "Geçmişte yapılan eylem (en yaygın yazılı/sözlü Passiv)." },
+          { "id": "perf", "etiket": "Perfekt Passiv", "cumle": "Die Straße ist repariert worden.", "not": "Dikkat: worden (geworden değil!)." },
+          { "id": "modal", "etiket": "Modal + Passiv", "cumle": "Die Straße muss repariert werden.", "not": "Modal 2. konumda, Partizip II + werden sonda." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "Der Brief ist gestern abgeschickt ___.", "secenekler": ["geworden", "worden", "wurde"], "dogru": 1, "aciklama": "Perfekt Passiv'de yardımcı biçim worden'dır." },
+        { "soru": "Hier ___ nicht geraucht.", "secenekler": ["ist", "wird", "werden"], "dogru": 1, "aciklama": "Öznesiz edilgen cümlede fiil her zaman 3. tekil şahıs (wird) olur." },
+        { "soru": "Die Fenster müssen ___.", "secenekler": ["putzen werden", "geputzt werden", "geputzt worden"], "dogru": 1, "aciklama": "Modal + Passiv = Partizip II + werden." }
+      ]
+    },
+    "unite-26": {
+      "uniteId": "unite-26",
+      "baslik": "Konjunktiv II — Dilek, Kibarlık ve İrreal Şart",
+      "seviye": "B1",
+      "ozet": "Günlük konuşmada haben/sein/modal fiillerinde gerçek KII (hätte, wäre, könnte), diğerlerinde würde + Infinitiv kullanılır.",
+      "sema": {
+        "baslik": "KII Araçları",
+        "kutular": [
+          { "etiket": "Gerçek KII", "renk": "der", "kural": "hätte · wäre · könnte · müsste", "ornek": "Wenn ich Zeit hätte, …" },
+          { "etiket": "Umlautsuz!", "renk": "die", "kural": "sollte · wollte (asla ö değil)", "ornek": "Du solltest mehr schlafen." },
+          { "etiket": "würde + Inf.", "renk": "das", "kural": "diğer düzenli/çok fiil", "ornek": "Ich würde gern kommen." }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Gerçek cümleyi Konjunktiv II'ye dönüştür",
+        "secenekler": [
+          { "id": "istek", "etiket": "Dilek (Wunsch)", "cumle": "Wenn ich doch mehr Zeit hätte!", "not": "hätte + doch/nur gerçek dışı dilek kurar." },
+          { "id": "sart", "etiket": "İrreal şart", "cumle": "Wenn ich mehr Geld hätte, würde ich ein Fahrrad kaufen.", "not": "Yan cümlede hätte sonda; ana cümlede würde 2. konumda." },
+          { "id": "kibar", "etiket": "Kibar rica", "cumle": "Könnten Sie mir bitte kurz helfen?", "not": "Resmî ve doğal rica kalıbı." },
+          { "id": "tavsiye", "etiket": "Tavsiye (sollte)", "cumle": "Du solltest öfter Pausen machen.", "not": "sollte ve wollte kesinlikle Umlaut almaz." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "Wenn das Wetter heute schön ___, würden wir spazieren gehen.", "secenekler": ["ist", "wäre", "war"], "dogru": 1, "aciklama": "Gerçek dışı şimdiki şartta (würden … gehen) sein → wäre." },
+        { "soru": "Du ___ früher ins Bett gehen. (tavsiye, Konjunktiv II)", "secenekler": ["sölltest", "solltest", "sollte"], "dogru": 1, "aciklama": "sollte Umlaut almaz; du çekimi → solltest." },
+        { "soru": "Ich ___ gern eine Tasse Kaffee.", "secenekler": ["bin", "hätte", "würde"], "dogru": 1, "aciklama": "İsimle kibar sipariş: Ich hätte gern …" }
+      ]
+    },
+    "unite-27": {
+      "uniteId": "unite-27",
+      "baslik": "Relativsätze — İlgi Cümleleri",
+      "seviye": "B1",
+      "ozet": "Relativpronomen'in cins/sayısını öndeki isim, hâlini (Nom/Akk/Dat/Gen) ise ilgi cümlesindeki fiil veya edat belirler.",
+      "sema": {
+        "baslik": "2 Soruluk Test",
+        "kutular": [
+          { "etiket": "1. Cinsiyet / Sayı", "renk": "der", "kural": "Ana cümledeki isme bak", "ornek": "der Mann / die Frau / das Kind / die Leute" },
+          { "etiket": "2. Hâl (Kasus)", "renk": "die", "kural": "Yan cümledeki fiil / edata bak", "ornek": "helfen → Dat · besuchen → Akk" },
+          { "etiket": "Özel formlar", "renk": "das", "kural": "Dat Pl: denen · Gen: dessen/deren", "ornek": "der Mann, dessen Auto neu ist" }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Aynı isimle 4 farklı hâl",
+        "secenekler": [
+          { "id": "nom", "etiket": "Nominativ", "cumle": "Das ist der Kollege, der immer pünktlich kommt.", "not": "İlgi cümlesinin öznesi → der." },
+          { "id": "akk", "etiket": "Akkusativ", "cumle": "Das ist der Kollege, den ich gestern getroffen habe.", "not": "treffen + Akk → den." },
+          { "id": "dat", "etiket": "Dativ", "cumle": "Das ist der Kollege, dem ich oft helfe.", "not": "helfen + Dat → dem." },
+          { "id": "gen", "etiket": "Genitiv", "cumle": "Das ist der Kollege, dessen Laptop kaputt ist.", "not": "Eril/nötr iyelik → dessen (dişil/çoğul: deren)." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "Die Freunde, mit ___ ich reise, wohnen in Wien.", "secenekler": ["die", "denen", "derer"], "dogru": 1, "aciklama": "mit + Dativ çoğul → denen." },
+        { "soru": "Kennst du die Frau, ___ Buch hier liegt?", "secenekler": ["dessen", "deren", "der"], "dogru": 1, "aciklama": "Dişil isim (die Frau) için Genitiv ilgi zamiri → deren." },
+        { "soru": "Das Projekt, an ___ wir arbeiten, ist wichtig.", "secenekler": ["das", "dem", "den"], "dogru": 1, "aciklama": "arbeiten an + Dativ (das Projekt) → an dem." }
+      ]
+    },
+    "unite-28": {
+      "uniteId": "unite-28",
+      "baslik": "weil / denn / deshalb & obwohl / trotzdem",
+      "seviye": "B1",
+      "ozet": "Anlam aynı olsa da bağlaç türü (Nebensatz, Position 0, Konjunktionaladverb) fiilin yerini tamamen değiştirir.",
+      "sema": {
+        "baslik": "3 Söz Dizimi Tipi",
+        "kutular": [
+          { "etiket": "Konum 0 (denn)", "renk": "das", "kural": "denn + Özne + Fiil …", "ornek": "…, denn es regnet." },
+          { "etiket": "Yan cümle (weil/obwohl)", "renk": "die", "kural": "weil/obwohl + … + Fiil sonda", "ornek": "…, weil es stark regnet." },
+          { "etiket": "Zarf (deshalb/trotzdem)", "renk": "der", "kural": "deshalb/trotzdem + Fiil + Özne", "ornek": "Es regnet, deshalb bleibe ich hier." }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Aynı anlam, farklı bağlaç",
+        "secenekler": [
+          { "id": "weil", "etiket": "weil (yan cümle)", "cumle": "Ich bleibe zu Hause, weil ich müde bin.", "not": "Çekimli fiil (bin) en sonda." },
+          { "id": "denn", "etiket": "denn (konum 0)", "cumle": "Ich bleibe zu Hause, denn ich bin müde.", "not": "denn konum 0'dadır; düz cümle düzeni sürer." },
+          { "id": "deshalb", "etiket": "deshalb (devrik V2)", "cumle": "Ich bin müde, deshalb bleibe ich zu Hause.", "not": "Dikkat: neden → sonuç yönüne döner, fiil hemen deshalb'tan sonra gelir." },
+          { "id": "obwohl", "etiket": "obwohl (zıtlık, yan cümle)", "cumle": "Obwohl es kalt ist, gehe ich spazieren.", "not": "obwohl yan cümlesinde fiil (ist) sonda, ana cümle fiille (gehe) başlar." },
+          { "id": "trotzdem", "etiket": "trotzdem (zıtlık, V2)", "cumle": "Es ist kalt; trotzdem gehe ich spazieren.", "not": "trotzdem 1. konumdaysa fiil 2. sıradadır." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "Es war spät, ___ nahm er ein Taxi.", "secenekler": ["weil", "trotzdem", "deshalb"], "dogru": 2, "aciklama": "Neden → sonuç + V2 devrik sıra → deshalb." },
+        { "soru": "Er geht zur Arbeit, ___ er Fieber hat.", "secenekler": ["trotzdem", "obwohl", "denn"], "dogru": 1, "aciklama": "Zıtlık + fiil sonda (hat) → obwohl." },
+        { "soru": "Sie lernt Deutsch, ___ sie arbeitet bald in Wien.", "secenekler": ["weil", "denn", "deshalb"], "dogru": 1, "aciklama": "Düz sıra (özne + fiil) → denn." }
+      ]
+    },
+    "unite-29": {
+      "uniteId": "unite-29",
+      "baslik": "Sıfat Çekimi ve Partizipialattribute",
+      "seviye": "B1",
+      "ozet": "Sıfat çekimi öndeki artikelin hâli gösterip göstermemesine bağlıdır; Partizip I devam eden, Partizip II bitmiş/edilgen anlam verir.",
+      "sema": {
+        "baslik": "Çekim ve Ortaçlar",
+        "kutular": [
+          { "etiket": "Belirli artikel", "renk": "der", "kural": "Zayıf çekim (-e / -en)", "ornek": "der neue Tisch · mit dem neuen Tisch" },
+          { "etiket": "Partizip I", "renk": "die", "kural": "Mastar + -d + sıfat eki (etken, şu an)", "ornek": "der lachende Junge" },
+          { "etiket": "Partizip II", "renk": "das", "kural": "PII + sıfat eki (edilgen/tamamlanmış)", "ornek": "das gekaufte Buch" }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Relativsatz ↔ Partizipialattribut",
+        "secenekler": [
+          { "id": "p1", "etiket": "Partizip I (devam eden)", "cumle": "Der gerade abfahrende Zug fährt nach Hamburg.", "not": "Karşılığı: der Zug, der gerade abfährt." },
+          { "id": "p2", "etiket": "Partizip II (tamamlanmış)", "cumle": "Die gestern geschriebene E-Mail wurde beantwortet.", "not": "Karşılığı: die E-Mail, die gestern geschrieben wurde." },
+          { "id": "art_pl", "etiket": "Artikelsiz çoğul", "cumle": "Gute Freunde helfen in schwierigen Zeiten.", "not": "Artikelsiz → güçlü çekim (Gute, schwierigen Dat Pl)." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "Ich habe einen ___ Kaffee bestellt. (taze, der Kaffee)", "secenekler": ["frischer", "frischen", "frische"], "dogru": 1, "aciklama": "einen (Akk eril) → -en." },
+        { "soru": "Die ___ Kinder rannten durch den Garten. (gülen)", "secenekler": ["gelachten", "lachenden", "lachend"], "dogru": 1, "aciklama": "Etken/devam eden eylem → Partizip I (-end + -en)." },
+        { "soru": "Das ___ Problem ist endlich gelöst. (tartışılan)", "secenekler": ["diskutierende", "diskutierte", "diskutiert"], "dogru": 1, "aciklama": "Edilgen/tamamlanmış → Partizip II (-te)." }
+      ]
+    },
+    "unite-33": {
+      "uniteId": "unite-33",
+      "baslik": "um … zu mu, damit mi? — Amaç Cümleleri",
+      "seviye": "B1",
+      "ozet": "İki eylemin öznesi aynıysa um … zu + Infinitiv, özne farklıysa damit + Nebensatz (fiil sonda) kullanılır.",
+      "sema": {
+        "baslik": "Özne Testi",
+        "kutular": [
+          { "etiket": "Aynı özne → um … zu", "renk": "der", "kural": "Özne 2. kez yazılmaz, sonda mastar", "ornek": "Ich lerne, um die Prüfung zu bestehen." },
+          { "etiket": "Farklı özne → damit", "renk": "die", "kural": "Tam özne + çekimli fiil sonda", "ornek": "Ich spreche laut, damit alle mich verstehen." }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Özne değişimine göre dönüştür",
+        "secenekler": [
+          { "id": "ayni", "etiket": "Aynı özne (ich / ich)", "cumle": "Ich spare Geld, um im Sommer zu reisen.", "not": "Her iki eylemi yapan ben → um … zu." },
+          { "id": "farkli", "etiket": "Farklı özne (ich / meine Familie)", "cumle": "Ich spare Geld, damit meine Familie im Sommer reisen kann.", "not": "İki farklı özne → damit + çekimli fiil sonda." },
+          { "id": "ayrilabilir", "etiket": "Ayrılabilir fiilde zu", "cumle": "Er ruft früh an, um einen Termin auszumachen.", "not": "zu önekin içine girer: auszumachen." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "Sie lernt viel, ___ ihr Sohn stolz auf sie ist.", "secenekler": ["um zu", "damit", "zu"], "dogru": 1, "aciklama": "Özneler farklı (Sie ↔ ihr Sohn) → damit." },
+        { "soru": "Wir treffen uns früher, ___ alles in Ruhe ___.", "secenekler": ["damit … besprechen", "um … zu besprechen", "um … besprechen zu"], "dogru": 1, "aciklama": "Aynı özne (wir) → um … zu besprechen." },
+        { "soru": "Ich schalte den Wecker ein, ___ rechtzeitig ___.", "secenekler": ["um … zu aufstehen", "um … aufzustehen", "damit … aufstehen"], "dogru": 1, "aciklama": "Ayrılabilir fiil aufstehen → aufzustehen." }
+      ]
+    },
+    "unite-34": {
+      "uniteId": "unite-34",
+      "baslik": "doch ve Modalpartikeln",
+      "seviye": "B1",
+      "ozet": "Olumsuz bir soruyu olumluya çevirirken ja değil doch kullanılır; Modalpartikeln cümleye duygu ve ton katar.",
+      "sema": {
+        "baslik": "ja / nein / doch",
+        "kutular": [
+          { "etiket": "Olumlu soru", "renk": "der", "kural": "Ja (evet) / Nein (hayır)", "ornek": "Kommst du? — Ja / Nein." },
+          { "etiket": "Olumsuz soru", "renk": "die", "kural": "Doğrulamak: Nein · Çürütmek: Doch!", "ornek": "Kommst du nicht? — Doch, ich komme!" }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Tonlama partikelleri (B1–B2 doğal konuşma)",
+        "secenekler": [
+          { "id": "doch_cevap", "etiket": "doch (çürütme)", "cumle": "Hast du keine Zeit? — Doch, ich habe eine Stunde Zeit!", "not": "Olumsuz sorunun aksini söylemek için ja yerine doch." },
+          { "id": "doch_ton", "etiket": "doch (hatırlatma)", "cumle": "Das weißt du doch schon!", "not": "Zaten bilinen bir şeyi yumuşakça hatırlatır." },
+          { "id": "mal", "etiket": "mal (yumuşatma)", "cumle": "Kannst du mir mal kurz helfen?", "not": "Ricayı daha doğal ve samimi yapar." },
+          { "id": "halt", "etiket": "halt / eben (kabullenme)", "cumle": "Das ist halt so, wir müssen geduldig sein.", "not": "Değiştirilemeyen durumu kabullenme." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "Trinkst du keinen Kaffee? — ___, sehr gern!", "secenekler": ["Ja", "Doch", "Nein"], "dogru": 1, "aciklama": "Olumsuz soruya olumlu itiraz → Doch!" },
+        { "soru": "Kannst du mir ___ kurz helfen?", "secenekler": ["doch", "mal", "nein"], "dogru": 1, "aciklama": "Rica sorusunu yumuşatmak için mal kullanılır (soruda doch kullanılmaz)." },
+        { "soru": "Kommst du heute nicht mit? — ___, ich bin leider krank.", "secenekler": ["Doch", "Nein", "Ja"], "dogru": 1, "aciklama": "Olumsuz durumu doğrularken → Nein." }
+      ]
+    },
+    "unite-37": {
+      "uniteId": "unite-37",
+      "baslik": "Nominalisierung — İsimleştirme (B2 Stil)",
+      "seviye": "B2",
+      "ozet": "B2 sınavında ve resmî metinlerde yan cümleler (weil/obwohl/während) edat + isim öbeğine (wegen/trotz/während) dönüştürülür.",
+      "sema": {
+        "baslik": "Verbal ↔ Nominal",
+        "kutular": [
+          { "etiket": "Nebensatz", "renk": "der", "kural": "weil / obwohl / bevor / nach(dem)", "ornek": "Weil es stark regnet, …" },
+          { "etiket": "Präposition + Nomen", "renk": "die", "kural": "wegen / trotz / vor / nach + Gen/Dat", "ornek": "Wegen des starken Regens …" }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Sözlü anlatımı resmî B2 diline çevir",
+        "secenekler": [
+          { "id": "neden", "etiket": "weil → wegen + Genitiv", "cumle": "Wegen des starken Verkehrs komme ich zu spät.", "not": "weil es starken Verkehr gibt → wegen des starken Verkehrs." },
+          { "id": "zitlik", "etiket": "obwohl → trotz + Genitiv", "cumle": "Trotz der hohen Kosten wird das Projekt fortgesetzt.", "not": "obwohl die Kosten hoch sind → trotz der hohen Kosten." },
+          { "id": "zaman", "etiket": "bevor → vor + Dativ", "cumle": "Vor Beginn der Besprechung prüfen wir die Zahlen.", "not": "bevor die Besprechung beginnt → vor Beginn der Besprechung." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "___ des Regens fand das Konzert drinnen statt.", "secenekler": ["Weil", "Wegen", "Denn"], "dogru": 1, "aciklama": "Genitiv isim öbeği önünde → Wegen." },
+        { "soru": "___ seiner Müdigkeit lernte er weiter.", "secenekler": ["Obwohl", "Trotzdem", "Trotz"], "dogru": 2, "aciklama": "İsim öbeği + Genitiv → Trotz." },
+        { "soru": "___ die Entwicklung neuer Technologien entstehen neue Berufe.", "secenekler": ["Durch", "Weil", "Indem"], "dogru": 0, "aciklama": "İsim öbeğiyle araç/yol bildirimi → Durch (+ Akk: die Entwicklung)." }
+      ]
+    },
+    "unite-40": {
+      "uniteId": "unite-40",
+      "baslik": "Funktionsverbgefüge (B2 Resmî Kalıplar)",
+      "seviye": "B2",
+      "ozet": "Anlam isimde taşınır, çekim ise işlevsel fiilde (treffen, ziehen, stellen, stehen, nehmen) yapılır.",
+      "sema": {
+        "baslik": "Tek Fiil vs FVG",
+        "kutular": [
+          { "etiket": "Tek fiil", "renk": "der", "kural": "günlük, kısa", "ornek": "entscheiden · unterstützen" },
+          { "etiket": "FVG", "renk": "die", "kural": "isim + sabit fiil (B2 resmî)", "ornek": "eine Entscheidung treffen · Hilfe leisten" }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Eşleştirme dönüşümleri",
+        "secenekler": [
+          { "id": "entsch", "etiket": "entscheiden → FVG", "cumle": "Die Firma hat eine wichtige Entscheidung getroffen.", "not": "sich entscheiden ↔ eine Entscheidung treffen." },
+          { "id": "verf", "etiket": "vorhanden sein → FVG", "cumle": "Diese Information steht allen online zur Verfügung.", "not": "zur Verfügung stehen (hazır bulunmak) / stellen (sunmak)." },
+          { "id": "betracht", "etiket": "überlegen → FVG", "cumle": "Wir ziehen diese Option ernsthaft in Betracht.", "not": "in Betracht ziehen (dikkate almak)." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "Wir müssen bald eine Entscheidung ___.", "secenekler": ["machen", "treffen", "nehmen"], "dogru": 1, "aciklama": "Sabit eşdizimlilik: eine Entscheidung treffen." },
+        { "soru": "Die Information ___ allen online zur Verfügung.", "secenekler": ["liegt", "steht", "nimmt"], "dogru": 1, "aciklama": "Durum bildirimi: zur Verfügung stehen (Die Information steht …)." },
+        { "soru": "Sie nahm an der Konferenz ___.", "secenekler": ["teil", "zu", "auf"], "dogru": 0, "aciklama": "an + Dat + teilnehmen." }
+      ]
+    },
+    "unite-43": {
+      "uniteId": "unite-43",
+      "baslik": "İkili ve İleri B2 Bağlaçlar",
+      "seviye": "B2",
+      "ozet": "Tartışma ve forum metinlerinde argüman dengesi kurmak için ikinci parçanın fiil sırasına dikkat edilir.",
+      "sema": {
+        "baslik": "B2 Argüman Çiftleri",
+        "kutular": [
+          { "etiket": "zwar …, aber …", "renk": "der", "kural": "Taviz + karşı tez", "ornek": "Zwar ist es teuer, aber es lohnt sich." },
+          { "etiket": "je …, desto …", "renk": "die", "kural": "je (sonda fiil), desto (hemen fiil!)", "ornek": "Je mehr man übt, desto sicherer spricht man." },
+          { "etiket": "weder …, noch …", "renk": "das", "kural": "Çift olumsuzluk (nicht ekleme!)", "ornek": "Weder Zeit noch Geld reicht." }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Argüman cümlesi kur",
+        "secenekler": [
+          { "id": "je", "etiket": "je …, desto …", "cumle": "Je regelmäßiger man lernt, desto schneller erreicht man das B2-Niveau.", "not": "je + Komparativ … fiil sonda | desto + Komparativ + fiil + özne." },
+          { "id": "zwar", "etiket": "zwar …, aber …", "cumle": "Homeoffice spart zwar Zeit, aber es erschwert den Teamkontakt.", "not": "İki dengeli görüşü tek cümlede birleştirir." },
+          { "id": "sowohl", "etiket": "sowohl …, als auch …", "cumle": "Sprachkurse sind sowohl online als auch in Präsenz möglich.", "not": "Her iki unsurun da geçerli olduğunu vurgular." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "Je länger ich warte, ___ ungeduldiger werde ich.", "secenekler": ["als", "desto", "noch"], "dogru": 1, "aciklama": "je …, desto/umso + Komparativ." },
+        { "soru": "Er hat ___ Zeit ___ Lust zu kommen.", "secenekler": ["sowohl … noch", "weder … noch", "nicht … noch"], "dogru": 1, "aciklama": "Ne … ne de → weder … noch." },
+        { "soru": "___ ist das Angebot günstig, aber die Qualität überzeugt nicht.", "secenekler": ["Zwar", "Obwohl", "Trotz"], "dogru": 0, "aciklama": "zwar …, aber … ikili taviz bağlacıdır." }
+      ]
+    },
+    "unite-46": {
+      "uniteId": "unite-46",
+      "baslik": "Konjunktiv II Vergangenheit & Çift Mastar",
+      "seviye": "B2",
+      "ozet": "Gerçekleşmemiş geçmiş: hätte/wäre + Partizip II. Modal fiille yan cümlede çekimli hätte iki mastarın ÖNÜNDE yer alır!",
+      "sema": {
+        "baslik": "Geçmiş KII Söz Dizimi",
+        "kutular": [
+          { "etiket": "Normal KII Geçmiş", "renk": "der", "kural": "hätte/wäre + Partizip II", "ornek": "Ich hätte früher gelernt." },
+          { "etiket": "Modal + KII Geçmiş", "renk": "die", "kural": "hätte + Inf + Modal-Inf (Ersatzinfinitiv)", "ornek": "Ich hätte dich anrufen sollen." },
+          { "etiket": "Yan cümle tuzağı!", "renk": "das", "kural": "…, dass + Özne + hätte + Inf + Modal", "ornek": "…, dass er hätte anrufen sollen." }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Ana cümle ↔ Yan cümle çift mastar",
+        "secenekler": [
+          { "id": "ana", "etiket": "Ana cümle", "cumle": "Er hätte gestern früher kommen müssen.", "not": "hätte 2. sırada; kommen müssen sonda (gemusst değil!)." },
+          { "id": "yan", "etiket": "Yan cümle (dass)", "cumle": "Ich finde, dass er gestern früher hätte kommen müssen.", "not": "Kritik B2 kuralı: çift mastarda çekimli hätte EN SONA gitmez, mastarların ÖNÜNE gelir!" },
+          { "id": "wenn_yok", "etiket": "wenn'siz koşul", "cumle": "Hätte ich das gewusst, wäre ich gekommen.", "not": "wenn atılınca çekimli hätte/wäre 1. konuma çıkar." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "Es tut mir leid, dass ich dich nicht ___.", "secenekler": ["anrufen können hätte", "hätte anrufen können", "hatte anrufen gekonnt"], "dogru": 1, "aciklama": "Yan cümlede çift mastar: hätte + anrufen + können." },
+        { "soru": "___ ich mehr gelernt, hätte ich bestanden.", "secenekler": ["Wenn", "Hätte", "Wäre"], "dogru": 1, "aciklama": "wenn olmadan devrik koşul: Hätte ich …" },
+        { "soru": "Du hättest mir Bescheid sagen ___.", "secenekler": ["gesollt", "sollen", "solltest"], "dogru": 1, "aciklama": "Ersatzinfinitiv kuralı: Partizip II yerine mastar sollen." }
+      ]
+    },
+    "unite-49": {
+      "uniteId": "unite-49",
+      "baslik": "Futur II ve Subjektive Modalverben",
+      "seviye": "B2",
+      "ozet": "Tahmin ve aktarılan iddia için müssen (kesin gibi), dürfte (muhtemelen), könnte (belki), sollen (söyleniyor), wollen (iddia ediyor) kullanılır.",
+      "sema": {
+        "baslik": "Kesinlik Ölçeği",
+        "kutular": [
+          { "etiket": "muss (%90+)", "renk": "der", "kural": "Güçlü mantıksal çıkarım", "ornek": "Er muss im Stau stehen." },
+          { "etiket": "dürfte (%70)", "renk": "die", "kural": "Yüksek olasılık", "ornek": "Das dürfte stimmen." },
+          { "etiket": "soll / will", "renk": "das", "kural": "soll = başkası diyor · will = kendi iddiası", "ornek": "Sie soll sehr gut sein." }
+        ]
+      },
+      "donusturucu": {
+        "baslik": "Tahmin derecesini değiştir",
+        "secenekler": [
+          { "id": "f2", "etiket": "Futur II (geçmiş tahmini)", "cumle": "Er wird den Zug wohl verpasst haben.", "not": "werden + Partizip II + haben/sein (geçmişe dönük tahmin)." },
+          { "id": "muss", "etiket": "muss (kesine yakın)", "cumle": "Er muss den Zug verpasst haben.", "not": "Neredeyse emin olunan geçmiş çıkarımı." },
+          { "id": "soll", "etiket": "soll (söylenti)", "cumle": "Die neue Bahnstrecke soll bald fertig sein.", "not": "Başkalarından / haberlerden duyulan bilgi." },
+          { "id": "will", "etiket": "will (kendi iddiası)", "cumle": "Er will den Fehler selbst nicht bemerkt haben.", "not": "Özne kendi hakkında şüpheli bir iddiada bulunur." }
+        ]
+      },
+      "tuzaklar": [
+        { "soru": "Der Arzt ___ gestern viel gearbeitet haben — er sieht erschöpft aus.", "secenekler": ["soll", "muss", "will"], "dogru": 1, "aciklama": "Güçlü kişisel çıkarım → muss." },
+        { "soru": "Laut Zeitung ___ das Gesetz im Mai in Kraft treten.", "secenekler": ["will", "soll", "dürfte"], "dogru": 1, "aciklama": "Dış kaynaktan aktarılan bilgi ('laut Zeitung') → soll." },
+        { "soru": "Bis morgen ___ ich den Bericht fertig geschrieben haben.", "secenekler": ["werde", "bin", "müsse"], "dogru": 0, "aciklama": "Gelecekte tamamlanmış eylem: Futur II (werde … haben)." }
+      ]
+    }
+  }
+}

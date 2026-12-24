@@ -250,7 +250,7 @@
           "dogruId": "dogru",
           "bekleAlt": "Doğru karta dokun veya Cevabı göster'e bas.",
           "dogruDurum": "Harika!",
-          "dogruMesaj": "✓ Doğru! legen yönelme/hareket (Wohin?) bildirdiği için Akkusativ gelir: auf den Tisch!",
+          "dogruMesaj": "✓ Doğru! legen yönelme / yer değişimi (Wohin?) bildirdiği için Akkusativ gelir: auf den Tisch!",
           "yanlisDurum": "Tuzak!",
           "yanlisMesaj": "✗ Tuzak! auf dem Tisch yalnız liegen (durmak) ile olur; koyarken Wohin → auf den Tisch!",
           "kilitDurum": "Cevap: auf den Tisch",

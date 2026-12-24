@@ -764,13 +764,15 @@ globalThis.okumaKutuphanesi = (() => {
     }
   }
 
-  function skorKaydet(id, dogru, toplam) {
+  function skorKaydet(id, dogru, toplam, mod = 'lesen') {
     const skorlar = skorlariOku();
     const onceki = skorlar[id];
+    const gecerliMod = mod === 'horen' ? 'horen' : 'lesen';
     skorlar[id] = {
       dogru,
       toplam,
       enIyi: Math.max(onceki?.enIyi || 0, dogru),
+      mod: gecerliMod,
       tarih: new Date().toISOString(),
     };
     try { globalThis.localStorage?.setItem(SKOR_ANAHTAR, JSON.stringify(skorlar)); } catch {}

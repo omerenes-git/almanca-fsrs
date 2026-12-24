@@ -1,0 +1,405 @@
+{
+  "surum": 1,
+  "senaryolar": [
+    {
+      "id": "gunluk-tanisma",
+      "baslik": "Günlük Hayat: Yeni Komşuyla Tanışma",
+      "seviye": "A1",
+      "durum": "Apartman kapısında yeni komşunla karşılaşıyorsun. Kendini tanıt, nereden geldiğini söyle ve ne iş yaptığını paylaş.",
+      "turlar": [
+        {
+          "rol": "Nachbarin",
+          "metin": "Hallo! Wohnen Sie auch hier im Haus? Ich bin Hannah aus dem dritten Stock.",
+          "tr": "Merhaba! Siz de mi bu binada oturuyorsunuz? Ben üçüncü kattan Hannah.",
+          "kaliplar": ["Hallo, ich heiße …", "Ich wohne im … Stock.", "Freut mich!"],
+          "anahtar": ["ich", "heiß|bin|wohn|freut"],
+          "ornek": "Hallo Hannah! Ich heiße Deniz und wohne im zweiten Stock. Freut mich!"
+        },
+        {
+          "rol": "Nachbarin",
+          "metin": "Sehr schön! Woher kommen Sie ursprünglich und sprechen Sie schon lange Deutsch?",
+          "tr": "Çok güzel! Aslen nereden geliyorsunuz ve uzun süredir mi Almanca konuşuyorsunuz?",
+          "kaliplar": ["Ich komme aus der Türkei.", "Ich lerne seit … Deutsch."],
+          "anahtar": ["komm|aus|lern|seit|türkei|deutsch"],
+          "ornek": "Ich komme aus der Türkei und lerne seit einem Jahr Deutsch."
+        },
+        {
+          "rol": "Nachbarin",
+          "metin": "Ihr Deutsch klingt schon sehr gut! Was machen Sie beruflich?",
+          "tr": "Almancanız şimdiden çok iyi geliyor! Mesleğiniz nedir?",
+          "kaliplar": ["Ich arbeite als …", "Ich bin … von Beruf."],
+          "anahtar": ["arbeit|bin|als|studier|beruf"],
+          "ornek": "Vielen Dank! Ich arbeite als Ingenieur in einem kleinen Team."
+        },
+        {
+          "rol": "Nachbarin",
+          "metin": "Wenn Sie Fragen zum Haus oder zur Mülltrennung haben, klingeln Sie einfach. Schönen Tag noch!",
+          "tr": "Bina ya da çöp ayrıştırma hakkında sorularınız olursa zile basmanız yeterli. İyi günler!",
+          "kaliplar": ["Vielen Dank, das ist sehr nett!", "Ihnen auch einen schönen Tag!"],
+          "anahtar": ["dank|nett|schön|tag|wiedersehen|tschüss"],
+          "ornek": "Vielen Dank, das ist sehr nett! Ihnen auch einen schönen Tag!"
+        }
+      ]
+    },
+    {
+      "id": "market-alisveris",
+      "baslik": "Market ve Fırında Alışveriş",
+      "seviye": "A1",
+      "durum": "Haftalık pazarda sebze ve ekmek alıyorsun. Miktar söyle, fiyat sor ve ödeme şeklini belirt.",
+      "turlar": [
+        {
+          "rol": "Verkäufer",
+          "metin": "Guten Morgen! Was darf es heute für Sie sein?",
+          "tr": "Günaydın! Bugün sizin için ne olsun?",
+          "kaliplar": ["Ich hätte gern …", "Ein Kilo …, bitte."],
+          "anahtar": ["hätte|möchte|gern|kilo|bitte|gramm|nehme"],
+          "ornek": "Guten Morgen! Ich hätte gern ein Kilo Tomaten und ein halbes Kilo Äpfel."
+        },
+        {
+          "rol": "Verkäufer",
+          "metin": "Gern! Die Tomaten sind heute sehr frisch. Sonst noch etwas?",
+          "tr": "Memnuniyetle! Domatesler bugün çok taze. Başka bir şey?",
+          "kaliplar": ["Ja, ich brauche noch …", "Nein, das ist alles, danke."],
+          "anahtar": ["noch|brauch|möchte|alles|danke|brot|käse"],
+          "ornek": "Ja, geben Sie mir bitte noch ein frisches Vollkornbrot."
+        },
+        {
+          "rol": "Verkäufer",
+          "metin": "Alles klar. Möchten Sie noch eine Tüte dazu?",
+          "tr": "Tamam. Yanına bir poşet de ister misiniz?",
+          "kaliplar": ["Nein danke, ich habe eine Tasche.", "Wie viel kostet das zusammen?"],
+          "anahtar": ["tasche|tüte|kostet|macht|zusammen|danke"],
+          "ornek": "Nein danke, ich habe eine eigene Tasche. Wie viel macht das zusammen?"
+        },
+        {
+          "rol": "Verkäufer",
+          "metin": "Das macht zusammen acht Euro fünfzig. Zahlen Sie bar oder mit Karte?",
+          "tr": "Toplam sekiz avro elli sent. Nakit mi yoksa kartla mı ödeyeceksiniz?",
+          "kaliplar": ["Ich zahle mit Karte, bitte.", "Hier sind zehn Euro, stimmt so."],
+          "anahtar": ["bar|karte|zahl|bezahl|euro|stimmt"],
+          "ornek": "Ich zahle mit Karte, bitte. Vielen Dank!"
+        }
+      ]
+    },
+    {
+      "id": "kafe-siparis",
+      "baslik": "Kafe ve Restoranda Sipariş",
+      "seviye": "A1–A2",
+      "durum": "Bir arkadaşınla kafeye oturdun. Sipariş ver, ek bir şey iste ve hesabı talep et.",
+      "turlar": [
+        {
+          "rol": "Kellnerin",
+          "metin": "Herzlich willkommen! Haben Sie schon gewählt, oder brauchen Sie noch einen Moment?",
+          "tr": "Hoş geldiniz! Seçiminizi yaptınız mı yoksa biraz daha zamana ihtiyacınız var mı?",
+          "kaliplar": ["Ich nehme …", "Ich hätte gern …"],
+          "anahtar": ["nehme|hätte|möchte|kaffee|tee|wasser|moment"],
+          "ornek": "Ich bin bereit. Ich hätte gern einen Cappuccino und ein Stück Apfelkuchen."
+        },
+        {
+          "rol": "Kellnerin",
+          "metin": "Sehr gern. Möchten Sie den Cappuccino mit normaler Milch oder Hafermilch?",
+          "tr": "Memnuniyetle. Cappuccino'yu normal sütle mi yoksa yulaf sütüyle mi istersiniz?",
+          "kaliplar": ["Mit Hafermilch, bitte.", "Ohne Zucker, bitte."],
+          "anahtar": ["milch|hafer|normal|zucker|bitte|wasser"],
+          "ornek": "Mit Hafermilch, bitte. Und könnten Sie mir noch ein Glas Leitungswasser bringen?"
+        },
+        {
+          "rol": "Kellnerin",
+          "metin": "Hier ist Ihre Bestellung. Hat Ihnen alles geschmeckt?",
+          "tr": "Siparişiniz burada. Her şeyin tadı güzel miydi?",
+          "kaliplar": ["Es hat sehr gut geschmeckt!", "Die Rechnung, bitte."],
+          "anahtar": ["geschmeckt|lecker|gut|rechnung|zahlen"],
+          "ornek": "Ja, es war sehr lecker, danke! Wir möchten jetzt bitte bezahlen."
+        },
+        {
+          "rol": "Kellnerin",
+          "metin": "Gern! Zahlen Sie zusammen oder getrennt?",
+          "tr": "Tabii! Birlikte mi yoksa ayrı ayrı mı ödeyeceksiniz?",
+          "kaliplar": ["Getrennt, bitte.", "Zusammen, ich lade ihn ein."],
+          "anahtar": ["getrennt|zusammen|bitte|karte|bar"],
+          "ornek": "Getrennt, bitte. Ich zahle den Cappuccino und den Kuchen."
+        }
+      ]
+    },
+    {
+      "id": "ulasim-bilet",
+      "baslik": "Toplu Taşıma ve Bilet Değişikliği",
+      "seviye": "A2",
+      "durum": "Trenin gecikti ve aktarmayı kaçırdın. Gişede görevliden yeni bağlantı ve bilet değişikliği bilgisi al.",
+      "turlar": [
+        {
+          "rol": "Bahnmitarbeiter",
+          "metin": "Guten Tag! Wie kann ich Ihnen helfen?",
+          "tr": "İyi günler! Size nasıl yardımcı olabilirim?",
+          "kaliplar": ["Mein Zug hat Verspätung.", "Ich habe den Anschluss verpasst."],
+          "anahtar": ["zug|verspät|anschluss|verpasst|ticket|fahrkarte"],
+          "ornek": "Guten Tag! Mein Zug hatte dreißig Minuten Verspätung, deshalb habe ich den Anschluss verpasst."
+        },
+        {
+          "rol": "Bahnmitarbeiter",
+          "metin": "Das tut mir leid. Wohin möchten Sie fahren, und haben Sie eine Zugbindung?",
+          "tr": "Üzgünüm. Nereye gitmek istiyorsunuz ve biletiniz belirli bir trene bağlı mı?",
+          "kaliplar": ["Ich fahre nach …", "Wann fährt der nächste Zug?"],
+          "anahtar": ["nach|fahr|nächst|umsteig|gleis|wann"],
+          "ornek": "Ich fahre nach Hamburg und habe ein Sparpreis-Ticket. Wann fährt der nächste Zug?"
+        },
+        {
+          "rol": "Bahnmitarbeiter",
+          "metin": "Der nächste ICE fährt um 14:25 Uhr von Gleis 7. Ihre Zugbindung ist aufgehoben.",
+          "tr": "Bir sonraki ICE 14:25'te 7. perondan kalkıyor. Tren kısıtlamanız kaldırıldı.",
+          "kaliplar": ["Muss ich ein neues Ticket kaufen?", "Brauche ich eine Bestätigung?"],
+          "anahtar": ["ticket|bestätigung|gleis|reservier|zahlen|stempel"],
+          "ornek": "Muss ich also nichts extra bezahlen? Könnten Sie mir bitte eine kurze Bestätigung geben?"
+        },
+        {
+          "rol": "Bahnmitarbeiter",
+          "metin": "Ja, hier ist die Bestätigung. Den Sitzplatz können Sie leider erst ab Gleis 7 prüfen. Gute Weiterreise!",
+          "tr": "Evet, onay burada. Koltuğu ne yazık ki 7. perondan kontrol edebilirsiniz. İyi yolculuklar!",
+          "kaliplar": ["Vielen Dank für Ihre Hilfe!", "Auf Wiedersehen!"],
+          "anahtar": ["dank|hilfe|wiedersehen|schön"],
+          "ornek": "Vielen Dank für Ihre schnelle Hilfe! Auf Wiedersehen."
+        }
+      ]
+    },
+    {
+      "id": "doktor-randevu",
+      "baslik": "Doktor Muayenesi ve Şikâyetler",
+      "seviye": "A2",
+      "durum": "Üç gündür ateşin ve boğaz ağrın var. Doktorla şikâyetlerini anlat, ilacı ve iş raporunu (AU) sor.",
+      "turlar": [
+        {
+          "rol": "Ärztin",
+          "metin": "Guten Tag! Nehmen Sie bitte Platz. Was fehlt Ihnen denn?",
+          "tr": "İyi günler! Buyurun oturun. Neyiniz var?",
+          "kaliplar": ["Ich habe … Schmerzen.", "Mir tut der Hals weh."],
+          "anahtar": ["weh|schmerz|fieber|hals|kopf|husten|seit"],
+          "ornek": "Guten Tag! Seit drei Tagen habe ich Fieber und mir tut der Hals stark weh."
+        },
+        {
+          "rol": "Ärztin",
+          "metin": "Haben Sie schon Medikamente genommen oder haben Sie Allergien?",
+          "tr": "Şimdiye kadar ilaç aldınız mı ya da alerjiniz var mı?",
+          "kaliplar": ["Ich habe … genommen.", "Ich habe keine Allergien."],
+          "anahtar": ["allergie|tablette|medikament|tee|genommen|keine"],
+          "ornek": "Ich habe nur Tee getrunken und keine Medikamente genommen. Allergien habe ich keine."
+        },
+        {
+          "rol": "Ärztin",
+          "metin": "Ich untersuche kurz Ihren Hals. Es ist eine starke Erkältung. Ich schreibe Ihnen ein Rezept auf.",
+          "tr": "Boğazınıza kısaca bakayım. Şiddetli bir soğuk algınlığı. Size bir reçete yazacağım.",
+          "kaliplar": ["Wie oft muss ich das nehmen?", "Brauche ich eine Krankschreibung?"],
+          "anahtar": ["oft|einnehm|rezept|krankschreib|attest|arbeit|tag"],
+          "ornek": "Wie oft muss ich die Tabletten nehmen? Und könnten Sie mir eine Krankschreibung für meinen Arbeitgeber geben?"
+        },
+        {
+          "rol": "Ärztin",
+          "metin": "Dreimal täglich nach dem Essen. Ich schreibe Sie bis Freitag krank. Gute Besserung!",
+          "tr": "Yemekten sonra günde üç kez. Cumaya kadar rapor yazıyorum. Geçmiş olsun!",
+          "kaliplar": ["Vielen Dank, Frau Doktor!", "Soll ich wiederkommen?"],
+          "anahtar": ["dank|wiederkomm|besserung|wiedersehen"],
+          "ornek": "Vielen Dank, Frau Doktor! Wenn das Fieber nicht sinkt, komme ich am Montag wieder."
+        }
+      ]
+    },
+    {
+      "id": "ev-kiralama",
+      "baslik": "Ev Kiralama ve Daire Görüşmesi",
+      "seviye": "B1",
+      "durum": "Berlin'de iki odalı bir daireye bakıyorsun. Yan giderleri (Nebenkosten), depozitoyu ve taşınma tarihini sor.",
+      "turlar": [
+        {
+          "rol": "Vermieter",
+          "metin": "Hallo, schön, dass Sie gekommen sind. Die Wohnung hat 58 Quadratmeter und einen Balkon. Wie gefällt sie Ihnen?",
+          "tr": "Merhaba, geldiğinize sevindim. Daire 58 metrekare ve balkonlu. Nasıl buldunuz?",
+          "kaliplar": ["Sie gefällt mir sehr gut, weil …", "Besonders … finde ich praktisch."],
+          "anahtar": ["gefällt|hell|balkon|ruhig|weil|groß|praktisch"],
+          "ornek": "Die Wohnung gefällt mir sehr gut, weil sie sehr hell und ruhig ist."
+        },
+        {
+          "rol": "Vermieter",
+          "metin": "Die Kaltmiete liegt bei 850 Euro. Haben Sie noch Fragen zu den Kosten?",
+          "tr": "Çıplak kira 850 avro. Giderlerle ilgili başka sorunuz var mı?",
+          "kaliplar": ["Wie hoch sind die Nebenkosten?", "Ist die Heizung darin enthalten?"],
+          "anahtar": ["nebenkosten|warm|kaution|heizung|strom|internet"],
+          "ornek": "Wie hoch sind die Nebenkosten und wie viel Kaution muss man zahlen? Ist die Heizung schon inklusive?"
+        },
+        {
+          "rol": "Vermieter",
+          "metin": "Die Nebenkosten betragen 180 Euro, die Kaution liegt bei drei Kaltmieten. Ab wann könnten Sie einziehen?",
+          "tr": "Yan giderler 180 avro, depozito üç çıplak kira. Ne zamandan itibaren taşınabilirsiniz?",
+          "kaliplar": ["Ich könnte ab dem … einziehen.", "Sind Haustiere erlaubt?"],
+          "anahtar": ["einzieh|ab|monat|mai|juni|kündig|erlaubt|haustier"],
+          "ornek": "Ich könnte flexibel ab dem ersten Mai einziehen. Darf ich noch fragen, ob Haustiere erlaubt sind?"
+        },
+        {
+          "rol": "Vermieter",
+          "metin": "Kleine Haustiere sind nach Absprache möglich. Schicken Sie mir bitte bis morgen Ihre Unterlagen per E-Mail.",
+          "tr": "Küçük evcil hayvanlar anlaşmayla mümkün. Lütfen yarına kadar belgelerinizi e-postayla gönderin.",
+          "kaliplar": ["Ich schicke Ihnen heute noch …", "Vielen Dank für die Besichtigung!"],
+          "anahtar": ["schick|unterlagen|schufa|gehalt|dank|besichtigung"],
+          "ornek": "Sehr gern! Ich schicke Ihnen noch heute die Gehaltsnachweise und die SCHUFA-Auskunft. Vielen Dank für die Besichtigung!"
+        }
+      ]
+    },
+    {
+      "id": "is-gorusmesi",
+      "baslik": "İş Görüşmesi (Vorstellungsgespräch)",
+      "seviye": "B1–B2",
+      "durum": "Almanya'da bir teknoloji firmasında mülakattasın. Deneyimini, güçlü yönlerini ve beklentilerini profesyonelce anlat.",
+      "turlar": [
+        {
+          "rol": "Personalleiterin",
+          "metin": "Schön, dass Sie heute da sind. Könnten Sie sich kurz vorstellen und Ihren bisherigen Werdegang beschreiben?",
+          "tr": "Bugün burada olduğunuz için memnunuz. Kendinizi kısaca tanıtıp şimdiye kadarki kariyerinizi anlatır mısınız?",
+          "kaliplar": ["Ich habe … studiert.", "Zuletzt habe ich bei … gearbeitet."],
+          "anahtar": ["studiert|erfahrung|gearbeitet|projekt|team|seit"],
+          "ornek": "Vielen Dank für die Einladung. Ich habe Informatik studiert und arbeite seit vier Jahren als Entwickler in internationalen Teams."
+        },
+        {
+          "rol": "Personalleiterin",
+          "metin": "Warum möchten Sie gerade bei unserem Unternehmen arbeiten?",
+          "tr": "Neden özellikle bizim şirketimizde çalışmak istiyorsunuz?",
+          "kaliplar": ["Mich reizt besonders …", "Ich möchte meine Kenntnisse in … einbringen."],
+          "anahtar": ["reizt|interessier|einbring|unternehmen|weiterentwickel|weil"],
+          "ornek": "Mich reizt besonders die Kombination aus praxisnahen Produkten und flachen Hierarchien, in denen ich meine Erfahrung einbringen kann."
+        },
+        {
+          "rol": "Personalleiterin",
+          "metin": "Wo sehen Sie Ihre größten Stärken — und woran arbeiten Sie noch?",
+          "tr": "En güçlü yönlerinizi nerede görüyorsunuz — ve hâlâ hangi konuda kendinizi geliştiriyorsunuz?",
+          "kaliplar": ["Zu meinen Stärken zählt …", "Ich arbeite aktiv daran, …"],
+          "anahtar": ["stärke|zuverlässig|struktur|lösung|schwäche|verbesser|lern"],
+          "ornek": "Zu meinen Stärken zählt strukturiertes Problemlösen. Gleichzeitig arbeite ich täglich daran, mein Fachdeutsch noch flüssiger zu sprechen."
+        },
+        {
+          "rol": "Personalleiterin",
+          "metin": "Haben Sie noch eigene Fragen an uns, zum Beispiel zu Arbeitszeiten oder Homeoffice?",
+          "tr": "Bize sormak istediğiniz bir şey var mı, örneğin çalışma saatleri veya evden çalışma hakkında?",
+          "kaliplar": ["Mich würde interessieren, ob …", "Wie sieht die Einarbeitung aus?"],
+          "anahtar": ["homeoffice|einarbeitung|flexibel|team|weiterbildung|interessier"],
+          "ornek": "Ja, mich würde interessieren, wie flexibel die Homeoffice-Regelung ist und wie die Einarbeitung in den ersten Monaten abläuft."
+        }
+      ]
+    },
+    {
+      "id": "mesleki-toplanti",
+      "baslik": "Mesleki İletişim: Proje Toplantısı",
+      "seviye": "B2",
+      "durum": "Proje teslim tarihi sıkıştı. Ekip liderinle riskleri değerlendir, çözüm önerisi sun ve görev paylaşımı yap.",
+      "turlar": [
+        {
+          "rol": "Teamleiter",
+          "metin": "Wir liegen beim aktuellen Sprint leider zwei Tage hinter dem Zeitplan. Wie schätzen Sie die Situation ein?",
+          "tr": "Mevcut sprintte ne yazık ki takvimin iki gün gerisindeyiz. Durumu nasıl değerlendiriyorsunuz?",
+          "kaliplar": ["Meiner Einschätzung nach …", "Ein wesentlicher Grund dafür ist, dass …"],
+          "anahtar": ["einschätz|grund|risiko|weil|deshalb|zeitplan|priorität"],
+          "ornek": "Meiner Einschätzung nach schaffen wir den Termin nur, wenn wir die Prioritäten klar eingrenzen. Ein Grund für die Verzögerung sind die offenen Schnittstellenfragen."
+        },
+        {
+          "rol": "Teamleiter",
+          "metin": "Was schlagen Sie konkret vor, um die Qualität trotzdem zu sichern?",
+          "tr": "Kaliteyi yine de güvenceye almak için somut olarak ne öneriyorsunuz?",
+          "kaliplar": ["Ich würde vorschlagen, dass …", "Sinnvoll wäre es, …"],
+          "anahtar": ["vorschlag|sinnvoll|könnten|sollten|trotzdem|qualität|fokus"],
+          "ornek": "Ich würde vorschlagen, dass wir uns zuerst auf die Kernfunktionen konzentrieren und die Zusatzberichte in die nächste Woche verschieben."
+        },
+        {
+          "rol": "Teamleiter",
+          "metin": "Klingt vernünftig. Übernehmen Sie die Abstimmung mit der Kundenseite bis morgen Mittag?",
+          "tr": "Mantıklı geliyor. Müşteri tarafıyla yarın öğlene kadar koordinasyonu siz üstlenir misiniz?",
+          "kaliplar": ["Das übernehme ich gern.", "Wäre es möglich, dass …?"],
+          "anahtar": ["übernehm|gern|zusammen|rücksprache|protokoll|morgen|bis"],
+          "ornek": "Das übernehme ich gern. Ich bereite eine kurze Übersicht vor und informiere das Team sofort nach dem Gespräch."
+        },
+        {
+          "rol": "Teamleiter",
+          "metin": "Perfekt. Dann halten wir das so fest und sprechen uns morgen um 14 Uhr wieder.",
+          "tr": "Harika. O zaman bunu böyle kararlaştıralım ve yarın saat 14:00'te yeniden görüşelim.",
+          "kaliplar": ["Einverstanden, ich halte Sie auf dem Laufenden."],
+          "anahtar": ["einverstanden|laufenden|termin|danke|bis morgen"],
+          "ornek": "Einverstanden! Ich halte Sie auf dem Laufenden und schicke das Protokoll gleich herum."
+        }
+      ]
+    },
+    {
+      "id": "tartisma-homeoffice",
+      "baslik": "Goethe B2 Tartışma: Homeoffice — Evet mi, Hayır mı?",
+      "seviye": "B2",
+      "durum": "Goethe B2 Sprechen Teil 2 tarzında partnerinle şirket içi hibrit çalışma politikası üzerine tartış ve ortak bir uzlaşıya var.",
+      "turlar": [
+        {
+          "rol": "Gesprächspartner",
+          "metin": "Ich finde, alle Mitarbeitenden sollten mindestens vier Tage im Büro sein, sonst leidet die Zusammenarbeit. Wie siehst du das?",
+          "tr": "Bence tüm çalışanlar haftada en az dört gün ofiste olmalı, yoksa iş birliği zarar görüyor. Sen ne düşünüyorsun?",
+          "kaliplar": ["Da hast du teilweise recht, aber …", "Aus meiner Sicht …"],
+          "anahtar": ["recht|aber|allerdings|meiner|sicht|flexibel|pendel|produkt"],
+          "ornek": "Da hast du zwar teilweise recht, allerdings vergessen wir oft, wie viel Zeit viele durch das Pendeln verlieren. Ich plädiere für eine flexiblere Lösung."
+        },
+        {
+          "rol": "Gesprächspartner",
+          "metin": "Aber neue Kolleginnen und Kollegen lernen im Büro doch viel schneller als über Videokonferenzen.",
+          "tr": "Ama yeni çalışma arkadaşları ofiste görüntülü görüşmelerden çok daha hızlı öğreniyor.",
+          "kaliplar": ["Das stimmt einerseits, andererseits …", "Zwar …, dennoch …"],
+          "anahtar": ["einerseits|andererseits|zwar|obwohl|trotzdem|dennoch|kompromiss"],
+          "ornek": "Einerseits stimmt das für die Einarbeitungsphase, andererseits lassen sich konzentrierte Aufgaben zu Hause deutlich ruhiger erledigen."
+        },
+        {
+          "rol": "Gesprächspartner",
+          "metin": "Welchen konkreten Kompromiss könnten wir dem Team vorschlagen?",
+          "tr": "Ekibe hangi somut uzlaşıyı önerebiliriz?",
+          "kaliplar": ["Wie wäre es, wenn wir …?", "Wir könnten uns darauf einigen, …"],
+          "anahtar": ["kompromiss|einigen|kerntag|tage|büro|homeoffice|wäre|sinnvoll"],
+          "ornek": "Wie wäre es, wenn wir zwei feste Teamtage im Büro einführen und die übrigen drei Tage flexibel im Homeoffice ermöglichen?"
+        },
+        {
+          "rol": "Gesprächspartner",
+          "metin": "Zwei feste Tage pro Woche klingen fair. Lass uns das nach drei Monaten gemeinsam auswerten!",
+          "tr": "Haftada iki sabit gün adil geliyor. Bunu üç ay sonra birlikte değerlendirelim!",
+          "kaliplar": ["Sehr gut, dann sind wir uns einig."],
+          "anahtar": ["einig|super|perfekt|auswert|test|abgemacht"],
+          "ornek": "Sehr gut, dann sind wir uns einig! Wir testen die Regelung drei Monate und werten dann das Feedback des Teams aus."
+        }
+      ]
+    },
+    {
+      "id": "gorus-savunma-ulasim",
+      "baslik": "Görüş Savunma: Şehir Merkezinde Araba Yasağı",
+      "seviye": "B2",
+      "durum": "Büyük şehir merkezlerinde özel araç yasağı hakkında kendi tezini savun, karşı argümanları yanıtla ve koşul öne sür.",
+      "turlar": [
+        {
+          "rol": "Moderator",
+          "metin": "Sollten private Autos aus den Innenstädten verbannt werden? Wie stehen Sie zu dieser Forderung?",
+          "tr": "Özel arabalar şehir merkezlerinden yasaklanmalı mı? Bu talebe nasıl bakıyorsunuz?",
+          "kaliplar": ["Meines Erachtens …", "Ich stehe dieser Idee … gegenüber."],
+          "anahtar": ["erachtens|überzeugung|meinung|halte|umwelt|verkehr|öpnv"],
+          "ornek": "Meines Erachtens ist eine autofreie Innenstadt langfristig sinnvoll, sofern der öffentliche Nahverkehr vorher zuverlässig ausgebaut wird."
+        },
+        {
+          "rol": "Moderator",
+          "metin": "Viele Händler befürchten, dass Kundinnen und Kunden dann weniger in der Stadt einkaufen.",
+          "tr": "Birçok esnaf, müşterilerin o zaman şehirde daha az alışveriş yapmasından endişe ediyor.",
+          "kaliplar": ["Dieses Argument ist nachvollziehbar, jedoch …", "Man darf nicht vergessen, dass …"],
+          "anahtar": ["nachvollziehbar|jedoch|allerdings|dagegen|fussgänger|lebensqualität|liefer"],
+          "ornek": "Dieses Argument ist nachvollziehbar, jedoch zeigen Beispiele aus anderen Städten, dass Fußgängerzonen die Aufenthaltsqualität und sogar den Umsatz steigern."
+        },
+        {
+          "rol": "Moderator",
+          "metin": "Und was passiert mit älteren Menschen oder Handwerkern, die auf ihr Fahrzeug angewiesen sind?",
+          "tr": "Peki yaşlılar ya da aracına bağımlı zanaatkârlar ne olacak?",
+          "kaliplar": ["Dafür sollte es Ausnahmeregelungen geben.", "Unter der Bedingung, dass …"],
+          "anahtar": ["ausnahme|bedingung|sofern|liefer|ältere|handwerker|notwendig"],
+          "ornek": "Genau dafür sind klare Ausnahmeregelungen notwendig, damit Lieferverkehr, Handwerker und Menschen mit eingeschränkter Mobilität weiterhin Zugang haben."
+        },
+        {
+          "rol": "Moderator",
+          "metin": "Können Sie Ihren Standpunkt in einem abschließenden Satz zusammenfassen?",
+          "tr": "Görüşünüzü tek bir sonuç cümlesinde özetleyebilir misiniz?",
+          "kaliplar": ["Zusammenfassend lässt sich sagen, dass …"],
+          "anahtar": ["zusammenfassend|abschließend|fazit|alles in allem|kompromiss|schrittweise"],
+          "ornek": "Zusammenfassend lässt sich sagen, dass ein schrittweiser Übergang mit starkem ÖPNV und fairen Ausnahmen der beste Weg für alle ist."
+        }
+      ]
+    }
+  ]
+}

@@ -2079,6 +2079,30 @@
     "unite-60:r:dhmctu": {
       "konuId": "ileri_soz_dizimi_vurgu",
       "cokluKonu": false
+    },
+    "unite-07:r:k2hxgp": {
+      "konuId": "artikel_cinsiyet",
+      "cokluKonu": false
+    },
+    "unite-12:r:la67o4": {
+      "konuId": "fiil_cekimi_prasens",
+      "cokluKonu": false
+    },
+    "unite-15:r:pp8gg3": {
+      "konuId": "yan_cumle_temel",
+      "cokluKonu": false
+    },
+    "unite-22:r:wb58nq": {
+      "konuId": "wechselpraposition",
+      "cokluKonu": false
+    },
+    "unite-56:r:zljvaj": {
+      "konuId": "b2_kelime_esdizim",
+      "cokluKonu": false
+    },
+    "unite-60:r:18qz9vg": {
+      "konuId": "ileri_soz_dizimi_vurgu",
+      "cokluKonu": false
     }
   },
   "ogeler": {

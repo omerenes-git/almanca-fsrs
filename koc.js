@@ -250,7 +250,7 @@
   const oneriIstegi = konu => `“${konu}” konusunda kart hazırla`;
 
   async function gonder(s, metin) {
-    const soru = String(metin || '').trim().slice(0, 1000);
+    const soru = String(metin || '').trim().slice(0, 3000);
     if (!soru || s.bekliyor) return { ok: false };
     const { anahtar, model } = ayarOku();
     if (!anahtar) { s.hata = 'Önce Gemini anahtarını ekle.'; return { ok: false }; }
@@ -485,7 +485,7 @@
       </div>
       <div class="koc-alt">
         <div class="koc-oneriler">${onerilerAl(s.a).filter(x => !s.mesajlar.some(m => m.metin === x)).map(x => `<button type="button" class="btn small" data-koc-oneri="${esc(x)}"${s.bekliyor ? ' disabled' : ''}>${esc(x)}</button>`).join('')}</div>
-        <div class="koc-yaz"><textarea class="giris" id="koc-giris" rows="1" maxlength="1000" aria-label="Koça sorun" placeholder="Koça sor…">${esc(s.taslak)}</textarea><button class="btn primary" id="koc-gonder" type="button"${s.bekliyor ? ' disabled' : ''}>Gönder</button></div>
+        <div class="koc-yaz"><textarea class="giris" id="koc-giris" rows="1" maxlength="3000" aria-label="Koça sorun" placeholder="Koça sor…">${esc(s.taslak)}</textarea><button class="btn primary" id="koc-gonder" type="button"${s.bekliyor ? ' disabled' : ''}>Gönder</button></div>
         <p class="small muted koc-uyari">Koç yanılabilir; çelişirse ünitedeki kurala güven.</p>
       </div>`;
     const giris = $('#koc-giris', govde);

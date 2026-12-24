@@ -1,0 +1,174 @@
+{
+  "surum": 1,
+  "format": "Goethe-Zertifikat B2 (2019+, Stand 1.9.2025)",
+  "lesen": {
+    "sureDk": 65,
+    "resmiPuan": 30,
+    "teile": [
+      {
+        "no": 1,
+        "ad": "Teil 1 — Meinungen zuordnen (Forum / Blog)",
+        "yonerge": "Vier Personen äußern sich zum Thema „Lebenslanges Lernen“. Ordnen Sie jede Aussage der passenden Person (a–d) zu.",
+        "metinler": [
+          { "kod": "a", "ad": "Miriam (38, Ärztin)", "metin": "In meinem Beruf ändern sich Leitlinien und Medikamente jedes Jahr. Deshalb besuche ich regelmäßig Fachkongresse und online angebotene Fortbildungen. Das kostet zwar viel Zeit neben den Schichtdiensten, doch ohne dieses Wissen könnte ich meine Patientinnen und Patienten nicht gut behandeln." },
+          { "kod": "b", "ad": "Tarik (29, Tischler)", "metin": "Früher dachte ich, nach der Ausbildung hätte ich das Lernen endlich hinter mir. Doch heute steuere ich moderne CNC-Maschinen, die ich vor fünf Jahren noch gar nicht kannte. Ich finde, Betriebe sollten Weiterbildungen während der Arbeitszeit stärker unterstützen, damit niemand finanziell belastet wird." },
+          { "kod": "c", "ad": "Sabine (64, Rentnerin)", "metin": "Seit ich im Ruhestand bin, lerne ich endlich Dinge, für die früher nie Zeit blieb: Italienisch und digitale Fotografie. Für mich geht es dabei überhaupt nicht um den Beruf oder um Zertifikate, sondern um Neugier und den Austausch mit anderen Menschen im Kurs." },
+          { "kod": "d", "ad": "Jonas (22, Student)", "metin": "An der Universität lernen wir sehr theoretisch. Erst in meinem Nebenjob habe ich gemerkt, wie wichtig praktische Kurse zu Projektmanagement und Kommunikation sind. Wer sich nur auf seinen Studienabschluss verlässt, hat beim Berufseinstieg oft Nachteile." }
+        ],
+        "sorular": [
+          { "soru": "Für wen ist Lernen nach der Arbeit ein Weg, neue soziale Kontakte zu knüpfen?", "secenekler": ["Miriam (a)", "Tarik (b)", "Sabine (c)", "Jonas (d)"], "dogru": 2, "aciklama": "Sabine kurslara merak ve insanlarla etkileşim ('Austausch mit anderen Menschen') için katılıyor." },
+          { "soru": "Wer fordert finanzielle oder zeitliche Unterstützung durch Arbeitgeber?", "secenekler": ["Miriam (a)", "Tarik (b)", "Sabine (c)", "Jonas (d)"], "dogru": 1, "aciklama": "Tarik şirketlerin eğitimleri çalışma saatlerinde desteklemesini istiyor." },
+          { "soru": "Wer betont, dass ein Hochschulabschluss allein für die Karriere nicht ausreicht?", "secenekler": ["Miriam (a)", "Tarik (b)", "Sabine (c)", "Jonas (d)"], "dogru": 3, "aciklama": "Jonas yalnızca üniversite diplomasına güvenmenin dezavantaj yaratacağını belirtiyor." },
+          { "soru": "Für wen ist ständige Weiterbildung unmittelbar nötig, um Menschen sicher zu versorgen?", "secenekler": ["Miriam (a)", "Tarik (b)", "Sabine (c)", "Jonas (d)"], "dogru": 0, "aciklama": "Miriam doktor olarak güncel bilgi olmadan hastalarını iyi tedavi edemeyeceğini söylüyor." }
+        ]
+      },
+      {
+        "no": 2,
+        "ad": "Teil 2 — Sätze in einen Text einsetzen",
+        "yonerge": "Lesen Sie den Text über „Reparatur-Cafés“ und wählen Sie für jede Lücke den passenden Satz.",
+        "metin": "Immer mehr Städte eröffnen sogenannte Reparatur-Cafés. [Lücke 1] Freiwillige Helferinnen und Helfer bringen dort ihr Werkzeug mit und unterstützen Besucher dabei, defekte Toaster, Fahrräder oder Kleidung wieder funktionsfähig zu machen. [Lücke 2] Während man gemeinsam schraubt und lötet, trinkt man Kaffee und kommt miteinander ins Gespräch. Dadurch entsteht ein starkes Gefühl von Nachbarschaft. [Lücke 3] Viele Geräte lassen sich nämlich mit einem kleinen Ersatzteil retten, statt im Müll zu landen.",
+        "sorular": [
+          { "soru": "Lücke 1", "secenekler": ["Dort reparieren Menschen kaputte Alltagsgegenstände gemeinsam statt sie wegzuwerfen.", "Deshalb schließen immer mehr Bäckereien ihre Filialen am Wochenende.", "Nur teure Neugeräte dürfen dort abgegeben werden."], "dogru": 0, "aciklama": "Öndeki cümle Reparatur-Café'leri tanıtıyor; hemen ardından işlevini açıklayan cümle gelir." },
+          { "soru": "Lücke 2", "secenekler": ["Der Eintritt kostet normalerweise über hundert Euro.", "Das Prinzip hilft nicht nur der Umwelt, sondern verbindet auch verschiedene Generationen.", "Aus diesem Grund werden Fahrräder in Städten bald verboten."], "dogru": 1, "aciklama": "Hem çevreye katkı hem de sonraki cümledeki kahve içip sohbet etme fikrine köprü kurar." },
+          { "soru": "Lücke 3", "secenekler": ["Trotzdem möchten die meisten Besucher überhaupt nichts lernen.", "Die Reparatur ist fast immer völlig unmöglich.", "So leistet jedes einzelne Treffen auch einen konkreten Beitrag gegen Elektroschrott."], "dogru": 2, "aciklama": "Sonraki 'nämlich ... statt im Müll zu landen' cümlesiyle doğrudan anlamsal bağ kurar." }
+        ]
+      },
+      {
+        "no": 3,
+        "ad": "Teil 3 — Zeitungsartikel (Mehrfachwahl)",
+        "yonerge": "Lesen Sie den Bericht über flexible Arbeitszeiten und beantworten Sie die Fragen.",
+        "metin": "Ein mittelständisches Unternehmen in Leipzig hat vor einem Jahr die Vier-Tage-Woche getestet. Die Beschäftigten arbeiteten bei gleichem Gehalt nur noch 32 statt 40 Stunden. Nach zwölf Monaten zog die Geschäftsführung eine überraschend positive Bilanz: Die Krankentage sanken um fast zwanzig Prozent, und die Zahl der Bewerbungen auf offene Stellen verdreifachte sich. Allerdings verlief nicht alles problemlos. Vor allem im Kundenservice mussten die Teams ihre Übergaben deutlich besser planen, damit Anfragen freitags nicht liegen blieben. Deshalb will die Firma das Modell fortführen, aber nicht für jede Abteilung identisch umsetzen.",
+        "sorular": [
+          { "soru": "Wie veränderte sich das Gehalt während des Tests?", "secenekler": ["Es wurde um 20 Prozent gekürzt.", "Es blieb unverändert.", "Es verdreifachte sich."], "dogru": 1, "aciklama": "Metinde 'bei gleichem Gehalt' ifadesi geçer." },
+          { "soru": "Welches Problem trat im Laufe des Jahres auf?", "secenekler": ["Viele Beschäftigte kündigten sofort.", "Im Kundenservice waren bessere Absprachen nötig.", "Die Krankentage stiegen stark an."], "dogru": 1, "aciklama": "Müşteri hizmetlerinde devir teslimlerin daha iyi planlanması gerekti." },
+          { "soru": "Was plant das Unternehmen für die Zukunft?", "secenekler": ["Es kehrt überall zur 40-Stunden-Woche zurück.", "Es führt ein einheitliches System für alle ein.", "Es behält das Modell bei und passt es je nach Abteilung an."], "dogru": 2, "aciklama": "'nicht für jede Abteilung identisch umsetzen' ifadesi bunu gösterir." }
+        ]
+      },
+      {
+        "no": 4,
+        "ad": "Teil 4 — Leserbriefe / Kommentare zuordnen",
+        "yonerge": "Drei Kommentare reagieren auf den Vorschlag, eine City-Maut einzuführen. Welcher Kommentar passt zur Aussage?",
+        "metinler": [
+          { "kod": "a", "ad": "Klara", "metin": "Eine Gebühr für Autos im Zentrum ist sinnvoll, wenn das eingenommene Geld vollständig in bessere Bus- und Bahnverbindungen fließt." },
+          { "kod": "b", "ad": "Stefan", "metin": "Ich halte eine City-Maut für ungerecht, weil Pendler aus dem Umland kaum Alternativen haben und finanziell stark belastet würden." },
+          { "kod": "c", "ad": "Nora", "metin": "Bevor man Autofahrer bestraft, sollte man zuerst günstige Park-and-Ride-Anlagen am Stadtrand bauen und sie ein Jahr testen." }
+        ],
+        "sorular": [
+          { "soru": "Wer befürchtet eine unfaire Belastung für Menschen außerhalb der Stadt?", "secenekler": ["Klara (a)", "Stefan (b)", "Nora (c)"], "dogru": 1, "aciklama": "Stefan çevreden gelen çalışanların (Pendler) adil olmayan biçimde etkileneceğini söylüyor." },
+          { "soru": "Wer unterstützt die Maut unter einer klaren Bedingung zur Geldverwendung?", "secenekler": ["Klara (a)", "Stefan (b)", "Nora (c)"], "dogru": 0, "aciklama": "Klara gelirin toplu taşımaya aktarılması şartıyla destekliyor." },
+          { "soru": "Wer schlägt eine Testmaßnahme vor der Einführung der Gebühr vor?", "secenekler": ["Klara (a)", "Stefan (b)", "Nora (c)"], "dogru": 2, "aciklama": "Nora önce şehir dışında Park-and-Ride yapılıp bir yıl test edilmesini öneriyor." }
+        ]
+      },
+      {
+        "no": 5,
+        "ad": "Teil 5 — Hausordnung / Regeln verstehen",
+        "yonerge": "Lesen Sie den Auszug aus der Bibliotheksordnung und wählen Sie die richtige Aussage.",
+        "metin": "§4 Nutzung der Lesesäle: Im großen Lesesaal ist vollständige Ruhe einzuhalten; Mobiltelefone sind auf lautlos zu stellen. Offene Getränke und Speisen sind nicht gestattet, lediglich verschließbare Wasserflaschen dürfen mitgenommen werden. Gruppenarbeiten sind ausschließlich in den dafür gekennzeichneten Projekträumen im zweiten Stock erlaubt, die vorab online reserviert werden müssen. Bei wiederholter Missachtung kann die Leitung ein befristetes Hausverbot aussprechen.",
+        "sorular": [
+          { "soru": "Was darf man in den großen Lesesaal mitbringen?", "secenekler": ["Einen offenen Kaffeebecher", "Eine verschließbare Wasserflasche", "Ein warmes Mittagessen"], "dogru": 1, "aciklama": "Yalnızca kapağı kapanabilir su şişelerine izin verilir." },
+          { "soru": "Wo dürfen Studierende gemeinsam diskutieren?", "secenekler": ["Überall im großen Lesesaal", "Nur in reservierten Projekträumen im 2. Stock", "Gar nicht in der Bibliothek"], "dogru": 1, "aciklama": "Grup çalışması sadece önceden rezerve edilen 2. kat proje odalarında serbesttir." }
+        ]
+      }
+    ]
+  },
+  "horen": {
+    "sureDk": 40,
+    "resmiPuan": 30,
+    "teile": [
+      {
+        "no": 1,
+        "ad": "Teil 1 — Kurze Gespräche (YALNIZ 1× dinleme!)",
+        "dinlemeHakki": 1,
+        "metin": "Du hörst zwei Kolleginnen am Arbeitsplatz. Sprecherin A: Sag mal, findet unsere Präsentation morgen um neun Uhr im Raum 302 statt? Sprecherin B: Fast richtig — die Uhrzeit bleibt gleich, aber wir wurden in den Konferenzraum im Erdgeschoss verlegt, weil im dritten Stock die Heizung repariert wird. Sprecherin A: Gut zu wissen! Soll ich die ausgedruckten Unterlagen noch verteilen? Sprecherin B: Nein, der Kunde möchte diesmal alles digital per Link bekommen.",
+        "sorular": [
+          { "soru": "Was hat sich für die Präsentation morgen geändert?", "secenekler": ["Die Uhrzeit", "Der Raum", "Der Termin wurde abgesagt"], "dogru": 1, "aciklama": "Saat aynı kalıyor, oda zemin kattaki konferans salonuna alınıyor." },
+          { "soru": "In welcher Form möchte der Kunde die Unterlagen erhalten?", "secenekler": ["Als gedruckte Mappe", "Per Post", "Digital über einen Link"], "dogru": 2, "aciklama": "'digital per Link bekommen' ifadesi açıkça geçiyor." }
+        ]
+      },
+      {
+        "no": 2,
+        "ad": "Teil 2 — Radio-Interview (en fazla 2× dinleme)",
+        "dinlemeHakki": 2,
+        "metin": "Moderator: Frau Dr. Brandt, immer mehr Menschen kaufen gebrauchte Kleidung online. Ist das wirklich nachhaltig? Dr. Brandt: Grundsätzlich ja, denn die Produktion neuer Textilien verbraucht enorm viel Wasser und Energie. Allerdings gibt es einen Haken: Wenn einzelne günstige Kleidungsstücke ständig zurückgeschickt und quer durch Europa transportiert werden, schrumpft der ökologische Vorteil. Mein Rat lautet deshalb: Lieber lokal tauschen oder Secondhand-Läden im eigenen Viertel besuchen und nur kaufen, was man wirklich langfristig trägt.",
+        "sorular": [
+          { "soru": "Warum schränkt Dr. Brandt das Lob für den Online-Secondhandhandel ein?",
+          "secenekler": ["Weil gebrauchte Kleidung unhygienisch ist", "Weil häufige Rücksendungen und Transportwege die Umwelt belasten", "Weil es online keine Auswahl gibt"], "dogru": 1, "aciklama": "İadeler ve uzun taşıma mesafeleri ekolojik avantajı küçültüyor." },
+          { "soru": "Was empfiehlt die Expertin stattdessen?", "secenekler": ["Immer billige neue Kleidung kaufen", "Lokale Tauschbörsen oder Secondhand-Läden nutzen", "Kleidung im Ausland bestellen"], "dogru": 1, "aciklama": "Yerel takas ve mahalledeki ikinci el dükkânlarını öneriyor." }
+        ]
+      },
+      {
+        "no": 3,
+        "ad": "Teil 3 — Gespräch zu dritt (en fazla 2× dinleme)",
+        "dinlemeHakki": 2,
+        "metin": "Moderator: Wie sollen Städte mit Hitze im Sommer umgehen? Lukas: Ich bin überzeugt, wir brauchen viel mehr Bäume und begrünte Dächer, selbst wenn dadurch einige Parkplätze wegfallen. Hannah: Grünflächen sind toll, keine Frage. Aber sie brauchen Jahre, um zu wachsen. Kurzfristig müssen wir auch Schulen und Pflegeheime besser isolieren und helle Straßenbeläge nutzen. Lukas: Das stimmt, am besten kombinieren wir beide Ansätze sofort.",
+        "sorular": [
+          { "soru": "Welches Argument nennt Hannah gegen Bäume als einzige Lösung?", "secenekler": ["Sie kosten zu viel Wasser im Winter", "Sie brauchen lange Zeit zum Wachsen", "Niemand mag schattige Straßen"], "dogru": 1, "aciklama": "'sie brauchen Jahre, um zu wachsen'." },
+          { "soru": "Worauf einigen sich Lukas und Hannah am Ende?", "secenekler": ["Nur Parkplätze zu bauen", "Kurzfristige und langfristige Maßnahmen zu kombinieren", "Auf den nächsten Winter zu warten"], "dogru": 1, "aciklama": "'kombinieren wir beide Ansätze sofort'." }
+        ]
+      },
+      {
+        "no": 4,
+        "ad": "Teil 4 — Kurzer Vortrag (YALNIZ 1× dinleme!)",
+        "dinlemeHakki": 1,
+        "metin": "Willkommen zu meinem kurzen Beitrag über Schlaf und Lernen. Viele Prüfungsanwärter glauben, sie müssten die ganze Nacht vor einer wichtigen Klausur wiederholen. Neurowissenschaftliche Studien zeigen jedoch genau das Gegenteil: Erst im Tiefschlaf festigt das Gehirn neue Vokabeln und grammatische Muster. Wer mindestens sieben bis acht Stunden schläft, erinnert sich am nächsten Morgen zuverlässiger und macht deutlich weniger Flüchtigkeitsfehler.",
+        "sorular": [
+          { "soru": "Was passiert laut dem Vortrag im Tiefschlaf?", "secenekler": ["Das Gehirn vergisst neue Vokabeln", "Gelerntes wird im Gedächtnis gefestigt", "Man lernt gar keine Grammatik"], "dogru": 1, "aciklama": "Derin uykuda beyin yeni kelimeleri ve kalıpları pekiştirir ('festigt')." },
+          { "soru": "Wie viele Stunden Schlaf empfiehlt der Sprecher?", "secenekler": ["Drei bis vier Stunden", "Mindestens sieben bis acht Stunden", "Zwölf Stunden"], "dogru": 1, "aciklama": "'mindestens sieben bis acht Stunden'." }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "hazirlikDk": 15,
+    "vortragKonular": [
+      {
+        "id": "v1",
+        "baslik": "Fast Food oder selbst kochen?",
+        "noktalar": [
+          "Beschreiben Sie eine oder mehrere Möglichkeiten der Ernährung im Alltag.",
+          "Nennen Sie Vor- und Nachteile von Fast Food und selbst gekochten Mahlzeiten.",
+          "Gehen Sie auf eine Alternative (z. B. Meal Prep oder Kantine) ein.",
+          "Begründen Sie Ihre persönliche Meinung."
+        ],
+        "ruckfragen": [
+          "Wie oft kochen Sie persönlich unter der Woche selbst?",
+          "Glauben Sie, dass Schulen mehr über gesunde Ernährung unterrichten sollten?",
+          "Spielt der Preis beim Einkaufen Ihrer Meinung nach die größte Rolle?"
+        ]
+      },
+      {
+        "id": "v2",
+        "baslik": "Plastikverpackungen im Supermarkt reduzieren",
+        "noktalar": [
+          "Beschreiben Sie aktuelle Möglichkeiten zum plastikfreien Einkaufen.",
+          "Erörtern Sie Vor- und Nachteile für Kundinnen und Geschäfte.",
+          "Stellen Sie eine konkrete Alternative vor (z. B. Unverpackt-Läden, Mehrweg).",
+          "Fassen Sie Ihre Bewertung klar zusammen."
+        ],
+        "ruckfragen": [
+          "Achten Sie beim Einkaufen selbst auf die Verpackung?",
+          "Sollte der Staat bestimmte Einwegverpackungen gesetzlich verbieten?",
+          "Warum greifen viele Menschen trotz guten Willens noch zu Plastik?"
+        ]
+      }
+    ],
+    "diskussionKonular": [
+      {
+        "id": "d1",
+        "baslik": "Autofreie Innenstadt",
+        "durum": "Sie und Ihre Gesprächspartnerin / Ihr Gesprächspartner diskutieren, ob private Autos aus dem Stadtzentrum verbannt werden sollten. Tauschen Sie Argumente aus, gehen Sie auf Gegenargumente ein und einigen Sie sich auf eine gemeinsame Lösung."
+      },
+      {
+        "id": "d2",
+        "baslik": "Smartphone-Verbot an Schulen",
+        "durum": "Diskutieren Sie die Vor- und Nachteile eines strengen Handyverbots an Schulen. Berücksichtigen Sie Konzentration, soziale Kontakte, Notfälle und digitale Medienkompetenz — und finden Sie einen realistischen Kompromiss."
+      }
+    ],
+    "olcutler": [
+      { "id": "gorev", "ad": "Görev ve etkileşim (Aufgabenerfüllung / Interaktion)", "max": 25 },
+      { "id": "butunluk", "ad": "Akıcılık (Flüssigkeit)", "max": 25 },
+      { "id": "kelime", "ad": "Telaffuz ve vurgu (Aussprache)", "max": 25 },
+      { "id": "yapilar", "ad": "Kelime ve yapılar (Wortschatz / Strukturen)", "max": 25 }
+    ]
+  }
+}

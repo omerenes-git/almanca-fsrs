@@ -373,16 +373,53 @@ const ilerlemeEkran = (() => {
     const b2 = globalThis.b2Performans;
     const b2SeciliModul = b2?.MODULLER?.[secenek?.b2Modul] ? secenek.b2Modul : 'lesen';
     const b2Ozet = b2?.genelOzet?.({ depo: yerelDepo }) || null;
+    const b2Mayis = b2?.mayis2027Ozeti?.(Date.now(), { depo: yerelDepo }) || null;
     const b2ModBilgi = b2?.MODULLER?.[b2SeciliModul] || null;
     const b2BugunStr = new Date().toISOString().slice(0, 10);
+    const b2OlcutAlanlariHtml = m => {
+      if (!m?.olcutler?.length) return '';
+      return `<div class="b2-olcut-giris" id="b2-olcut-giris">
+        <p class="small muted" style="margin:6px 0 4px">İsteğe bağlı 4 ölçüt puanı (her biri 0–25; doldurursan toplam otomatik hesaplanır):</p>
+        <div class="b2-form-izgara">
+          ${m.olcutler.map((oAd, i) => `<label>${esc(oAd)} <input type="number" min="0" max="25" step="0.5" data-b2-olcut="${i}" placeholder="0–25"></label>`).join('')}
+        </div>
+      </div>`;
+    };
     const b2OlcutHtml = m => (m?.olcutler?.length
-      ? `<p class="small muted" style="margin:4px 0 0">Ölçüt bazlı değerlendirme (${esc(m.ad)}): ${m.olcutler.map(esc).join(' · ')}</p>`
+      ? `<p class="small muted" style="margin:4px 0 0">Ölçüt bazlı değerlendirme (${esc(m.ad)}): ${m.olcutler.map(esc).join(' · ')}</p>${b2OlcutAlanlariHtml(m)}`
       : '<p class="small muted" style="margin:4px 0 0">Cevap anahtarı puanına dayalı kayıt (kelime sayısı veya konuşma süresinden puan türetilmez).</p>');
+    const profilVeri = typeof kisiselProfilAl === 'function' ? kisiselProfilAl() : null;
+    const ab = profilVeri?.altiBeceri || null;
+    const abSatirHtml = s => {
+      if (!s) return '';
+      const oran = s.yuzde === null ? 0 : Math.min(100, Math.max(0, s.yuzde));
+      const yazi = s.yuzde === null ? 'Veri yok' : (s.id === 'ipucuyla_basari' ? `%${s.yuzde} destekli (${s.ornekSayisi} deneme)` : `%${s.yuzde} (${s.dogruSayisi}/${s.ornekSayisi})`);
+      return `<div class="ab-satir" data-ab-beceri="${esc(s.id)}">
+        <div class="row spread small"><b>${esc(s.etiket)}</b><span class="muted">${esc(yazi)}</span></div>
+        <div class="prog mini" aria-hidden="true"><i style="width:${oran}%;background:${s.id === 'ipucuyla_basari' ? 'var(--warn, #d97706)' : 'var(--ok)'}"></i></div>
+      </div>`;
+    };
+    const altiBeceriHtml = ab ? `<div class="ab-blok" id="alti-beceri-profili">
+      <div class="row spread" style="gap:4px 8px"><h3>Beceri ve Bağımsız Üretim Profili</h3><span class="small muted">Son 30 gün · 6 beceri ayrı</span></div>
+      <div class="ab-izgara">
+        ${abSatirHtml(ab.tanima)}
+        ${abSatirHtml(ab.bagimsizUretim)}
+        ${abSatirHtml(ab.ipucuylaBasari)}
+        ${abSatirHtml(ab.dinleme)}
+        ${abSatirHtml(ab.konusma)}
+        ${abSatirHtml(ab.aktarim)}
+      </div>
+      ${ab.ipucuBagimliligiUyari ? `<p class="small ab-uyari" role="status">İpucu ve kelime taşı kullanımın %${Math.round((ab.ipucuBagimliligiOrani || 0) * 100)}. Bağımsız üretim için ipucusuz denemeleri ve ünite sonu kontrollerini artır.</p>` : ''}
+    </div>` : '';
     const b2BosMu = Boolean(b2Ozet && !b2Ozet.kayitlar.length);
     const b2Html = b2Ozet ? `<section class="panel" id="b2-performans-bolumu">
       <h2>Goethe B2 sınavına hazırlık</h2>
+      ${b2Mayis ? `<div class="b2-mayis-serit" id="b2-mayis-serit">
+        <span><b>Mayıs 2027 hedefi:</b> ${b2Mayis.kalanGun} gün (${b2Mayis.kalanHafta} hafta) · Tam denemede %60+ geçen modül: <b>${b2Mayis.gecenModulSayisi}/${b2Mayis.toplamModul}</b></span>
+      </div>` : ''}
       <details id="b2-detay"${secenek?.b2Modul ? ' open' : ''}>
         <summary>${b2BosMu ? 'Henüz kayıt yok' : `${b2Ozet.kayitlar.length} kayıt · ${esc(b2Ozet.hedefTarih)}`}</summary>
+        ${b2Mayis ? `<p class="small muted" style="margin:6px 0 4px">${esc(b2Mayis.uyariNotu)}</p>` : ''}
         <p class="small muted" style="margin:6px 0 8px">Dört modül (Lesen, Hören, Schreiben, Sprechen) ayrı izlenir; %60 geçme eşiği esas alınır. ${esc(b2Ozet.cihazYerelNotu)} ${esc(b2Ozet.resmiKaynak.not)}</p>
         <p class="small muted" style="margin:0 0 8px">Resmî kaynak (${esc(b2Ozet.resmiKaynak.tarih)}): ${b2Ozet.resmiKaynak.baglantilar.map(b => `<a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.ad)}</a>`).join(' · ')}</p>
         <div class="b2-modul-izgara">
@@ -458,6 +495,7 @@ const ilerlemeEkran = (() => {
           <span class="small muted">${siradaki.o.goruldu}/${siradaki.o.toplam} kart görüldü</span></div>`
           : '<p><b>Aktif ünitelerdeki bütün kartları gördün.</b></p>'}
         </div>
+        ${altiBeceriHtml}
       </section>
       ${bitis.html}
       ${aktiviteHtml}
@@ -526,6 +564,19 @@ const ilerlemeEkran = (() => {
     const sayfa = $('#ilerleme-sayfasi');
     const b2Form = b2 ? $('#b2-kayit-form') : null;
     const b2ModulSec = b2 ? $('#b2-modul') : null;
+    const b2OlcutBagla = () => {
+      const inputs = b2Form?.querySelectorAll?.('[data-b2-olcut]');
+      if (!inputs?.length) return;
+      inputs.forEach(inp => {
+        inp.addEventListener('input', () => {
+          const degerler = [...inputs].map(x => x.value === '' ? null : Number(x.value)).filter(v => v !== null && Number.isFinite(v));
+          if (!degerler.length) return;
+          const toplam = Math.min(100, Math.round(degerler.reduce((a, b) => a + b, 0) * 10) / 10);
+          if ($('#b2-alinan')) $('#b2-alinan').value = String(toplam);
+          if ($('#b2-mumkun')) $('#b2-mumkun').value = '100';
+        });
+      });
+    };
     const b2VarsayilanAyarla = mId => {
       const m = b2?.MODULLER?.[mId];
       if (!m) return;
@@ -536,7 +587,9 @@ const ilerlemeEkran = (() => {
       }
       const rehber = $('#b2-olcut-rehber');
       if (rehber) rehber.innerHTML = b2OlcutHtml(m);
+      b2OlcutBagla();
     };
+    b2OlcutBagla();
     if (b2ModulSec && typeof b2ModulSec === 'object') {
       b2ModulSec.onchange = () => b2VarsayilanAyarla(b2ModulSec.value);
     }
@@ -544,8 +597,23 @@ const ilerlemeEkran = (() => {
       b2Form.onsubmit = e => {
         e?.preventDefault?.();
         const duzenleId = $('#b2-duzenle-id')?.value?.trim() || '';
+        const modulId = $('#b2-modul')?.value || 'lesen';
+        const mod = b2?.MODULLER?.[modulId];
+        let olcutler = null;
+        const oInputs = b2Form.querySelectorAll?.('[data-b2-olcut]') || [];
+        if (oInputs.length && mod?.olcutler?.length) {
+          const gecici = {};
+          oInputs.forEach(inp => {
+            if (inp.value === '') return;
+            const val = Number(inp.value);
+            const idx = Number(inp.dataset.b2Olcut);
+            const anahtar = mod.olcutler[idx];
+            if (anahtar && Number.isFinite(val) && val >= 0 && val <= 25) gecici[anahtar] = val;
+          });
+          if (Object.keys(gecici).length) olcutler = gecici;
+        }
         const girdi = {
-          modul: $('#b2-modul')?.value || 'lesen',
+          modul: modulId,
           tarih: $('#b2-tarih')?.value || b2BugunStr,
           ad: $('#b2-ad')?.value || '',
           tur: $('#b2-tur')?.value || 'tam_deneme',
@@ -553,6 +621,7 @@ const ilerlemeEkran = (() => {
           alinanPuan: $('#b2-alinan')?.value,
           mumkunPuan: $('#b2-mumkun')?.value,
           not: $('#b2-not')?.value || '',
+          ...(olcutler ? { olcutler } : {}),
         };
         const r = duzenleId
           ? b2.kayitGuncelle(duzenleId, girdi, { depo: yerelDepo })
@@ -591,7 +660,7 @@ const ilerlemeEkran = (() => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.raporPratik) raporAdimBaslat();
       else if (b.dataset.raporAtla) {
-        globalThis.beceriMotoru?.oneriAtla?.(b.dataset.raporAtla, rapor?.bugun, 'rapor', yerelDepo);
+        globalThis.beceriMotoru?.oneriAtla?.(b.dataset.raporAtla, rapor?.bugun, { tur: 'rapor', depo: yerelDepo });
         toast('Öneri atlandı');
         ilerlemeEkran();
       }
@@ -627,7 +696,15 @@ const ilerlemeEkran = (() => {
         if ($('#b2-mumkun')) $('#b2-mumkun').value = String(kayit.mumkunPuan);
         if ($('#b2-not')) $('#b2-not').value = kayit.not || '';
         const rehber = $('#b2-olcut-rehber');
-        if (rehber) rehber.innerHTML = b2OlcutHtml(b2.MODULLER[kayit.modul]);
+        const mBilgi = b2.MODULLER[kayit.modul];
+        if (rehber) rehber.innerHTML = b2OlcutHtml(mBilgi);
+        b2OlcutBagla();
+        if (kayit.olcutler && mBilgi?.olcutler?.length) {
+          b2Form?.querySelectorAll?.('[data-b2-olcut]')?.forEach?.(inp => {
+            const ad = mBilgi.olcutler[Number(inp.dataset.b2Olcut)];
+            if (ad && kayit.olcutler[ad] !== undefined) inp.value = String(kayit.olcutler[ad]);
+          });
+        }
         $('#b2-ad')?.focus?.();
       }
       else if (b.id === 'b2-iptal-btn') {

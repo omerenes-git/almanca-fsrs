@@ -339,6 +339,31 @@ globalThis.beceriMotoru = (() => {
       yarimOturum: null,
       hataKalicilik: {},
       studyoGun: null, // { gun, sekmeler }: bugün yapılan Stüdyo görevleri
+      beceriOlaylari: [], // son 400 beceri/kontrol/dinleme/konuşma olayı
+      aktarimGecmisi: [], // son 8 aktarım konusu kimliği
+    };
+  }
+
+  const GECERLI_BECERI_OLAYLARI = new Set([
+    'tanima', 'bagimsiz_uretim', 'ipucuyla_basari', 'dinleme', 'konusma', 'aktarim', 'kontrol',
+  ]);
+
+  function beceriOlayiTemizle(ham) {
+    if (!ham || typeof ham !== 'object' || Array.isArray(ham)) return null;
+    const beceri = String(ham.beceri || '').trim();
+    if (!GECERLI_BECERI_OLAYLARI.has(beceri)) return null;
+    const t = Number(ham.t);
+    const gun = Number(ham.gun);
+    if (!Number.isFinite(t) || !Number.isFinite(gun)) return null;
+    return {
+      t: Math.floor(t),
+      gun: Math.floor(gun),
+      beceri,
+      dogru: Boolean(ham.dogru),
+      yardimsiz: ham.yardimsiz !== false,
+      destekli: Boolean(ham.destekli),
+      uniteId: typeof ham.uniteId === 'string' && ham.uniteId ? ham.uniteId.slice(0, 40) : null,
+      konuId: typeof ham.konuId === 'string' && ham.konuId ? ham.konuId.slice(0, 60) : null,
     };
   }
 
@@ -463,12 +488,33 @@ globalThis.beceriMotoru = (() => {
     if (Number.isFinite(ham.studyoGun?.gun) && Array.isArray(ham.studyoGun.sekmeler)) {
       temiz.studyoGun = { gun: ham.studyoGun.gun, sekmeler: ham.studyoGun.sekmeler.filter(x => typeof x === 'string').slice(0, 10) };
     }
+    if (Array.isArray(ham.beceriOlaylari)) {
+      temiz.beceriOlaylari = ham.beceriOlaylari.map(beceriOlayiTemizle).filter(Boolean).slice(-400);
+    }
+    if (Array.isArray(ham.aktarimGecmisi)) {
+      const sonuc = [];
+      for (const x of ham.aktarimGecmisi) {
+        if (typeof x !== 'string') continue;
+        const id = x.trim().slice(0, 60);
+        if (!id) continue;
+        const idx = sonuc.indexOf(id);
+        if (idx !== -1) sonuc.splice(idx, 1);
+        sonuc.push(id);
+      }
+      temiz.aktarimGecmisi = sonuc.slice(-8);
+    }
     return temiz;
   }
 
   function yerelDurumBirlestir(yerel, disari) {
     const a = yerelDurumTemizle(yerel);
     const b = yerelDurumTemizle(disari);
+    const birlesikAktarim = [];
+    for (const id of [...a.aktarimGecmisi, ...b.aktarimGecmisi]) {
+      const idx = birlesikAktarim.indexOf(id);
+      if (idx !== -1) birlesikAktarim.splice(idx, 1);
+      birlesikAktarim.push(id);
+    }
     const birlesik = {
       ...a,
       hataDuzeltmeler: { ...a.hataDuzeltmeler, ...b.hataDuzeltmeler },
@@ -476,6 +522,10 @@ globalThis.beceriMotoru = (() => {
       // Aynı yedek yeniden yüklenirse kayıtlar çoğalmasın.
       destekGecmisi: [...new Map([...a.destekGecmisi, ...b.destekGecmisi].map(x => [JSON.stringify(x), x])).values()].slice(-30),
       hataKalicilik: { ...a.hataKalicilik },
+      beceriOlaylari: [...new Map([...a.beceriOlaylari, ...b.beceriOlaylari].map(x => [`${x.t}|${x.beceri}|${x.uniteId || ''}|${x.dogru}`, x])).values()]
+        .sort((x, y) => x.t - y.t)
+        .slice(-400),
+      aktarimGecmisi: birlesikAktarim.slice(-8),
     };
     for (const [k, tkB] of Object.entries(b.hataKalicilik || {})) {
       const tkA = birlesik.hataKalicilik[k];
@@ -784,7 +834,7 @@ globalThis.beceriMotoru = (() => {
     }
 
     // 2. Edat + hâl kontrolü (Dativ / Akkusativ / Wechselpräpositionen / Genitiv)
-    if (!sonuc && bas > 0) {
+    if (!sonuc && bas >= 0) {
       for (let i = 0; i < dKelime.length; i++) {
         const edat = dKelime[i].toLowerCase();
         if (!DATIV_EDAT.has(edat) && !AKK_EDAT.has(edat) && !WECHSEL_EDAT.has(edat) && !GEN_EDAT.has(edat)) continue;
@@ -835,7 +885,7 @@ globalThis.beceriMotoru = (() => {
     }
 
     // 3. Artikel / determiner uyumsuzluğu
-    const artikelUyarisi = globalThis.calismaYardim?.artikelHatasiMi?.(hamGirdi, seciliHedef) || false;
+    const artikelUyarisi = globalThis.calismaYardim?.artikelHatasiMi?.(hamGirdi, seciliHedef, globalThis.karsilastir) || false;
     if (!sonuc && (artikelUyarisi || (gKelime.length === dKelime.length && gKelime.some((w, i) => artikelCiftimi(w) && artikelCiftimi(dKelime[i]) && w.toLowerCase() !== dKelime[i].toLowerCase())))) {
       const idx = gKelime.findIndex((w, i) => artikelCiftimi(w) && artikelCiftimi(dKelime[i] || '') && w.toLowerCase() !== dKelime[i].toLowerCase());
       if (idx >= 0) {
@@ -921,7 +971,7 @@ globalThis.beceriMotoru = (() => {
 
     // 7. Yedek: somut fark parçası + studyoMotor / ünite konu notu
     if (!sonuc) {
-      const stSinif = globalThis.studyoMotor?.hataSiniflandir?.(hamGirdi, seciliHedef, kart) || null;
+      const stSinif = globalThis.studyoMotor?.hataSiniflandir?.({ g: hamGirdi, ok: 'yanlis', i: oge?.id }, kart) || null;
       const altKonu = esleme.konuId || null;
       const notBilgi = oge?.not ? ` İpucu: ${oge.not}.` : '';
       sonuc = {
@@ -941,6 +991,68 @@ globalThis.beceriMotoru = (() => {
       sonuc.konuId = secenek.duzeltilmisKonuId;
       sonuc.duzeltildi = true;
     }
+
+    // 6 açık hata türü sınıflandırması + cevap sızdırmayan 2. deneme koçluğu + karşılaştırmalı örnek
+    const ka = String(sonuc.kalipAnahtar || '');
+    const kucukHedef = String(seciliHedef || '').toLowerCase();
+    const kucukBaslik = String(kart?.baslik || '').toLowerCase();
+    const HATA_ETIKET = {
+      artikel: 'Artikel',
+      kasus: 'Hâl (Kasus)',
+      kelime_sirasi: 'Kelime sırası',
+      yazim: 'Yazım',
+      umlaut: 'Umlaut / ß',
+      anlam: 'Anlam / yapı',
+    };
+    let hataTuru = 'anlam';
+    if (ka === 'yazim:umlaut') hataTuru = 'umlaut';
+    else if (ka === 'yazim:buyuk_harf' || ka === 'studyo:yazim') hataTuru = 'yazim';
+    else if (ka.startsWith('sozdizimi:') || ka === 'studyo:sira') hataTuru = 'kelime_sirasi';
+    else if (ka.startsWith('dativ_fiil:') || ka.startsWith('edat:') || ka === 'studyo:edat' || ka === 'studyo:kasus') hataTuru = 'kasus';
+    else if (ka.startsWith('artikel:') || ka === 'studyo:artikel') hataTuru = 'artikel';
+
+    let ikinciDenemeIpucu = 'Beklenen yapıyı ve sözcük seçimini gözden geçir.';
+    if (ka === 'perfekt:yardimci_fiil') ikinciDenemeIpucu = 'Bu fiilde yardımcı fiil haben mi, sein mı olmalı?';
+    else if (hataTuru === 'kasus') ikinciDenemeIpucu = 'Edatın veya fiilin istediği hâle (Dativ / Akkusativ / Genitiv) dikkat et.';
+    else if (hataTuru === 'artikel') ikinciDenemeIpucu = 'İsmin artikeline (der / die / das) yeniden bak.';
+    else if (hataTuru === 'kelime_sirasi') ikinciDenemeIpucu = 'Sözcükler doğru; ana cümlede çekimli fiil 2. sırada, yan cümlede en sonda olmalı.';
+    else if (hataTuru === 'umlaut') ikinciDenemeIpucu = 'Umlaut (ä, ö, ü) ve ß harflerini kontrol et.';
+    else if (hataTuru === 'yazim') ikinciDenemeIpucu = 'İsimlerin büyük harfle başlamasına ve yazıma bak.';
+    else if (/\b(nicht|kein|keine|keinen|keinem|keiner)\b/.test(kucukHedef) && /nicht|kein/.test(kucukBaslik)) {
+      ikinciDenemeIpucu = 'Olumsuzlama: belirsiz/artikelsiz isim mi yoksa fiil/sıfat/belirli artikel mi?';
+    } else if (/\b(weiß|weißt|wissen|kenne|kennst|kennen)\b/.test(kucukHedef)) {
+      ikinciDenemeIpucu = 'Bir bilgi/olgu mu (yan cümle), yoksa bir kişi/yer/eser tanımak mı?';
+    } else if (/\b(als|wenn|wann)\b/.test(kucukHedef) && /als|wenn|wann/.test(kucukBaslik)) {
+      ikinciDenemeIpucu = 'Geçmişteki tek olay mı, tekrar/şart mı, yoksa soru kelimesi mi?';
+    }
+
+    let karsilastirma = null;
+    if (sonuc.konuId === 'wechselpraposition' || /\b(im park|in den park|ins |in dem |am |ans )\b/.test(kucukHedef)) {
+      karsilastirma = { sol: 'Ich laufe im Park. (Wo? Dativ)', sag: 'Ich laufe in den Park. (Wohin? Akkusativ)', not: 'Alan içi hareket = Dativ; yer değişimi = Akkusativ' };
+    } else if (/\b(liegen|liegt|legen|legt|stehen|steht|stellen|stellt|gelegen|gelegt|gestanden|gestellt)\b/.test(kucukHedef) && /liegen|legen|stehen|stellen|duruş|koyuş/.test(kucukBaslik)) {
+      karsilastirma = { sol: 'liegen / stehen (+ Dativ)', sag: 'legen / stellen (+ Akkusativ)', not: 'Duruş (Wo?) düzensiz; koyuş (Wohin?) düzenli' };
+    } else if (/\b(nicht|kein|keine|keinen)\b/.test(kucukHedef) && /nicht|kein|olumsuz/.test(kucukBaslik)) {
+      karsilastirma = { sol: 'Ich habe kein Auto. (isim)', sag: 'Ich kaufe das Auto nicht. (fiil / belirli)', not: 'ein/artikelsiz isim → kein; diğerleri → nicht' };
+    } else if (/\b(weiß|weißt|wissen|kenne|kennst|kennen)\b/.test(kucukHedef) && /wissen|kennen/.test(kucukBaslik)) {
+      karsilastirma = { sol: 'Ich weiß, dass … (bilgi / yan cümle)', sag: 'Ich kenne Berlin. (kişi / yer / eser)', not: 'wissen = olgu/bilgi; kennen = tanımak (+ Akk)' };
+    } else if (/\b(als|wenn|wann)\b/.test(kucukHedef) && /als|wenn|wann/.test(kucukBaslik)) {
+      karsilastirma = { sol: 'als (geçmiş tek olay)', sag: 'wenn (şart / tekrar) · wann? (soru)', not: 'als/wenn yan cümle kurar (fiil sonda)' };
+    } else if (/\b(weil|denn|deshalb)\b/.test(kucukHedef) && /weil|denn|deshalb|neden/.test(kucukBaslik)) {
+      karsilastirma = { sol: 'weil …, fiil sonda | denn + düz cümle', sag: 'deshalb + fiil + özne (devrik V2)', not: 'Üçü de neden-sonuç anlatır, fiil yeri farklıdır' };
+    } else if (/\b(obwohl|trotzdem)\b/.test(kucukHedef) && /obwohl|trotzdem|zıtlık/.test(kucukBaslik)) {
+      karsilastirma = { sol: 'obwohl + …, fiil sonda', sag: 'trotzdem + fiil + özne (devrik V2)', not: 'obwohl yan cümle; trotzdem bağlayıcı zarf' };
+    } else if (/\b(um\b.*\bzu|damit)\b/.test(kucukHedef) && /um\s.*zu|damit|amaç/.test(kucukBaslik)) {
+      karsilastirma = { sol: 'um … zu + Inf. (aynı özne)', sag: 'damit + …, fiil sonda (farklı özne)', not: 'Özne aynıysa um…zu; farklıysa damit' };
+    } else if (ka === 'perfekt:yardimci_fiil' || sonuc.konuId === 'perfekt_sein' || sonuc.konuId === 'perfekt_haben') {
+      karsilastirma = { sol: 'Ich habe gearbeitet. (eylem/nesne)', sag: 'Ich bin gefahren. (yer/durum değişimi)', not: 'Yer veya durum değişimi → sein; diğerleri → haben' };
+    } else if (sonuc.konuId === 'dativ' || sonuc.konuId === 'akkusativ') {
+      karsilastirma = { sol: 'Akkusativ: Wen/Was? (den / einen)', sag: 'Dativ: Wem? (dem / einem)', not: 'Eril isimde Akk -n, Dat -m alır' };
+    }
+
+    sonuc.hataTuru = hataTuru;
+    sonuc.hataTuruEtiket = HATA_ETIKET[hataTuru] || 'Anlam / yapı';
+    sonuc.ikinciDenemeIpucu = ikinciDenemeIpucu;
+    sonuc.karsilastirma = karsilastirma;
     sonuc.aciklama = sonuc.neden;
     return sonuc;
   }
@@ -1338,6 +1450,55 @@ globalThis.beceriMotoru = (() => {
     }
 
     const anaPencere = pencereler[30];
+    const olayBaslangicGun = bugun - 29;
+    const sonOlaylar = (aktifYerelDurum.beceriOlaylari || []).filter(o => o.gun >= olayBaslangicGun && o.gun <= bugun);
+    const olayOzet = (turList) => {
+      const filt = sonOlaylar.filter(o => turList.includes(o.beceri));
+      return { toplam: filt.length, dogru: filt.filter(o => o.dogru).length };
+    };
+    const bStat = (id, etiket, kova, ekstraOlay = null) => {
+      const kartTop = kova?.yardimsiz || 0;
+      const kartDogru = kova?.yardimsizDogru || 0;
+      const olayTop = ekstraOlay?.toplam || 0;
+      const olayDogru = ekstraOlay?.dogru || 0;
+      const ornek = kartTop + olayTop;
+      const dogru = kartDogru + olayDogru;
+      return {
+        id,
+        etiket,
+        ornekSayisi: ornek,
+        dogruSayisi: dogru,
+        yuzde: ornek > 0 ? Math.round((dogru / ornek) * 100) : null,
+        yeterli: ornek >= 5,
+      };
+    };
+    const uretimKova = {
+      yardimsiz: (anaPencere.beceriler?.hatirlama?.yardimsiz || 0) + (anaPencere.beceriler?.yazili_uretim?.yardimsiz || 0),
+      yardimsizDogru: (anaPencere.beceriler?.hatirlama?.yardimsizDogru || 0) + (anaPencere.beceriler?.yazili_uretim?.yardimsizDogru || 0),
+    };
+    const ipucuOlay = olayOzet(['ipucuyla_basari']);
+    const kartDestekli = anaPencere.genel?.destekli || 0;
+    const kartYardimsiz = anaPencere.genel?.yardimsiz || 0;
+    const ipucuToplam = kartDestekli + ipucuOlay.toplam;
+    const denemePayda = kartYardimsiz + ipucuToplam;
+    const ipucuBagimliligiOrani = denemePayda > 0 ? Math.round((ipucuToplam / denemePayda) * 100) / 100 : null;
+    const altiBeceri = {
+      tanima: bStat('tanima', 'Tanıma ve Anlama', anaPencere.beceriler?.tanima, olayOzet(['tanima'])),
+      bagimsizUretim: bStat('bagimsiz_uretim', 'Bağımsız Üretim', uretimKova, olayOzet(['bagimsiz_uretim', 'kontrol'])),
+      ipucuylaBasari: {
+        id: 'ipucuyla_basari',
+        etiket: 'İpucu / Taş Destekli',
+        ornekSayisi: ipucuToplam,
+        dogruSayisi: ipucuOlay.dogru,
+        yuzde: ipucuBagimliligiOrani !== null ? Math.round(ipucuBagimliligiOrani * 100) : null,
+        yeterli: denemePayda >= 10,
+      },
+      dinleme: bStat('dinleme', 'Dinleme ve Dikte', anaPencere.beceriler?.dinleme, olayOzet(['dinleme'])),
+      konusma: bStat('konusma', 'Konuşma', anaPencere.beceriler?.konusma_oz, olayOzet(['konusma'])),
+      aktarim: bStat('aktarim', 'Yeni Bağlama Aktarım', anaPencere.beceriler?.aktarim, olayOzet(['aktarim', 'kontrol'])),
+      ipucuBagimliligiOrani,
+      ipucuBagimliligiUyari: Boolean(ipucuBagimliligiOrani !== null && denemePayda >= 10 && ipucuBagimliligiOrani > 0.35),
+    };
     return {
       surum: 1,
       olusturulma: new Date(simdi).toISOString(),
@@ -1347,6 +1508,7 @@ globalThis.beceriMotoru = (() => {
       pencereler,
       ozel,
       genel: anaPencere.genel,
+      altiBeceri,
       zayifKonular: anaPencere.ozet.zayifKonular,
       toparlananKonular: anaPencere.ozet.toparlananKonular,
       darHatalar: anaPencere.darHatalar,
@@ -1354,6 +1516,17 @@ globalThis.beceriMotoru = (() => {
       yeterliVeriVarMi: anaPencere.genel.yeterli,
       durumMesaji: anaPencere.genel.yeterli ? anaPencere.genel.mesaj : 'Henüz yeterli veri yok',
     };
+  }
+
+  function beceriOlayiKaydet({ beceri, dogru = false, yardimsiz = true, destekli = false, uniteId = null, konuId = null, simdi = Date.now(), depo = null } = {}) {
+    if (!GECERLI_BECERI_OLAYLARI.has(beceri)) return null;
+    const durum = yerelDurumOku(depo);
+    const zaman = Number.isFinite(Number(simdi)) ? Math.floor(Number(simdi)) : Date.now();
+    const gun = gunNoYerel(zaman) ?? gunNoYerel(Date.now());
+    const olay = beceriOlayiTemizle({ t: zaman, gun, beceri, dogru, yardimsiz, destekli, uniteId, konuId });
+    if (!olay) return null;
+    durum.beceriOlaylari = [...(durum.beceriOlaylari || []), olay].slice(-400);
+    return yerelDurumYaz(durum, depo);
   }
 
   /* =====================================================================
@@ -1567,7 +1740,7 @@ globalThis.beceriMotoru = (() => {
       if (typeof u.ilkAdim === 'string') {
         metin = htmlDuzMetin(u.ilkAdim);
       } else if (typeof u.ilkAdim === 'object') {
-        const parcalar = [u.ilkAdim.baslik, u.ilkAdim.kural, u.ilkAdim.ornek, u.ilkAdim.ceviri, u.ilkAdim.aciklama]
+        const parcalar = [u.ilkAdim.baslik, u.ilkAdim.hedef, u.ilkAdim.kural, u.ilkAdim.ornek, u.ilkAdim.anlam, u.ilkAdim.ceviri, u.ilkAdim.aciklama]
           .filter(Boolean)
           .map(x => htmlDuzMetin(x));
         metin = parcalar.join(' — ');
@@ -1678,6 +1851,10 @@ globalThis.beceriMotoru = (() => {
     return yerelDurumYaz(durum, secenek.depo);
   }
 
+  function ikinciDenemeIpucuBul(girdi, hedef, kart = null, oge = null) {
+    return hataAcikla(girdi, hedef, kart, oge)?.ikinciDenemeIpucu || null;
+  }
+
   return {
     BECERI_TURLERI,
     BECERI_ETIKET,
@@ -1716,7 +1893,9 @@ globalThis.beceriMotoru = (() => {
     oneriAtla,
     oneriAtlandiMi,
     hataAcikla,
+    ikinciDenemeIpucuBul,
     profilOlustur,
+    beceriOlayiKaydet,
     cevapKarsilastir,
     onKosulKontroluGerekliMi,
     ayirtEtmeSorusuSec,

@@ -291,17 +291,24 @@ globalThis.b2Performans = (() => {
       const parca = Array.isArray(lib?.PARCALAR) ? lib.PARCALAR.find(p => p.id === parcaId) : null;
       const tarihOn = String(sk.tarih || '').slice(0, 10);
       const tarih = /^\d{4}-\d{2}-\d{2}$/.test(tarihOn) ? tarihOn : bugunStr;
-      const ad = parca ? `Stüdyo Okuma (${parca.seviye}): ${parca.baslik}` : `Stüdyo Okuma: ${parcaId}`;
+      const modul = sk.mod === 'horen' ? 'horen' : 'lesen';
+      const turEtiket = modul === 'horen' ? 'Stüdyo Dinleme' : 'Stüdyo Okuma';
+      const ad = parca ? `${turEtiket} (${parca.seviye}): ${parca.baslik}` : `${turEtiket}: ${parcaId}`;
+      const hariciAnahtar = modul === 'horen'
+        ? `okuma:horen:${parcaId}:${tarih}:${Math.min(alinan, mumkun)}:${mumkun}`
+        : `okuma:${parcaId}:${tarih}:${Math.min(alinan, mumkun)}:${mumkun}`;
       const r = kayitEkle({
-        modul: 'lesen',
+        modul,
         tarih,
         ad,
         tur: 'kisa_pratik',
         alinanPuan: Math.min(alinan, mumkun),
         mumkunPuan: mumkun,
         kaynak: 'cevap_anahtari',
-        not: 'Uygulama içi okuma parçasından aktarıldı (tam sınav denemesi değildir).',
-        hariciAnahtar: `okuma:${parcaId}:${tarih}:${Math.min(alinan, mumkun)}:${mumkun}`,
+        not: modul === 'horen'
+          ? 'Uygulama içi metinsiz dinleme (Hören) parçasından aktarıldı (tam sınav denemesi değildir).'
+          : 'Uygulama içi okuma parçasından aktarıldı (tam sınav denemesi değildir).',
+        hariciAnahtar,
       }, { depo: d });
       if (r.ok) eklenen++;
       else atlanan++;
@@ -462,6 +469,34 @@ globalThis.b2Performans = (() => {
     return { eklenen, toplam: defter.kayitlar.length };
   }
 
+  function mayis2027Ozeti(simdi = Date.now(), { depo = null } = {}) {
+    const hedefMs = Date.UTC(2027, 4, 15, 0, 0, 0);
+    const simdiMs = Number.isFinite(Number(simdi)) ? Number(simdi) : Date.now();
+    const kalanGun = Math.max(0, Math.ceil((hedefMs - simdiMs) / 86400000));
+    const kalanHafta = Math.max(0, Math.ceil(kalanGun / 7));
+    const ozet = genelOzet({ depo });
+    const modList = Object.values(ozet.moduller || {});
+    let olculenModulSayisi = 0;
+    let gecenModulSayisi = 0;
+    for (const m of modList) {
+      if (m?.sonTamDeneme) {
+        olculenModulSayisi++;
+        if (!esikAltiMi(m.sonTamDeneme)) gecenModulSayisi++;
+      }
+    }
+    return {
+      hedefTarih: '2027-05-15',
+      hedefEtiket: HEDEF_TARIH,
+      kalanGun,
+      kalanHafta,
+      gecenModulSayisi,
+      olculenModulSayisi,
+      toplamModul: modList.length || 4,
+      esikYuzde: RESMI_KAYNAK.esikYuzde,
+      uyariNotu: 'FSRS kart başarısı gerçek Goethe B2 sınav puanı yerine geçmez; yalnız tam denemeler modül eşiğini (%60) belirler.',
+    };
+  }
+
   return {
     ANAHTAR,
     SURUM,
@@ -479,6 +514,7 @@ globalThis.b2Performans = (() => {
     okumaSkorlariniAktar,
     modulOzeti,
     genelOzet,
+    mayis2027Ozeti,
     yedekVerisiAl,
     yedekBirlestir,
   };

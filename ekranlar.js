@@ -257,12 +257,16 @@ function konuAc(unite, secenek = {}) {
     ? `<div class="row spread kl-ozet" style="margin-bottom:14px"><span class="small">Bu ünitede <b>${kelimeSay}</b> kelime kartı var.</span><button type="button" class="btn small primary-soft" data-kelime-listesi="${esc(unite.id)}">Bu ünitenin kelimeleri (${kelimeSay})</button></div>`
     : '';
   const animHtml = globalThis.animasyonOynatici?.konuIcinHtml?.(unite.id, secenek) || '';
+  const labHtml = globalThis.gramerLab?.html?.(unite.id) || '';
+  const kontrolBtnHtml = (unite.kartlar?.length || 0) >= 3
+    ? `<button type="button" class="btn small primary-soft" data-unite-kontrol="${esc(unite.id)}">İpucusuz kontrol (5 soru)</button>`
+    : '';
   const yazmaHtml = unite.yazmaGorevleri?.length
     ? `<hr><h3>Yazma ve Konuşma Görevleri</h3>
       <p class="small muted">Metnini dışarıda yazıp <code>yazilar/</code> klasörüne <code>.md</code> dosyası olarak kaydedebilir ve ajandan düzeltme isteyebilirsin.</p>
       ${unite.yazmaGorevleri.map(g => `<div class="yazma-gorev"><h4>${esc(g.baslik)}</h4>${md(g.metin || '')}</div>`).join('')}`
     : '';
-  const konuHtml = unite.konu ? md(unite.konu, { uniteId: unite.id }) : (yazmaHtml || animHtml ? '' : '<p class="muted">Bu ünitede konu anlatımı yok.</p>');
+  const konuHtml = unite.konu ? md(unite.konu, { uniteId: unite.id }) : (yazmaHtml || animHtml || labHtml ? '' : '<p class="muted">Bu ünitede konu anlatımı yok.</p>');
   const a = unite.ilkAdim;
   const ozet = a ? `<section class="ilk-adim">
     <h3>${esc(a.hedef)}</h3>
@@ -273,11 +277,14 @@ function konuAc(unite, secenek = {}) {
     <details class="ornek-yanit"><summary>Örnek yanıtı gör</summary>
       <p class="ders-ornek" lang="de">${esc(a.yanit)}</p>
     </details>
-    ${!sessizModMu() ? '<button type="button" class="btn small" data-ders-dinle>Örneği dinle</button>' : ''}
-  </section>` : '';
-  const icerik = animHtml + konuHtml + yazmaHtml;
+    <div class="row" style="margin-top:8px">
+      ${!sessizModMu() ? '<button type="button" class="btn small" data-ders-dinle>Örneği dinle</button>' : ''}
+      ${kontrolBtnHtml}
+    </div>
+  </section>` : (kontrolBtnHtml ? `<div class="row" style="margin-bottom:10px">${kontrolBtnHtml}</div>` : '');
+  const icerik = animHtml + labHtml + konuHtml + yazmaHtml;
   const govde = a ? ozet + `<details class="ders-ayrinti"${secenek.kuralBaslik ? ' open' : ''}>
-    <summary>Ayrıntılı anlatım${animHtml ? ' ve animasyon' : ''}</summary>${icerik}</details>` + kelimeSerit
+    <summary>Ayrıntılı anlatım${animHtml ? ' ve animasyon' : ''}${labHtml ? ' · laboratuvar' : ''}</summary>${icerik}</details>` + kelimeSerit
     : kelimeSerit + icerik;
   const m = modalAc(unite.baslik, govde, { ...secenek, uniteId: unite.id });
   const yanit = m?.querySelector?.('.ornek-yanit');
@@ -287,6 +294,11 @@ function konuAc(unite, secenek = {}) {
     if (dinle) dinle.textContent = yanit.open ? 'Yanıtı dinle' : 'Örneği dinle';
   });
   if (dinle) dinle.onclick = () => seslendir(yanit.open ? a.yanit : a.ornek.replaceAll('**', ''));
+  globalThis.gramerLab?.bagla?.(m);
+  m?.querySelector?.('[data-unite-kontrol]')?.addEventListener?.('click', () => {
+    m.querySelector?.('[data-kapat]')?.click?.();
+    globalThis.uniteKontrolBaslat?.(unite);
+  });
   m?.querySelector?.('[data-kelime-listesi]')?.addEventListener?.('click', () => {
     m.querySelector?.('[data-kapat]')?.click?.();
     kelimeListesiAc(unite.id);
@@ -413,19 +425,37 @@ function modalAc(baslik, govdeHtml, secenek = {}) {
   m.setAttribute('aria-labelledby', baslikId);
   m.innerHTML = `<div class="panel konu"><div class="row spread konu-baslik"><b id="${baslikId}">${esc(baslik)}</b><button class="btn small" data-kapat>Kapat <kbd>Esc</kbd></button></div>
     <div class="konu-govde">${govdeHtml}</div></div>`;
+  const oncekiOdak = typeof document !== 'undefined' ? document.activeElement : null;
   const oncekiOverflow = document.body?.style?.overflow;
   if (document.body?.style) document.body.style.overflow = 'hidden';
+  const odaklanabilirler = () => [...(m.querySelectorAll?.('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])') || [])]
+    .filter(el => el && !el.hidden && !el.closest?.('[hidden]'));
   const kapat = () => {
     globalThis.animasyonOynatici?.temizle?.(m);
     m.remove();
     secenek?.kapaninca?.();
     document.removeEventListener('keydown', esck, true);
     if (document.body?.style && !document.querySelector('.modal')) document.body.style.overflow = oncekiOverflow || '';
+    if (oncekiOdak && oncekiOdak.isConnected !== false) { try { oncekiOdak.focus?.(); } catch {} }
   };
-  const esck = e => { if (e.key === 'Escape') { e.stopPropagation(); kapat(); } };
+  const esck = e => {
+    if (e.key === 'Escape') { e.stopPropagation(); kapat(); return; }
+    if (e.key === 'Tab') {
+      const liste = odaklanabilirler();
+      if (!liste.length) return;
+      const ilk = liste[0], son = liste[liste.length - 1];
+      const aktif = document.activeElement;
+      if (e.shiftKey && (aktif === ilk || !m.contains?.(aktif))) {
+        e.preventDefault(); son.focus?.();
+      } else if (!e.shiftKey && (aktif === son || !m.contains?.(aktif))) {
+        e.preventDefault(); ilk.focus?.();
+      }
+    }
+  };
   m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-kapat]')) kapat(); });
   document.addEventListener('keydown', esck, true);
   document.body.appendChild(m);
+  try { m.querySelector?.('[data-kapat]')?.focus?.({ preventScroll: true }); } catch {}
   if (secenek?.uniteId) {
     const detay = m.querySelector?.('.ders-ayrinti');
     const oynatici = () => {
@@ -729,6 +759,11 @@ function anaEkran() {
         <b>B2 Yazma Stüdyosu</b>
         <span class="small muted">30 dk sayaç, 150+ kelime hedefi ve canlı Redemittel</span>
       </button>
+      <button type="button" class="studyo-hizli-kart" data-hizli-studyo="b2sinav">
+        <span class="sh-ust">${IKON.kitap}<span class="chip">Mayıs 2027</span></span>
+        <b>Goethe B2 Sınav Merkezi</b>
+        <span class="small muted">Lesen 5 Teil, Hören 4 Teil (1×/2×), Sprechen ve puan takibi</span>
+      </button>
       <button type="button" class="studyo-hizli-kart" data-hizli-studyo="dna">
         <span class="sh-ust">${IKON.hedef}<span class="chip">Analiz</span></span>
         <b>Hatalarım ve öneriler</b>
@@ -1010,12 +1045,13 @@ function uniteEkran() {
       : u.baslik;
     const okumaVar = u.no !== null && u.no !== undefined && Boolean(globalThis.okumaKutuphanesi);
     const digerDugmeler = [
+      n >= 3 ? `<button class="btn small" data-kontrol="${esc(u.id)}">İpucusuz kontrol (5 soru)</button>` : '',
       kelimeSay ? `<button class="btn small" data-kelimeler="${esc(u.id)}">Kelimeler (${kelimeSay})</button>` : '',
       okumaVar ? `<button class="btn small" data-okuma="${u.no}">Okuma</button>` : '',
       yoklanacak >= 10 ? `<button class="btn small" data-yokla="${esc(u.id)}">Kelimeleri yokla</button>` : '',
     ].filter(Boolean).join('');
     return `<div class="unite" data-unite-satir="${esc(u.id)}">
-      <label class="unite-sec-kutu"><input type="checkbox" data-u="${esc(u.id)}" ${aktif ? 'checked' : ''} aria-label="Aktif"></label>
+      <label class="unite-sec-kutu"><input type="checkbox" data-u="${esc(u.id)}" ${aktif ? 'checked' : ''} aria-label="${esc(gosterBaslik)} aktif"></label>
       <div class="unite-ana">
         <div class="unite-baslik-satir"><span class="sev-rozet sev-${esc(sev)}">${esc(sevAd)}</span><span class="ad">${esc(gosterBaslik)}</span>${vade ? `<span class="vade-rozet">vade ${vade}</span>` : ''}</div>
         ${u.ilkAdim ? `<div class="alt">${esc(u.ilkAdim.hedef)}</div>
@@ -1074,6 +1110,12 @@ function uniteEkran() {
   });
   panel.addEventListener('click', e => {
     const btn = e.target.closest?.('button') || e.target;
+    const kontrolId = btn.dataset?.kontrol;
+    if (kontrolId) {
+      const u = D.uniteler.find(x => x.id === kontrolId);
+      if (u) globalThis.uniteKontrolBaslat?.(u);
+      return;
+    }
     const yokla = btn.dataset?.yokla;
     if (yokla) { globalThis.kelimeYoklama?.baslat?.(yokla); return; }
     const kel = btn.dataset?.kelimeler;
@@ -1115,10 +1157,10 @@ function ayarEkran() {
       <span class="small muted" id="yl-uyari"${a.yeniLimit > 40 ? '' : ' hidden'}>40 üstü yeni kart tekrar yükünü hızla artırabilir.</span></span></label>
     <label class="ayar"><span>Cevabı otomatik seslendir<br><span class="small muted" id="ses-durum-yazi">Ses: ${esc(globalThis.sesMotoru ? globalThis.sesMotoru.sesDurumu() : (almancaSes?.name || 'Almanca ses bulunamadı'))}</span></span>
       <input type="checkbox" id="so" ${a.sesOto ? 'checked' : ''}></label>
-    ${globalThis.calismaYardim ? `<label class="ayar"><span>Cevap giriş modu<br><span class="small muted">Varsayılan olarak kelime taşları kullanılır.</span></span>
+    ${globalThis.calismaYardim ? `<label class="ayar"><span>Cevap giriş modu<br><span class="small muted">Varsayılan olarak Akıllı Mezuniyet kullanılır; kart ilerledikçe kelime taşları kapanır.</span></span>
       <select id="gm">${[
-        ['tas', 'Kelime taşları (varsayılan)'],
-        ['mezuniyet', 'Akıllı Mezuniyet (S < 7g taş → 7–21g zorlu → ≥21g klavye)'],
+        ['mezuniyet', 'Akıllı Mezuniyet (varsayılan: taş → zorlu → klavye)'],
+        ['tas', 'Kelime taşları (her zaman açık)'],
         ['kademeli', 'Yeni kartlarda kelime taşları (kademeli)'],
         ['klavye', 'Klavye'],
       ].map(([v, ad]) => `<option value="${v}" ${globalThis.calismaYardim.girisModuOku() === v ? 'selected' : ''}>${ad}</option>`).join('')}</select></label>` : ''}
@@ -1293,8 +1335,16 @@ function yedekIslemleriniBagla() {
       const yerelDepo = typeof localStorage !== 'undefined' ? localStorage : null;
       const yerelDurum = globalThis.beceriMotoru?.yerelDurumOku?.(yerelDepo) || null;
       const b2Veri = globalThis.b2Performans?.yedekVerisiAl?.(yerelDepo) || null;
-      if (yerelDurum || b2Veri?.kayitlar?.length) {
-        veri.yerelEkler = { surum: 1, yerelDurum, b2Performans: b2Veri };
+      let hikayeDefteri = null;
+      try {
+        const hamHik = yerelDepo?.getItem?.('hikaye-defteri-v1');
+        if (hamHik) {
+          const parsedHik = JSON.parse(hamHik);
+          if (parsedHik && typeof parsedHik === 'object') hikayeDefteri = parsedHik;
+        }
+      } catch {}
+      if (yerelDurum || b2Veri?.kayitlar?.length || hikayeDefteri) {
+        veri.yerelEkler = { surum: 1, yerelDurum, b2Performans: b2Veri, ...(hikayeDefteri ? { hikayeDefteri } : {}) };
       }
       const url = URL.createObjectURL(new Blob([JSON.stringify(veri, null, 2)], { type: 'application/json' }));
       const link = document.createElement('a');
@@ -1303,7 +1353,8 @@ function yedekIslemleriniBagla() {
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       const b2Notu = b2Veri?.kayitlar?.length ? ` · ${b2Veri.kayitlar.length} B2 denemesi` : '';
-      durum.textContent = `Yedek hazır: ${veri.tekrarlar.length} tekrar ve ayarlar${b2Notu}.`;
+      const hikNotu = hikayeDefteri ? ' · hikâye defteri' : '';
+      durum.textContent = `Yedek hazır: ${veri.tekrarlar.length} tekrar ve ayarlar${b2Notu}${hikNotu}.`;
     } catch (e) {
       durum.textContent = `Yedek alınamadı. ${e.message}`;
     } finally { mesgul(false); }
@@ -1324,7 +1375,8 @@ function yedekIslemleriniBagla() {
       const { toplam, yeni } = await api('/api/yedek', { yedek: veri, onizleme: true });
       const b2Adet = veri?.yerelEkler?.b2Performans?.kayitlar?.length || 0;
       const b2Ozet = b2Adet ? ` Ayrıca ${b2Adet} B2 deneme kaydı birleştirilecek.` : '';
-      $('#yedek-ozet', onizleme).textContent = `Yedekte ${toplam} tekrar var. ${yeni} yeni kayıt eklenecek.${b2Ozet} Mevcut kayıtların korunur.`;
+      const hikOzet = veri?.yerelEkler?.hikayeDefteri ? ' Hikâye defteri de birleştirilecek.' : '';
+      $('#yedek-ozet', onizleme).textContent = `Yedekte ${toplam} tekrar var. ${yeni} yeni kayıt eklenecek.${b2Ozet}${hikOzet} Mevcut kayıtların korunur.`;
       $('#yedek-ayarlar', onizleme).checked = false;
       yedek = veri;
       onizleme.hidden = false;
@@ -1350,6 +1402,26 @@ function yedekIslemleriniBagla() {
       if (yedek.yerelEkler?.b2Performans && globalThis.b2Performans?.yedekBirlestir) {
         const b2Sonuc = globalThis.b2Performans.yedekBirlestir(yedek.yerelEkler.b2Performans, yerelDepo);
         if (b2Sonuc.eklenen > 0) ekMesaj = ` ${b2Sonuc.eklenen} B2 deneme kaydı eklendi.`;
+      }
+      if (yedek.yerelEkler?.hikayeDefteri && yerelDepo) {
+        try {
+          const gelen = yedek.yerelEkler.hikayeDefteri;
+          const mevcutHam = yerelDepo.getItem('hikaye-defteri-v1');
+          const mevcut = mevcutHam ? JSON.parse(mevcutHam) : null;
+          let birlesik = gelen;
+          if (Array.isArray(mevcut) && Array.isArray(gelen)) {
+            const seen = new Set(mevcut.map(x => JSON.stringify(x)));
+            birlesik = [...mevcut, ...gelen.filter(x => !seen.has(JSON.stringify(x)))];
+          } else if (mevcut && typeof mevcut === 'object' && !Array.isArray(mevcut) && typeof gelen === 'object' && !Array.isArray(gelen)) {
+            birlesik = { ...gelen, ...mevcut };
+            if (Array.isArray(mevcut.kayitlar) && Array.isArray(gelen.kayitlar)) {
+              const seen = new Set(mevcut.kayitlar.map(x => JSON.stringify(x)));
+              birlesik.kayitlar = [...mevcut.kayitlar, ...gelen.kayitlar.filter(x => !seen.has(JSON.stringify(x)))];
+            }
+          }
+          yerelDepo.setItem('hikaye-defteri-v1', JSON.stringify(birlesik));
+          ekMesaj += ' Hikâye defteri birleştirildi.';
+        } catch {}
       }
       yedek = undefined;
       onizleme.hidden = true;
