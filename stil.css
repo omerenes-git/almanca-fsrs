@@ -199,7 +199,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background-color .15s,border-color .15s}
 .bar{max-width:860px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px}
 .logo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem;letter-spacing:-.02em;margin-right:auto;color:var(--ink)}
-.logo svg{width:20px;height:20px;color:var(--acc);flex:none}
+.logo svg{width:24px;height:24px;color:var(--acc);flex:none}
 #nav{display:inline-flex;align-items:center;gap:2px;background:var(--bg-subtle);padding:3px;border-radius:11px;border:1px solid var(--line)}
 nav button{background:none;border:0;padding:6px 11px;border-radius:8px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;transition:color .15s,background-color .15s,box-shadow .15s;white-space:nowrap}
 nav button svg{width:15px;height:15px;flex:none;opacity:.85}
