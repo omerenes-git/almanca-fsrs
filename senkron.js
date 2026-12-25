@@ -41,6 +41,8 @@
 
   const cihazTemizle = s => String(s || '').trim().replace(/[^A-Za-z0-9_-]/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'tablet';
   const kisaId = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID().replace(/-/g, '').slice(0, 6) : Math.random().toString(36).slice(2, 8));
+  // Android telefonlar "Mobile" yazar, tabletler yazmaz; iPad kendini Mac olarak da tanıtabilir.
+  const cihazTuru = (ua = globalThis.navigator?.userAgent || '') => (/iPhone|iPod|Android.*Mobile/i.test(ua) ? 'telefon' : 'tablet');
   const esc = ORTAK.esc;
 
   function toBase64Utf8(str) {
@@ -124,13 +126,13 @@
         const cfg = {
           repo: String(p.repo || VARSAYILAN_REPO).trim(),
           token: String(p.token || '').trim(),
-          deviceId: cihazTemizle(p.deviceId || yerelPc || `tablet-${kisaId()}`),
+          deviceId: cihazTemizle(p.deviceId || yerelPc || `${cihazTuru()}-${kisaId()}`),
         };
         if (!p.deviceId && globalThis.localStorage) globalThis.localStorage.setItem(AYAR_ANAHTAR, JSON.stringify(cfg));
         return cfg;
       }
     } catch {}
-    const yeni = { repo: VARSAYILAN_REPO, token: '', deviceId: cihazTemizle(yerelPc || `tablet-${kisaId()}`) };
+    const yeni = { repo: VARSAYILAN_REPO, token: '', deviceId: cihazTemizle(yerelPc || `${cihazTuru()}-${kisaId()}`) };
     try { globalThis.localStorage?.setItem(AYAR_ANAHTAR, JSON.stringify(yeni)); } catch {}
     return yeni;
   }
@@ -895,8 +897,8 @@
     const cfg = ayarOku();
     const dev = mod === 'yerel' ? (yerelPc || cfg.deviceId) : cfg.deviceId;
     return `<div class="panel">
-      <h2>GitHub Senkronu (Tablet ↔ Bilgisayar)</h2>
-      <p class="small muted">Kayıtlar özel (private) GitHub reposunda cihaz adına göre ayrı dosyalarda birleştirilir; iki cihaz aynı anda çevrimdışı çalışsa bile veri kaybolmaz.</p>
+      <h2>GitHub Senkronu (Telefon ↔ Tablet ↔ Bilgisayar)</h2>
+      <p class="small muted">Kayıtlar özel (private) GitHub reposunda cihaz adına göre ayrı dosyalarda birleştirilir; cihazlar aynı anda çevrimdışı çalışsa bile veri kaybolmaz.</p>
       <label class="ayar"><span>Özel veri reposu<br><span class="small muted">kullanıcı/repo</span></span>
         <input type="text" id="gh-repo" value="${esc(cfg.repo)}" style="width:min(240px,52vw);padding:7px 10px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--panel-2)"></label>
       <label class="ayar"><span>Cihaz adı${mod === 'yerel' ? '<br><span class="small muted">Bilgisayarda dosya adından alınır</span>' : ''}</span>
@@ -907,6 +909,13 @@
         <button class="btn primary" id="gh-baglan" type="button">Bağlan ve Eşitle</button>
         ${cfg.token ? '<button class="btn" id="gh-simdi" type="button">Şimdi eşitle</button><button class="btn" id="gh-kes" type="button">Bağlantıyı kes</button>' : ''}
       </div>
+      <details class="small" style="margin-top:8px"><summary>Yeni telefon veya tablet nasıl bağlanır?</summary>
+        <ol style="margin:6px 0 0;padding-left:20px;display:grid;gap:6px">
+          <li>Android’de Chrome menüsünden <b>Ana ekrana ekle</b>, iPhone’da Safari’de Paylaş → <b>Ana Ekrana Ekle</b> seç. Sonraki adımları ana ekrandaki uygulamada yap; iPhone’da Safari’ye girilen bilgi uygulamaya geçmez.</li>
+          <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub’da yeni token</a> oluştur: <b>Only select repositories</b> → ${esc(cfg.repo)}, <b>Contents: Read and write</b>. Her cihaza ayrı token verirsen kaybolan cihazınkini tek başına iptal edebilirsin.</li>
+          <li>Tokenı yukarıya yapıştır, <b>Bağlan ve Eşitle</b>’ye bas. İlk eşitlemede bütün geçmişin bu cihaza iner.</li>
+        </ol>
+      </details>
       <p id="gh-sync-durum" class="small muted" role="status" style="margin-top:8px">${esc(durumAciklamasi())}</p>
     </div>`;
   }
@@ -958,7 +967,7 @@
     _ic: {
       toBase64Utf8, fromBase64Utf8, satirlariBirlestir, geriAlmalariBirlestir,
       ayarlariBirlestirVeTs, ayarFarkiDamgala, ayarJsonBirlestir, damgaliAyarSec, tekrarOnar,
-      githubEsitleCekirdek,
+      githubEsitleCekirdek, cihazTuru,
       durumSifirla: (yeniMod = 'pwa') => {
         mod = yeniMod; yerelPc = ''; pwaDurum = bosPwaDurum();
         aktifAyar = { ...VARSAYILAN_AYAR }; aktifAyarTs = {};

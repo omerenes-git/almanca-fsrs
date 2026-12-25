@@ -1200,3 +1200,21 @@ span.an-r-bad:not(.an-kart),b.an-r-bad:not(.an-kart){background:none;border:0;co
   .bar-sag{gap:6px}
 }
 
+
+/* Telefon: dokunmatik en küçük genişlik (40px) sekme yazısının altına sıkışmaya izin vermesin; iOS 16px altı alanda sayfayı yakınlaştırır. */
+.studyo-sekmeler>*{flex:none}
+@media (pointer:coarse){
+  :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea):not(.giris),#yz-serbest{font-size:16px!important}
+}
+/* Yatay tutulan çentikli telefonda içerik çentiğin altında kalmasın. */
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+@media (min-width:601px){.modal{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}}
+/* Yatay telefon: yükseklik az, üst çubuk kayar, puan düğmeleri altta kalır. */
+@media (min-width:601px) and (max-height:480px) and (pointer:coarse){
+  header{position:static}
+  .kayit-rozet .rozet-yazi{display:none}
+  .kayit-rozet{padding:6px}
+  nav button{padding:6px 5px}
+  main{padding-top:12px}
+  .puan{position:sticky;bottom:0;z-index:3;margin-top:6px;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));background:var(--panel)}
+}
